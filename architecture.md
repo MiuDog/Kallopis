@@ -1,5 +1,25 @@
 # Kallopis Repository Integration
 
+## HTML 風格元件庫與 Studio v1（現行權威，PLAN READY）
+
+[已接受規格](spec/html-kit-and-style-studio-v1.md)把視覺權威改為原生 HTML/CSS。本節取代下方各節中「`docs/design-tokens/` 正式章節是權威」「Flutter 是主要使用路徑」「網站由 `tool/reference_site` 發布」的敘述；下方各節保留為 `flutter/`、`react/` 移植參考的歷史整合紀錄，其中的待辦切片不再推進。
+
+```mermaid
+flowchart LR
+	Kit[kit/ 元件 CSS、規格、token、設計包] --> Site[site/ Studio]
+	Kit --> Ports[移植實作：flutter/、react/、AI 產出]
+	Site --> Pages[GitHub Pages]
+	Site --> Exports[設計包、zip、離線 HTML、列印]
+```
+
+| 模組 | 架構 | 責任 |
+| --- | --- | --- |
+| `kit/` | [kit/architecture.md](kit/architecture.md) | 唯一視覺權威；零相依 `lib/` 供 Node 與瀏覽器共用 |
+| `site/` | [site/architecture.md](site/architecture.md) | Studio：catalog、編輯、匯入、匯出、Pages 發布 |
+| `flutter/`、`react/` | 各自 `architecture.md` | 移植參考，非權威；不承擔 consumer 相容義務；CI 保留不弱化 |
+
+切片順序：KIT-TOKENS-1 → KIT-CHROME-1 → STUDIO-CATALOG-1 → STUDIO-EDIT-1 → STUDIO-EXPORT-1 → STUDIO-PUBLISH-1；KIT-COMPONENTS-2 可在 KIT-CHROME-1 之後與 Studio 切片並行（寫入路徑不重疊）；KIT-THEMES-1（P2）最後。下一個可開工切片：KIT-TOKENS-1。
+
 ## 共通風格與互動展示 v1
 
 [已確認規格](spec/design-library-v1.md)保留 Flutter／React 的公開 API，並加入查詢後複製的使用路徑。以下是 v1 整合契約。現行環境在風格權威切換通過驗證前，仍採用 `docs/design-tokens/` 的正式表格。
