@@ -1,0 +1,59 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "table",
+	"name": "Table",
+	"title": "表格",
+	"category": "data",
+	"purpose": "以列與欄呈現結構化資料。",
+	"semantics": "原生 <table>，含 <caption> 與 scope=\"col\" 的表頭；可捲動容器加 role=\"region\"、aria-label 與 tabindex=\"0\"。",
+	"whenToUse": [
+		"需要比較多個欄位的資料。"
+	],
+	"whenNotToUse": [
+		"單欄清單改用 list。"
+	],
+	"rules": [
+		"列以低對比虛線分隔。",
+		"寬度不足時水平捲動，不壓縮欄位。"
+	],
+	"classes": {
+		"klp-table-scroll": "可水平捲動的容器",
+		"klp-table": "表格"
+	},
+	"params": [],
+	"tokens": [
+		"border.hairline",
+		"color.divider",
+		"color.textMuted",
+		"space.2",
+		"space.inset"
+	],
+	"template": "<div class=\"klp-table-scroll\" role=\"region\" aria-label=\"{{caption}}\" tabindex=\"0\"><table class=\"klp-table\"><caption>{{caption}}</caption><thead><tr><th scope=\"col\">元件</th><th scope=\"col\">分類</th><th scope=\"col\">狀態</th></tr></thead><tbody><tr><td>Button</td><td>動作</td><td>完成</td></tr><tr><td>Tabs</td><td>導覽</td><td>完成</td></tr></tbody></table></div>",
+	"props": {
+		"caption": {
+			"type": "string",
+			"label": "表格名稱",
+			"default": "元件清單"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-table-scroll\" role=\"region\" aria-label=\"元件清單\" tabindex=\"0\"><table class=\"klp-table\"><caption>元件清單</caption><thead><tr><th scope=\"col\">元件</th><th scope=\"col\">分類</th><th scope=\"col\">狀態</th></tr></thead><tbody><tr><td>Button</td><td>動作</td><td>完成</td></tr><tr><td>Tabs</td><td>導覽</td><td>完成</td></tr></tbody></table></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"表頭使用 scope=\"col\"；可捲動區域可用鍵盤聚焦。"
+	],
+	"behavior": [],
+	"responsive": "寬度不足時水平捲動。",
+	"zones": [
+		"caption",
+		"head",
+		"body"
+	],
+	"related": [],
+	"parity": []
+}

@@ -1,0 +1,11 @@
+/* 滑桿：軌道與把手為圓角矩形 */
+.klp-slider { display: flex; flex-wrap: wrap; align-items: center; gap: var(--klp-space-gap); }
+.klp-slider input { flex: 1; min-width: 0; appearance: none; background: transparent; height: var(--klp-field-height); accent-color: var(--klp-color-interaction); }
+.klp-slider input::-webkit-slider-runnable-track { height: var(--klp-space-1); background: var(--klp-color-surface-inset); border-radius: var(--klp-border-hairline); }
+.klp-slider input::-webkit-slider-thumb { appearance: none; width: var(--klp-choice-size); height: var(--klp-choice-size); margin-top: calc((var(--klp-space-1) - var(--klp-choice-size)) / 2); background: var(--klp-color-text-muted); border: 0; border-radius: min(var(--klp-radius-control), calc(var(--klp-choice-size) / 4)); }
+.klp-slider input::-moz-range-track { height: var(--klp-space-1); background: var(--klp-color-surface-inset); border-radius: var(--klp-border-hairline); }
+.klp-slider input::-moz-range-thumb { width: var(--klp-choice-size); height: var(--klp-choice-size); background: var(--klp-color-text-muted); border: 0; border-radius: min(var(--klp-radius-control), calc(var(--klp-choice-size) / 4)); }
+.klp-slider input:disabled { opacity: 0.5; }
+.klp-slider input:focus-visible { outline: var(--klp-border-stroke) solid var(--klp-color-interaction);
+	outline-offset: calc(-1 * var(--klp-border-stroke)); }
+.klp-slider__value { font-variant-numeric: tabular-nums; }

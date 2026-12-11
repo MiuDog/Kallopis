@@ -1,0 +1,92 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "dock",
+	"name": "Dock",
+	"title": "停駐面板",
+	"category": "layout",
+	"purpose": "可分頁、可拖拉重排的停駐面板外觀。",
+	"semantics": "分頁列為 role=\"tablist\"，分頁為 role=\"tab\"；分隔把手為 role=\"separator\"。",
+	"whenToUse": [
+		"IDE 類的多面板工作台。"
+	],
+	"whenNotToUse": [
+		"固定版面改用 app-layout。"
+	],
+	"rules": [
+		"Kit 只提供外觀；面板尺寸、拖放與停駐位置由宿主計算。",
+		"拖曳中的分頁以不透明度表示。"
+	],
+	"classes": {
+		"klp-dock": "停駐區根節點",
+		"klp-dock__panel": "面板",
+		"klp-dock__tabs": "分頁列",
+		"klp-dock__tab": "分頁",
+		"klp-dock__content": "面板內容",
+		"klp-dock__edge": "邊緣放置區",
+		"klp-dock__separator": "調整大小把手",
+		"klp-dock__feedback": "拖放位置預覽",
+		"is-hover": "靜態展示 hover"
+	},
+	"params": [
+		"components.dock.tabHeight",
+		"components.dock.margin",
+		"components.dock.handle",
+		"components.dock.dropTarget"
+	],
+	"tokens": [
+		"border.stroke",
+		"color.interaction",
+		"color.interactionSoft",
+		"color.surface",
+		"color.text",
+		"components.dock.dropTarget",
+		"components.dock.handle",
+		"components.dock.margin",
+		"components.dock.tabHeight",
+		"opacity.drag",
+		"opacity.dragSource",
+		"opacity.selectionWash",
+		"space.1"
+	],
+	"template": "<div class=\"klp-dock\" style=\"height:200px\"><section class=\"klp-dock__panel\"><div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"true\">{{title}}</button><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"false\">輸出</button></div><div class=\"klp-dock__content\">面板內容</div></section><div role=\"separator\" aria-orientation=\"vertical\" class=\"klp-dock__separator\"></div><section class=\"klp-dock__panel\"><div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"true\">屬性</button></div><div class=\"klp-dock__content\">面板內容</div></section></div>",
+	"props": {
+		"title": {
+			"type": "string",
+			"label": "分頁",
+			"default": "檔案"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "兩個面板",
+			"html": "<div class=\"klp-dock\" style=\"height:200px\"><section class=\"klp-dock__panel\"><div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"true\">檔案</button><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"false\">輸出</button></div><div class=\"klp-dock__content\">面板內容</div></section><div role=\"separator\" aria-orientation=\"vertical\" class=\"klp-dock__separator\"></div><section class=\"klp-dock__panel\"><div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"true\">屬性</button></div><div class=\"klp-dock__content\">面板內容</div></section></div>"
+		},
+		{
+			"id": "drag",
+			"title": "拖曳中",
+			"html": "<div class=\"klp-dock\" style=\"height:160px\"><section class=\"klp-dock__panel\"><div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab\" aria-selected=\"true\" data-dragging=\"true\">檔案</button></div><div class=\"klp-dock__content\"><div class=\"klp-dock__feedback\" style=\"height:100%\"></div></div></section><button type=\"button\" class=\"klp-dock__edge\" aria-label=\"停駐到右側\"></button></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "hover",
+			"title": "Hover",
+			"html": "<div role=\"tablist\" class=\"klp-dock__tabs\"><button type=\"button\" role=\"tab\" class=\"klp-dock__tab is-hover\">hover</button></div>"
+		}
+	],
+	"a11y": [
+		"分隔把手提供 aria-orientation 與 aria-valuenow（由宿主維護）。"
+	],
+	"behavior": [
+		"拖拉分頁重排或停駐到邊緣；拖拉把手調整大小（由宿主實作）。"
+	],
+	"responsive": "由宿主決定。",
+	"zones": [
+		"panels"
+	],
+	"related": [],
+	"parity": [
+		"React 的面板幾何由 JS resolver 計算；Kit 以元件參數提供分頁列高、外距、把手與放置區寬度。"
+	]
+}

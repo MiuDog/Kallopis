@@ -1,0 +1,2 @@
+/* 分隔線 */
+.klp-separator { border: 0; border-top: var(--klp-border-hairline) dashed var(--klp-color-divider); margin-block: var(--klp-space-2); }

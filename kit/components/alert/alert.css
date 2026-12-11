@@ -1,0 +1,5 @@
+/* 提示訊息：狀態色低不透明度疊在表面上 */
+.klp-alert { --_tone: var(--klp-color-info); display: flex; flex-direction: column; gap: var(--klp-space-gap); padding: var(--klp-space-inset); border: 0; border-radius: var(--klp-card-radius); background: color-mix(in srgb, var(--_tone) calc(var(--klp-opacity-status-fill) * 100%), var(--klp-color-surface)); box-shadow: var(--klp-shadow-relief); }
+.klp-alert--success { --_tone: var(--klp-color-success); }
+.klp-alert--warning { --_tone: var(--klp-color-warning); }
+.klp-alert--danger { --_tone: var(--klp-color-danger); }

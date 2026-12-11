@@ -11,7 +11,7 @@ const EXT_KEY = 'dev.kallopis';
 const COMPONENTS = 'components';
 const ALIAS = /^\{([^{}]+)\}$/;
 const TOKEN_KEYS = new Set(['$type', '$value', '$description', '$extensions']);
-const TYPES = new Set(['color', 'dimension', 'number', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier']);
+const TYPES = new Set(['color', 'dimension', 'number', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'shadow']);
 const FONT_WEIGHTS = {
 	thin: 100, hairline: 100, 'extra-light': 200, 'ultra-light': 200, light: 300,
 	normal: 400, regular: 400, book: 400, medium: 500, 'semi-bold': 600, 'demi-bold': 600,
@@ -256,8 +256,14 @@ export function valueToCss(type, value) {
 		case 'fontWeight': return String(typeof value === 'string' ? FONT_WEIGHTS[value] : value);
 		case 'fontFamily': return (Array.isArray(value) ? value : [value]).map(quoteFont).join(', ');
 		case 'cubicBezier': return `cubic-bezier(${value.join(', ')})`;
+		case 'shadow': return (Array.isArray(value) ? value : [value]).map(shadowToCss).join(', ');
 		default: throw new Error(`不支援的型別：${type}`);
 	}
+}
+
+function shadowToCss(layer) {
+	const parts = [layer.offsetX, layer.offsetY, layer.blur, layer.spread].map((d) => `${d.value}${d.unit}`);
+	return `${layer.inset ? 'inset ' : ''}${parts.join(' ')} ${colorToHex(layer.color)}`;
 }
 
 function quoteFont(name) {
@@ -300,6 +306,21 @@ function checkValue(type, value) {
 			return Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string' && v.trim()) ? null : '字型必須是字串或非空字串陣列';
 		case 'cubicBezier':
 			return Array.isArray(value) && value.length === 4 && value.every((v) => typeof v === 'number' && Number.isFinite(v)) && value[0] >= 0 && value[0] <= 1 && value[2] >= 0 && value[2] <= 1 ? null : '貝茲曲線必須是 [x1, y1, x2, y2]，x 介於 0–1';
+		case 'shadow': {
+			const layers = Array.isArray(value) ? value : [value];
+			if (!layers.length) return '陰影至少要有一層';
+			for (const layer of layers) {
+				if (!isPlainObject(layer)) return '陰影每一層必須是物件';
+				const colorError = checkValue('color', layer.color);
+				if (colorError) return `陰影色彩：${colorError}（v1 不支援在陰影內使用別名）`;
+				for (const key of ['offsetX', 'offsetY', 'blur', 'spread']) {
+					if (checkValue('dimension', layer[key])) return `陰影的 ${key} 必須是 { value, unit: "px" | "rem" }`;
+				}
+				if (layer.blur.value < 0) return '陰影的 blur 不可為負';
+				if (layer.inset !== undefined && typeof layer.inset !== 'boolean') return '陰影的 inset 必須是布林值';
+			}
+			return null;
+		}
 		default:
 			return `不支援的型別：${type}`;
 	}

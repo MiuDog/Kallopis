@@ -1,0 +1,58 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "data-grid",
+	"name": "DataGrid",
+	"title": "資料表格",
+	"category": "data",
+	"purpose": "可排序、儲存格可編輯的表格。",
+	"semantics": "原生 <table>；可排序欄以表頭按鈕切換並設 aria-sort；可編輯儲存格放 text-field。",
+	"whenToUse": [
+		"需要在表格內直接修改資料。"
+	],
+	"whenNotToUse": [
+		"只讀資料改用 table。"
+	],
+	"rules": [
+		"排序方向以文字（升冪／降冪）與 aria-sort 同時表達。"
+	],
+	"classes": {
+		"klp-data-grid": "資料表格（與 klp-table 一起使用）"
+	},
+	"params": [],
+	"tokens": [],
+	"template": "<div class=\"klp-table-scroll\"><table class=\"klp-table klp-data-grid\"><caption>{{caption}}</caption><thead><tr><th scope=\"col\" aria-sort=\"ascending\"><button type=\"button\" class=\"klp-button klp-button--sm\">名稱 · 升冪</button></th><th scope=\"col\"><button type=\"button\" class=\"klp-button klp-button--sm\">值</button></th></tr></thead><tbody><tr><td>radius.control</td><td><div class=\"klp-field klp-field--search\"><label class=\"klp-field__label\" for=\"dg-v1\">radius.control · 值</label><input id=\"dg-v1\" value=\"6px\"></div></td></tr></tbody></table></div>",
+	"props": {
+		"caption": {
+			"type": "string",
+			"label": "表格名稱",
+			"default": "Token 值"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-table-scroll\"><table class=\"klp-table klp-data-grid\"><caption>Token 值</caption><thead><tr><th scope=\"col\" aria-sort=\"ascending\"><button type=\"button\" class=\"klp-button klp-button--sm\">名稱 · 升冪</button></th><th scope=\"col\"><button type=\"button\" class=\"klp-button klp-button--sm\">值</button></th></tr></thead><tbody><tr><td>radius.control</td><td><div class=\"klp-field klp-field--search\"><label class=\"klp-field__label\" for=\"dg-1\">radius.control · 值</label><input id=\"dg-1\" value=\"6px\"></div></td></tr><tr><td>space.2</td><td><div class=\"klp-field klp-field--search\"><label class=\"klp-field__label\" for=\"dg-2\">space.2 · 值</label><input id=\"dg-2\" value=\"8px\"></div></td></tr></tbody></table></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"可編輯儲存格的欄位標籤包含列與欄名稱。"
+	],
+	"behavior": [
+		"點擊表頭切換排序（由宿主實作）。"
+	],
+	"responsive": "同 table。",
+	"zones": [
+		"head",
+		"body"
+	],
+	"related": [
+		"table",
+		"button",
+		"text-field"
+	],
+	"parity": [
+		"React 儲存格內的欄位顯示可見標籤；Kit 範例以 klp-field--search 只給輔助技術，外觀較緊湊。"
+	]
+}

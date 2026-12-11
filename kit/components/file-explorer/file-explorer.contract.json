@@ -1,0 +1,85 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "file-explorer",
+	"name": "FileExplorer",
+	"title": "檔案總管",
+	"category": "navigation",
+	"purpose": "以等寬字型列出分區與檔案，可展開分區並選取檔案。",
+	"semantics": "<nav aria-label>；分區標題為 aria-expanded 的 <button>，檔案為 aria-pressed 的 <button>。",
+	"whenToUse": [
+		"檔案、筆記、頁面等兩層清單。"
+	],
+	"whenNotToUse": [
+		"超過兩層時改用 tree。"
+	],
+	"rules": [
+		"hover 與選取同色。",
+		"檔案列縮排對齊分區文字。"
+	],
+	"classes": {
+		"klp-file-explorer": "檔案總管根節點",
+		"klp-file-explorer__section": "分區",
+		"klp-file-explorer__list": "檔案清單",
+		"klp-file-explorer__row": "列（分區標題與檔案共用）",
+		"klp-file-explorer__folder": "分區標題列",
+		"klp-file-explorer__item": "檔案列",
+		"is-hover": "靜態展示 hover"
+	},
+	"params": [
+		"components.fileExplorer.rowHeight",
+		"components.fileExplorer.rowAdjust",
+		"components.tree.leadingGap"
+	],
+	"tokens": [
+		"border.stroke",
+		"color.interaction",
+		"color.text",
+		"color.textMuted",
+		"components.fileExplorer.rowAdjust",
+		"components.fileExplorer.rowHeight",
+		"components.tree.leadingGap",
+		"font.family.mono",
+		"opacity.selectionWash",
+		"radius.control",
+		"size.iconSm",
+		"space.1",
+		"space.gap",
+		"space.inset"
+	],
+	"template": "<nav aria-label=\"{{label}}\" class=\"klp-file-explorer\"><div class=\"klp-file-explorer__section\"><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__folder\" aria-expanded=\"true\">src</button><ul class=\"klp-file-explorer__list\"><li><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item\" aria-pressed=\"true\">index.html</button></li><li><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item\" aria-pressed=\"false\">kit.css</button></li></ul></div></nav>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "名稱",
+			"default": "檔案"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<nav aria-label=\"檔案\" class=\"klp-file-explorer\"><div class=\"klp-file-explorer__section\"><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__folder\" aria-expanded=\"true\">src</button><ul class=\"klp-file-explorer__list\"><li><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item\" aria-pressed=\"true\">index.html</button></li><li><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item\" aria-pressed=\"false\">kit.css</button></li></ul></div><div class=\"klp-file-explorer__section\"><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__folder\" aria-expanded=\"false\">docs</button><ul class=\"klp-file-explorer__list\" hidden><li><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item\">README.md</button></li></ul></div></nav>"
+		}
+	],
+	"states": [
+		{
+			"id": "hover",
+			"title": "Hover",
+			"html": "<nav aria-label=\"hover\" class=\"klp-file-explorer\"><button type=\"button\" class=\"klp-file-explorer__row klp-file-explorer__item is-hover\">hover.css</button></nav>"
+		}
+	],
+	"a11y": [
+		"分區標題以 aria-expanded 與 aria-controls 表示展開狀態。"
+	],
+	"behavior": [
+		"點擊分區切換展開；點擊檔案選取。"
+	],
+	"responsive": "列寬填滿容器，檔名過長時截斷由宿主處理。",
+	"zones": [
+		"sections"
+	],
+	"related": [],
+	"parity": [
+		"class 由 klp-explorer-* 改為 klp-file-explorer__*。"
+	]
+}

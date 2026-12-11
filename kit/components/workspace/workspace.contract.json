@@ -1,0 +1,51 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "workspace",
+	"name": "Workspace",
+	"title": "工作區",
+	"category": "layout",
+	"purpose": "並排放置多個 frame，自動換行。",
+	"semantics": "純版面容器。",
+	"whenToUse": [
+		"數個平行面板的展示或儀表板。"
+	],
+	"whenNotToUse": [
+		"需要固定比例的整頁外框改用 app-layout。"
+	],
+	"rules": [
+		"間距與外距都是 8px。"
+	],
+	"classes": {
+		"klp-workspace": "工作區"
+	},
+	"params": [],
+	"tokens": [
+		"space.2"
+	],
+	"template": "<div class=\"klp-workspace\"><div class=\"klp-frame\"><div class=\"klp-frame__body\">{{content}}</div></div><div class=\"klp-frame\"><div class=\"klp-frame__body\">第二個面板</div></div></div>",
+	"props": {
+		"content": {
+			"type": "string",
+			"label": "內容",
+			"default": "第一個面板"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-workspace\"><div class=\"klp-frame klp-frame--sidebar\"><div class=\"klp-frame__body\">側欄</div></div><div class=\"klp-frame\"><div class=\"klp-frame__body\">內容</div></div></div>"
+		}
+	],
+	"states": [],
+	"a11y": [],
+	"behavior": [],
+	"responsive": "寬度不足時換行。",
+	"zones": [
+		"frames"
+	],
+	"related": [
+		"frame"
+	],
+	"parity": []
+}

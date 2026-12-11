@@ -1,0 +1,3 @@
+/* 麵包屑：分隔符號由 CSS 產生 */
+.klp-breadcrumb { display: flex; flex-wrap: wrap; gap: var(--klp-space-gap); list-style: none; margin: 0; padding: 0; }
+.klp-breadcrumb li + li::before { content: '/'; margin-inline-end: var(--klp-space-gap); color: var(--klp-color-text-faint); }

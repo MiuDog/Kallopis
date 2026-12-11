@@ -1,0 +1,2 @@
+/* 工作區 */
+.klp-workspace { display: flex; align-items: stretch; gap: var(--klp-space-2); padding: var(--klp-space-2); min-width: 0; flex-wrap: wrap; }

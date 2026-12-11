@@ -1,0 +1,85 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://miudog.github.io/Kallopis/schemas/component-contract.v1.json",
+	"title": "Kallopis 元件規格 v1",
+	"description": "每個 Kit 元件一份。HTML 結構、class 與可調參數的唯一來源；tokens 欄位由 scripts/build.mjs --sync 依 CSS 實際引用寫入。",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["id", "name", "title", "category", "purpose", "semantics", "whenToUse", "whenNotToUse", "rules", "classes", "params", "tokens", "template", "props", "examples", "states", "a11y", "behavior", "responsive", "zones", "related", "parity"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+		"name": { "type": "string", "minLength": 1 },
+		"title": { "type": "string", "minLength": 1 },
+		"category": { "enum": ["foundation", "actions", "inputs", "navigation", "layout", "feedback", "overlay", "data"] },
+		"purpose": { "type": "string", "minLength": 1 },
+		"semantics": { "type": "string", "minLength": 1 },
+		"whenToUse": { "$ref": "#/$defs/texts" },
+		"whenNotToUse": { "$ref": "#/$defs/texts" },
+		"rules": { "$ref": "#/$defs/texts" },
+		"classes": {
+			"type": "object",
+			"additionalProperties": { "type": "string", "minLength": 1 }
+		},
+		"params": {
+			"type": "array",
+			"items": { "type": "string", "pattern": "^components\\.[A-Za-z]+\\.[A-Za-z0-9]+$" }
+		},
+		"tokens": {
+			"type": "array",
+			"items": { "type": "string", "minLength": 1 }
+		},
+		"template": { "type": "string", "minLength": 1 },
+		"props": {
+			"type": "object",
+			"additionalProperties": { "$ref": "#/$defs/prop" }
+		},
+		"examples": { "$ref": "#/$defs/snippets" },
+		"states": { "$ref": "#/$defs/snippets" },
+		"a11y": { "$ref": "#/$defs/texts" },
+		"behavior": { "$ref": "#/$defs/texts" },
+		"responsive": { "type": "string" },
+		"zones": { "$ref": "#/$defs/texts" },
+		"related": {
+			"type": "array",
+			"items": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" }
+		},
+		"parity": { "$ref": "#/$defs/texts" }
+	},
+	"$defs": {
+		"texts": {
+			"type": "array",
+			"items": { "type": "string", "minLength": 1 }
+		},
+		"snippets": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["id", "title", "html"],
+				"properties": {
+					"id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+					"title": { "type": "string", "minLength": 1 },
+					"html": { "type": "string", "minLength": 1 },
+					"note": { "type": "string" }
+				}
+			}
+		},
+		"prop": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["type", "label", "default"],
+			"properties": {
+				"type": { "enum": ["string", "boolean", "enum"] },
+				"label": { "type": "string", "minLength": 1 },
+				"default": {},
+				"options": {
+					"type": "object",
+					"additionalProperties": { "type": "string" }
+				},
+				"on": { "type": "string" },
+				"off": { "type": "string" }
+			}
+		}
+	}
+}

@@ -1,0 +1,2 @@
+/* 資料表格：表頭按鈕填滿儲存格寬度 */
+.klp-data-grid th .klp-button { width: 100%; justify-content: flex-start; }

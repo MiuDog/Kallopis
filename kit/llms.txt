@@ -1,0 +1,29 @@
+# Kallopis Kit
+
+> Kallopis 的 HTML/CSS 風格元件庫：唯一視覺標準。AI 拿到這些參數與規格後，可以在任何框架做出外觀相同的元件；框架差異由移植端負責。
+
+## 入口
+
+- [AGENTS.md](AGENTS.md)：閱讀順序、命名與 token 規則
+- [README.md](README.md)：給人看的使用說明
+
+## Token 與主題
+
+- [tokens/base.tokens.json](tokens/base.tokens.json)：公開 token（DTCG 2025.10），含淺色與深色預設及推導別名
+- [themes/](themes/)：內建設計包（kallopis-light、kallopis-dark、kallopis-ultra-dark、kallopis-transparent）
+- [schemas/design-package.v1.json](schemas/design-package.v1.json)：設計包格式
+- [MAPPING.md](MAPPING.md)：舊 token 的刪除與合併對照
+
+## 元件
+
+- [components/](components/)：每個元件一組 `<id>.css` 與 `<id>.contract.json`
+- [schemas/component-contract.v1.json](schemas/component-contract.v1.json)：元件規格格式
+- [dist/catalog.json](dist/catalog.json)：全部規格與 token 引用處（建置產物）
+- [dist/catalog.html](dist/catalog.html)：離線 catalog（建置產物）
+
+## 工具
+
+- [lib/package.mjs](lib/package.mjs)：設計包解析、驗證與 CSS 輸出（零相依）
+- [lib/contract.mjs](lib/contract.mjs)：元件規格驗證與檢查規則
+- [scripts/check.mjs](scripts/check.mjs)：檢查器
+- [scripts/build.mjs](scripts/build.mjs)：建置 dist

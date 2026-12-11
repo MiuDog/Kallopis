@@ -1,0 +1,7 @@
+/* 樹狀清單：縮排由 --_depth 決定 */
+.klp-tree { display: flex; flex-direction: column; gap: var(--klp-space-1); }
+.klp-tree__item { --_depth: 0; display: flex; align-items: center; gap: var(--klp-space-gap); padding: var(--klp-space-2); padding-inline-start: calc(var(--klp-space-inset) + var(--_depth) * var(--klp-space-6)); border-radius: var(--klp-radius-control); cursor: pointer; }
+.klp-tree__item:is(:hover, .is-hover):not([aria-disabled='true']), .klp-tree__item[aria-selected='true'] { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-selection-wash) * 100%), var(--klp-color-component)); }
+.klp-tree__item[aria-disabled='true'] { color: var(--klp-color-text-faint); cursor: default; }
+.klp-tree__toggle { border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; padding: 0; width: var(--klp-size-icon-sm); }
+.klp-tree__leaf { display: inline-block; width: var(--klp-size-icon-sm); }

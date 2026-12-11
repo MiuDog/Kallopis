@@ -1,0 +1,73 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "radio-group",
+	"name": "RadioGroup",
+	"title": "單選群組",
+	"category": "inputs",
+	"purpose": "從一組互斥選項中選一個，所有選項同時可見。",
+	"semantics": "<fieldset class=\"klp-option-group\"><legend> 加上多個 <input type=\"radio\" name>。",
+	"whenToUse": [
+		"選項少（2–5 個）且需要同時比較。"
+	],
+	"whenNotToUse": [
+		"選項多時改用 select。"
+	],
+	"rules": [
+		"同組 radio 使用相同 name。",
+		"相鄰群組以虛線分隔。"
+	],
+	"classes": {
+		"klp-option-group": "選項群組（單選、多選共用）",
+		"klp-option-group__legend": "群組標題"
+	},
+	"params": [],
+	"tokens": [
+		"border.hairline",
+		"color.divider",
+		"space.1"
+	],
+	"template": "<fieldset class=\"klp-option-group\"{{disabled}}><legend class=\"klp-option-group__legend\">{{label}}</legend><div class=\"klp-row\"><label class=\"klp-choice\"><input type=\"radio\" name=\"kit-radio\" checked><span>每日</span></label><label class=\"klp-choice\"><input type=\"radio\" name=\"kit-radio\"><span>每週</span></label><label class=\"klp-choice\"><input type=\"radio\" name=\"kit-radio\"><span>每月</span></label></div></fieldset>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "群組名稱",
+			"default": "提醒頻率"
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<fieldset class=\"klp-option-group\"><legend class=\"klp-option-group__legend\">提醒頻率</legend><div class=\"klp-row\"><label class=\"klp-choice\"><input type=\"radio\" name=\"rg-1\" checked><span>每日</span></label><label class=\"klp-choice\"><input type=\"radio\" name=\"rg-1\"><span>每週</span></label><label class=\"klp-choice\"><input type=\"radio\" name=\"rg-1\"><span>每月</span></label></div></fieldset>"
+		}
+	],
+	"states": [
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<fieldset class=\"klp-option-group\" disabled><legend class=\"klp-option-group__legend\">提醒頻率</legend><div class=\"klp-row\"><label class=\"klp-choice\"><input type=\"radio\" name=\"rg-d\" checked><span>每日</span></label><label class=\"klp-choice\"><input type=\"radio\" name=\"rg-d\"><span>每週</span></label></div></fieldset>"
+		}
+	],
+	"a11y": [
+		"legend 提供群組名稱；方向鍵在選項間移動（原生）。"
+	],
+	"behavior": [],
+	"responsive": "選項列寬度不足時換行。",
+	"zones": [
+		"legend",
+		"options"
+	],
+	"related": [
+		"checkbox",
+		"stack"
+	],
+	"parity": [
+		"新增 klp-option-group__legend class；React 直接以 legend 選擇器設定相同樣式。"
+	]
+}

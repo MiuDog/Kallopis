@@ -1,0 +1,86 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "checkbox",
+	"name": "Checkbox",
+	"title": "核取方塊",
+	"category": "inputs",
+	"purpose": "開啟或關閉一個選項。",
+	"semantics": "<label class=\"klp-choice\"><input type=\"checkbox\"><span>文字</span></label>。",
+	"whenToUse": [
+		"獨立的是／否選項，或多選清單中的一項。"
+	],
+	"whenNotToUse": [
+		"立即生效的設定改用 switch。"
+	],
+	"rules": [
+		"保留原生 input，只接管外觀，不使用作業系統的圓形外觀。"
+	],
+	"classes": {
+		"klp-choice": "選項列（核取方塊、單選鈕、開關共用）"
+	},
+	"params": [
+		"components.choice.size"
+	],
+	"tokens": [
+		"border.hairline",
+		"border.stroke",
+		"color.component",
+		"color.interaction",
+		"color.text",
+		"color.textFaint",
+		"components.choice.size",
+		"radius.control",
+		"space.1",
+		"space.2",
+		"space.gap"
+	],
+	"template": "<label class=\"klp-choice\"><input type=\"checkbox\"{{checked}}{{disabled}}><span>{{label}}</span></label>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "文字",
+			"default": "記住我"
+		},
+		"checked": {
+			"type": "boolean",
+			"label": "已勾選",
+			"default": true,
+			"on": " checked"
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-stack\"><label class=\"klp-choice\"><input type=\"checkbox\" checked><span>已勾選</span></label><label class=\"klp-choice\"><input type=\"checkbox\"><span>未勾選</span></label></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<label class=\"klp-choice\"><input type=\"checkbox\" checked disabled><span>停用</span></label>"
+		}
+	],
+	"a11y": [
+		"label 包住 input，點文字也能切換。"
+	],
+	"behavior": [
+		"Space 切換（原生）。"
+	],
+	"responsive": "不換行。",
+	"zones": [
+		"input",
+		"label"
+	],
+	"related": [
+		"stack"
+	],
+	"parity": []
+}

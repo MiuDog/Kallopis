@@ -1,0 +1,7 @@
+/* 表面：只決定底色 */
+.klp-surface--base { background: var(--klp-color-surface); }
+.klp-surface--inset { background: var(--klp-color-surface-inset); }
+.klp-surface--muted { background: var(--klp-color-surface-muted); }
+.klp-surface--raised { background: var(--klp-color-surface-raised); }
+.klp-surface--component { background: var(--klp-color-component); }
+.klp-surface--stage { background: var(--klp-color-stage); }

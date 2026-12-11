@@ -1,0 +1,2 @@
+/* 系統動作：按鈕與說明垂直堆疊 */
+.klp-system-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--klp-space-gap); }

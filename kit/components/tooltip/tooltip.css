@@ -1,0 +1,3 @@
+/* 提示框 */
+.klp-tooltip-host { display: inline-block; position: relative; }
+.klp-tooltip { position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 1; min-width: max-content; max-width: var(--klp-tooltip-max-width); padding: var(--klp-space-2); background: var(--klp-color-overlay); color: var(--klp-color-text); border: 0; border-radius: var(--klp-radius-control); box-shadow: var(--klp-shadow-relief); }

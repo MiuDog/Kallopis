@@ -1,0 +1,144 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "text-field",
+	"name": "TextField",
+	"title": "文字欄位",
+	"category": "inputs",
+	"purpose": "輸入單行文字。",
+	"semantics": "<label for> 與 <input> 配對；說明用 aria-describedby；錯誤用 aria-invalid=\"true\"。",
+	"whenToUse": [
+		"名稱、搜尋、數值等單行輸入。"
+	],
+	"whenNotToUse": [
+		"多行內容改用 text-area。"
+	],
+	"rules": [
+		"一定要有 label。",
+		"焦點框畫在欄位內，不增加 24px 外徑。"
+	],
+	"classes": {
+		"klp-field": "欄位根節點（標籤＋輸入）",
+		"klp-field__label": "欄位標籤",
+		"klp-field__hint": "欄位說明",
+		"klp-field--search": "搜尋欄位（標籤只給輔助技術）",
+		"is-hover": "靜態展示 hover",
+		"is-focus": "靜態展示焦點"
+	},
+	"params": [
+		"components.field.height",
+		"components.field.paddingX",
+		"components.field.radius",
+		"components.field.borderWidth"
+	],
+	"tokens": [
+		"border.hairline",
+		"border.stroke",
+		"color.border",
+		"color.component",
+		"color.danger",
+		"color.interaction",
+		"color.surfaceInset",
+		"color.surfaceMuted",
+		"color.text",
+		"color.textFaint",
+		"color.textMuted",
+		"components.field.borderWidth",
+		"components.field.height",
+		"components.field.paddingX",
+		"components.field.radius",
+		"font.family.mono",
+		"font.leading.caption",
+		"font.leading.label",
+		"font.size.caption",
+		"font.size.sub",
+		"opacity.focusWash",
+		"opacity.invalidFill",
+		"opacity.selectionWash",
+		"radius.control",
+		"space.1",
+		"space.2"
+	],
+	"template": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"kit-field\">{{label}}</label><input id=\"kit-field\" placeholder=\"{{placeholder}}\"{{invalid}}{{disabled}}></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "標籤",
+			"default": "名稱"
+		},
+		"placeholder": {
+			"type": "string",
+			"label": "提示文字",
+			"default": "輸入名稱"
+		},
+		"invalid": {
+			"type": "boolean",
+			"label": "錯誤",
+			"default": false,
+			"on": " aria-invalid=\"true\""
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-1\">名稱</label><input id=\"tf-1\" placeholder=\"輸入名稱\"></div>"
+		},
+		{
+			"id": "hint",
+			"title": "附說明",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-2\">電子郵件</label><input id=\"tf-2\" aria-describedby=\"tf-2-hint\" value=\"kit@example.com\"><span id=\"tf-2-hint\" class=\"klp-field__hint\">只用於通知</span></div>"
+		},
+		{
+			"id": "search",
+			"title": "搜尋",
+			"html": "<div class=\"klp-field klp-field--search\"><label class=\"klp-field__label\" for=\"tf-3\">搜尋元件</label><input id=\"tf-3\" type=\"search\" placeholder=\"搜尋元件\"></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "hover",
+			"title": "Hover",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-h\">名稱</label><input id=\"tf-h\" class=\"is-hover\" value=\"Kallopis\"></div>"
+		},
+		{
+			"id": "focus",
+			"title": "焦點",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-f\">名稱</label><input id=\"tf-f\" class=\"is-focus\" value=\"Kallopis\"></div>"
+		},
+		{
+			"id": "invalid",
+			"title": "錯誤",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-e\">名稱</label><input id=\"tf-e\" aria-invalid=\"true\" value=\"!!\"></div>"
+		},
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<div class=\"klp-field\"><label class=\"klp-field__label\" for=\"tf-d\">名稱</label><input id=\"tf-d\" disabled value=\"Kallopis\"></div>"
+		}
+	],
+	"a11y": [
+		"label 必填；搜尋欄位的 label 可用 klp-field--search 視覺隱藏，但仍存在。",
+		"錯誤訊息用 aria-describedby 連結。"
+	],
+	"behavior": [
+		"原生輸入行為。"
+	],
+	"responsive": "輸入框填滿剩餘寬度，空間不足時標籤換到上一行。",
+	"zones": [
+		"label",
+		"input",
+		"hint"
+	],
+	"related": [
+		"stack"
+	],
+	"parity": [
+		"新增 klp-field__label／klp-field__hint／klp-field--search；React 以 klp-text-label 與 caption class 呈現同樣外觀。"
+	]
+}

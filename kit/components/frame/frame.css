@@ -1,0 +1,7 @@
+/* 面板：大圓角，側欄與輔助面板用內嵌底色 */
+.klp-frame { background: var(--klp-color-surface); border-radius: var(--klp-radius-panel); display: flex; flex-direction: column; min-width: 0; flex: 1; overflow: hidden; }
+.klp-frame--sidebar { background: var(--klp-color-surface-inset); flex: 0 1 var(--klp-frame-sidebar-width); }
+.klp-frame--auxiliary { background: var(--klp-color-surface-inset); }
+.klp-frame--raised { box-shadow: var(--klp-shadow-relief); }
+.klp-frame__header, .klp-frame__footer { padding: var(--klp-space-inset); }
+.klp-frame__body { flex: 1; min-width: 0; }

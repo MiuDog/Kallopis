@@ -1,0 +1,2 @@
+/* 通知區 */
+.klp-toast-region { display: flex; flex-direction: column; gap: var(--klp-space-gap); }

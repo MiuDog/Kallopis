@@ -4,11 +4,13 @@
 
 規則：React 元件 CSS 或程式實際引用的保留；屬於基礎尺度（間距、字級、行高、字重、圓角、時間、曲線）的保留完整尺度；四種模式下值都相同、只是把同一用途切細的變數合併成一個 token 或推導值（別名）；其餘刪除。只描述 JS 行為時機的時間（tooltip 延遲、長按門檻、toast 停留）屬於宿主責任，一併刪除。
 
-統計：刪除 220、保留 96、合併為推導值 26、合併 8；新的公開 token 共 118 個（其中元件參數 35 個）。
+統計：刪除 209、保留 99、合併為推導值 31、合併 11；新的公開 token 共 132 個（其中元件參數 46 個）。
+
+執行期推導：React 在 JS 中依主題計算的三個值改為 token。`color.onBrand` 依 brand 亮度在 onDark／onLight 之間擇一，四種模式的結果直接寫入；`opacity.iconWash` 依表面亮度在焦點疊色與選取疊色之間擇一，以淺色、深色兩個別名表示；`shadow.relief`（微立體陰影）依表面明暗取兩組值。
 
 字型：React 把字型名稱與後備清單拆成兩個變數，現在合併成一個字型堆疊。等寬堆疊原為「IBM Plex Mono, Noto Sans TC, IBM Plex Mono, Consolas…」，合併時去掉重複的 IBM Plex Mono，實際套用的字型不變。
 
-值比對：保留與合併的 130 個舊變數，在淺色、深色、極暗、半透明四個內建設計包解析後，與 React 原值逐一比對共 500 組，差異 0（字型堆疊除外，理由同上）。
+值比對：保留與合併的 140 個舊變數（含執行期推導值），在淺色、深色、極暗、半透明四個內建設計包解析後，與 React 原值逐一比對共 544 組，差異 0（字型堆疊除外，理由同上）。
 
 色彩值以 DTCG 2025.10 色彩物件儲存（`colorSpace`、`components`、`alpha`、`hex`）；手寫設計包也可以直接寫 `#rrggbb` 或 `#rrggbbaa` 字串。
 
@@ -31,8 +33,8 @@
 | `--klp-colors-modalScrim` | 刪除 | React 元件未引用 |
 | `--klp-colors-mutedOnDarkBackground` | 刪除 | React 元件未引用 |
 | `--klp-colors-mutedOnLightBackground` | 刪除 | React 元件未引用 |
-| `--klp-colors-onDarkBackground` | 刪除 | React 元件未引用 |
-| `--klp-colors-onLightBackground` | 刪除 | React 元件未引用 |
+| `--klp-colors-onDarkBackground` | 合併 | `--klp-color-on-brand` |
+| `--klp-colors-onLightBackground` | 合併 | `--klp-color-on-brand` |
 | `--klp-colors-onStatus` | 刪除 | React 元件未引用 |
 | `--klp-colors-overlay` | 合併為推導值 | `--klp-color-overlay` |
 | `--klp-colors-pagePattern` | 刪除 | React 元件未引用 |
@@ -77,7 +79,7 @@
 | `--klp-dataVisualization-series` | 刪除 | React 元件未引用 |
 | `--klp-dataVisualization-seriesWash` | 刪除 | React 元件未引用 |
 | `--klp-dataVisualization-value` | 刪除 | React 元件未引用 |
-| `--klp-geometry-control-buttonHeight` | 刪除 | React 元件未引用 |
+| `--klp-geometry-control-buttonHeight` | 合併 | `--klp-button-height` |
 | `--klp-geometry-control-buttonHeightLarge` | 保留 | `--klp-button-height-lg` |
 | `--klp-geometry-control-buttonHeightSmall` | 保留 | `--klp-button-height-sm` |
 | `--klp-geometry-control-buttonHeightXLarge` | 保留 | `--klp-button-height-xl` |
@@ -146,7 +148,7 @@
 | `--klp-geometry-data-stepperLabelWidth` | 刪除 | React 元件未引用 |
 | `--klp-geometry-data-stepperMarkerSize` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-commandMenuWidth` | 保留 | `--klp-command-menu-width` |
-| `--klp-geometry-layout-dialogMaximumWidth` | 刪除 | React 元件未引用 |
+| `--klp-geometry-layout-dialogMaximumWidth` | 保留 | `--klp-command-palette-width` |
 | `--klp-geometry-layout-disclosureIconSize` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-drawerHeight` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-drawerWidth` | 刪除 | React 元件未引用 |
@@ -154,12 +156,12 @@
 | `--klp-geometry-layout-menuHeaderHeight` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-menuItemHeight` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-menuWidth` | 刪除 | React 元件未引用 |
-| `--klp-geometry-layout-overlayViewportInset` | 刪除 | React 元件未引用 |
+| `--klp-geometry-layout-overlayViewportInset` | 合併為推導值 | `--klp-app-layout-panel-inset` |
 | `--klp-geometry-layout-primaryPaneBreakpoint` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-primaryPaneContentBreakpoint` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-primaryPaneWidth` | 保留 | `--klp-frame-sidebar-width` |
-| `--klp-geometry-layout-railDropTargetExtent` | 刪除 | React 元件未引用 |
-| `--klp-geometry-layout-resizeHandleExtent` | 刪除 | React 元件未引用 |
+| `--klp-geometry-layout-railDropTargetExtent` | 合併為推導值 | `--klp-dock-drop-target` |
+| `--klp-geometry-layout-resizeHandleExtent` | 合併為推導值 | `--klp-dock-handle` |
 | `--klp-geometry-layout-responsivePaneBreakpoint` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-secondaryPaneBreakpoint` | 刪除 | React 元件未引用 |
 | `--klp-geometry-layout-secondaryPaneWidth` | 刪除 | React 元件未引用 |
@@ -215,11 +217,11 @@
 | `--klp-spacing-base` | 刪除 | React 元件未引用 |
 | `--klp-spacing-calendarContentCell` | 刪除 | React 元件未引用 |
 | `--klp-spacing-chromeGap` | 刪除 | React 元件未引用 |
-| `--klp-spacing-chromeHeader` | 刪除 | React 元件未引用 |
-| `--klp-spacing-chromePanelInset` | 刪除 | React 元件未引用 |
+| `--klp-spacing-chromeHeader` | 保留 | `--klp-app-layout-header-height` |
+| `--klp-spacing-chromePanelInset` | 合併為推導值 | `--klp-app-layout-panel-inset` |
 | `--klp-spacing-chromeRail` | 刪除 | React 元件未引用 |
 | `--klp-spacing-chromeStatusBar` | 刪除 | React 元件未引用 |
-| `--klp-spacing-chromeTab` | 刪除 | React 元件未引用 |
+| `--klp-spacing-chromeTab` | 保留 | `--klp-dock-tab-height` |
 | `--klp-spacing-chromeToolbarGap` | 刪除 | React 元件未引用 |
 | `--klp-spacing-comfortable` | 合併 | `--klp-space-6` |
 | `--klp-spacing-containerPadding` | 刪除 | React 元件未引用 |
@@ -234,11 +236,11 @@
 | `--klp-spacing-controlHeightXSmall` | 保留 | `--klp-file-explorer-row-height` |
 | `--klp-spacing-controlInset` | 合併為推導值 | `--klp-space-inset` |
 | `--klp-spacing-controlPaddingX` | 刪除 | React 元件未引用 |
-| `--klp-spacing-controlPaddingXLarge` | 合併為推導值 | `--klp-button-padding-xlg` |
-| `--klp-spacing-controlPaddingXSmall` | 合併為推導值 | `--klp-button-padding-xsm` |
-| `--klp-spacing-controlPaddingXXLarge` | 合併為推導值 | `--klp-button-padding-xxl` |
+| `--klp-spacing-controlPaddingXLarge` | 合併為推導值 | `--klp-button-padding-lg` |
+| `--klp-spacing-controlPaddingXSmall` | 合併為推導值 | `--klp-button-padding-sm` |
+| `--klp-spacing-controlPaddingXXLarge` | 合併為推導值 | `--klp-button-padding-xl` |
 | `--klp-spacing-controlPaddingY` | 合併為推導值 | `--klp-space-inset` |
-| `--klp-spacing-dockMargin` | 刪除 | React 元件未引用 |
+| `--klp-spacing-dockMargin` | 合併為推導值 | `--klp-dock-margin` |
 | `--klp-spacing-gridTileWidth` | 刪除 | React 元件未引用 |
 | `--klp-spacing-groupGap` | 刪除 | React 元件未引用 |
 | `--klp-spacing-gutterMarker` | 刪除 | React 元件未引用 |

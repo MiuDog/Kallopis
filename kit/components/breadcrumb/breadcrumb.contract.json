@@ -1,0 +1,54 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "breadcrumb",
+	"name": "Breadcrumb",
+	"title": "麵包屑",
+	"category": "navigation",
+	"purpose": "顯示目前位置在階層中的路徑。",
+	"semantics": "<nav aria-label> 內的 <ol>，目前頁面連結加 aria-current=\"page\"。",
+	"whenToUse": [
+		"兩層以上的階層頁面。"
+	],
+	"whenNotToUse": [
+		"只有一層時不需要。"
+	],
+	"rules": [
+		"分隔符號由 CSS 產生，不寫在 HTML。"
+	],
+	"classes": {
+		"klp-breadcrumb": "麵包屑清單"
+	},
+	"params": [],
+	"tokens": [
+		"color.textFaint",
+		"space.gap"
+	],
+	"template": "<nav aria-label=\"{{label}}\"><ol class=\"klp-breadcrumb\"><li><a class=\"klp-link\" href=\"#\">Kallopis</a></li><li><a class=\"klp-link\" href=\"#\">元件</a></li><li><a class=\"klp-link\" href=\"#\" aria-current=\"page\">按鈕</a></li></ol></nav>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "名稱",
+			"default": "目前位置"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<nav aria-label=\"目前位置\"><ol class=\"klp-breadcrumb\"><li><a class=\"klp-link\" href=\"#\">Kallopis</a></li><li><a class=\"klp-link\" href=\"#\">元件</a></li><li><a class=\"klp-link\" href=\"#\" aria-current=\"page\">按鈕</a></li></ol></nav>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"最後一項 aria-current=\"page\"。"
+	],
+	"behavior": [],
+	"responsive": "寬度不足時換行。",
+	"zones": [
+		"items"
+	],
+	"related": [
+		"link"
+	],
+	"parity": []
+}

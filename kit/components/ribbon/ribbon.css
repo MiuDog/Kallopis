@@ -1,0 +1,2 @@
+/* 功能區：浮起面板 */
+.klp-ribbon { padding: var(--klp-space-inset); background: var(--klp-color-surface); border-radius: var(--klp-radius-panel); box-shadow: var(--klp-shadow-relief); }

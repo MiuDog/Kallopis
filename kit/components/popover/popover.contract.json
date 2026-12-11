@@ -1,0 +1,65 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "popover",
+	"name": "Popover",
+	"title": "浮出面板",
+	"category": "overlay",
+	"purpose": "在觸發元素旁顯示附加內容，點擊外部即關閉。",
+	"semantics": "<div popover=\"auto\" role=\"dialog\" aria-label>，觸發按鈕以 aria-expanded 與 aria-controls 對應。",
+	"whenToUse": [
+		"少量額外動作或設定。"
+	],
+	"whenNotToUse": [
+		"需要強制回應時改用 dialog。"
+	],
+	"rules": [
+		"使用微立體陰影與大圓角。"
+	],
+	"classes": {
+		"klp-popover": "浮出面板"
+	},
+	"params": [],
+	"tokens": [
+		"color.overlay",
+		"color.text",
+		"radius.panel",
+		"shadow.relief",
+		"space.6",
+		"space.gap",
+		"space.inset"
+	],
+	"template": "<div class=\"klp-stack\"><button type=\"button\" class=\"klp-button klp-button--sm\" aria-haspopup=\"dialog\" aria-expanded=\"true\">{{label}}</button><div class=\"klp-popover\" role=\"dialog\" aria-label=\"{{label}}\" style=\"position:static;display:flex\">浮出內容</div></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "觸發按鈕",
+			"default": "更多設定"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設（靜態展示）",
+			"html": "<div class=\"klp-stack\"><button type=\"button\" class=\"klp-button klp-button--sm\" aria-haspopup=\"dialog\" aria-expanded=\"true\">更多設定</button><div class=\"klp-popover\" role=\"dialog\" aria-label=\"更多設定\" style=\"position:static;display:flex\"><label class=\"klp-choice klp-switch\"><input type=\"checkbox\" role=\"switch\" checked><span>顯示格線</span></label></div></div>",
+			"note": "實際使用 popover=\"auto\"，定位由宿主計算。"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"Escape 與點擊外部關閉（原生 popover）。"
+	],
+	"behavior": [
+		"定位在觸發元素下方，空間不足時改到上方（由宿主計算）。"
+	],
+	"responsive": "寬高不超過視窗減去 24px。",
+	"zones": [
+		"content"
+	],
+	"related": [
+		"button",
+		"stack",
+		"switch",
+		"checkbox"
+	],
+	"parity": []
+}

@@ -1,0 +1,59 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "toast-region",
+	"name": "ToastRegion",
+	"title": "通知區",
+	"category": "feedback",
+	"purpose": "集中顯示短暫通知，每則可關閉。",
+	"semantics": "<section aria-label>，每則通知為一個 alert。",
+	"whenToUse": [
+		"背景作業完成、儲存成功等不需立即處理的訊息。"
+	],
+	"whenNotToUse": [
+		"需要使用者決定時改用 dialog。"
+	],
+	"rules": [
+		"每則通知都有關閉按鈕。",
+		"通知自動消失的時間由宿主決定。"
+	],
+	"classes": {
+		"klp-toast-region": "通知區"
+	},
+	"params": [],
+	"tokens": [
+		"space.gap"
+	],
+	"template": "<section aria-label=\"通知\" class=\"klp-toast-region\"><div class=\"klp-alert klp-alert--success\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">{{title}}</span><div class=\"klp-stack\">已套用到所有元件。<button type=\"button\" class=\"klp-button klp-button--sm\" aria-label=\"關閉 {{title}}\">關閉</button></div></div></section>",
+	"props": {
+		"title": {
+			"type": "string",
+			"label": "標題",
+			"default": "主題已更新"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "兩則通知",
+			"html": "<section aria-label=\"通知\" class=\"klp-toast-region\"><div class=\"klp-alert klp-alert--success\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">主題已更新</span><div class=\"klp-stack\">已套用到所有元件。<button type=\"button\" class=\"klp-button klp-button--sm\" aria-label=\"關閉 主題已更新\">關閉</button></div></div><div class=\"klp-alert klp-alert--info\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">已自動儲存</span><div class=\"klp-stack\"><button type=\"button\" class=\"klp-button klp-button--sm\" aria-label=\"關閉 已自動儲存\">關閉</button></div></div></section>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"關閉按鈕的 aria-label 包含通知標題。"
+	],
+	"behavior": [
+		"新通知加在最下方。"
+	],
+	"responsive": "寬度隨容器。",
+	"zones": [
+		"toasts"
+	],
+	"related": [
+		"alert",
+		"button",
+		"text",
+		"stack"
+	],
+	"parity": []
+}

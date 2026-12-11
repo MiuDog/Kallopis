@@ -1,0 +1,12 @@
+/* 主題根節點：字型、文字色、背景與 box-sizing */
+.klp-theme {
+	color: var(--klp-color-text);
+	background: var(--klp-color-app);
+	font-family: var(--klp-font-family-ui);
+	font-size: var(--klp-font-size-body);
+	line-height: var(--klp-font-leading-body);
+}
+.klp-theme *, .klp-theme *::before, .klp-theme *::after { box-sizing: border-box; }
+.klp-theme button, .klp-theme input, .klp-theme select, .klp-theme textarea { font: inherit; }
+/* 所有可聚焦控制的焦點框皆內縮 */
+.klp-theme :is(button, a, input, textarea, select, [tabindex]):focus-visible { outline-offset: calc(-1 * var(--klp-border-stroke)); }

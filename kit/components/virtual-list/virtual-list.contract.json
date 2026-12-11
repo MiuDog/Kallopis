@@ -1,0 +1,70 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "virtual-list",
+	"name": "VirtualList",
+	"title": "虛擬清單",
+	"category": "data",
+	"purpose": "在固定高度內捲動大量單行項目。",
+	"semantics": "role=\"listbox\" 加 aria-activedescendant；每項為 role=\"option\"，含 aria-posinset 與 aria-setsize。",
+	"whenToUse": [
+		"數百筆以上的單行項目。"
+	],
+	"whenNotToUse": [
+		"少量多行項目改用 list。"
+	],
+	"rules": [
+		"只渲染可見項目，定位由宿主計算。",
+		"鍵盤焦點畫在目前項目上。"
+	],
+	"classes": {
+		"klp-virtual-list": "捲動容器",
+		"klp-virtual-list__item": "項目",
+		"is-hover": "靜態展示 hover"
+	},
+	"params": [],
+	"tokens": [
+		"border.stroke",
+		"color.component",
+		"color.interaction",
+		"color.text",
+		"color.textFaint",
+		"opacity.selectionWash",
+		"radius.control",
+		"space.0_5",
+		"space.inset"
+	],
+	"template": "<div role=\"listbox\" aria-label=\"{{label}}\" tabindex=\"0\" class=\"klp-virtual-list\" style=\"height:12rem\"><div role=\"option\" class=\"klp-virtual-list__item\" aria-selected=\"true\" aria-posinset=\"1\" aria-setsize=\"1000\" style=\"height:2.5rem\">項目 1</div><div role=\"option\" class=\"klp-virtual-list__item\" aria-posinset=\"2\" aria-setsize=\"1000\" style=\"height:2.5rem\">項目 2</div><div role=\"option\" class=\"klp-virtual-list__item\" aria-posinset=\"3\" aria-setsize=\"1000\" style=\"height:2.5rem\">項目 3</div></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "名稱",
+			"default": "所有 token"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div role=\"listbox\" aria-label=\"所有 token\" tabindex=\"0\" class=\"klp-virtual-list\" style=\"height:12rem\"><div role=\"option\" class=\"klp-virtual-list__item\" aria-selected=\"true\" aria-posinset=\"1\" aria-setsize=\"1000\" style=\"height:2.5rem\">color.surface</div><div role=\"option\" class=\"klp-virtual-list__item\" aria-posinset=\"2\" aria-setsize=\"1000\" style=\"height:2.5rem\">color.text</div><div role=\"option\" class=\"klp-virtual-list__item\" aria-disabled=\"true\" aria-posinset=\"3\" aria-setsize=\"1000\" style=\"height:2.5rem\">停用項目</div></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "hover",
+			"title": "Hover",
+			"html": "<div role=\"listbox\" aria-label=\"hover\" class=\"klp-virtual-list\"><div role=\"option\" class=\"klp-virtual-list__item is-hover\" style=\"height:2.5rem\">項目</div></div>"
+		}
+	],
+	"a11y": [
+		"↑↓ 移動，Enter 選取（由宿主實作）。"
+	],
+	"behavior": [
+		"依捲動位置計算可見項目並以絕對定位放置（由宿主實作）。"
+	],
+	"responsive": "寬度填滿容器，文字過長以省略號截斷。",
+	"zones": [
+		"items"
+	],
+	"related": [],
+	"parity": []
+}

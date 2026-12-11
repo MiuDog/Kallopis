@@ -1,0 +1,74 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "split-button",
+	"name": "SplitButton",
+	"title": "分割按鈕",
+	"category": "actions",
+	"purpose": "一個主要動作加上一組相關的次要動作。",
+	"semantics": "主要 <button>，加一個 aria-haspopup=\"dialog\" 的展開按鈕，展開內容放在 popover。",
+	"whenToUse": [
+		"有一個最常用動作與少量變化動作時。"
+	],
+	"whenNotToUse": [
+		"動作彼此無主次之分時改用多個 button。"
+	],
+	"rules": [
+		"展開的動作清單使用小尺寸按鈕。"
+	],
+	"classes": {
+		"klp-split-button": "分割按鈕根節點",
+		"klp-split-button__menu": "展開的動作清單"
+	},
+	"params": [],
+	"tokens": [
+		"space.1",
+		"space.gap"
+	],
+	"template": "<div class=\"klp-split-button\"><button type=\"button\" class=\"klp-button klp-button--sm\"{{disabled}}>{{label}}</button><button type=\"button\" class=\"klp-button klp-button--sm\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"{{label}}：更多動作\"{{disabled}}>▾</button></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "主要動作",
+			"default": "匯出"
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "open",
+			"title": "展開",
+			"html": "<div class=\"klp-stack\"><div class=\"klp-split-button\"><button type=\"button\" class=\"klp-button klp-button--sm\">匯出</button><button type=\"button\" class=\"klp-button klp-button--sm\" aria-haspopup=\"dialog\" aria-expanded=\"true\" aria-label=\"匯出：更多動作\">▾</button></div><div class=\"klp-popover klp-split-button__menu\" style=\"position:static;display:flex\"><button type=\"button\" class=\"klp-button klp-button--sm\">匯出 PDF</button><button type=\"button\" class=\"klp-button klp-button--sm\">匯出 ZIP</button></div></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<div class=\"klp-split-button\"><button type=\"button\" class=\"klp-button klp-button--sm\" disabled>匯出</button><button type=\"button\" class=\"klp-button klp-button--sm\" aria-haspopup=\"dialog\" aria-label=\"匯出：更多動作\" disabled>▾</button></div>"
+		}
+	],
+	"a11y": [
+		"展開按鈕的 aria-label 說明它開啟哪些動作。"
+	],
+	"behavior": [
+		"點擊展開按鈕開啟 popover；選擇動作後關閉。"
+	],
+	"responsive": "不換行。",
+	"zones": [
+		"action",
+		"menu"
+	],
+	"related": [
+		"button",
+		"popover",
+		"stack"
+	],
+	"parity": [
+		"React 以 klp-desktop-row 排列；Kit 用專屬根 class，間距相同。"
+	]
+}

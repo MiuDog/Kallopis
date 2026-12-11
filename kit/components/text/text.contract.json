@@ -1,0 +1,118 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "text",
+	"name": "Text",
+	"title": "文字",
+	"category": "foundation",
+	"purpose": "套用 Kallopis 字級、行高、字重與文字色調。",
+	"semantics": "搭配語意元素使用：<h1>–<h4>、<p>、<span>、<code>。",
+	"whenToUse": [
+		"任何需要正式字級的文字。"
+	],
+	"whenNotToUse": [
+		"不要只為了變粗而使用標題角色；標題層級要符合文件結構。"
+	],
+	"rules": [
+		"角色（body、caption…）與色調（muted、faint）分開組合。"
+	],
+	"classes": {
+		"klp-text": "文字根 class",
+		"klp-text--body": "內文",
+		"klp-text--body-strong": "強調內文",
+		"klp-text--caption": "說明文字",
+		"klp-text--label": "等寬標籤",
+		"klp-text--lead": "引言",
+		"klp-text--h1": "一級標題",
+		"klp-text--h2": "二級標題",
+		"klp-text--h3": "三級標題",
+		"klp-text--h4": "四級標題",
+		"klp-text--code": "程式碼",
+		"klp-text--muted": "次要色調",
+		"klp-text--faint": "最弱色調"
+	},
+	"params": [],
+	"tokens": [
+		"color.textFaint",
+		"color.textMuted",
+		"font.family.mono",
+		"font.leading.body",
+		"font.leading.caption",
+		"font.leading.code",
+		"font.leading.h1",
+		"font.leading.h2",
+		"font.leading.h3",
+		"font.leading.h4",
+		"font.leading.label",
+		"font.leading.lead",
+		"font.size.body",
+		"font.size.caption",
+		"font.size.h1",
+		"font.size.h2",
+		"font.size.h3",
+		"font.size.h4",
+		"font.size.lead",
+		"font.size.sub",
+		"font.weight.bold",
+		"font.weight.semiBold"
+	],
+	"template": "<span class=\"klp-text{{role}}{{tone}}\">{{text}}</span>",
+	"props": {
+		"text": {
+			"type": "string",
+			"label": "文字",
+			"default": "設計系統讓團隊說同一種語言"
+		},
+		"role": {
+			"type": "enum",
+			"label": "角色",
+			"default": "body",
+			"options": {
+				"body": " klp-text--body",
+				"body-strong": " klp-text--body-strong",
+				"caption": " klp-text--caption",
+				"label": " klp-text--label",
+				"lead": " klp-text--lead",
+				"h1": " klp-text--h1",
+				"h2": " klp-text--h2",
+				"h3": " klp-text--h3",
+				"h4": " klp-text--h4",
+				"code": " klp-text--code"
+			}
+		},
+		"tone": {
+			"type": "enum",
+			"label": "色調",
+			"default": "primary",
+			"options": {
+				"primary": "",
+				"muted": " klp-text--muted",
+				"faint": " klp-text--faint"
+			}
+		}
+	},
+	"examples": [
+		{
+			"id": "scale",
+			"title": "字級",
+			"html": "<div class=\"klp-stack\"><h1 class=\"klp-text klp-text--h1\">一級標題</h1><h2 class=\"klp-text klp-text--h2\">二級標題</h2><h3 class=\"klp-text klp-text--h3\">三級標題</h3><h4 class=\"klp-text klp-text--h4\">四級標題</h4><p class=\"klp-text klp-text--lead\">引言文字</p><p class=\"klp-text klp-text--body\">內文文字</p><span class=\"klp-text klp-text--caption\">說明文字</span><span class=\"klp-text klp-text--label\">LABEL 標籤</span><code class=\"klp-text klp-text--code\">const kit = true;</code></div>"
+		},
+		{
+			"id": "tones",
+			"title": "色調",
+			"html": "<div class=\"klp-stack\"><span class=\"klp-text klp-text--body\">主要文字</span><span class=\"klp-text klp-text--body klp-text--muted\">次要文字</span><span class=\"klp-text klp-text--body klp-text--faint\">最弱文字</span></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"標題層級依文件結構選擇，不依字級。"
+	],
+	"behavior": [],
+	"responsive": "字級不隨寬度縮放。",
+	"zones": [],
+	"related": [
+		"stack"
+	],
+	"parity": [
+		"class 由 klp-text-body／klp-tone-muted 改為 klp-text--body／klp-text--muted。"
+	]
+}

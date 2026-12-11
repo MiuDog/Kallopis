@@ -1,0 +1,60 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "content-host",
+	"name": "ContentHost",
+	"title": "內容宿主",
+	"category": "layout",
+	"purpose": "承載非同步載入的內容，統一處理載入中與錯誤狀態。",
+	"semantics": "<section aria-label aria-busy>；錯誤以 alert 呈現，載入中以 spinner 呈現。",
+	"whenToUse": [
+		"內容需要遠端載入的區塊。"
+	],
+	"whenNotToUse": [
+		"靜態內容直接放置。"
+	],
+	"rules": [
+		"載入中或錯誤時隱藏原內容，不同時顯示。"
+	],
+	"classes": {
+		"klp-content-host": "內容宿主"
+	},
+	"params": [],
+	"tokens": [
+		"space.gap"
+	],
+	"template": "<section aria-label=\"{{label}}\" class=\"klp-content-host\"><div>已載入的內容</div></section>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "名稱",
+			"default": "文件"
+		}
+	},
+	"examples": [
+		{
+			"id": "loading",
+			"title": "載入中",
+			"html": "<section aria-label=\"文件\" aria-busy=\"true\" class=\"klp-content-host\"><span role=\"status\" class=\"klp-spinner\"><span class=\"klp-spinner__dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>載入 文件</span></section>"
+		},
+		{
+			"id": "error",
+			"title": "錯誤",
+			"html": "<section aria-label=\"文件\" class=\"klp-content-host\"><div class=\"klp-alert klp-alert--danger\" role=\"alert\"><span class=\"klp-text klp-text--body-strong\">內容無法載入</span><div>連線逾時</div></div></section>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"載入中設定 aria-busy=\"true\"。"
+	],
+	"behavior": [],
+	"responsive": "寬度隨容器。",
+	"zones": [
+		"content"
+	],
+	"related": [
+		"spinner",
+		"alert",
+		"text"
+	],
+	"parity": []
+}

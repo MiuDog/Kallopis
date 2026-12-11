@@ -1,0 +1,56 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "pagination",
+	"name": "Pagination",
+	"title": "分頁導覽",
+	"category": "navigation",
+	"purpose": "在多頁結果之間前後移動。",
+	"semantics": "<nav aria-label> 內放上一頁／下一頁按鈕與 aria-live 的頁碼。",
+	"whenToUse": [
+		"資料分頁顯示時。"
+	],
+	"whenNotToUse": [
+		"連續捲動清單改用 virtual-list。"
+	],
+	"rules": [
+		"第一頁停用「上一頁」，最後一頁停用「下一頁」。"
+	],
+	"classes": {
+		"klp-pagination": "分頁導覽根節點"
+	},
+	"params": [],
+	"tokens": [
+		"space.gap"
+	],
+	"template": "<nav class=\"klp-pagination\" aria-label=\"分頁\"><button type=\"button\" class=\"klp-button klp-button--sm\">上一頁</button><span class=\"klp-text klp-text--caption\" aria-live=\"polite\">{{page}} / 10</span><button type=\"button\" class=\"klp-button klp-button--sm\">下一頁</button></nav>",
+	"props": {
+		"page": {
+			"type": "string",
+			"label": "目前頁",
+			"default": "3"
+		}
+	},
+	"examples": [
+		{
+			"id": "first",
+			"title": "第一頁",
+			"html": "<nav class=\"klp-pagination\" aria-label=\"分頁\"><button type=\"button\" class=\"klp-button klp-button--sm\" disabled>上一頁</button><span class=\"klp-text klp-text--caption\" aria-live=\"polite\">1 / 10</span><button type=\"button\" class=\"klp-button klp-button--sm\">下一頁</button></nav>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"頁碼使用 aria-live=\"polite\"，換頁時會被讀出。"
+	],
+	"behavior": [],
+	"responsive": "不換行。",
+	"zones": [
+		"previous",
+		"status",
+		"next"
+	],
+	"related": [
+		"button",
+		"text"
+	],
+	"parity": []
+}

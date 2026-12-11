@@ -1,0 +1,90 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "app-layout",
+	"name": "AppLayout",
+	"title": "應用程式版面",
+	"category": "layout",
+	"purpose": "以列、欄與面板組成整個應用程式的版面，包含側欄＋主要舞台的生產力版型。",
+	"semantics": "純版面容器；側欄面板切換按鈕使用 aria-pressed。",
+	"whenToUse": [
+		"整頁應用程式外框。"
+	],
+	"whenNotToUse": [
+		"頁面內的小區塊排列改用 stack。"
+	],
+	"rules": [
+		"父層擁有 8px 總間距；面板本身不加外距。",
+		"固定寬度面板用 klp-app-layout__pane--fixed。"
+	],
+	"classes": {
+		"klp-app-layout": "版面根節點",
+		"klp-app-layout__row": "水平排列",
+		"klp-app-layout__column": "垂直排列",
+		"klp-app-layout__pane": "可伸縮面板",
+		"klp-app-layout__pane--fixed": "不伸縮面板",
+		"klp-app-layout__divider": "面板分隔線",
+		"klp-app-layout__spacer": "彈性空白",
+		"klp-app-layout__sidebar": "生產力版型的側欄",
+		"klp-app-layout__switcher": "側欄面板切換列",
+		"klp-app-layout__stage": "主要舞台",
+		"klp-app-layout__header": "舞台標題列"
+	},
+	"params": [
+		"components.appLayout.headerHeight",
+		"components.appLayout.panelInset",
+		"components.frame.sidebarWidth"
+	],
+	"tokens": [
+		"border.hairline",
+		"color.app",
+		"color.divider",
+		"color.stage",
+		"color.surfaceInset",
+		"components.appLayout.headerHeight",
+		"components.appLayout.panelInset",
+		"components.frame.sidebarWidth",
+		"radius.panel",
+		"space.2",
+		"space.gap"
+	],
+	"template": "<div class=\"klp-app-layout\" style=\"height:320px\"><div class=\"klp-app-layout__row\"><aside class=\"klp-app-layout__sidebar\"><div class=\"klp-app-layout__switcher\"><button type=\"button\" class=\"klp-button\" aria-pressed=\"true\">元件</button><button type=\"button\" class=\"klp-button\">Token</button></div><div class=\"klp-app-layout__pane\">側欄內容</div></aside><main class=\"klp-app-layout__stage\"><header class=\"klp-app-layout__header\">{{title}}</header><div class=\"klp-app-layout__pane\">舞台內容</div></main></div></div>",
+	"props": {
+		"title": {
+			"type": "string",
+			"label": "標題",
+			"default": "Kallopis Studio"
+		}
+	},
+	"examples": [
+		{
+			"id": "productivity",
+			"title": "生產力版型",
+			"html": "<div class=\"klp-app-layout\" style=\"height:320px\"><div class=\"klp-app-layout__row\"><aside class=\"klp-app-layout__sidebar\"><div class=\"klp-app-layout__switcher\"><button type=\"button\" class=\"klp-button\" aria-pressed=\"true\">元件</button><button type=\"button\" class=\"klp-button\">Token</button></div><div class=\"klp-app-layout__pane\">側欄內容</div></aside><main class=\"klp-app-layout__stage\"><header class=\"klp-app-layout__header\">Kallopis Studio</header><div class=\"klp-app-layout__pane\">舞台內容</div></main></div></div>"
+		},
+		{
+			"id": "panes",
+			"title": "列與欄",
+			"html": "<div class=\"klp-app-layout\" style=\"height:200px\"><div class=\"klp-app-layout__row\"><div class=\"klp-app-layout__pane klp-app-layout__pane--fixed klp-surface klp-surface--inset\">固定</div><div class=\"klp-app-layout__divider\"></div><div class=\"klp-app-layout__column\"><div class=\"klp-app-layout__pane klp-surface klp-surface--base\">上</div><div class=\"klp-app-layout__spacer\"></div><div class=\"klp-app-layout__pane klp-surface klp-surface--base\">下</div></div></div></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"側欄使用 <aside>，舞台使用 <main>。"
+	],
+	"behavior": [
+		"面板尺寸拖拉由宿主實作。"
+	],
+	"responsive": "側欄寬度可收縮；最小寬度由宿主決定何時隱藏側欄。",
+	"zones": [
+		"sidebar",
+		"header",
+		"stage"
+	],
+	"related": [
+		"button",
+		"surface"
+	],
+	"parity": [
+		"React 以 JS 解算面板尺寸；Kit 以 flex 表達相同的間距與比例。"
+	]
+}

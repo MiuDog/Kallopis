@@ -1,0 +1,59 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "ribbon",
+	"name": "Ribbon",
+	"title": "功能區",
+	"category": "navigation",
+	"purpose": "以浮起面板承載分頁式的工具群組。",
+	"semantics": "klp-ribbon 包住 tabs。",
+	"whenToUse": [
+		"工具很多、需要分頁分組的編輯器。"
+	],
+	"whenNotToUse": [
+		"工具少時直接用 command-menu 的工具列。"
+	],
+	"rules": [
+		"使用微立體陰影，不加邊框。"
+	],
+	"classes": {
+		"klp-ribbon": "功能區面板"
+	},
+	"params": [],
+	"tokens": [
+		"color.surface",
+		"radius.panel",
+		"shadow.relief",
+		"space.inset"
+	],
+	"template": "<div class=\"klp-ribbon\"><div class=\"klp-tabs\"><div role=\"tablist\" aria-label=\"{{label}}\" class=\"klp-tabs__list\"><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"true\">常用</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\">插入</button></div><div role=\"tabpanel\" class=\"klp-tabs__panel\">工具群組</div></div></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "名稱",
+			"default": "功能區"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-ribbon\"><div class=\"klp-tabs\"><div role=\"tablist\" aria-label=\"功能區\" class=\"klp-tabs__list\"><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"true\">常用</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\">插入</button></div><div role=\"tabpanel\" class=\"klp-tabs__panel\">工具群組</div></div></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"同 tabs。"
+	],
+	"behavior": [
+		"同 tabs。"
+	],
+	"responsive": "分頁列換行。",
+	"zones": [
+		"tabs"
+	],
+	"related": [
+		"tabs",
+		"button"
+	],
+	"parity": []
+}

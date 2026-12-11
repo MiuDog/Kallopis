@@ -1,0 +1,109 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "select",
+	"name": "Select",
+	"title": "下拉選單",
+	"category": "inputs",
+	"purpose": "從固定選項中選一個。",
+	"semantics": "原生 <select>，支援 appearance: base-select 的瀏覽器使用 Kallopis 選單外觀。",
+	"whenToUse": [
+		"選項固定且少於約 15 個。"
+	],
+	"whenNotToUse": [
+		"需要自由輸入時改用 combo-box。",
+		"多選改用 multi-select。"
+	],
+	"rules": [
+		"不支援 base-select 的瀏覽器退回原生選單，欄位外觀仍一致。"
+	],
+	"classes": {
+		"klp-select": "下拉選單欄位（與 klp-field 一起使用）"
+	},
+	"params": [
+		"components.menu.itemHeight",
+		"components.popover.maxHeight"
+	],
+	"tokens": [
+		"border.hairline",
+		"border.stroke",
+		"color.border",
+		"color.danger",
+		"color.divider",
+		"color.interaction",
+		"color.overlay",
+		"color.surfaceInset",
+		"color.surfaceMuted",
+		"color.text",
+		"color.textFaint",
+		"color.textMuted",
+		"components.field.borderWidth",
+		"components.field.height",
+		"components.field.paddingX",
+		"components.field.radius",
+		"components.menu.itemHeight",
+		"components.popover.maxHeight",
+		"opacity.invalidFill",
+		"opacity.selectionWash",
+		"radius.control",
+		"radius.panel",
+		"shadow.relief",
+		"space.1",
+		"space.2",
+		"space.3",
+		"space.gap"
+	],
+	"template": "<div class=\"klp-field klp-select\"><label class=\"klp-field__label\" for=\"kit-select\">{{label}}</label><select id=\"kit-select\"{{invalid}}{{disabled}}><option>淺色</option><option>深色</option><option>極暗</option></select></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "標籤",
+			"default": "主題"
+		},
+		"invalid": {
+			"type": "boolean",
+			"label": "錯誤",
+			"default": false,
+			"on": " aria-invalid=\"true\""
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-field klp-select\"><label class=\"klp-field__label\" for=\"se-1\">主題</label><select id=\"se-1\"><option>淺色</option><option>深色</option><option>極暗</option></select></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "invalid",
+			"title": "錯誤",
+			"html": "<div class=\"klp-field klp-select\"><label class=\"klp-field__label\" for=\"se-e\">主題</label><select id=\"se-e\" aria-invalid=\"true\"><option>請選擇</option></select></div>"
+		},
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<div class=\"klp-field klp-select\"><label class=\"klp-field__label\" for=\"se-d\">主題</label><select id=\"se-d\" disabled><option>淺色</option></select></div>"
+		}
+	],
+	"a11y": [
+		"原生 select 保留鍵盤與螢幕閱讀器行為。"
+	],
+	"behavior": [
+		"原生開關與選取。"
+	],
+	"responsive": "填滿剩餘寬度。",
+	"zones": [
+		"label",
+		"input"
+	],
+	"related": [
+		"text-field"
+	],
+	"parity": []
+}

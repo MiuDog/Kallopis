@@ -1,0 +1,8 @@
+/* 圖示按鈕：方形、無內距，hover 依表面亮度使用 icon-wash */
+.klp-icon-button { --_height: var(--klp-icon-button-size); padding: 0; width: var(--_height); font-size: var(--klp-size-icon); }
+.klp-icon-button--inline { --_rest: transparent; }
+.klp-icon-button--window { --_height: var(--klp-app-layout-window-control-size); }
+.klp-icon-button:is(:hover, :focus-visible, .is-hover, .is-focus):not(:disabled) { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-icon-wash) * 100%), var(--klp-color-component)); }
+.klp-icon-button[aria-pressed='true'] { background: var(--klp-color-interaction-soft); }
+.klp-icon-button:disabled:not([aria-pressed='true']) { background: var(--_rest); }
+.klp-icon-button__icon { width: var(--klp-size-icon); height: var(--klp-size-icon); }

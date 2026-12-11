@@ -1,0 +1,83 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "badge",
+	"name": "Badge",
+	"title": "徽章",
+	"category": "feedback",
+	"purpose": "以短標籤標示狀態或分類。",
+	"semantics": "<span>；狀態意義也要寫在文字中，不只靠顏色。",
+	"whenToUse": [
+		"版本、狀態、數量等短標籤。"
+	],
+	"whenNotToUse": [
+		"可點擊的篩選改用 button。"
+	],
+	"rules": [
+		"文字大寫、說明字級。",
+		"狀態徽章底色為狀態色低不透明度。"
+	],
+	"classes": {
+		"klp-badge": "徽章（預設為中性）",
+		"klp-badge--success": "成功",
+		"klp-badge--warning": "警告",
+		"klp-badge--danger": "危險",
+		"klp-badge--info": "資訊"
+	},
+	"params": [
+		"components.badge.paddingX",
+		"components.badge.radius"
+	],
+	"tokens": [
+		"color.component",
+		"color.danger",
+		"color.info",
+		"color.success",
+		"color.warning",
+		"components.badge.paddingX",
+		"components.badge.radius",
+		"font.leading.caption",
+		"font.size.caption",
+		"opacity.statusFill",
+		"space.0_5"
+	],
+	"template": "<span class=\"klp-badge{{tone}}\">{{label}}</span>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "文字",
+			"default": "v1"
+		},
+		"tone": {
+			"type": "enum",
+			"label": "狀態",
+			"default": "neutral",
+			"options": {
+				"neutral": "",
+				"success": " klp-badge--success",
+				"warning": " klp-badge--warning",
+				"danger": " klp-badge--danger",
+				"info": " klp-badge--info"
+			}
+		}
+	},
+	"examples": [
+		{
+			"id": "tones",
+			"title": "狀態",
+			"html": "<div class=\"klp-row\"><span class=\"klp-badge\">Neutral</span><span class=\"klp-badge klp-badge--success\">Success</span><span class=\"klp-badge klp-badge--warning\">Warning</span><span class=\"klp-badge klp-badge--danger\">Danger</span><span class=\"klp-badge klp-badge--info\">Info</span></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"顏色之外，文字本身要能說明狀態。"
+	],
+	"behavior": [],
+	"responsive": "不換行。",
+	"zones": [
+		"label"
+	],
+	"related": [
+		"stack"
+	],
+	"parity": []
+}

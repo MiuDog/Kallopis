@@ -1,0 +1,87 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "alert",
+	"name": "Alert",
+	"title": "提示訊息",
+	"category": "feedback",
+	"purpose": "在頁面中顯示需要注意的狀態訊息。",
+	"semantics": "danger 使用 role=\"alert\"（立即告知），其餘使用 role=\"status\"。",
+	"whenToUse": [
+		"操作結果、警告、錯誤說明。"
+	],
+	"whenNotToUse": [
+		"短暫通知改用 toast-region。"
+	],
+	"rules": [
+		"底色為狀態色以低不透明度疊在表面上，不加邊框。",
+		"使用微立體陰影。"
+	],
+	"classes": {
+		"klp-alert": "提示訊息",
+		"klp-alert--info": "資訊",
+		"klp-alert--success": "成功",
+		"klp-alert--warning": "警告",
+		"klp-alert--danger": "危險"
+	},
+	"params": [
+		"components.card.radius"
+	],
+	"tokens": [
+		"color.danger",
+		"color.info",
+		"color.success",
+		"color.surface",
+		"color.warning",
+		"components.card.radius",
+		"opacity.statusFill",
+		"shadow.relief",
+		"space.gap",
+		"space.inset"
+	],
+	"template": "<div class=\"klp-alert{{tone}}\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">{{title}}</span><div>{{body}}</div></div>",
+	"props": {
+		"title": {
+			"type": "string",
+			"label": "標題",
+			"default": "設計包已匯出"
+		},
+		"body": {
+			"type": "string",
+			"label": "說明",
+			"default": "檔案已下載到你的電腦。"
+		},
+		"tone": {
+			"type": "enum",
+			"label": "狀態",
+			"default": "info",
+			"options": {
+				"info": " klp-alert--info",
+				"success": " klp-alert--success",
+				"warning": " klp-alert--warning",
+				"danger": " klp-alert--danger"
+			}
+		}
+	},
+	"examples": [
+		{
+			"id": "tones",
+			"title": "四種狀態",
+			"html": "<div class=\"klp-stack\"><div class=\"klp-alert klp-alert--info\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">資訊</span><div>新版本可以使用。</div></div><div class=\"klp-alert klp-alert--success\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">成功</span><div>設計包已匯出。</div></div><div class=\"klp-alert klp-alert--warning\" role=\"status\"><span class=\"klp-text klp-text--body-strong\">警告</span><div>有 3 個 token 值不合法。</div></div><div class=\"klp-alert klp-alert--danger\" role=\"alert\"><span class=\"klp-text klp-text--body-strong\">錯誤</span><div>無法讀取這個檔案。</div></div></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"danger 用 role=\"alert\"，其他用 role=\"status\"。"
+	],
+	"behavior": [],
+	"responsive": "寬度隨容器。",
+	"zones": [
+		"title",
+		"body"
+	],
+	"related": [
+		"text",
+		"stack"
+	],
+	"parity": []
+}

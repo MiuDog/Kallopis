@@ -1,0 +1,173 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "button",
+	"name": "Button",
+	"title": "按鈕",
+	"category": "actions",
+	"purpose": "觸發一個動作。",
+	"semantics": "原生 <button type=\"button\">；切換狀態用 aria-pressed。",
+	"whenToUse": [
+		"送出、儲存、開啟對話框等明確動作。"
+	],
+	"whenNotToUse": [
+		"導向其他頁面時改用 link。",
+		"只有圖示時改用 icon-button。"
+	],
+	"rules": [
+		"一個區塊最多一個 primary 按鈕。",
+		"hover 與 selected 使用同一種疊色。",
+		"按鈕預設無邊框。"
+	],
+	"classes": {
+		"klp-button": "按鈕根 class（預設為 secondary）",
+		"klp-button--primary": "主要動作",
+		"klp-button--ghost": "無底色",
+		"klp-button--xs": "超小尺寸",
+		"klp-button--sm": "小尺寸",
+		"klp-button--lg": "大尺寸",
+		"klp-button--xl": "超大尺寸",
+		"is-hover": "靜態展示 hover 狀態",
+		"is-focus": "靜態展示鍵盤焦點"
+	},
+	"params": [
+		"components.button.height",
+		"components.button.heightXs",
+		"components.button.heightSm",
+		"components.button.heightLg",
+		"components.button.heightXl",
+		"components.button.paddingX",
+		"components.button.paddingXs",
+		"components.button.paddingSm",
+		"components.button.paddingLg",
+		"components.button.paddingXl",
+		"components.button.radius",
+		"components.button.borderWidth"
+	],
+	"tokens": [
+		"border.stroke",
+		"color.border",
+		"color.brand",
+		"color.component",
+		"color.interaction",
+		"color.onBrand",
+		"color.surfaceInset",
+		"color.text",
+		"color.textFaint",
+		"components.button.borderWidth",
+		"components.button.height",
+		"components.button.heightLg",
+		"components.button.heightSm",
+		"components.button.heightXl",
+		"components.button.heightXs",
+		"components.button.paddingLg",
+		"components.button.paddingSm",
+		"components.button.paddingX",
+		"components.button.paddingXl",
+		"components.button.paddingXs",
+		"components.button.radius",
+		"duration.state",
+		"font.size.body",
+		"font.size.caption",
+		"font.size.lead",
+		"font.weight.semiBold",
+		"opacity.focusWash",
+		"opacity.selectionWash",
+		"space.gap"
+	],
+	"template": "<button type=\"button\" class=\"klp-button{{tone}}{{size}}\"{{selected}}{{disabled}}>{{label}}</button>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "文字",
+			"default": "儲存"
+		},
+		"tone": {
+			"type": "enum",
+			"label": "樣式",
+			"default": "secondary",
+			"options": {
+				"secondary": "",
+				"primary": " klp-button--primary",
+				"ghost": " klp-button--ghost"
+			}
+		},
+		"size": {
+			"type": "enum",
+			"label": "尺寸",
+			"default": "md",
+			"options": {
+				"xs": " klp-button--xs",
+				"sm": " klp-button--sm",
+				"md": "",
+				"lg": " klp-button--lg",
+				"xl": " klp-button--xl"
+			}
+		},
+		"selected": {
+			"type": "boolean",
+			"label": "已選取",
+			"default": false,
+			"on": " aria-pressed=\"true\""
+		},
+		"disabled": {
+			"type": "boolean",
+			"label": "停用",
+			"default": false,
+			"on": " disabled"
+		}
+	},
+	"examples": [
+		{
+			"id": "tones",
+			"title": "樣式",
+			"html": "<div class=\"klp-row\"><button type=\"button\" class=\"klp-button klp-button--primary\">主要</button><button type=\"button\" class=\"klp-button\">次要</button><button type=\"button\" class=\"klp-button klp-button--ghost\">無底色</button></div>"
+		},
+		{
+			"id": "sizes",
+			"title": "尺寸",
+			"html": "<div class=\"klp-row\"><button type=\"button\" class=\"klp-button klp-button--xs\">XS</button><button type=\"button\" class=\"klp-button klp-button--sm\">SM</button><button type=\"button\" class=\"klp-button\">MD</button><button type=\"button\" class=\"klp-button klp-button--lg\">LG</button><button type=\"button\" class=\"klp-button klp-button--xl\">XL</button></div>"
+		}
+	],
+	"states": [
+		{
+			"id": "hover",
+			"title": "Hover",
+			"html": "<div class=\"klp-row\"><button type=\"button\" class=\"klp-button is-hover\">次要</button><button type=\"button\" class=\"klp-button klp-button--primary is-hover\">主要</button></div>",
+			"note": "實際由 :hover 觸發；is-hover 只供靜態展示。"
+		},
+		{
+			"id": "focus",
+			"title": "鍵盤焦點",
+			"html": "<button type=\"button\" class=\"klp-button is-focus\">次要</button>",
+			"note": "實際由 :focus-visible 觸發。"
+		},
+		{
+			"id": "selected",
+			"title": "已選取",
+			"html": "<div class=\"klp-row\"><button type=\"button\" class=\"klp-button\" aria-pressed=\"true\">次要</button><button type=\"button\" class=\"klp-button klp-button--primary\" aria-pressed=\"true\">主要</button></div>"
+		},
+		{
+			"id": "disabled",
+			"title": "停用",
+			"html": "<div class=\"klp-row\"><button type=\"button\" class=\"klp-button\" disabled>次要</button><button type=\"button\" class=\"klp-button klp-button--primary\" disabled>主要</button></div>"
+		}
+	],
+	"a11y": [
+		"文字即為可存取名稱。",
+		"切換按鈕使用 aria-pressed。",
+		"停用使用原生 disabled。"
+	],
+	"behavior": [
+		"Enter 與 Space 觸發（原生行為）。"
+	],
+	"responsive": "寬度隨內容；需要填滿時由父層設定寬度。",
+	"zones": [
+		"label"
+	],
+	"related": [
+		"stack"
+	],
+	"parity": [
+		"class 由 klp-button-primary／klp-size-sm 改為 klp-button--primary／klp-button--sm。"
+	]
+}

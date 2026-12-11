@@ -1,0 +1,4 @@
+/* 樹狀表格 */
+.klp-tree-grid tr[aria-selected='true'], .klp-tree-grid tbody tr:is(:hover, .is-hover):not([aria-disabled='true']) { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-selection-wash) * 100%), var(--klp-color-component)); }
+.klp-tree-grid tr[aria-disabled='true'] { color: var(--klp-color-text-faint); }
+.klp-tree-grid__cell { --_depth: 0; padding-inline-start: calc(var(--klp-space-inset) + var(--_depth) * var(--klp-space-6)); }

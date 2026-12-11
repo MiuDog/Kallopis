@@ -427,6 +427,32 @@
 			},
 			"$description": "資訊狀態"
 		},
+		"onBrand": {
+			"$type": "color",
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [
+					0.9412,
+					0.9294,
+					0.902
+				],
+				"hex": "#f0ede6"
+			},
+			"$extensions": {
+				"dev.kallopis": {
+					"dark": {
+						"colorSpace": "srgb",
+						"components": [
+							0.1294,
+							0.1255,
+							0.1059
+						],
+						"hex": "#21201b"
+					}
+				}
+			},
+			"$description": "主要動作上的文字色（依 brand 亮度在 onDark／onLight 之間擇一的結果）"
+		},
 		"shadow": {
 			"$type": "color",
 			"$value": {
@@ -829,6 +855,16 @@
 			"$value": 0.13333333333333333,
 			"$description": "浮起表面陰影不透明度"
 		},
+		"iconWash": {
+			"$type": "number",
+			"$value": "{opacity.focusWash}",
+			"$extensions": {
+				"dev.kallopis": {
+					"dark": "{opacity.selectionWash}"
+				}
+			},
+			"$description": "圖示按鈕 hover 疊色；淺色表面用焦點疊色，深色表面用選取疊色"
+		},
 		"drag": {
 			"$type": "number",
 			"$value": 0.82,
@@ -838,6 +874,96 @@
 			"$type": "number",
 			"$value": 0.35,
 			"$description": "被拖曳來源的不透明度"
+		}
+	},
+	"shadow": {
+		"relief": {
+			"$type": "shadow",
+			"$value": [
+				{
+					"color": "#0000002e",
+					"offsetX": {
+						"value": 2,
+						"unit": "px"
+					},
+					"offsetY": {
+						"value": 3,
+						"unit": "px"
+					},
+					"blur": {
+						"value": 5,
+						"unit": "px"
+					},
+					"spread": {
+						"value": -1,
+						"unit": "px"
+					}
+				},
+				{
+					"color": "#ffffffd9",
+					"offsetX": {
+						"value": -1,
+						"unit": "px"
+					},
+					"offsetY": {
+						"value": -1,
+						"unit": "px"
+					},
+					"blur": {
+						"value": 0,
+						"unit": "px"
+					},
+					"spread": {
+						"value": 0,
+						"unit": "px"
+					}
+				}
+			],
+			"$extensions": {
+				"dev.kallopis": {
+					"dark": [
+						{
+							"color": "#0000007a",
+							"offsetX": {
+								"value": 2,
+								"unit": "px"
+							},
+							"offsetY": {
+								"value": 3,
+								"unit": "px"
+							},
+							"blur": {
+								"value": 5,
+								"unit": "px"
+							},
+							"spread": {
+								"value": -1,
+								"unit": "px"
+							}
+						},
+						{
+							"color": "#ffffff12",
+							"offsetX": {
+								"value": -1,
+								"unit": "px"
+							},
+							"offsetY": {
+								"value": -1,
+								"unit": "px"
+							},
+							"blur": {
+								"value": 0,
+								"unit": "px"
+							},
+							"spread": {
+								"value": 0,
+								"unit": "px"
+							}
+						}
+					]
+				}
+			},
+			"$description": "微立體浮起陰影（Frame、Alert、對話框與浮層共用）"
 		}
 	},
 	"duration": {
@@ -943,22 +1069,22 @@
 				"$value": "{space.4}",
 				"$description": "按鈕水平內距"
 			},
-			"paddingXXs": {
+			"paddingXs": {
 				"$type": "dimension",
 				"$value": "{space.inset}",
 				"$description": "按鈕 xs 水平內距"
 			},
-			"paddingXSm": {
+			"paddingSm": {
 				"$type": "dimension",
 				"$value": "{space.3}",
 				"$description": "按鈕 sm 水平內距"
 			},
-			"paddingXLg": {
+			"paddingLg": {
 				"$type": "dimension",
 				"$value": "{space.6}",
 				"$description": "按鈕 lg 水平內距"
 			},
-			"paddingXXl": {
+			"paddingXl": {
 				"$type": "dimension",
 				"$value": "{space.8}",
 				"$description": "按鈕 xl 水平內距"
@@ -1161,6 +1287,94 @@
 					"unit": "px"
 				},
 				"$description": "視窗標題列控制鈕尺寸"
+			},
+			"headerHeight": {
+				"$type": "dimension",
+				"$value": {
+					"value": 60,
+					"unit": "px"
+				},
+				"$description": "主內容區標題列高度"
+			},
+			"panelInset": {
+				"$type": "dimension",
+				"$value": "{space.inset}",
+				"$description": "側欄面板內距"
+			}
+		},
+		"dialog": {
+			"maxWidth": {
+				"$type": "dimension",
+				"$value": {
+					"value": 36,
+					"unit": "rem"
+				},
+				"$description": "對話框最大寬度"
+			}
+		},
+		"drawer": {
+			"width": {
+				"$type": "dimension",
+				"$value": {
+					"value": 28,
+					"unit": "rem"
+				},
+				"$description": "側邊抽屜寬度"
+			}
+		},
+		"tooltip": {
+			"maxWidth": {
+				"$type": "dimension",
+				"$value": {
+					"value": 24,
+					"unit": "rem"
+				},
+				"$description": "提示框最大寬度"
+			}
+		},
+		"popover": {
+			"maxHeight": {
+				"$type": "dimension",
+				"$value": {
+					"value": 20,
+					"unit": "rem"
+				},
+				"$description": "下拉選單與建議清單最大高度"
+			}
+		},
+		"commandPalette": {
+			"width": {
+				"$type": "dimension",
+				"$value": {
+					"value": 520,
+					"unit": "px"
+				},
+				"$description": "指令面板寬度"
+			}
+		},
+		"dock": {
+			"tabHeight": {
+				"$type": "dimension",
+				"$value": {
+					"value": 32,
+					"unit": "px"
+				},
+				"$description": "Dock 分頁列高度"
+			},
+			"margin": {
+				"$type": "dimension",
+				"$value": "{space.1}",
+				"$description": "Dock 面板外距"
+			},
+			"handle": {
+				"$type": "dimension",
+				"$value": "{space.2}",
+				"$description": "Dock 拖拉調整把手寬度"
+			},
+			"dropTarget": {
+				"$type": "dimension",
+				"$value": "{space.2}",
+				"$description": "Dock 邊緣放置區寬度"
 			}
 		}
 	}

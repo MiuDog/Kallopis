@@ -1,0 +1,64 @@
+{
+	"$schema": "../../schemas/component-contract.v1.json",
+	"id": "tabs",
+	"name": "Tabs",
+	"title": "分頁",
+	"category": "navigation",
+	"purpose": "在同一區域切換幾個平行的內容面板。",
+	"semantics": "role=\"tablist\" 內放 role=\"tab\" 的 <button>，以 aria-selected 與 aria-controls 對應 role=\"tabpanel\"。",
+	"whenToUse": [
+		"2–7 個同層內容，一次只看一個。"
+	],
+	"whenNotToUse": [
+		"跨頁導覽改用 link 或側欄清單。"
+	],
+	"rules": [
+		"分頁按鈕使用 ghost 小尺寸按鈕外觀，選中與 hover 同色系。",
+		"只有選中的分頁 tabindex=\"0\"。"
+	],
+	"classes": {
+		"klp-tabs": "分頁根節點",
+		"klp-tabs__list": "分頁列",
+		"klp-tabs__tab": "分頁按鈕（與 klp-button klp-button--ghost klp-button--sm 一起使用）",
+		"klp-tabs__panel": "分頁內容"
+	},
+	"params": [],
+	"tokens": [
+		"color.interaction",
+		"opacity.focusWash",
+		"space.gap"
+	],
+	"template": "<div class=\"klp-tabs\"><div role=\"tablist\" aria-label=\"{{label}}\" class=\"klp-tabs__list\"><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"true\" tabindex=\"0\">元件</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\" tabindex=\"-1\">Token</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\" tabindex=\"-1\">匯出</button></div><div role=\"tabpanel\" class=\"klp-tabs__panel\">元件內容</div></div>",
+	"props": {
+		"label": {
+			"type": "string",
+			"label": "分頁列名稱",
+			"default": "Studio 分頁"
+		}
+	},
+	"examples": [
+		{
+			"id": "default",
+			"title": "預設",
+			"html": "<div class=\"klp-tabs\"><div role=\"tablist\" aria-label=\"Studio 分頁\" class=\"klp-tabs__list\"><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"true\" tabindex=\"0\">元件</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\" tabindex=\"-1\">Token</button><button type=\"button\" role=\"tab\" class=\"klp-button klp-button--ghost klp-button--sm klp-tabs__tab\" aria-selected=\"false\" tabindex=\"-1\" disabled>匯出</button></div><div role=\"tabpanel\" class=\"klp-tabs__panel\">元件內容</div></div>"
+		}
+	],
+	"states": [],
+	"a11y": [
+		"← → 移動並啟用分頁，Home／End 到頭尾（由宿主實作）。"
+	],
+	"behavior": [
+		"點擊或方向鍵切換；停用的分頁略過。"
+	],
+	"responsive": "分頁列寬度不足時換行。",
+	"zones": [
+		"tabs",
+		"panel"
+	],
+	"related": [
+		"button"
+	],
+	"parity": [
+		"React 在分頁上同時設 aria-pressed 以取得選中外觀；Kit 改由 aria-selected 選擇器提供相同外觀。"
+	]
+}

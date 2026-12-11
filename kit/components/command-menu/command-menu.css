@@ -1,0 +1,32 @@
+/* 指令選單與工具列 */
+.klp-command-toolbar { display: flex; flex-wrap: wrap; gap: var(--klp-space-gap); min-inline-size: 0; max-inline-size: 100%; max-block-size: 100%; overflow: auto; }
+.klp-command-menu {
+	display: flex;
+	flex-direction: column;
+	gap: var(--klp-space-1);
+	inline-size: min(100%, var(--klp-command-menu-width));
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	overflow: auto;
+	padding: var(--klp-space-1);
+	border: var(--klp-border-hairline) dashed var(--klp-color-divider);
+	border-radius: var(--klp-menu-radius);
+	background: var(--klp-color-overlay);
+	color: var(--klp-color-text);
+	box-shadow: var(--klp-shadow-relief);
+}
+.klp-command-menu__row {
+	inline-size: 100%;
+	justify-content: flex-start;
+	height: auto;
+	min-block-size: var(--klp-menu-item-height);
+	padding: 0 var(--klp-menu-padding);
+	gap: var(--klp-space-gap);
+	border: 0;
+	border-radius: var(--klp-radius-control);
+	overflow: hidden;
+}
+.klp-command-menu__row:is(:hover, :focus-visible, .is-hover, [aria-checked='true']) { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-selection-wash) * 100%), var(--klp-color-component)); }
+.klp-command-menu__icon { flex: none; inline-size: var(--klp-size-icon-sm); block-size: var(--klp-size-icon-sm); overflow: hidden; transform: translateY(var(--klp-menu-icon-offset-y)); }
+.klp-command-menu__copy { display: grid; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; text-align: start; white-space: nowrap; }
