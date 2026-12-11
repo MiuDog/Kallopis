@@ -31,7 +31,6 @@ migrate_working_dir/
 /coverage/
 **/coverage/
 **/dist/
-/build/reference-site/
 devtools_options.yaml
 
 # Golden 測試失敗產物（僅供本機比對，不入版控）。
@@ -39,11 +38,8 @@ devtools_options.yaml
 **/test/failures/
 
 # 執行截圖等本機產物
-example/build/
-/flutter/example/editor_native/pubspec_overrides.yaml
 
 # 本機工作樹清理備份，不納入套件版本。
-/.clean-kallopis-workbench/
 
 # 本機 AI 工作流程與編輯器設定，保留本機副本。
 /.agents/
@@ -58,9 +54,15 @@ example/build/
 /GEMINI.md
 
 # 人工驗證截圖與已被正式規範取代的匯出快照。
-/docs/verification/
-/docs/design-tokens/kallopis-*.json
-/docs/design-tokens/kallopis.css
-/docs/design-tokens/kallopis-design-tokens.zip
-/docs/context-cleanup.md
 
+
+# 舊架構移除後的本機殘留（未追蹤檔案，不納入版控）
+/flutter/
+/react/
+/styles/
+/docs/
+/tool/
+/templates/
+/design/
+/third_party/
+/*.log

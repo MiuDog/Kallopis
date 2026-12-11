@@ -26,8 +26,8 @@ Kallopis 的定位收斂為兩件事：
 | CM-01 | v1 | P1 | Kallopis 的交付物是 HTML 風格元件庫與 Studio。原生 HTML/CSS 是視覺權威；Flutter、React 等都是依它移植的實作。 | 任一元件的外觀可由 `kit/` 的 CSS、規格與 token 單獨重現，不需要讀任何框架程式碼。 | accepted |
 | CM-02 | v1 | P1 | Kit v1 的視覺從現行 Kallopis 預設風格抽取（正式語意規範＋React 現行 CSS），不藉此重設顏色、幾何、圖示或 hover／selected 等已接受視覺。 | 每個 Kit 元件的預設樣式可追溯到現行來源；與現行 React 元件並排比對時，差異都列在規格中並附理由。 | accepted |
 | CM-03 | v1 | P1 | 「Kallopis 設計包」是唯一的交換格式：Studio 只匯入這個格式，匯出 zip 也內含它。使用者授權依普遍標準定義：token 採 W3C Design Tokens Community Group 格式（DTCG 2025.10，`$type`／`$value`／`$description`），外層以 Kallopis manifest 包裝（見下方「設計包格式」）。 | 格式有 JSON Schema 與版本號；token 部分可被一般 DTCG 工具讀取；Studio 匯出的設計包可原樣匯回並還原相同畫面。 | accepted |
-| CM-04 | v1 | P1 | 既有 `flutter/`、`react/` 保留為移植參考，不再是視覺權威。原 consumer（Planist）已封存，本版不承擔對任何 consumer 的公開 API 相容義務。 | 移植參考目錄標明「非權威」；Kit 與 Studio 不 import 這兩個目錄的任何程式。 | accepted |
-| CM-05 | v1 | P2 | 將 `styles/themes/` 現有主題轉成 Kallopis 設計包，作為 Studio 的內建主題。 | 在 Studio 的主題選單中可切換每一個轉好的主題。 | accepted（等 CM-03 定稿後進行） |
+| CM-04 | v1 | P1 | 既有 `flutter/`、`react/` 不再是視覺權威。原 consumer（Planist）已封存，本版不承擔對任何 consumer 的公開 API 相容義務。2026-12-11 使用者決定移除舊架構：`flutter/`、`react/`、`styles/`、`docs/`、`templates/`、`tool/` 自 repository 刪除，只保留在 Git 歷史。 | 這些目錄不在 repository 中；Kit 與 Studio 不依賴它們。 | accepted（修訂：移除） |
+| CM-05 | v1 | P2 | 將 `styles/themes/` 現有主題轉成 Kallopis 設計包，作為 Studio 的內建主題。 | 在 Studio 的主題選單中可切換每一個轉好的主題。 | done（12 套主題各轉成淺色、深色兩個設計包，在移除 `styles/` 前完成） |
 | HK-01 | Kit v1 | P1 | 每個元件包含：一份只引用 `--klp-*` 變數的 CSS，以及一份機器可讀的元件規格。規格欄位沿用 PactUI meta：用途、語意、何時用／不用、規則、變體、可調參數、引用的 token、無障礙、響應式、相關元件、範例；另加「每種狀態的 HTML 結構」。 | 每個元件都有 CSS 與規格兩個檔案；規格通過 JSON Schema 驗證；每個變體與狀態都有可以直接貼上的 HTML。 | accepted |
 | HK-02 | Kit v1 | P1 | 提供一支檢查器：CSS 不得寫死色彩或尺寸，只能引用 token；規格必須合法；範例 HTML 只使用規格中列出的 class 與元素。 | 刻意放入寫死色碼或未登記 class 時，檢查器會失敗；修正後即通過。 | accepted |
 | HK-03 | Kit v1 | P1 | 公開 token 依實際使用保留：只留下 Kit v1 元件 CSS 真正引用、或屬於基礎類別（色彩、字型、圓角、間距、密度、動態）的 token；現行約 350 個語意（React 端 181 個 CSS 變數）中，沒有被引用或只是細分同一用途的定義予以刪除或合併為推導值。 | 檢查器列出每個公開 token 的引用處，沒有引用的 token 會被判定失敗；刪除與合併的對照表寫入 Kit 文件。 | accepted |
@@ -93,7 +93,7 @@ Kallopis 的定位收斂為兩件事：
 
 ## 限制與既有契約
 
-- `flutter/`、`react/` 的 CI 閘門在 PLAN 決定保留或移除；不因 Kit 工作而被弱化為假通過。
+- `flutter/`、`react/` 與其 CI 閘門已隨舊架構一起移除（使用者決定），不是弱化成假通過。
 - PactUI（Apache-2.0）的程式碼可沿用；複製過來的檔案要保留授權標示，並在 repository 中附上 NOTICE。Kallopis 本身維持 MIT。
 - `AGENTS.md` 現行寫明「網站直接讀 `docs/design-tokens/` 正式章節」以及 Flutter 是主要使用路徑。本規格接受後，相關段落要改為指向本規格；改寫屬於 PLAN 的工作。
 - KLP-0022 的邊界持續有效：產品擁有畫面與流程，本庫不重建宣告式 runtime。Studio 的編輯範圍只到主題與元件參數，不碰畫面結構。

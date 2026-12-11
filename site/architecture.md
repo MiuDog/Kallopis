@@ -55,7 +55,7 @@ flowchart LR
 - `catalog/ExampleView` 用 `kit/lib/contract.mjs` 的 `renderExample` 產生 HTML 後插入；這是預覽唯一的渲染方式，不為元件手寫預覽。
 - `export/` 只組裝 kit 已提供的內容：設計包 JSON、`toCss` 輸出、`kit/components/*`、`buildCatalogHtml` 的輸出、`kit/AGENTS.md`、`kit/llms.txt`、`kit/lib/`（讓 zip 內也能執行檢查器）。zip 用 `fflate`（MIT，瀏覽器端、無伺服器）。
 - 列印（ST-07）：離線 catalog 內附 `@media print` 樣式，每個元件區塊 `break-inside: avoid`；Studio 的「列印／存成 PDF」按鈕開啟這份 HTML 並呼叫 `window.print()`。
-- 禁止相依：`react/`、`flutter/`、`styles/`、`tool/`；`@pactui/*` 套件與 `lucide-react`；需要的圖示寫成內嵌 SVG，放在對應 Kit 元件的範例中。
+- 禁止相依：kit 以外的 repository 目錄；`@pactui/*` 套件與 `lucide-react`；需要的圖示寫成內嵌 SVG，放在對應 Kit 元件的範例中。
 
 ## 選擇的結構與被否決方案
 
@@ -72,7 +72,7 @@ flowchart LR
 | 1 STUDIO-CATALOG-1 | ST-01、ST-02、ST-08（本機建置） | `site/`（除 `src/export/`）、根 `NOTICE` | `npm run build` 成功；瀏覽器中每個 catalog 元件都有頁面；直接開啟深層連結與重新整理停在原頁；切換內建主題時外框與預覽同時改變；原始碼搜尋不到第二份 token 或元件庫 |
 | 2 STUDIO-EDIT-1 | ST-03、ST-04 | `site/src/theme/`、`site/src/pages/ThemePage.tsx`、`site/test/` 新檔 | vitest：合法匯入更新狀態、損壞檔／其他格式／錯版本被拒且狀態不變、不合法值保留上一個合法值；瀏覽器：改值即時反映、重新整理後編輯仍在、逐項重設與已改清單 |
 | 3 STUDIO-EXPORT-1 | ST-05、ST-06、ST-07 | `site/src/export/`、匯出按鈕所在頁面 | 瀏覽器實際操作：改值 → 匯出 zip → 解壓後離線開啟 catalog.html 看到修改後的主題 → 把 zip 內設計包匯回 → 畫面還原；zip 內容通過 kit 檢查器；列印預覽中每個元件區塊完整（截圖） |
-| 4 STUDIO-PUBLISH-1 | ST-09、ST-08（線上）、CM-04（標示） | `.github/workflows/pages.yml`、`.github/workflows/ci.yml`（只新增 kit／site job）、`flutter/README.md` 與 `react/README.md` 開頭的「移植參考、非權威」說明 | Pages workflow 只建置 `kit/` 與 `site/`；部署後首頁為 Studio，深層連結與重新整理正常（以 Pages API 回報的網址實測）；舊網站不在產物中 |
+| 4 STUDIO-PUBLISH-1 | ST-09、ST-08（線上）、CM-04（標示） | `.github/workflows/pages.yml`、`.github/workflows/ci.yml`（新增 site job） | Pages workflow 只建置 `kit/` 與 `site/`；部署後首頁為 Studio，深層連結與重新整理正常（以 Pages API 回報的網址實測）；舊網站不在產物中 |
 
 ## 估算與里程碑
 
@@ -88,7 +88,7 @@ cold-start 估算；參照 PactUI `apps/catalog/src` 約 1.9k 行。模型沿用
 ## CI 與發布決定
 
 - `ci.yml` 的 Flutter、React job 保留原樣：兩者是移植參考，仍須能建置，不弱化、不刪除。STUDIO-PUBLISH-1 只新增 `kit`（`node --test` 與檢查器）與 `site`（建置與 vitest）兩個 job。
-- `pages.yml` 改為只建置 `kit/` 與 `site/`。`tool/reference_site`、React example、Flutter web 的建置與其展示測試隨舊網站一起退出部署（ST-09）；這是退役，不是把檢查改成假通過。這些目錄的程式保留在 repository 中。
+- `pages.yml` 改為只建置 `kit/` 與 `site/`。`tool/reference_site`、React example、Flutter web 的建置與其展示測試隨舊網站一起退出部署（ST-09）；這是退役，不是把檢查改成假通過。舊目錄已於 2026-12-11 移除。
 - 部署仍以 `vars.KALLOPIS_PAGES_DEPLOY == 'true'` 為開關，不改 Pages 設定。
 
 ## 測試狀態與受保護路徑

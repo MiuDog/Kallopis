@@ -61,7 +61,7 @@ flowchart LR
 
 - `lib/` 只依賴 `schemas/` 與 `tokens/`；不讀檔案系統（由呼叫端傳入內容），所以 Node 與瀏覽器共用同一份程式，匯入驗證和檢查器不會分岔。
 - `scripts/` 負責讀檔與輸出；`components/` 不依賴任何程式。
-- 禁止相依：`flutter/`、`react/`、`styles/`、`tool/` 的任何程式（CM-04）。抽取工作只在 K1 一次性讀取 React 的 CSS 值，結果寫進 `tokens/`，之後不再連動。
+- 禁止相依：kit 以外的任何目錄。抽取工作只在 K1 一次性讀取舊 React 的 CSS 值，結果寫進 `tokens/`；舊目錄已於 2026-12-11 移除。
 - `lib/` 不引入 npm 套件；JSON Schema 驗證用一支只支援本庫 schema 用到的關鍵字的小驗證器（`type`、`required`、`properties`、`additionalProperties`、`enum`、`pattern`、`items`、`$ref`），由 `schemas/` 的正反測試保護。選它而不用 Ajv：瀏覽器與離線 zip 都要用，零相依可以原樣複製進 zip。
 
 ## 不變量
@@ -87,7 +87,7 @@ flowchart LR
 | 1 KIT-TOKENS-1 | CM-02、CM-03、HK-03（token 部分） | `kit/schemas/design-package.v1.json`、`kit/tokens/`、`kit/themes/`、`kit/lib/package.mjs`、`kit/MAPPING.md`、`kit/test/package.test.mjs`、`kit/package.json` | 正例：四個內建設計包通過；反例：錯 format、錯 version、未知別名、循環別名、錯值型別各被拒絕；保留的 token 在 light／dark 的值與 React `tokens.css` 對照一致（腳本比對輸出）；MAPPING.md 列出 181 個舊變數的去向 |
 | 2 KIT-CHROME-1 | HK-01、HK-02、HK-05、HK-04（第一批） | `kit/schemas/component-contract.v1.json`、`kit/lib/contract.mjs`、`kit/lib/catalog-html.mjs`、`kit/scripts/`、`kit/components/`（第一批）、`kit/AGENTS.md`、`kit/llms.txt`、`kit/README.md`、`kit/test/` 新檔 | 檢查器正反案例（寫死色碼、未登記 class、未引用 token、規格不合法各會失敗）；`dist/catalog.html` 在瀏覽器離線開啟；第一批元件並排截圖交人工比對（human-pending） |
 | 3 KIT-COMPONENTS-2 | HK-04（其餘） | `kit/components/`（第二批）、`kit/MAPPING.md` | 全部元件通過檢查器；`catalog.json` 元件數等於清單數；並排截圖 human-pending |
-| 4 KIT-THEMES-1（P2） | CM-05 | `kit/themes/`、`kit/scripts/convert-themes.mjs` | `styles/themes/` 每個主題各產生通過驗證的設計包；Studio 主題選單可切換（site 端驗收） |
+| 4 KIT-THEMES-1（P2，已完成） | CM-05 | `kit/themes/` | 舊 `styles/themes/` 的 12 套主題各產生淺色、深色設計包並通過驗證；一次性轉換腳本不入庫（來源已移除）；Studio 主題選單可切換（site 端驗收） |
 
 第一批（Studio 外框需要）：AppLayout、StatusBar、ModernProductivityLayout（側欄）、Tabs、Drawer、List（含 ListItem）、Button、IconButton、TextField（含搜尋樣式）、Select、Switch、Slider、Badge、Separator、Text、Surface、Card、Frame、Tooltip、Dialog、Alert、ToastRegion。
 
@@ -108,4 +108,4 @@ flowchart LR
 
 ## 測試狀態與受保護路徑
 
-尚無程式。`kit/test/` 由 KIT-TOKENS-1 與 KIT-CHROME-1 建立；之後的 worker 不得修改既有測試或放寬檢查器規則來取得通過。`kit/architecture.md`、`kit/schemas/` 在 BUILD 中唯讀，schema 變更回 PLAN。
+進度：KIT-TOKENS-1、KIT-CHROME-1（實作時併入 KIT-COMPONENTS-2，一次完成 51 個元件，讓檢查器從第一天就能嚴格要求所有公開 token 都被引用，不需要暫時豁免清單）、KIT-THEMES-1 已完成。實作中補進三個 React 在 JS 中計算的值（`color.onBrand`、`opacity.iconWash`、`shadow.relief`）與 11 個浮層、版面尺寸參數，`shadow` 型別因此加入設計包格式。`app-layout` 涵蓋舊 ModernProductivityLayout。`kit/test/` 由 KIT-TOKENS-1 與 KIT-CHROME-1 建立；之後的 worker 不得修改既有測試或放寬檢查器規則來取得通過。`kit/architecture.md`、`kit/schemas/` 在 BUILD 中唯讀，schema 變更回 PLAN。
