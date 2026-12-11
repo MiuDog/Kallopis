@@ -1,0 +1,11 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v1.json",
+	"format": "kallopis.design-package",
+	"version": 1,
+	"id": "kallopis-light",
+	"name": "Kallopis 淺色",
+	"description": "預設淺色主題，全部採用基準值。",
+	"author": "Kallopis",
+	"base": "light",
+	"tokens": {}
+}

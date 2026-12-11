@@ -1,0 +1,11 @@
+{
+	"name": "@kallopis/kit",
+	"version": "0.1.0",
+	"description": "Kallopis HTML 風格元件庫：token、元件 CSS 與規格的唯一視覺權威",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"test": "node --test test/*.test.mjs"
+	}
+}
