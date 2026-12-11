@@ -52,3 +52,5 @@ html, body, #root { height: 100%; margin: 0; }
 .studio-color-input { flex: none; inline-size: var(--klp-field-height); block-size: var(--klp-field-height); padding: 0; border: 0; border-radius: var(--klp-radius-control); background: transparent; cursor: pointer; }
 .studio-error { margin: var(--klp-space-1) 0 0; color: var(--klp-color-danger); }
 .studio-token-filters { align-items: flex-end; }
+.studio-export-fields > .klp-field { flex: 1 1 16rem; }
+.studio-export-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--klp-space-4); }

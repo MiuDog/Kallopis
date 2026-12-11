@@ -6,5 +6,5 @@ export default defineConfig({
 	base: './',
 	plugins: [react()],
 	server: { fs: { allow: ['..'] } },
-	test: { environment: 'jsdom', include: ['test/**/*.test.ts'] },
+	test: { environment: 'jsdom', include: ['test/**/*.test.ts'], css: { include: /.+/ } },
 });
