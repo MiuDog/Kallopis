@@ -1,0 +1,11 @@
+Kallopis
+Copyright 2026 The Kallopis authors
+
+Portions of site/src (App.tsx, route.ts, catalog/Playground.tsx,
+catalog/ViewportFrame.tsx, catalog/MetaPanel.tsx and theme/store.ts) are
+adapted from PactUI apps/catalog, licensed under the Apache License,
+Version 2.0. Modified: rewritten to render Kallopis Kit HTML contracts
+instead of PactUI React components.
+
+Fonts in kit/fonts are licensed under the SIL Open Font License 1.1;
+see the OFL files in that directory.

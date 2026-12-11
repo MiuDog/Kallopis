@@ -1,0 +1,28 @@
+{
+	"name": "@kallopis/studio",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Kallopis Style Studio：瀏覽 Kit 元件、編輯與匯出設計包的靜態網站。",
+	"scripts": {
+		"kit": "node ../kit/scripts/build.mjs",
+		"dev": "npm run kit && vite",
+		"build": "npm run kit && tsc --noEmit && vite build",
+		"preview": "vite preview",
+		"test": "npm run kit && vitest run"
+	},
+	"dependencies": {
+		"fflate": "^0.8.2",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"jsdom": "^31.0.1",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	}
+}
