@@ -1,0 +1,192 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v1.json",
+	"format": "kallopis.design-package",
+	"version": 1,
+	"id": "micro-elevation-light",
+	"name": "微立體淺色",
+	"description": "溫潤深炭灰分層表面，結合微浮陰影與頂部微亮邊、琥珀金強調色與低對比膠囊選取態，適合長時間專注知識工作台。",
+	"author": "Kallopis",
+	"base": "light",
+	"tokens": {
+		"color": {
+			"app": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9098,
+						0.898,
+						0.8706
+					],
+					"hex": "#e8e5de"
+				}
+			},
+			"surface": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.949,
+						0.9412,
+						0.9176
+					],
+					"hex": "#f2f0ea"
+				}
+			},
+			"surfaceInset": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.8863,
+						0.8745,
+						0.8431
+					],
+					"hex": "#e2dfd7"
+				}
+			},
+			"surfaceMuted": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9137,
+						0.902,
+						0.8745
+					],
+					"hex": "#e9e6df"
+				}
+			},
+			"surfaceRaised": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9804,
+						0.9765,
+						0.9647
+					],
+					"hex": "#faf9f6"
+				}
+			},
+			"component": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						1,
+						1,
+						1
+					],
+					"hex": "#ffffff"
+				}
+			},
+			"stage": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9804,
+						0.9765,
+						0.9647
+					],
+					"hex": "#faf9f6"
+				}
+			},
+			"border": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.8471,
+						0.8314,
+						0.7922
+					],
+					"hex": "#d8d4ca"
+				}
+			},
+			"divider": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.8471,
+						0.8314,
+						0.7922
+					],
+					"hex": "#d8d4ca"
+				}
+			},
+			"text": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.1333,
+						0.1255,
+						0.1098
+					],
+					"hex": "#22201c"
+				}
+			},
+			"textFaint": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.5529,
+						0.5333,
+						0.4902
+					],
+					"hex": "#8d887d"
+				}
+			},
+			"brand": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.902,
+						0.8863,
+						0.8471
+					],
+					"hex": "#e6e2d8"
+				}
+			},
+			"interactionSoft": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.902,
+						0.8863,
+						0.8471
+					],
+					"hex": "#e6e2d8"
+				}
+			},
+			"onBrand": {
+				"$value": {
+					"colorSpace": "srgb",
+					"components": [
+						0.9294,
+						0.9176,
+						0.8941
+					],
+					"hex": "#edeae4"
+				}
+			}
+		},
+		"radius": {
+			"card": {
+				"$value": {
+					"value": 8,
+					"unit": "px"
+				}
+			},
+			"panel": {
+				"$value": {
+					"value": 10,
+					"unit": "px"
+				}
+			}
+		},
+		"components": {
+			"button": {
+				"borderWidth": {
+					"$value": {
+						"value": 1,
+						"unit": "px"
+					}
+				}
+			}
+		}
+	}
+}

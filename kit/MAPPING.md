@@ -14,6 +14,12 @@
 
 色彩值以 DTCG 2025.10 色彩物件儲存（`colorSpace`、`components`、`alpha`、`hex`）；手寫設計包也可以直接寫 `#rrggbb` 或 `#rrggbbaa` 字串。
 
+## 舊主題轉換
+
+`styles/themes/` 的 12 套主題（微立體、立體、現代極簡、開發精準、量化終端、資料筆記、創作畫布、瑞士粗獷、企業清晰、臨床平靜、賽博霓虹、空間玻璃）各取淺色與深色兩種模式，以本表的對應把舊變數值換成新 token，只寫入與基準不同的值，產生 `kit/themes/<family>-<light|dark>.kallopis.json`。推導值（別名）只在主題的值與推導結果不同時才寫成固定值。現代極簡改用 Inter 為介面字型。舊主題的 `*.surface.css` 只描述舊展示網站的版面（例如 `.showcase-split-card`），不屬於元件外觀，不轉換。極暗與半透明模式只保留在 Kallopis 預設主題。
+
+## 變數對照
+
 | 舊變數 | 去向 | 新變數或理由 |
 | --- | --- | --- |
 | `--klp-colors-accent` | 刪除 | React 元件未引用 |
