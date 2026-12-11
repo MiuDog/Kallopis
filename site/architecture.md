@@ -93,4 +93,4 @@ cold-start 估算；參照 PactUI `apps/catalog/src` 約 1.9k 行。模型沿用
 
 ## 測試狀態與受保護路徑
 
-尚無程式。`site/test/` 由 STUDIO-EDIT-1 建立；之後的 worker 不得修改既有測試。`site/architecture.md` 在 BUILD 中唯讀。
+進度：STUDIO-CATALOG-1、STUDIO-EDIT-1、STUDIO-EXPORT-1 已完成，STUDIO-PUBLISH-1 的 workflow 已切換。`site/test/` 有 store（匯入、拒絕、編輯、保存）與匯出（zip 解壓後跑 kit 檢查器、匯回還原）兩組測試；vitest 預設把 CSS 讀成空字串，因此測試設定開啟 `css.include`。列印預覽的視覺結果屬 human-pending。之後的 worker 不得修改既有測試。`site/architecture.md` 在 BUILD 中唯讀。

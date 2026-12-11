@@ -24,14 +24,14 @@ flowchart LR
 | KIT-TOKENS-1 | 完成 |
 | KIT-CHROME-1（併入 KIT-COMPONENTS-2） | 完成：51 個元件 |
 | KIT-THEMES-1（P2） | 完成：舊主題轉為 24 個設計包，提前在移除 `styles/` 前進行 |
-| STUDIO-CATALOG-1 | 進行中 |
-| STUDIO-EDIT-1 | 待辦 |
-| STUDIO-EXPORT-1 | 待辦 |
-| STUDIO-PUBLISH-1 | 待辦 |
+| STUDIO-CATALOG-1 | 完成 |
+| STUDIO-EDIT-1 | 完成 |
+| STUDIO-EXPORT-1 | 完成 |
+| STUDIO-PUBLISH-1 | workflow 已切換；線上實測待合併到 main 並開啟部署開關後進行 |
 
 ## 閘門
 
 CI（`.github/workflows/ci.yml`）在每次 push 與 pull request 執行：
 
 - `kit`：`npm test`（設計包、規格、檢查器測試）與 `node scripts/build.mjs`（內含檢查器，失敗即中止）。
-- `site`：Studio 建立後加入其測試與建置。
+- `site`：`npm test`（store、匯入、匯出與 zip 檢查器測試）與 `npm run build`（先建置 kit，再型別檢查與打包）。

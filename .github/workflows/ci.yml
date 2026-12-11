@@ -1,4 +1,4 @@
-# Kallopis CI：Kit 檢查與測試；Studio 建立後加入 site job。
+# Kallopis CI：Kit 檢查與測試、Studio 測試與建置。
 name: CI
 
 on:
@@ -25,3 +25,20 @@ jobs:
           node-version: 24
       - run: npm test
       - run: node scripts/build.mjs
+
+  site:
+    name: Studio test and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

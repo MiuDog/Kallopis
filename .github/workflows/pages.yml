@@ -1,4 +1,4 @@
-# GitHub Pages：建置 Kit 與 Studio 後發布。Studio 完成前只發布 Kit 的離線 catalog。
+# GitHub Pages：建置 Kit 與 Studio 後發布。首頁即 Studio；kit/ 下另附離線 catalog 與原始檔供直接取用。
 name: Pages
 
 on:
@@ -29,13 +29,14 @@ jobs:
         if: github.event_name != 'pull_request' && vars.KALLOPIS_PAGES_DEPLOY == 'true'
         with:
           enablement: true
-      - run: node kit/scripts/build.mjs
+      - run: npm ci --prefix site
+      - run: npm test --prefix site
+      - run: npm run build --prefix site
       - name: 組合發布內容
         run: |
           mkdir -p _site/kit
-          cp kit/dist/catalog.html _site/index.html
+          cp -r site/dist/. _site/
           cp -r kit/dist/. _site/kit/
-          cp -r kit/fonts _site/kit/fonts
           cp -r kit/schemas _site/schemas
       - uses: actions/upload-pages-artifact@v3
         with:
