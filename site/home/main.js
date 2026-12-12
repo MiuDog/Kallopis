@@ -42,7 +42,7 @@ const i18n = {
 		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
-		browseMeta: (n) => `DESIGN · ${n} STYLES`, browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseAny: 'Match any tag', browseAll: 'Match all tags', browseClear: 'Clear filters',
+		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseAny: 'Match any tag', browseAll: 'Match all tags', browseClear: 'Clear filters',
 		browseCount: (n, total) => n === total ? `Showing all ${total} styles` : `${n} of ${total} styles`, browseEmptyTitle: 'No style matches', browseEmptyBody: 'Remove a tag, switch to “Match any tag”, or try another word.',
 		browseUse: 'Start in Studio', browsePreview: 'Preview components',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
@@ -66,7 +66,7 @@ const i18n = {
 		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
-		browseMeta: (n) => `設計 · 共 ${n} 套風格`, browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseAny: '符合任一標籤', browseAll: '符合全部標籤', browseClear: '清除篩選',
+		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseAny: '符合任一標籤', browseAll: '符合全部標籤', browseClear: '清除篩選',
 		browseCount: (n, total) => n === total ? `顯示全部 ${total} 套風格` : `${n} / ${total} 套風格`, browseEmptyTitle: '沒有符合的風格', browseEmptyBody: '移除一個標籤、改成「符合任一標籤」，或換個關鍵字。',
 		browseUse: '以此進入 Studio', browsePreview: '預覽元件',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
@@ -336,7 +336,6 @@ function styleMatches(s, tags = browse.tags) {
 
 function renderDesignPicker(next) {
 	browse.next = next;
-	document.getElementById('browse-meta').textContent = t('browseMeta', STYLES.length);
 	const search = document.getElementById('browse-search');
 	search.placeholder = t('browseSearch');
 	if (search.value !== browse.query) search.value = browse.query;
