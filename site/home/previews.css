@@ -71,8 +71,11 @@
 		gap: 14px;
 		padding: 14px;
 		border-radius: 20px;
-		background: var(--klp-colors-surface);
-		box-shadow: var(--elev-card);
+		/* 和頂列同一種半透明玻璃 */
+		background: var(--glass-bg);
+		backdrop-filter: blur(24px) saturate(175%);
+		-webkit-backdrop-filter: blur(24px) saturate(175%);
+		box-shadow: var(--glass-shadow);
 	}
 	.kp-search { display: flex; align-items: center; gap: 10px; }
 	.kp-search-box {
@@ -85,7 +88,7 @@
 		gap: 6px;
 		padding: 5px 8px 5px 14px;
 		border-radius: 999px;
-		background: var(--klp-colors-component);
+		background: color-mix(in srgb, var(--klp-colors-component) 55%, transparent);
 		box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
 		cursor: text;
 	}
@@ -167,7 +170,7 @@
 	.kp-browse-sample > .badge { align-self: flex-start; }
 	.kp-browse-component { display: flow-root; }
 	/* 整個畫面：一律用桌面版面排版，再整體縮到卡片寬度 */
-	.kp-browse-screen .kp-browse-sample { padding: 20px; background: var(--color-surface-tray); }
+	.kp-browse-screen .kp-browse-sample { padding: 0; }
 	.kp-browse-screen .kp-browse-stage { background: var(--color-surface-tray); }
 	.kp-browse-kind { font-size: 11px; font-weight: 650; color: var(--klp-colors-textMuted); }
 	.kp-browse-component + *, .kp-browse-sample > :last-child { margin-bottom: 0; }

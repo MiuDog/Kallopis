@@ -1,0 +1,23 @@
+@layer site {
+	.kp-scr-el {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 28px;
+		background: var(--color-surface-tray);
+	}
+	.kp-scr-el-title { gap: 4px; }
+	.kp-scr-el-board {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+		align-items: start;
+	}
+	@container kp-scr (max-width: 900px) {
+		.kp-scr-el { padding: 20px; }
+	}
+	@container kp-scr (max-width: 560px) {
+		.kp-scr-el { padding: 16px; gap: 16px; }
+		.kp-scr-el-board { grid-template-columns: minmax(0, 1fr); }
+	}
+}
