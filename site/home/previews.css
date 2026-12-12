@@ -167,7 +167,7 @@
 	.kp-browse-sample > .badge { align-self: flex-start; }
 	.kp-browse-component { display: flow-root; }
 	/* 整個畫面：一律用桌面版面排版，再整體縮到卡片寬度 */
-	.kp-browse-screen .kp-browse-sample { padding: 20px; background: var(--color-surface-tray); }
+	.kp-browse-screen .kp-browse-sample { padding: 0; }
 	.kp-browse-screen .kp-browse-stage { background: var(--color-surface-tray); }
 	.kp-browse-kind { font-size: 11px; font-weight: 650; color: var(--klp-colors-textMuted); }
 	.kp-browse-component + *, .kp-browse-sample > :last-child { margin-bottom: 0; }

@@ -1,0 +1,28 @@
+@layer site {
+	.kp-scr-me {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr) 250px;
+		gap: 14px;
+		padding: 14px;
+		background: var(--color-surface-tray);
+	}
+	.kp-scr-me-side,
+	.kp-scr-me-main,
+	.kp-scr-me-aux {
+		padding: 16px;
+		border-radius: var(--radius-surface);
+		background: var(--color-surface-raised);
+		box-shadow: var(--shadow-flat);
+	}
+	.kp-scr-me-aux { background: transparent; box-shadow: none; padding: 0; }
+	.kp-scr-me-doc { gap: 14px; padding: 8px 12px 4px; line-height: 1.7; }
+	@container kp-scr (max-width: 900px) {
+		.kp-scr-me { grid-template-columns: 200px minmax(0, 1fr); }
+		.kp-scr-me-aux { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@container kp-scr (max-width: 560px) {
+		.kp-scr-me { grid-template-columns: minmax(0, 1fr); }
+		.kp-scr-me-side { display: none; }
+		.kp-scr-me-aux { grid-template-columns: minmax(0, 1fr); }
+	}
+}

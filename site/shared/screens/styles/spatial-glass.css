@@ -1,0 +1,30 @@
+@layer site {
+	.kp-scr-sg { position: relative; overflow: hidden; }
+	.kp-scr-sg-backdrop { position: absolute; inset: 0; }
+	.kp-scr-sg-bg { display: block; width: 100%; height: 100%; }
+	.kp-scr-sg-content {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		padding: 24px 32px 28px;
+	}
+	.kp-scr-sg-hero { gap: 14px; max-width: 520px; padding-top: 32px; color: var(--color-text-strong); }
+	.kp-scr-sg-dek { font-size: var(--font-size-title); line-height: 1.5; }
+	.kp-scr-sg-panel {
+		padding: 18px;
+		border-radius: var(--radius-surface);
+		background: var(--color-surface-floating);
+		box-shadow: var(--shadow-floating);
+		backdrop-filter: blur(24px) saturate(160%);
+	}
+	.kp-scr-sg-panel .figure-media { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+	.kp-scr-sg-dock { align-self: center; }
+	@container kp-scr (max-width: 900px) {
+		.kp-scr-sg-content { padding: 20px; }
+	}
+	@container kp-scr (max-width: 560px) {
+		.kp-scr-sg-content { padding: 16px; gap: 20px; }
+		.kp-scr-sg-hero { padding-top: 8px; }
+	}
+}

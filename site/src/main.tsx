@@ -7,7 +7,6 @@ import '../../kit/vendor/master-ui/dist/standalone.css';
 import '../home/kallopis-v1.css';
 import '../home/public-site.css';
 import '../shared/dropdown.css';
-import '../shared/screen-preview.css';
 import './studio.css';
 import { setMode, storedMode } from './chrome/mode';
 import { apply } from './theme/store';

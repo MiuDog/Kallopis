@@ -94,3 +94,86 @@ test('一欄時跨欄卡也只佔一欄；只有整個畫面卡時兩兩並排�
 		}
 	}
 });
+
+// 每次重新整理換一個 seed：同一個 seed 結果固定，不同 seed 擺法不同；每個 seed 都要守住上面的規則
+test('隨機種子：2～6 欄、各 500 個 seed 都不留白、大卡不並排不擠在一起、平均分散', () => {
+	const stats: Record<number, { runs: number; narrowed: number; stretched: number; minBetween: number; maxRatio: number }> = {};
+	const layouts = new Set<string>();
+	for (let cols = 2; cols <= 6; cols++) {
+		const colW = (1600 - GAP * (cols - 1)) / cols;
+		const s = (stats[cols] = { runs: 0, narrowed: 0, stretched: 0, minBetween: Infinity, maxRatio: 0 });
+		for (let n = 1; n <= 500; n++) {
+			const seed = (n * 2654435761) >>> 0;
+			const items = feed(seed, colW);
+			const plan = planMasonry(items, { cols, gap: GAP, unit: 32, seed }) as { cards: Placed[]; order: number[]; height: number };
+			// 同一個 seed 再擺一次，結果一模一樣
+			expect(planMasonry(items, { cols, gap: GAP, unit: 32, seed })).toEqual(plan);
+			const { cards, order, height } = plan;
+			expect(cards.every(Boolean)).toBe(true);
+			// 上方不留白：每欄一張接一張
+			for (let c = 0; c < cols; c++) {
+				const inCol = cards.filter((p) => p.col <= c && c < p.col + p.span).sort((a, b) => a.top - b.top);
+				let y = 0;
+				for (const p of inCol) {
+					expect(p.top).toBe(y);
+					y = p.top + p.h + GAP;
+				}
+			}
+			cards.forEach((p, i) => {
+				expect((p.h + GAP) % 32).toBe(0);
+				expect(p.h).toBeGreaterThanOrEqual(p.narrowed ? items[i]!.hNarrow! : items[i]!.h);
+				expect(p.stretched).toBeLessThanOrEqual(64);
+			});
+			expect(height).toBe(Math.max(...cards.map((p) => p.top + p.h)));
+			// 大卡（仍是兩欄寬的）：垂直範圍不重疊，依擺放順序兩張之間至少隔欄數張單欄卡
+			const wideIdx = order.filter((i) => cards[i]!.span > 1);
+			const wides = wideIdx.map((i) => cards[i]!);
+			for (let i = 1; i < wides.length; i++) expect(wides[i]!.top).toBeGreaterThanOrEqual(wides[i - 1]!.top + wides[i - 1]!.h + GAP);
+			const pos = wideIdx.map((i) => order.indexOf(i));
+			for (let i = 1; i < pos.length; i++) s.minBetween = Math.min(s.minBetween, pos[i]! - pos[i - 1]! - 1);
+			// 平均分散：頁首、各張大卡、頁尾之間的垂直距離，最長一段不超過平均的 2.75 倍
+			const edges = [0, ...wides.map((p) => p.top), height];
+			const steps = edges.slice(1).map((y, i) => y - edges[i]!);
+			s.maxRatio = Math.max(s.maxRatio, Math.max(...steps) / (height / steps.length));
+			s.narrowed += cards.filter((p) => p.narrowed).length;
+			s.stretched += cards.filter((p) => p.stretched > 0).length;
+			s.runs++;
+			if (cols === 4 && n <= 50) layouts.add(JSON.stringify(wides.map((p) => [p.col, p.top])));
+		}
+	}
+	if (process.env.MASONRY_STATS) console.log(JSON.stringify(stats));
+	// 不同 seed 的大卡位置不一樣
+	expect(layouts.size).toBeGreaterThanOrEqual(45);
+	for (let cols = 2; cols <= 6; cols++) {
+		expect(stats[cols]!.minBetween).toBeGreaterThanOrEqual(cols);
+		expect(stats[cols]!.maxRatio).toBeLessThanOrEqual(2.75);
+	}
+	// 3 欄以上：平均每 10 頁最多 1 張卡被拉長、每 50 頁最多 1 張大卡縮成一欄
+	for (let cols = 3; cols <= 6; cols++) {
+		expect(stats[cols]!.stretched / stats[cols]!.runs).toBeLessThanOrEqual(0.1);
+		expect(stats[cols]!.narrowed / stats[cols]!.runs).toBeLessThanOrEqual(0.02);
+	}
+});
+
+test('設計頁卡片順序：同一個 seed 順序固定，相鄰兩張不同種類、前兩張不同風格', async () => {
+	const { seededRandom, spreadOrder } = await import('../home/masonry.js');
+	const cards = Array.from({ length: 15 }, (_, s) => [
+		{ kind: 'style', group: `s${s}` },
+		{ kind: 'component', group: `s${s}` },
+		{ kind: 'component', group: `s${s}` },
+		{ kind: 'property', group: `s${s}` },
+	]).flat();
+	const keys = { kind: (x: { kind: string }) => x.kind, group: (x: { group: string }) => x.group };
+	const orders = new Set<string>();
+	let bad = 0;
+	for (let seed = 1; seed <= 500; seed++) {
+		const a = spreadOrder(cards, seededRandom(seed), keys);
+		expect(spreadOrder(cards, seededRandom(seed), keys)).toEqual(a);
+		expect(new Set(a).size).toBe(cards.length);
+		orders.add(a.map((x) => `${x.kind}${x.group}`).join());
+		for (let i = 1; i < a.length; i++) if (a[i]!.kind === a[i - 1]!.kind || a[i]!.group === a[i - 1]!.group || (i > 1 && a[i]!.group === a[i - 2]!.group)) bad++;
+	}
+	expect(orders.size).toBe(500);
+	// 偶爾最後剩下的幾張只能相鄰：平均每頁不到 1 處
+	expect(bad / 500).toBeLessThan(1);
+});

@@ -8,14 +8,14 @@ import './kallopis-v1.css';
 import './theme-surfaces.css';
 import './public-site.css';
 import './previews.css';
-import '../shared/screen-preview.css';
 import '../shared/dropdown.css';
 import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import { scopedThemeCss } from '../shared/scoped-theme.js';
-import { repHtml, upIcon } from '../shared/screen-preview.js';
-import { planMasonry } from './masonry.js';
+import { hasScreen, screenHtml, screenTitle } from '../shared/screens/index.js';
+import { icon } from '../shared/screens/ui.js';
+import { planMasonry, seededRandom, shuffle, spreadOrder } from './masonry.js';
 import { i18n as legacyI18n } from './i18n.js';
 import { DEFAULT_STYLE, STYLES, TAG_GROUPS } from './styles.js';
 
@@ -44,7 +44,7 @@ const i18n = {
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
 		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search',
-		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches', screenTitle: 'Whole screen', screenDesc: 'A full workspace screen in this style.',
+		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches', screenTitle: 'Whole screen',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -66,7 +66,7 @@ const i18n = {
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
 		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋',
-		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片', screenTitle: '整個畫面', screenDesc: '以這套風格呈現的完整工作區畫面。',
+		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片', screenTitle: '整個畫面',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -166,6 +166,7 @@ const TAG_LABELS = Object.assign({}, ...TAG_GROUPS.map((g) => g.tags));
 const browse = { applied: { query: '', tags: new Set() }, draft: { query: '', tags: new Set() }, open: false, next: undefined };
 
 // 每張卡的縮圖輪流用不同高度的樣本，讓瀑布流有高低錯落
+const upIcon = icon('up');
 const BROWSE_SAMPLES = [
 	() => `<div class="kp-row"><button type="button" class="btn btn-sm btn-primary">Primary</button><button type="button" class="btn btn-sm">Secondary</button></div>`,
 	() => `<article class="card card-flat"><div class="card-body"><div class="stat"><p class="stat-label">Revenue</p><div class="stat-row"><p class="stat-value">$48.2k</p><p class="stat-delta stat-delta-up">${upIcon}12%</p></div></div></div></article><label class="field">Usage<progress class="progress" value="3" max="5">60%</progress></label>`,
@@ -184,9 +185,14 @@ const propHtml = {
 	radius: () => `<div class="kp-prop-radius">${['chip', 'control-sm', 'control', 'control-lg', 'surface'].map((x) => `<span style="border-radius:var(--radius-${x})"><small>${x}</small></span>`).join('')}</div>`,
 	type: () => `<div class="kp-prop-type">${['title', 'body', 'control', 'secondary', 'caption', 'micro'].map((x) => `<p style="font-size:var(--font-size-${x})"><span>${x}</span>Kallopis 風格 Aa</p>`).join('')}</div>`,
 };
+// 每次重新整理換一個 seed：卡片順序、出現哪幾張整個畫面、大卡的位置都跟著變；同一次瀏覽中切換語言或篩選不會重新洗牌
+const FEED_SEED = crypto.getRandomValues(new Uint32Array(1))[0];
 let feedCache = null;
 function buildFeed() {
 	if (feedCache?.lang === lang) return feedCache.items;
+	const rand = seededRandom(FEED_SEED);
+	const withScreen = STYLES.filter((st) => hasScreen(st.id)).map((st) => st.id);
+	const screenPicks = new Set(shuffle(withScreen, rand).slice(0, Math.ceil(withScreen.length / 3)));
 	const items = [];
 	STYLES.forEach((st, i) => {
 		const name = local(st.name);
@@ -197,16 +203,22 @@ function buildFeed() {
 			if (!c) continue;
 			items.push({ key: `component:${st.id}:${c.name}`, kind: 'component', style: st, title: `${c.title} · ${name}`, desc: local(CATEGORY_NAMES[c.category] ?? { en: c.category, 'zh-Hant': c.category }), tags: ['component', ...st.tags], path: `#/components/${encodeURIComponent(c.name)}`, text: `${c.name} ${c.title} ${c.description}`, html: `<div class="kp-browse-component">${c.example}</div>` });
 		}
-		// 整個畫面：工作區畫面在瀑布流裡橫跨兩欄；每三套風格出一張，避免整頁都是大卡
-		if (i % 3 === 0) items.push({ key: `screen:${st.id}`, kind: 'screen', style: st, title: `${t('screenTitle')} · ${name}`, desc: t('screenDesc'), tags: ['screen', ...st.tags], path: '#/', text: 'screen page layout dashboard', span: 2,
-			html: repHtml(st.id, lang).replaceAll('name="rep-view"', `name="browse-rep-${st.id}"`) });
+		// 整個畫面：這套風格自己的大型畫面（shared/screens），在瀑布流裡橫跨兩欄；每次重新整理依 seed 挑約三分之一的風格出一張，避免整頁都是大卡
+		if (screenPicks.has(st.id)) items.push({ key: `screen:${st.id}`, kind: 'screen', style: st, title: `${t('screenTitle')} · ${name}`, desc: screenTitle(st.id, lang), tags: ['screen', ...st.tags], path: '#/', text: `screen page layout ${screenTitle(st.id, 'en')} ${screenTitle(st.id, 'zh-Hant')}`, span: 2,
+			html: screenHtml(st.id, lang, 'browse') });
 		const prop = PROPS[i % PROPS.length];
 		const label = { palette: 'propPalette', radius: 'propRadius', type: 'propType' }[prop];
 		items.push({ key: `property:${st.id}:${prop}`, kind: 'property', style: st, title: `${t(label)} · ${name}`, desc: t(`${label}Desc`), tags: ['property', ...st.tags], path: '#/', text: prop, html: propHtml[prop]() });
 	});
-	// 交錯排列：風格、元件、屬性輪流出現
-	const order = { style: 0, screen: 1, component: 2, property: 3 };
-	items.sort((a, b) => STYLES.indexOf(a.style) % 3 - STYLES.indexOf(b.style) % 3 || order[a.kind] - order[b.kind] || STYLES.indexOf(a.style) - STYLES.indexOf(b.style));
+	// 依 seed 洗牌：相鄰兩張不同種類、不同風格；整個畫面平均穿插在單欄卡之間（實際位置由 planMasonry 決定）
+	const singles = spreadOrder(items.filter((x) => x.kind !== 'screen'), rand, { kind: (x) => x.kind, group: (x) => x.style.id });
+	const wides = shuffle(items.filter((x) => x.kind === 'screen'), rand);
+	const at = wides.map((_, k) => Math.floor((singles.length * (k + 1)) / (wides.length + 1)));
+	items.length = 0;
+	singles.forEach((x, k) => {
+		wides.forEach((w, j) => at[j] === k && items.push(w));
+		items.push(x);
+	});
 	feedCache = { lang, items };
 	return items;
 }
@@ -407,7 +419,7 @@ const masonry = {
 			fitSample(card);
 			return { h: card.offsetHeight, span, hNarrow };
 		});
-		const plan = planMasonry(measured, { cols, gap: MASONRY_GAP, unit: MASONRY_UNIT });
+		const plan = planMasonry(measured, { cols, gap: MASONRY_GAP, unit: MASONRY_UNIT, seed: FEED_SEED });
 		// 依擺放順序排 DOM，鍵盤 Tab 的順序和畫面上由上而下一致
 		grid.replaceChildren(...plan.order.map((i) => this.cards[i]));
 		plan.cards.forEach((p, i) => {

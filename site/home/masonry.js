@@ -9,14 +9,68 @@
 //    畫面上不會有兩張整個畫面並排或擠在一起。
 // 5. 等了一陣子還沒有剛好的位置，高度差在一兩格內才把較矮那欄最後一張單欄卡拉長補齊（stretched 會記下來）；
 //    單欄卡都放完還是等不到時，這張改用一欄寬度呈現（narrowed），不硬塞、不留白。
+// 6. 給了 seed 時：跨欄卡的目標位置改成「平均分段點 ± 隨機偏移」（見下方 targets），兩張之間仍至少隔欄數張單欄卡；
+//    同樣高的等高位置有好幾個時也用 seed 挑一個。同一個 seed 每次結果都一樣，沒給 seed 時維持固定擺法。
+
+/** 由 32 位元整數 seed 產生 0～1 亂數（mulberry32）；同一個 seed 每次都得到同一串數字 */
+export function seededRandom(seed) {
+	let a = seed >>> 0;
+	return () => {
+		a = (a + 0x6d2b79f5) >>> 0;
+		let t = a;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+	};
+}
+
+/** Fisher–Yates 洗牌，回傳新陣列 */
+export function shuffle(list, rand) {
+	const out = [...list];
+	for (let i = out.length - 1; i > 0; i--) {
+		const j = Math.floor(rand() * (i + 1));
+		[out[i], out[j]] = [out[j], out[i]];
+	}
+	return out;
+}
+
+/**
+ * 依 seed 排設計頁的卡片順序：先洗牌，再一張張挑，盡量讓相鄰兩張不同種類、前兩張不同風格，
+ * 避免同一套風格或同一種卡擠在一起。
+ * @template T
+ * @param {T[]} list
+ * @param {() => number} rand
+ * @param {{ kind: (x: T) => string, group: (x: T) => string }} keys
+ * @returns {T[]}
+ */
+export function spreadOrder(list, rand, { kind, group }) {
+	const pool = shuffle(list, rand);
+	const out = [];
+	while (pool.length) {
+		const a = out.at(-1);
+		const b = out.at(-2);
+		const ok = (x) => (!a || (kind(x) !== kind(a) && group(x) !== group(a))) && (!b || group(x) !== group(b));
+		// 剩最多的種類、風格優先，不然最後會剩一堆同種的卡只能擠在一起；同分時照洗牌後的順序
+		const left = (key, v) => pool.reduce((n, y) => n + (key(y) === v), 0);
+		let k = -1;
+		let best = -1;
+		pool.forEach((x, j) => {
+			if (!ok(x)) return;
+			const score = left(kind, kind(x)) * pool.length + left(group, group(x));
+			if (score > best) [k, best] = [j, score];
+		});
+		out.push(pool.splice(Math.max(0, k), 1)[0]);
+	}
+	return out;
+}
 
 /**
  * @param {{ h: number, span?: number, hNarrow?: number }[]} items 依順序的卡片與量到的自然高度；
  *   跨欄卡可另給 hNarrow（縮成一欄時的高度），真的找不到等高位置時改用一欄寬度呈現
- * @param {{ cols: number, gap?: number, unit?: number, lookahead?: number, reach?: number }} opts
+ * @param {{ cols: number, gap?: number, unit?: number, lookahead?: number, reach?: number, seed?: number }} opts
  * @returns {{ cards: { col: number, span: number, top: number, h: number, stretched: number, narrowed: boolean }[], height: number, order: number[] }}
  */
-export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, reach } = {}) {
+export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, reach, seed } = {}) {
 	cols = Math.max(1, Math.floor(cols));
 	reach ??= unit * 8;
 	const quantize = (h) => Math.max(1, Math.ceil((Math.max(0, h) + gap) / unit)) * unit - gap;
@@ -26,6 +80,13 @@ export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, 
 	const wides = [];
 	items.forEach((_, i) => (spanOf(i) > 1 ? wides : singles).push(i));
 	const minGap = wides.length ? Math.max(cols, Math.floor(singles.length / (wides.length + 1))) : 0;
+	const rand = seed === undefined ? null : seededRandom(seed);
+	// 有 seed 時：W 張跨欄卡把單欄卡平均切成 W+1 段，第 k 張的目標是第 k+1 個分段點往前半段到往後一成之間的隨機一處
+	// （放滿這麼多張單欄卡才開始找等高位置）；留在後面的單欄卡夠用來等等高位置，最後一張很少需要縮成一欄
+	const seg = singles.length / (wides.length + 1);
+	const targets = wides.map((_, k) => (rand ? Math.round(seg * (k + 0.5 + rand() * 0.6)) : 0));
+	let wideCount = 0;
+	let placed = 0;
 
 	const cards = new Array(items.length);
 	const order = [];
@@ -57,24 +118,27 @@ export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, 
 		return { c, hi, diff, fixable };
 	};
 
-	let sinceWide = Infinity;
+	let sinceWide = 0;
 	let wideFloor = 0;
 	let waited = 0;
 	const finishWide = (w) => {
 		sinceWide = 0;
 		wideFloor = cards[w].top + cards[w].h + gap;
 		waited = 0;
+		wideCount++;
 	};
 	while (singles.length || wides.length) {
-		const wideDue = wides.length && (sinceWide >= minGap || !singles.length);
+		const ready = rand ? placed >= targets[wideCount] && (!wideCount || sinceWide >= cols) : sinceWide >= (wideCount ? minGap : 0);
+		const wideDue = wides.length && (ready || !singles.length);
 		if (!wideDue) {
 			place(singles.shift(), shortest());
 			sinceWide++;
+			placed++;
 			continue;
 		}
 		const w = wides[0];
 		const span = spanOf(w);
-		const floor = singles.length ? wideFloor : 0;
+		const floor = wideFloor;
 		const limit = singles.length ? minTop() + reach : Infinity;
 		const windows = [];
 		for (let c = 0; c + span <= cols; c++) {
@@ -82,8 +146,10 @@ export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, 
 			if (win.hi >= floor && win.hi <= limit) windows.push(win);
 		}
 
-		// 3a. 已經有等高的位置：選最高（top 最小）的那一個
-		const level = windows.filter((x) => x.diff === 0).sort((a, b) => a.hi - b.hi)[0];
+		// 3a. 已經有等高的位置：選最高（top 最小）的那一個；同樣高的有好幾個時，有 seed 就用 seed 挑
+		const levels = windows.filter((x) => x.diff === 0).sort((a, b) => a.hi - b.hi);
+		const ties = levels.filter((x) => x.hi === levels[0]?.hi);
+		const level = rand && ties.length > 1 ? ties[Math.floor(rand() * ties.length)] : levels[0];
 		if (level) {
 			place(wides.shift(), level.c);
 			finishWide(w);
@@ -103,6 +169,7 @@ export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, 
 		if (pick) {
 			place(singles.splice(pick.k, 1)[0], pick.col);
 			sinceWide++;
+			placed++;
 			waited++;
 			continue;
 		}
@@ -144,6 +211,7 @@ export function planMasonry(items, { cols, gap = 16, unit = 32, lookahead = 12, 
 			}
 			place(singles.shift(), best);
 			sinceWide++;
+			placed++;
 			waited++;
 			continue;
 		}

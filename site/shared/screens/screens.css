@@ -1,0 +1,47 @@
+/* 畫面預覽的共用版面：每套風格的畫面都包在 .kp-scr 裡，依畫面本身的寬度（container query）切換桌面、平板、手機。
+   這裡只放排版（格線、間距），顏色、圓角、陰影、字型一律取自所在 [data-kp-style] 的 master-ui token。 */
+@layer site {
+	.kp-scr {
+		container: kp-scr / inline-size;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		background: var(--color-surface-base);
+		color: var(--color-text-body);
+	}
+	.kp-scr-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+		min-width: 0;
+	}
+	.kp-scr-spread {
+		justify-content: space-between;
+	}
+	.kp-scr-stack {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+	}
+	.kp-scr-grow {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	.kp-scr-muted {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-caption);
+	}
+	.kp-scr-figures {
+		font-family: var(--font-family-figures);
+		font-variant-numeric: tabular-nums;
+	}
+	/* 圖表數列的顏色：所在風格的主色與狀態色 */
+	.kp-scr-c-brand { --category-mark: var(--color-brand); }
+	.kp-scr-c-info { --category-mark: var(--color-info); }
+	.kp-scr-c-success { --category-mark: var(--color-success); }
+	.kp-scr-c-warning { --category-mark: var(--color-warning); }
+	.kp-scr-c-danger { --category-mark: var(--color-danger); }
+	.kp-scr-c-ink { --category-mark: var(--color-surface-inverse); }
+}
