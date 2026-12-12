@@ -29,6 +29,15 @@
 				"radiusPx": 6,
 				"bodyPx": 16
 			},
+			"dark": {
+				"surface": "#212529"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Source Code Pro",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（system-ui、Segoe UI、Roboto…）；取堆疊中開放授權的 Roboto，等寬改用 Source Code Pro。"
+			},
 			"use": [
 				"general",
 				"admin"
@@ -54,6 +63,16 @@
 				"danger": "oklch(0.577 0.245 27.325)",
 				"radiusPx": 8,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "oklch(0.145 0 0)",
+				"primary": "oklch(0.922 0 0)"
+			},
+			"fonts": {
+				"body": "Geist",
+				"mono": "Geist Mono",
+				"cjk": "Noto Sans TC",
+				"note": "shadcn/ui 的範本使用 Geist 與 Geist Mono（OFL）。"
 			},
 			"use": [
 				"general",
@@ -84,6 +103,12 @@
 				"radiusPx": 6,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Tailwind CSS 預設為系統字型堆疊（ui-sans-serif）；改用最常搭配的 Inter。"
+			},
 			"use": [
 				"general"
 			],
@@ -112,13 +137,20 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#121212",
+				"primary": "#90caf9"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Material UI 預設 Roboto（OFL）。"
+			},
 			"use": [
 				"admin",
 				"general"
 			],
-			"tokens": {
-				"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
-			},
 			"screen": "admin"
 		},
 		{
@@ -142,13 +174,21 @@
 				"radiusPx": 20,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#141218",
+				"primary": "#d0bcff"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Roboto Flex",
+				"note": "Material Design 3 以 Roboto 為開放字型（Google Sans 不是開放授權，不採用）。"
+			},
 			"use": [
 				"general",
 				"media"
 			],
-			"tokens": {
-				"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
-			},
 			"screen": "general"
 		},
 		{
@@ -176,6 +216,16 @@
 				"danger": "#ff4d4f",
 				"radiusPx": 6,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#141414",
+				"primary": "#1668dc"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
 			},
 			"use": [
 				"admin",
@@ -206,6 +256,16 @@
 				"radiusPx": 6,
 				"bodyPx": 16
 			},
+			"dark": {
+				"surface": "#1a202c",
+				"primary": "#90cdf4"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔；改用最接近的 Inter。"
+			},
 			"use": [
 				"general"
 			],
@@ -233,6 +293,15 @@
 				"danger": "#fa5252",
 				"radiusPx": 4,
 				"bodyPx": 16
+			},
+			"dark": {
+				"surface": "#242424"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
 			},
 			"use": [
 				"general",
@@ -267,6 +336,12 @@
 				"radiusPx": 6,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Bulma 1.0 預設 Inter（OFL）。"
+			},
 			"use": [
 				"general",
 				"editorial"
@@ -295,13 +370,19 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#292929"
+			},
+			"fonts": {
+				"body": "Noto Sans",
+				"mono": "Noto Sans Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Fluent UI 使用 Segoe UI（微軟專有字型）；改用字形相近、開放授權的 Noto Sans。"
+			},
 			"use": [
 				"workbench",
 				"admin"
 			],
-			"tokens": {
-				"--font-family-title": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
-			},
 			"screen": "workbench"
 		},
 		{
@@ -327,13 +408,21 @@
 				"radiusPx": 0,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#161616"
+			},
+			"fonts": {
+				"body": "IBM Plex Sans",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Sans TC",
+				"title": "IBM Plex Sans",
+				"figures": "IBM Plex Mono",
+				"note": "Carbon 使用 IBM Plex Sans 與 IBM Plex Mono（OFL）。"
+			},
 			"use": [
 				"data",
 				"admin"
 			],
-			"tokens": {
-				"--font-family-title": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif"
-			},
 			"screen": "analytics"
 		},
 		{
@@ -360,6 +449,16 @@
 				"danger": "#cf222e",
 				"radiusPx": 6,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#0d1117",
+				"primary": "#1f6feb"
+			},
+			"fonts": {
+				"body": "Mona Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Primer 介面用系統字型堆疊；改用 GitHub 釋出的 Mona Sans（OFL），等寬用 JetBrains Mono。"
 			},
 			"use": [
 				"dev-tools"
@@ -389,6 +488,15 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#111113"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Radix Themes 預設系統字型堆疊；改用 Inter。"
+			},
 			"use": [
 				"general",
 				"dev-tools"
@@ -413,6 +521,12 @@
 				"text": "#373c44",
 				"radiusPx": 4,
 				"bodyPx": 16
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Pico CSS 預設系統字型堆疊；改用 Inter。"
 			},
 			"use": [
 				"editorial"
@@ -440,6 +554,12 @@
 				"danger": "#cc4b37",
 				"radiusPx": 0,
 				"bodyPx": 16
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Source Code Pro",
+				"cjk": "Noto Sans TC",
+				"note": "Foundation 的堆疊是 Helvetica Neue、Helvetica、Roboto、Arial；取堆疊中開放授權的 Roboto。"
 			},
 			"use": [
 				"general",
@@ -472,6 +592,12 @@
 				"radiusPx": 0,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
+			},
 			"use": [
 				"general"
 			],
@@ -502,6 +628,15 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#141414"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Element Plus 的堆疊是 Helvetica Neue、PingFang SC 等，都不是開放授權；改用 Inter 與思源黑體。"
+			},
 			"use": [
 				"admin"
 			],
@@ -529,6 +664,15 @@
 				"danger": "#b00020",
 				"radiusPx": 4,
 				"bodyPx": 16
+			},
+			"dark": {
+				"surface": "#121212"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Vuetify 預設 Roboto（OFL）。"
 			},
 			"use": [
 				"admin",
@@ -558,6 +702,16 @@
 				"radiusPx": 3,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#101014",
+				"primary": "#63e2b7"
+			},
+			"fonts": {
+				"body": "Lato",
+				"mono": "Fira Code",
+				"cjk": "Noto Sans TC",
+				"note": "Naive UI 的 vfonts 提供 Lato 與 Fira Code（OFL）。"
+			},
 			"use": [
 				"admin",
 				"dev-tools"
@@ -585,6 +739,16 @@
 				"danger": "#f53f3f",
 				"radiusPx": 2,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#17171a",
+				"primary": "#3c7eff"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Arco Design 預設 Inter（OFL）。"
 			},
 			"use": [
 				"admin",
@@ -614,6 +778,16 @@
 				"radiusPx": 3,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#181818",
+				"primary": "#4582e6"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "TDesign 使用 PingFang SC、微軟雅黑與 Arial，都不是開放授權；改用 Inter 與思源黑體。"
+			},
 			"use": [
 				"admin"
 			],
@@ -640,6 +814,16 @@
 				"danger": "#f93920",
 				"radiusPx": 3,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#16161a",
+				"primary": "#54a9ff"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Semi Design 預設 Inter（OFL）。"
 			},
 			"use": [
 				"admin",
@@ -669,6 +853,16 @@
 				"radiusPx": 2,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#1c2127"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Source Code Pro",
+				"cjk": "Noto Sans TC",
+				"figures": "Roboto Mono",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
+			},
 			"use": [
 				"data",
 				"workbench"
@@ -696,6 +890,12 @@
 				"danger": "#ba0517",
 				"radiusPx": 4,
 				"bodyPx": 13
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "SLDS 使用 Salesforce Sans（專有字型）；改用 Inter。"
 			},
 			"use": [
 				"admin"
@@ -725,13 +925,17 @@
 				"radiusPx": 4,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Public Sans",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Merriweather",
+				"note": "USWDS 的字型是 Public Sans、Source Sans、Merriweather 與 Roboto Mono（OFL）。"
+			},
 			"use": [
 				"editorial",
 				"general"
 			],
-			"tokens": {
-				"--font-family-title": "\"Public Sans\", \"Source Sans Pro\", system-ui, sans-serif"
-			},
 			"screen": "editorial"
 		},
 		{
@@ -757,13 +961,17 @@
 				"radiusPx": 16,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Red Hat Text",
+				"mono": "Red Hat Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Red Hat Display",
+				"note": "PatternFly 使用 Red Hat Text、Red Hat Display 與 Red Hat Mono（OFL）。"
+			},
 			"use": [
 				"admin",
 				"dev-tools"
 			],
-			"tokens": {
-				"--font-family-title": "\"Red Hat Text\", \"Red Hat Display\", Helvetica, Arial, sans-serif"
-			},
 			"screen": "admin"
 		},
 		{
@@ -787,6 +995,16 @@
 				"danger": "#c5000f",
 				"radiusPx": 8,
 				"bodyPx": 16
+			},
+			"dark": {
+				"surface": "#121212",
+				"primary": "#4d8dff"
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Roboto…）；取堆疊中的 Roboto。"
 			},
 			"use": [
 				"media",
@@ -816,6 +1034,12 @@
 				"radiusPx": 4,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Shoelace 預設系統字型堆疊；改用 Inter。"
+			},
 			"use": [
 				"general"
 			],
@@ -843,6 +1067,12 @@
 				"radiusPx": 2,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Source Code Pro",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
+			},
 			"use": [
 				"editorial"
 			],
@@ -866,6 +1096,12 @@
 				"text": "#606c76",
 				"radiusPx": 4,
 				"bodyPx": 16
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Milligram 預設 Roboto（OFL）。"
 			},
 			"use": [
 				"editorial",
@@ -895,6 +1131,12 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Lato",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Semantic UI 預設 Lato（OFL）。"
+			},
 			"use": [
 				"general",
 				"admin"
@@ -920,6 +1162,12 @@
 				"surface": "#c0c0c0",
 				"radiusPx": 0,
 				"bodyPx": 11
+			},
+			"fonts": {
+				"body": "Pixelify Sans",
+				"mono": "VT323",
+				"cjk": "Noto Sans TC",
+				"note": "98.css 使用點陣的 Pixelated MS Sans Serif；改用開放授權的 Pixelify Sans 與 VT323。"
 			},
 			"use": [
 				"creative",
@@ -949,13 +1197,16 @@
 				"radiusPx": 0,
 				"bodyPx": 16
 			},
+			"fonts": {
+				"body": "Press Start 2P",
+				"mono": "VT323",
+				"cjk": "Noto Sans TC",
+				"note": "NES.css 建議使用 Press Start 2P（OFL）。"
+			},
 			"use": [
 				"creative",
 				"media"
 			],
-			"tokens": {
-				"--font-family-title": "\"Press Start 2P\", system-ui, monospace"
-			},
 			"screen": "creative"
 		},
 		{
@@ -979,6 +1230,15 @@
 				"danger": "#f31260",
 				"radiusPx": 12,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#000000"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "HeroUI 預設 Inter（OFL）。"
 			},
 			"use": [
 				"general",
@@ -1008,6 +1268,16 @@
 				"radiusPx": 3,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#1d2125",
+				"primary": "#579dff"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Atlassian 使用 Atlassian Sans（不是開放授權）；改用 Inter。"
+			},
 			"use": [
 				"workbench",
 				"admin"
@@ -1036,6 +1306,15 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#121c2d"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "Fira Code",
+				"cjk": "Noto Sans TC",
+				"note": "Twilio Paste 使用 Inter（OFL）；Twilio Sans Mono 不是開放授權，改用 Fira Code。"
+			},
 			"use": [
 				"admin",
 				"dev-tools"
@@ -1062,6 +1341,12 @@
 				"danger": "#e3241c",
 				"radiusPx": 4,
 				"bodyPx": 16
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Roboto、Segoe UI…）；取堆疊中的 Roboto。"
 			},
 			"use": [
 				"admin",
@@ -1093,6 +1378,12 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "來源只用系統字型堆疊，沒有指定字型檔；取堆疊中的 Roboto。"
+			},
 			"use": [
 				"admin",
 				"data"
@@ -1120,6 +1411,12 @@
 				"danger": "#db2100",
 				"radiusPx": 3,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Montserrat",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Clarity 使用 Metropolis（OFL，但 Google Fonts 沒有收錄）；改用同一系的 Montserrat。"
 			},
 			"use": [
 				"admin",
@@ -1149,6 +1446,12 @@
 				"radiusPx": 18,
 				"bodyPx": 18
 			},
+			"fonts": {
+				"body": "Work Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Grommet 範例使用 HPE 的 Metric（專有字型）；改用 Work Sans。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -1175,6 +1478,12 @@
 				"danger": "#f44336",
 				"radiusPx": 2,
 				"bodyPx": 15
+			},
+			"fonts": {
+				"body": "Roboto",
+				"mono": "Roboto Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Materialize 預設 Roboto（OFL）。"
 			},
 			"use": [
 				"general"
@@ -1203,6 +1512,12 @@
 				"radiusPx": 4,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Evergreen 使用 SF UI Text（專有字型）；改用 Inter。"
+			},
 			"use": [
 				"admin",
 				"data"
@@ -1227,6 +1542,12 @@
 				"text": "#000000",
 				"radiusPx": 8,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "DM Sans",
+				"mono": "DM Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Base Web 使用 Uber Move（專有字型）；改用 DM Sans 與 DM Mono。"
 			},
 			"use": [
 				"general"
@@ -1255,6 +1576,15 @@
 				"radiusPx": 8,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#111827"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Flowbite 預設 Inter（OFL）。"
+			},
 			"use": [
 				"general",
 				"admin"
@@ -1280,6 +1610,16 @@
 				"ink": "oklch(22% 0.05 160)",
 				"radiusPx": 6,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#171717",
+				"primary": "oklch(79.2% 0.209 151.711)"
+			},
+			"fonts": {
+				"body": "Public Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Nuxt UI 文件使用 Public Sans（OFL）。"
 			},
 			"use": [
 				"dev-tools",
@@ -1309,6 +1649,16 @@
 				"radiusPx": 8,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "#030712"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"figures": "Inter",
+				"note": "Tremor 範本使用 Inter（OFL）。"
+			},
 			"use": [
 				"data",
 				"finance"
@@ -1334,6 +1684,16 @@
 				"radiusPx": 6,
 				"bodyPx": 16
 			},
+			"dark": {
+				"surface": "#202b38",
+				"primary": "#41adff"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Water.css 預設系統字型堆疊；改用 Inter。"
+			},
 			"use": [
 				"editorial"
 			],
@@ -1357,6 +1717,12 @@
 				"text": "#111111",
 				"radiusPx": 16,
 				"bodyPx": 16
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Gestalt 使用系統字型堆疊（Pinterest Sans 不是開放授權）；改用 Inter。"
 			},
 			"use": [
 				"media",
@@ -1385,6 +1751,12 @@
 				"radiusPx": 6,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "DM Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "Orbit 使用 Circular Pro（專有字型）；改用字形相近的 DM Sans。"
+			},
 			"use": [
 				"general"
 			],
@@ -1411,6 +1783,15 @@
 				"danger": "#d7373f",
 				"radiusPx": 16,
 				"bodyPx": 14
+			},
+			"dark": {
+				"surface": "#1d1d1d"
+			},
+			"fonts": {
+				"body": "Source Sans 3",
+				"mono": "Source Code Pro",
+				"cjk": "Noto Sans TC",
+				"note": "Spectrum 使用 Adobe Clean（專有字型）；改用 Adobe 開源的 Source Sans 3 與 Source Code Pro。"
 			},
 			"use": [
 				"creative",
@@ -1447,6 +1828,12 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Space Grotesk",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"dev-tools",
 				"media"
@@ -1481,6 +1868,12 @@
 				"ink": "oklch(14.38% 0.071 330.759)",
 				"radiusPx": 16.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Rubik",
+				"mono": "Space Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -1517,6 +1910,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Nunito",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -1551,6 +1950,13 @@
 				"ink": "oklch(88.144% 0.032 17.53)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Nunito Sans",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Fraunces",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -1587,6 +1993,13 @@
 				"radiusPx": 0.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Archivo Black",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"dev-tools",
 				"media"
@@ -1621,6 +2034,12 @@
 				"ink": "oklch(42% 0.095 57.708)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Poppins",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -1657,6 +2076,12 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "IBM Plex Sans",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"admin",
 				"finance"
@@ -1692,6 +2117,13 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Source Serif 4",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Serif TC",
+				"title": "Playfair Display",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"editorial"
 			],
@@ -1725,6 +2157,12 @@
 				"ink": "oklch(14.354% 0.026 239.443)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Work Sans",
+				"mono": "Space Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"creative"
@@ -1760,6 +2198,13 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Karla",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Serif TC",
+				"title": "Libre Baskerville",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"editorial"
 			],
@@ -1793,6 +2238,13 @@
 				"ink": "oklch(100% 0 0)",
 				"radiusPx": 4.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Open Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Montserrat",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"admin",
@@ -1829,6 +2281,12 @@
 				"radiusPx": 32.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Nunito",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -1863,6 +2321,13 @@
 				"ink": "oklch(14.844% 0.041 6.35)",
 				"radiusPx": 0.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Space Mono",
+				"mono": "Space Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Orbitron",
+				"note": "daisyUI 的 cyberpunk 主題本身就用等寬字型；用 Space Mono 與 Orbitron。"
 			},
 			"use": [
 				"media",
@@ -1899,6 +2364,16 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"light": {
+				"surface": "oklch(100% 0 0)",
+				"primary": "oklch(45% 0.24 277.023)"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"dev-tools"
@@ -1934,6 +2409,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "DM Sans",
+				"mono": "DM Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"dev-tools"
 			],
@@ -1968,6 +2449,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Fira Sans",
+				"mono": "Fira Code",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"dev-tools"
 			],
@@ -2001,6 +2488,12 @@
 				"ink": "oklch(33.387% 0.04 162.24)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Plus Jakarta Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -2037,6 +2530,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Fredoka",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -2072,6 +2571,12 @@
 				"radiusPx": 32.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Manrope",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general"
 			],
@@ -2105,6 +2610,13 @@
 				"ink": "oklch(100% 0 0)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Karla",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Fraunces",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -2141,6 +2653,13 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Rubik",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Creepster",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"media",
 				"creative"
@@ -2175,6 +2694,12 @@
 				"ink": "oklch(11.784% 0.039 134.6)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Quicksand",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -2211,6 +2736,16 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"dark": {
+				"surface": "oklch(25.33% 0.016 252.42)",
+				"primary": "oklch(58% 0.233 277.117)"
+			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general"
 			],
@@ -2244,6 +2779,12 @@
 				"ink": "oklch(100% 0 0)",
 				"radiusPx": 4.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "IBM Plex Sans",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"editorial"
@@ -2279,6 +2820,13 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Jost",
+				"mono": "IBM Plex Mono",
+				"cjk": "Noto Serif TC",
+				"title": "Cinzel",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"media"
 			],
@@ -2312,6 +2860,12 @@
 				"ink": "oklch(15.07% 0.027 232.661)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Albert Sans",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"dev-tools",
@@ -2348,6 +2902,13 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Inter",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Outfit",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"dev-tools",
 				"general"
@@ -2382,6 +2943,13 @@
 				"ink": "oklch(49% 0.265 301.924)",
 				"radiusPx": 32.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Nunito",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"title": "Comfortaa",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"general",
@@ -2418,6 +2986,13 @@
 				"radiusPx": 4.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Rubik",
+				"mono": "Courier Prime",
+				"cjk": "Noto Sans TC",
+				"title": "Righteous",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"editorial",
 				"creative"
@@ -2452,6 +3027,13 @@
 				"ink": "oklch(94.22% 0.2505 117.44)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Instrument Sans",
+				"mono": "DM Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Instrument Serif",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"editorial",
@@ -2488,6 +3070,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Outfit",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -2522,6 +3110,13 @@
 				"ink": "oklch(28% 0.109 3.907)",
 				"radiusPx": 8.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Exo 2",
+				"mono": "Share Tech Mono",
+				"cjk": "Noto Sans TC",
+				"title": "Audiowide",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 			},
 			"use": [
 				"media",
@@ -2558,6 +3153,13 @@
 				"radiusPx": 32.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Quicksand",
+				"mono": "JetBrains Mono",
+				"cjk": "Huninn",
+				"title": "Pacifico",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -2593,6 +3195,12 @@
 				"radiusPx": 8.0,
 				"bodyPx": 14
 			},
+			"fonts": {
+				"body": "Figtree",
+				"mono": "JetBrains Mono",
+				"cjk": "Noto Sans TC",
+				"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
+			},
 			"use": [
 				"general",
 				"creative"
@@ -2627,6 +3235,12 @@
 				"ink": "oklch(26% 0 0)",
 				"radiusPx": 4.0,
 				"bodyPx": 14
+			},
+			"fonts": {
+				"body": "Comic Neue",
+				"mono": "Courier Prime",
+				"cjk": "LXGW WenKai TC",
+				"note": "daisyUI 的 wireframe 主題使用 Chalkboard、Comic Sans（專有字型）；改用開放授權的 Comic Neue、Courier Prime 與霞鶩文楷。"
 			},
 			"use": [
 				"workbench"

@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 259,
 			"chroma": 0.2194,
-			"lightness": 0.5987
+			"lightness": 0.5987,
+			"darkLightness": -0.058,
+			"darkChroma": 0.88
 		},
 		"status": {
 			"info": -3,
@@ -21,7 +23,8 @@
 			"danger": -1
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.006
 		},
 		"radius": {
 			"scale": 1.2
@@ -29,6 +32,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
 	},
 	"tokens": {}
 }

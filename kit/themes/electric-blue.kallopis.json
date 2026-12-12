@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 263,
 			"chroma": 0.249,
-			"lightness": 0.5494
+			"lightness": 0.5494,
+			"darkLightness": 0.072,
+			"darkChroma": 0.82
 		},
 		"status": {
 			"success": -6,
@@ -21,7 +23,8 @@
 		},
 		"neutral": {
 			"chroma": 2.7,
-			"hue": -176
+			"hue": -176,
+			"dark": 0.021
 		},
 		"radius": {
 			"scale": 0.4
@@ -29,6 +32,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Arco Design 預設 Inter（OFL）。"
 	},
 	"tokens": {}
 }

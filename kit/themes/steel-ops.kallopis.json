@@ -30,5 +30,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Montserrat",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Clarity 使用 Metropolis（OFL，但 Google Fonts 沒有收錄）；改用同一系的 Montserrat。"
+	},
 	"tokens": {}
 }

@@ -28,5 +28,20 @@
 			"scale": 1.07
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Materialize 預設 Roboto（OFL）。"
+	},
 	"tokens": {}
 }

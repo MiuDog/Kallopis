@@ -30,7 +30,24 @@
 			"scale": 1
 		}
 	},
-	"tokens": {
-		"--font-family-title": "\"Red Hat Text\", \"Red Hat Display\", Helvetica, Arial, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "Red Hat Text",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Red Hat Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Red Hat Display",
+			"license": "OFL-1.1"
+		},
+		"note": "PatternFly 使用 Red Hat Text、Red Hat Display 與 Red Hat Mono（OFL）。"
+	},
+	"tokens": {}
 }

@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 257.5,
 			"chroma": 0.1906,
-			"lightness": 0.5399
+			"lightness": 0.5399,
+			"darkLightness": 0.029,
+			"darkChroma": 1.06
 		},
 		"status": {
 			"success": -2,
@@ -21,7 +23,8 @@
 		},
 		"neutral": {
 			"chroma": 1.9,
-			"hue": 174
+			"hue": 174,
+			"dark": -0.009
 		},
 		"radius": {
 			"scale": 1.2
@@ -29,6 +32,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Mona Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Primer 介面用系統字型堆疊；改用 GitHub 釋出的 Mona Sans（OFL），等寬用 JetBrains Mono。"
 	},
 	"tokens": {}
 }

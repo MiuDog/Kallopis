@@ -34,5 +34,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "master-ui 只用系統字型堆疊；Moonstone 改用 Inter。"
+	},
 	"tokens": {}
 }

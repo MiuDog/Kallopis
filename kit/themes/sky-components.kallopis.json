@@ -30,5 +30,20 @@
 			"scale": 1.14
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Shoelace 預設系統字型堆疊；改用 Inter。"
+	},
 	"tokens": {}
 }

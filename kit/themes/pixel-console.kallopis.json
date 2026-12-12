@@ -30,7 +30,20 @@
 			"scale": 1.14
 		}
 	},
-	"tokens": {
-		"--font-family-title": "\"Press Start 2P\", system-ui, monospace"
-	}
+	"fonts": {
+		"body": {
+			"family": "Press Start 2P",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "VT323",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "NES.css 建議使用 Press Start 2P（OFL）。"
+	},
+	"tokens": {}
 }

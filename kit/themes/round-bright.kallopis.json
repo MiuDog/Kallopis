@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 6,
-			"hue": -32
+			"hue": -32,
+			"dark": -0.08
 		},
 		"radius": {
 			"scale": 1.2
@@ -29,6 +30,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "HeroUI 預設 Inter（OFL）。"
 	},
 	"tokens": {}
 }

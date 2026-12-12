@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 293.7,
 			"chroma": 0.1305,
-			"lightness": 0.4955
+			"lightness": 0.4955,
+			"darkLightness": 0.339,
+			"darkChroma": 0.72
 		},
 		"status": {
 			"danger": 4
@@ -20,7 +22,8 @@
 		"neutral": {
 			"chroma": 4.5,
 			"hue": 39,
-			"light": -0.002
+			"light": -0.002,
+			"dark": -0.007
 		},
 		"radius": {
 			"scale": 2
@@ -29,7 +32,24 @@
 			"scale": 1
 		}
 	},
-	"tokens": {
-		"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Roboto Flex",
+			"license": "OFL-1.1"
+		},
+		"note": "Material Design 3 以 Roboto 為開放字型（Google Sans 不是開放授權，不採用）。"
+	},
+	"tokens": {}
 }

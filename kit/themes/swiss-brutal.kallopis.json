@@ -34,5 +34,23 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Archivo",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Archivo Black",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Space Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		}
+	},
 	"tokens": {}
 }

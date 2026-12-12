@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 6.1,
-			"hue": -179
+			"hue": -179,
+			"dark": 0.041
 		},
 		"radius": {
 			"scale": 0.8
@@ -29,6 +30,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Fira Code",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Twilio Paste 使用 Inter（OFL）；Twilio Sans Mono 不是開放授權，改用 Fira Code。"
 	},
 	"tokens": {}
 }

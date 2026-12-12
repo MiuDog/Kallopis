@@ -56,6 +56,12 @@ test('zip 含原樣的 master-ui 檔與主題，設計包可匯回', async () =>
 		expect(crypto.createHash('sha256').update(files[name]!).digest('hex'), rel).toBe(lock.files[rel]);
 	}
 
+	// 風格字型：範例頁從 Google Fonts 載入，README 列出每個字型的開放授權
+	const index = strFromU8(files['mine-kit/index.html']!);
+	expect(index).toContain('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans');
+	expect(strFromU8(files['mine-kit/README.md']!)).toMatch(/- Instrument Sans：OFL-1\.1/);
+	expect(strFromU8(files['mine-kit/theme/mine.css']!)).toContain('--font-sans: "Instrument Sans"');
+
 	const exported = strFromU8(files['mine-kit/theme/mine.kallopis.json']!);
 	selectTheme('moonstone');
 	expect(getPackage().tokens).toEqual({});

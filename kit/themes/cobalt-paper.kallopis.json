@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 253.3,
 			"chroma": 0.1633,
-			"lightness": 0.5645
+			"lightness": 0.5645,
+			"darkLightness": 0.252,
+			"darkChroma": 0.55
 		},
 		"status": {
 			"info": -19,
@@ -21,7 +23,8 @@
 			"danger": -2
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": -0.012
 		},
 		"radius": {
 			"scale": 0.4
@@ -30,7 +33,20 @@
 			"scale": 1
 		}
 	},
-	"tokens": {
-		"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Material UI 預設 Roboto（OFL）。"
+	},
+	"tokens": {}
 }

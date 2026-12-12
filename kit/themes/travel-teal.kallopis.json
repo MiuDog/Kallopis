@@ -28,6 +28,21 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "DM Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Orbit 使用 Circular Pro（專有字型）；改用字形相近的 DM Sans。"
+	},
 	"tokens": {
 		"--color-brand-ink": "#ffffff"
 	}

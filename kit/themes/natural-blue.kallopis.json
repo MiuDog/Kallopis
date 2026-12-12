@@ -29,5 +29,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Lato",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Semantic UI 預設 Lato（OFL）。"
+	},
 	"tokens": {}
 }

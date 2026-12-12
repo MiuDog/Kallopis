@@ -2,7 +2,7 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"title": "Kallopis 設計包 v3",
-	"description": "建立在 master-ui（@master/ui）token 之上的主題：以少數設計參數（params）推導色彩、圓角與字級，token 只放進階手改。所有結果必須通過規則 R1～R7（見 spec/studio-v2-rule-governed-editor.md）。",
+	"description": "建立在 master-ui（@master/ui）token 之上的主題：以少數設計參數（params）推導色彩、圓角與字級，token 只放進階手改。所有結果必須在淺色與深色兩種模式都通過規則 R1～R7，字型（fonts）通過 R8（見 spec/studio-v2-rule-governed-editor.md）。",
 	"type": "object",
 	"required": [
 		"format",
@@ -50,7 +50,7 @@
 			]
 		},
 		"scheme": {
-			"description": "色彩模式：auto 跟隨系統，light、dark 固定",
+			"description": "色彩模式：auto 跟隨網頁或系統（內建風格一律 auto，兩種明暗都必須通過規則），light、dark 固定",
 			"enum": [
 				"auto",
 				"light",
@@ -80,6 +80,18 @@
 							"type": "number",
 							"minimum": 0.15,
 							"maximum": 0.85
+						},
+						"darkLightness": {
+							"description": "深色模式主色的明度位移（相對 lightness）",
+							"type": "number",
+							"minimum": -0.7,
+							"maximum": 0.75
+						},
+						"darkChroma": {
+							"description": "深色模式主色的彩度倍率（相對 chroma）",
+							"type": "number",
+							"minimum": 0,
+							"maximum": 2
 						}
 					}
 				},
@@ -164,6 +176,32 @@
 				}
 			}
 		},
+		"fonts": {
+			"description": "風格字型：只能從 kit/fonts/catalog.json 挑選（R8）；body、mono、cjk 必填，title、figures 省略時跟隨內文",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"body": {
+					"$ref": "#/$defs/font"
+				},
+				"title": {
+					"$ref": "#/$defs/font"
+				},
+				"mono": {
+					"$ref": "#/$defs/font"
+				},
+				"figures": {
+					"$ref": "#/$defs/font"
+				},
+				"cjk": {
+					"$ref": "#/$defs/font"
+				},
+				"note": {
+					"description": "字型的取捨說明，例如來源字型不是開放授權時改用哪一套",
+					"type": "string"
+				}
+			}
+		},
 		"tokens": {
 			"type": "object",
 			"propertyNames": {
@@ -185,6 +223,29 @@
 				"additionalProperties": {
 					"type": "string",
 					"minLength": 1
+				}
+			}
+		}
+	},
+	"$defs": {
+		"font": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"family",
+				"license"
+			],
+			"properties": {
+				"family": {
+					"type": "string",
+					"minLength": 1
+				},
+				"license": {
+					"description": "SPDX 授權識別碼，必須與字型目錄相同（OFL-1.1、Apache-2.0）",
+					"enum": [
+						"OFL-1.1",
+						"Apache-2.0"
+					]
 				}
 			}
 		}

@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 260.8,
 			"chroma": 0.237,
-			"lightness": 0.5554
+			"lightness": 0.5554,
+			"darkLightness": 0.165,
+			"darkChroma": 0.64
 		},
 		"status": {
 			"success": -5,
@@ -21,7 +23,8 @@
 		},
 		"neutral": {
 			"chroma": 1.5,
-			"hue": 176
+			"hue": 176,
+			"dark": 0.017
 		},
 		"radius": {
 			"scale": 0.6
@@ -29,6 +32,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Semi Design 預設 Inter（OFL）。"
 	},
 	"tokens": {}
 }

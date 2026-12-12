@@ -12,13 +12,15 @@
 		"brand": {
 			"hue": 0,
 			"chroma": 0,
-			"lightness": 0.205
+			"lightness": 0.205,
+			"darkLightness": 0.717
 		},
 		"status": {
 			"danger": 2
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": -0.04
 		},
 		"radius": {
 			"scale": 1.6
@@ -26,6 +28,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Geist",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Geist Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "shadcn/ui 的範本使用 Geist 與 Geist Mono（OFL）。"
 	},
 	"tokens": {}
 }

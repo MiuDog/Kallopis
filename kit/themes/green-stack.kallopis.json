@@ -12,12 +12,15 @@
 		"brand": {
 			"hue": 153.7,
 			"chroma": 0.1807,
-			"lightness": 0.7114
+			"lightness": 0.7114,
+			"darkLightness": 0.081,
+			"darkChroma": 1.16
 		},
 		"status": {},
 		"neutral": {
 			"chroma": 6.6,
-			"hue": -174
+			"hue": -174,
+			"dark": 0.02
 		},
 		"radius": {
 			"scale": 1.2
@@ -25,6 +28,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Public Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Nuxt UI 文件使用 Public Sans（OFL）。"
 	},
 	"tokens": {
 		"--color-brand-ink": "oklch(22% 0.05 160)"

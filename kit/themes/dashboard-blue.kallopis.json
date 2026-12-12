@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 5.1,
-			"hue": 180
+			"hue": 180,
+			"dark": -0.055
 		},
 		"radius": {
 			"scale": 1.6
@@ -29,6 +30,25 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"figures": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"note": "Tremor 範本使用 Inter（OFL）。"
 	},
 	"tokens": {}
 }

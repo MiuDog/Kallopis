@@ -34,5 +34,23 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Lora",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "EB Garamond",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "IBM Plex Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Serif TC",
+			"license": "OFL-1.1"
+		}
+	},
 	"tokens": {}
 }

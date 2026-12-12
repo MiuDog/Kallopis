@@ -12,11 +12,14 @@
 		"brand": {
 			"hue": 251.4,
 			"chroma": 0.165,
-			"lightness": 0.5612
+			"lightness": 0.5612,
+			"darkLightness": 0.162,
+			"darkChroma": 0.93
 		},
 		"status": {},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.1
 		},
 		"radius": {
 			"scale": 1.2
@@ -24,6 +27,21 @@
 		"type": {
 			"scale": 1.14
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Water.css 預設系統字型堆疊；改用 Inter。"
 	},
 	"tokens": {}
 }

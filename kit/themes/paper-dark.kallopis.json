@@ -34,5 +34,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Instrument Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "IBM Plex Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "master-ui 只用系統字型堆疊；Paper 改用 Instrument Sans。"
+	},
 	"tokens": {}
 }

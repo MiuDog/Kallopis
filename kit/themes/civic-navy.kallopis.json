@@ -30,7 +30,24 @@
 			"scale": 1.14
 		}
 	},
-	"tokens": {
-		"--font-family-title": "\"Public Sans\", \"Source Sans Pro\", system-ui, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "Public Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Merriweather",
+			"license": "OFL-1.1"
+		},
+		"note": "USWDS 的字型是 Public Sans、Source Sans、Merriweather 與 Roboto Mono（OFL）。"
+	},
+	"tokens": {}
 }

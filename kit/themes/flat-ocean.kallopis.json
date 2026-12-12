@@ -29,5 +29,20 @@
 			"scale": 1.14
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Source Code Pro",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Foundation 的堆疊是 Helvetica Neue、Helvetica、Roboto、Arial；取堆疊中開放授權的 Roboto。"
+	},
 	"tokens": {}
 }

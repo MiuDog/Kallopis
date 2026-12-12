@@ -22,7 +22,8 @@
 		},
 		"neutral": {
 			"chroma": 1.6,
-			"hue": 168
+			"hue": 168,
+			"dark": 0.077
 		},
 		"radius": {
 			"scale": 1.2
@@ -30,6 +31,21 @@
 		"type": {
 			"scale": 1.14
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Source Code Pro",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "來源只用系統字型堆疊，沒有指定字型檔（system-ui、Segoe UI、Roboto…）；取堆疊中開放授權的 Roboto，等寬改用 Source Code Pro。"
 	},
 	"tokens": {}
 }

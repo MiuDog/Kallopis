@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 5.4,
-			"hue": -178
+			"hue": -178,
+			"dark": 0.025
 		},
 		"radius": {
 			"scale": 1.6
@@ -29,6 +30,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Flowbite 預設 Inter（OFL）。"
 	},
 	"tokens": {}
 }

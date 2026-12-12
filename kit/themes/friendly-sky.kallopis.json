@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 250.3,
 			"chroma": 0.1398,
-			"lightness": 0.5946
+			"lightness": 0.5946,
+			"darkLightness": 0.226,
+			"darkChroma": 0.6
 		},
 		"status": {
 			"info": -12,
@@ -22,7 +24,8 @@
 		},
 		"neutral": {
 			"chroma": 4.1,
-			"hue": -176
+			"hue": -176,
+			"dark": 0.058
 		},
 		"radius": {
 			"scale": 1.2
@@ -30,6 +33,21 @@
 		"type": {
 			"scale": 1.14
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "來源只用系統字型堆疊，沒有指定字型檔；改用最接近的 Inter。"
 	},
 	"tokens": {}
 }

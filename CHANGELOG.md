@@ -2,6 +2,8 @@
 
 ## 未發布
 
+- 每套風格加上自己的字型（設計包 `fonts`）：85 套開源風格用來源庫的字型，來源是商用或系統字型時改用最接近的開放字型並記下原因；19 套內建風格依用途挑字型。字型只從新的字型目錄（`kit/fonts/catalog.json`，83 個 OFL 授權字族）挑，新規則 R8 檢查授權與用途。字型只在預覽、卡片、整頁畫面與 Studio 舞台內生效，捲進畫面時才從 Google Fonts 載入；Studio 側欄新增「字型」可換。匯出的元件包會連結字型並在 README 列出授權。
+- 所有風格都有淺色與深色兩種模式，跟著網頁的日夜即時切換（包括原本固定明暗的風格）。有官方深色或淺色主題的來源庫照官方值擬合，其餘由參數推導；新增參數 `brand.darkLightness`、`brand.darkChroma` 控制深色模式的主色，兩種模式都要通過 R1～R7。
 - 公開站台（Pages 根目錄）恢復舊版 github.io 的外框：玻璃頂列與 Mega 選單、中英切換、日夜切換、Hero 光暈、風格網格。內部的元件預覽全部改用 master-ui 元件，並依各風格的設計包局部換膚。
 - 舊站 13 套風格轉成 v2 設計包（`kit/themes/`），預設風格回到 Kallopis 暖紙（parchment）；master-ui 原生外觀（Moonstone／Paper）成為其中一種風格。
 - Studio 移到 `studio/`；`studio/?style=<id>` 直接開啟指定的內建風格。

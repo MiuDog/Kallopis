@@ -1,12 +1,14 @@
 // 編輯狀態的唯一擁有者：目前的設計包（v3：參數＋進階手改）。
-// 每次修改都先交給 kit 的 parsePackage：推導 token 後檢查規則 R1～R7，合法才採用；
+// 每次修改都先交給 kit 的 parsePackage：推導 token 後在淺色與深色兩種模式檢查規則 R1～R7，字型檢查 R8，合法才採用；
 // 不合法時保留上一個合法狀態，並記下被拒絕的原因（規則編號與差距）讓側欄顯示（Studio v2 規格 SV-04、SV-D3）。
 // 套用：只換舞台（[data-kp-style="studio"]），網頁外框維持 Kallopis 設計（SV-09）。
 import { useSyncExternalStore } from 'react';
 import { parsePackage, toCss, formatError } from '../../../kit/lib/package.mjs';
 import { normalizeParams, PARAMS } from '../../../kit/lib/derive.mjs';
-import { baseValues, context, themes, DEFAULT_THEME_ID, type DesignPackage, type Params } from '../kit';
+import { baseValues, context, fontCatalog, themes, DEFAULT_THEME_ID, type DesignPackage, type FontLicense, type FontRole, type Params } from '../kit';
 import { scopedThemeCss } from '../../shared/scoped-theme.js';
+import { ensureFonts } from '../../shared/fonts.js';
+import { FONT_ROLES } from '../../../kit/lib/fonts.mjs';
 
 export const STORAGE_KEY = 'kallopis.studio.v3';
 export const STAGE_SELECTOR = '[data-kp-style="studio"]';
@@ -118,6 +120,19 @@ export function setParam(key: ParamKey, value: number): Result {
 	}, PARAM_SPECS[key]!.label);
 }
 
+// 換一個用途的字型；授權取自字型目錄。不在目錄、授權不符或用途不合時 R8 拒絕。
+// family 為 null 表示拿掉（只有標題與數字字型可以不指定，其餘拿掉會被 R8 拒絕）
+export function setFont(role: FontRole, family: string | null): Result {
+	return edit((d) => {
+		const fonts = { ...(d.fonts ?? {}) };
+		if (family === null) delete fonts[role];
+		else fonts[role] = { family, license: fontCatalog.find((f) => f.family === family)?.license ?? ('' as FontLicense) };
+		d.fonts = fonts;
+	}, FONT_LABELS[role]);
+}
+
+export const FONT_LABELS = Object.fromEntries(Object.entries(FONT_ROLES as Record<string, { label: string }>).map(([k, v]) => [k, v.label])) as Record<FontRole, string>;
+
 // 進階：單一 token；value 為 null 表示回到參數推導的值
 export function setToken(name: string, value: string | null): Result {
 	return edit((d) => {
@@ -158,11 +173,12 @@ export function resetAll(): Result {
 	return commit({ ...t, id: pkg.id, name: pkg.name }, '還原');
 }
 
-// 和範本不同的參數數＋進階手改數＋元件變數數
+// 和範本不同的參數數＋字型數＋進階手改數＋元件變數數
 export function modifiedCount(target: DesignPackage = pkg) {
 	const now = currentParams(target) as Record<string, Record<string, number>>;
-	const was = currentParams(template(target)) as Record<string, Record<string, number>>;
-	let n = 0;
+	const base = template(target);
+	const was = currentParams(base) as Record<string, Record<string, number>>;
+	let n = (Object.keys(FONT_LABELS) as FontRole[]).filter((r) => (target.fonts?.[r]?.family ?? '') !== (base.fonts?.[r]?.family ?? '')).length;
 	for (const key of Object.keys(PARAM_SPECS)) {
 		const [g, k] = key.split('.') as [string, string];
 		if (Math.abs(now[g]![k]! - was[g]![k]!) > 1e-9) n++;
@@ -207,6 +223,7 @@ export function apply() {
 		document.head.append(style);
 	}
 	style.textContent = scopedThemeCss(pkg, STAGE_SELECTOR);
+	ensureFonts(pkg);
 }
 
 const subscribe = (listener: () => void) => {

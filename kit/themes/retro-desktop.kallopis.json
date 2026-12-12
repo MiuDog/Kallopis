@@ -26,5 +26,20 @@
 			"scale": 0.85
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Pixelify Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "VT323",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "98.css 使用點陣的 Pixelated MS Sans Serif；改用開放授權的 Pixelify Sans 與 VT323。"
+	},
 	"tokens": {}
 }

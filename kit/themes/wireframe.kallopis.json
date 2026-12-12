@@ -7,7 +7,7 @@
 	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(87% 0 0)、圓角 4px、內文 14px。",
 	"author": "Kallopis，靈感來自 daisyUI（MIT）",
 	"base": "paper",
-	"scheme": "light",
+	"scheme": "auto",
 	"params": {
 		"brand": {
 			"hue": 0,
@@ -30,6 +30,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Comic Neue",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Courier Prime",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "LXGW WenKai TC",
+			"license": "OFL-1.1"
+		},
+		"note": "daisyUI 的 wireframe 主題使用 Chalkboard、Comic Sans（專有字型）；改用開放授權的 Comic Neue、Courier Prime 與霞鶩文楷。"
 	},
 	"tokens": {
 		"--color-brand-ink": "oklch(26% 0 0)"

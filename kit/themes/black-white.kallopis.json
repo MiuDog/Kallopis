@@ -25,5 +25,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "DM Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "DM Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Base Web 使用 Uber Move（專有字型）；改用 DM Sans 與 DM Mono。"
+	},
 	"tokens": {}
 }

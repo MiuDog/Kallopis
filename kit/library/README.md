@@ -53,12 +53,14 @@ cd kit && npm test
 
 - `source.method`：`extracted` 是從套件檔案讀出的值，`documented` 是依官方文件的預設值。
 - `from` 只放來源庫的原始值；顏色可寫 hex、`rgb()` 或 `oklch()`。`surface`、`ink` 選填。
-- `tokens` 選填，用來補參數表達不了的差異（例如標題字型 `--font-family-title`），鍵為 master-ui 的 CSS 變數。
+- `fonts` 必填：`body`、`mono`、`cjk` 與選填的 `title`、`figures` 各寫一個字族名稱（必須在 `kit/fonts/catalog.json` 裡），`note` 記字型從哪來：來源庫指定或推薦的字型若是開放授權就照用，若是商用或系統字型，改用最接近的開放字型並寫明原本是什麼。
+- `dark`／`light` 選填：`scheme` 是來源文件記載的模式，另一種模式若來源庫有官方主題，就把它的 `surface`、`primary` 寫在這裡；沒有就由參數推導。
+- `tokens` 選填，用來補參數表達不了的差異，鍵為 master-ui 的 CSS 變數。
 - `family` 選填，把同一個庫的多套主題歸成一組（例如 daisyUI 的 35 套）。
 - `name` 用描述性的名字，不用來源庫的名稱或商標；來源與授權由 `source` 記錄，設計包的 `description` 與 `author` 寫「靈感來自 某庫（授權）」。
 - `use` 是適合的用途，第一個決定 `screen`。
 
-`build-styles.mjs` 把 `from` 換算成設計包 v3 的 `params`：主色直接取色相、彩度、明度；狀態色記成相對 Kallopis 基準的色相差；文字色決定灰階的色相與彩度；`radiusPx` 除以基準控制項圓角得到 `radius.scale`；`bodyPx` 除以 14 得到 `type.scale`。產生的設計包必須通過 `lib/rules.mjs` 的 R1～R7；不通過時腳本做最小修正（縮小灰階位移、把相撞的狀態色相移開），並印出改了什麼。
+`build-styles.mjs` 把 `from` 換算成設計包 v3 的 `params`：主色直接取色相、彩度、明度；狀態色記成相對 Kallopis 基準的色相差；文字色決定灰階的色相與彩度；`radiusPx` 除以基準控制項圓角得到 `radius.scale`；`bodyPx` 除以 14 得到 `type.scale`。有另一種模式的官方值時，也一起擬合（灰階的淺色與深色明度位移、`brand.darkLightness`、`brand.darkChroma`）；所有設計包都輸出 `scheme: "auto"`，跟著網頁切換淺色與深色。`fonts` 依字型目錄補上授權。產生的設計包必須在兩種模式都通過 `lib/rules.mjs` 的 R1～R7，字型通過 R8；不通過時腳本做最小修正（縮小灰階位移、把相撞的狀態色相移開），並印出改了什麼。
 
 ## 整頁畫面（screens/）
 
