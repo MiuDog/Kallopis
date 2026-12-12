@@ -1,0 +1,496 @@
+// 公開站台：沿用舊版 github.io 的外框（玻璃頂列、Mega 選單、語言與日夜切換、Hero 光暈、風格網格），
+// 所有元件預覽改用 master-ui 的 HTML/CSS 元件，配色與元件值逐一來自 kit/themes 的設計包。
+// 路由（hash，GitHub Pages 不需伺服器改寫）：#/ 主頁、#/styles/<id> 風格頁、#/styles/<id>/<類別> 素材庫。
+// 色票設計、排版等編輯功能交給 Studio（studio/）。
+import './layers.css';
+import '../../kit/vendor/master-ui/dist/standalone.css';
+import './kallopis-v1.css';
+import './theme-surfaces.css';
+import './public-site.css';
+import './previews.css';
+import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
+import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
+import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
+import tokenList from '../../kit/dist/tokens.json';
+import { i18n as legacyI18n } from './i18n.js';
+import { STYLES, DEFAULT_STYLE } from './styles.js';
+
+const packages = Object.fromEntries(
+	Object.values(import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' })).map((p) => [p.id, p]),
+);
+const contracts = contractsJson.contracts;
+const STUDIO = 'studio/';
+
+// ---------- 文字 ----------
+// 舊站字典為底，新路由與改寫過的入口在這裡覆寫
+const i18n = {
+	en: {
+		...legacyI18n.en,
+		mHomeStylesDesc: 'Every style, drawn with the same components',
+		mDesignColor: 'Theme Editor', mDesignColorDesc: 'Change colors, radii and type in the Studio',
+		mDesignComp: 'Style Preview', mDesignCompDesc: 'Screen preview, component categories and every style',
+		mDesignLibrary: 'Component Library', mDesignLibraryDesc: 'Browse all master-ui components in the Studio',
+		mUsageLib: 'Download the Kit', mUsageLibDesc: 'Export plain HTML/CSS with your style as a zip',
+		mUsageSkills: 'AI Skills', mUsageSkillsDesc: 'Rules that keep coding agents inside the Kit',
+		mUsageRef: 'References', mUsageRefDesc: 'Component contracts, classes and tokens in the Studio',
+		headerCta: 'Open Studio', heroCta: 'Open Studio',
+		heroSubtitle: 'One set of plain HTML/CSS components, many design styles. Preview each style here, then tune and export it in the Studio.',
+		stylePreviewTitle: 'Style Preview',
+		block3CompTitle: 'Component Library', block3CompBody: 'Open a category to see every component in this style.',
+		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
+		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
+		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
+		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
+		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
+		masterCardDomain: 'Original', masterUiName: 'Master UI',
+		footerIndexJson: 'Token list JSON ↗',
+		docCard1Title: 'Many styles, one markup',
+	},
+	'zh-Hant': {
+		...legacyI18n['zh-Hant'],
+		mHomeStylesDesc: '每一套風格都用同一組元件呈現',
+		mDesignColor: '主題編輯', mDesignColorDesc: '在 Studio 調整色彩、圓角與字型',
+		mDesignComp: '風格預覽', mDesignCompDesc: '畫面預覽、元件類別與所有風格',
+		mDesignLibrary: '元件素材庫', mDesignLibraryDesc: '在 Studio 瀏覽全部 master-ui 元件',
+		mUsageLib: '下載 Kit', mUsageLibDesc: '把套好風格的純 HTML/CSS 匯出成 zip',
+		mUsageSkills: 'AI Skills', mUsageSkillsDesc: '讓寫程式的代理留在 Kit 規範內的規則',
+		mUsageRef: '參考文件', mUsageRefDesc: '在 Studio 查看元件規格、class 與 token',
+		headerCta: '開啟 Studio', heroCta: '開啟 Studio',
+		heroSubtitle: '一組純 HTML/CSS 元件，多種設計風格。先在這裡預覽每一套風格，再到 Studio 調整並匯出。',
+		block3CompTitle: '元件素材庫', block3CompBody: '點開類別即可看到此風格下的全部元件。',
+		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
+		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
+		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
+		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
+		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
+		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
+		footerIndexJson: 'Token 清單 JSON ↗',
+	},
+};
+
+// master-ui 類別的中英名稱
+const CATEGORY_NAMES = {
+	Actions: { en: 'Actions', 'zh-Hant': '動作' }, Forms: { en: 'Forms', 'zh-Hant': '表單' },
+	Navigation: { en: 'Navigation', 'zh-Hant': '導覽' }, Overlays: { en: 'Overlays', 'zh-Hant': '浮層' },
+	Feedback: { en: 'Feedback', 'zh-Hant': '回饋' }, 'Data display': { en: 'Data display', 'zh-Hant': '資料' },
+	Content: { en: 'Content', 'zh-Hant': '內容' }, Typography: { en: 'Typography', 'zh-Hant': '文字' },
+	Media: { en: 'Media', 'zh-Hant': '媒體' }, Structure: { en: 'Structure', 'zh-Hant': '結構' },
+	Materials: { en: 'Materials', 'zh-Hant': '材質' }, Layouts: { en: 'Layouts', 'zh-Hant': '版面' },
+};
+const CATEGORIES = Object.keys(CATEGORY_NAMES).filter((id) => contracts.some((c) => c.category === id));
+
+let lang = 'en';
+let mode = 'light';
+const t = (key, ...args) => {
+	const v = (i18n[lang] ?? i18n.en)[key] ?? i18n.en[key] ?? key;
+	return typeof v === 'function' ? v(...args) : v;
+};
+const local = (obj) => obj?.[lang] ?? obj?.en ?? '';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// ---------- 風格 → 局部 CSS ----------
+// master-ui 的衍生 token（如 --color-brand-text）在 :root 就已經算好，只覆寫單一 token 不會連動；
+// 所以每個預覽容器都重新宣告全部 212 個 token（基準值＋設計包覆寫），換膚才會完整。
+const baseTokens = themeJson.tokens;
+const paperValues = new Map(tokenList.tokens.filter((x) => x.paper !== null).map((x) => [x.name, x.paper]));
+const rootClassOf = (name) => contracts.find((c) => c.name === name)?.classes.find((k) => k.kind === 'root')?.name ?? name;
+
+function styleCss(pkg) {
+	const sel = `[data-kp-style="${pkg.id}"]`;
+	const tokens = baseTokens.map(({ name, value }) => {
+		const base = pkg.base === 'paper' && paperValues.has(name) ? paperValues.get(name) : value;
+		return `${name}:${pkg.tokens?.[name] ?? base}`;
+	});
+	let css = `@layer theme{${sel}{${tokens.join(';')}}}\n`;
+	const rules = Object.entries(pkg.components ?? {}).map(
+		([name, props]) => `${sel} .${rootClassOf(name)}{${Object.entries(props).map(([k, v]) => `${k}:${v}`).join(';')}}`,
+	);
+	if (rules.length) css += `@layer components{${rules.join('\n')}}\n`;
+	return css;
+}
+
+const styleSheet = document.createElement('style');
+styleSheet.id = 'kp-styles';
+styleSheet.textContent = STYLES.filter((s) => packages[s.id]).map((s) => styleCss(packages[s.id])).join('');
+document.head.append(styleSheet);
+
+// 預覽容器：套上風格與明暗，掛上 master-ui 行為；舊的行為先解除
+const detachers = new WeakMap();
+function stage(el, styleId, html) {
+	detachers.get(el)?.();
+	el.dataset.kpStyle = styleId;
+	el.dataset.kpMode = mode;
+	el.innerHTML = html;
+	detachers.set(el, attach(el));
+}
+function syncModes() {
+	for (const el of document.querySelectorAll('[data-kp-style]')) el.dataset.kpMode = mode;
+}
+
+// 預覽內的範例連結（href="/projects" 之類）不跳頁
+document.addEventListener('click', (e) => {
+	const a = e.target.closest('[data-kp-style] a[href]');
+	if (a && !a.hasAttribute('data-kp-link')) e.preventDefault();
+});
+
+// ---------- 主頁 ----------
+const masterCards = document.getElementById('master-ui-cards');
+function renderMasterCards() {
+	// 兩張 master-ui 原生風格卡，縮圖本身就是真元件
+	masterCards.innerHTML = '';
+	masterCards.style.display = 'contents';
+	for (const id of ['moonstone']) {
+		const s = STYLES.find((x) => x.id === id);
+		const btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'style-grid-card';
+		btn.dataset.themeId = id;
+		btn.innerHTML = `<div class="rep-canvas kp-card-canvas"></div><div class="revolve-card-footer"><span class="revolve-card-name">${esc(t('masterUiName'))}</span><span class="domain-pill">${esc(t('masterCardDomain'))}</span></div>`;
+		masterCards.append(btn);
+		stage(btn.querySelector('.kp-card-canvas'), s.id, `
+			<div class="kp-mini-app">
+				<div class="kp-mini-row"><span class="badge badge-dot badge-success">Live</span><span class="kbd">⌘K</span></div>
+				<div class="card card-flat kp-mini-card"><p class="stat-label">Requests</p><p class="kp-mini-value">1.28M</p></div>
+				<div class="kp-mini-row"><button type="button" class="btn btn-sm" tabindex="-1">Logs</button><button type="button" class="btn btn-sm btn-primary" tabindex="-1">Visit</button></div>
+			</div>`);
+	}
+}
+
+function updateCounts() {
+	const set = (key, v) => { for (const el of document.querySelectorAll(`[data-count="${key}"]`)) el.textContent = v; };
+	set('styles', STYLES.length);
+	set('tokens', baseTokens.length);
+	set('components', contracts.length);
+	const foot = document.getElementById('footer-style-count');
+	if (foot) foot.textContent = `master-ui ${themeJson.version} · ${STYLES.length} Styles`;
+}
+
+// ---------- 風格頁 ----------
+const REP_TEXT = {
+	en: { ws: 'Atlas Workspace', nav: ['Overview', 'Deployments', 'Domains', 'Analytics', 'Settings'], tabs: ['Activity', 'Usage', 'Logs'], share: 'Share', publish: 'Publish', stats: [['Requests', '1.28M', '12.4%'], ['Latency', '84 ms', '3.1%'], ['Errors', '0.02%', '0.4%']], cols: ['Project', 'Region', 'Status', 'Requests'], rows: [['Atlas', 'Tokyo', 'Ready', '1,284,019'], ['Borealis', 'Frankfurt', 'Building', '94,201'], ['Cirrus', 'Oregon', 'Ready', '402,118'], ['Delta', 'Singapore', 'Failed', '12,904']], sel: 'Selected', auto: 'Auto deploy', build: 'Build 3 of 5', views: ['List', 'Board'], people: [['Ada Lovelace', 'Owner'], ['Alan Turing', 'Admin']], alertTitle: 'Preview ready', alertBody: 'Open the preview to review changes.' },
+	'zh-Hant': { ws: 'Atlas 工作區', nav: ['總覽', '部署', '網域', '分析', '設定'], tabs: ['動態', '用量', '紀錄'], share: '分享', publish: '發布', stats: [['請求數', '1.28M', '12.4%'], ['延遲', '84 ms', '3.1%'], ['錯誤率', '0.02%', '0.4%']], cols: ['專案', '區域', '狀態', '請求數'], rows: [['Atlas', '東京', '就緒', '1,284,019'], ['Borealis', '法蘭克福', '建置中', '94,201'], ['Cirrus', '奧勒岡', '就緒', '402,118'], ['Delta', '新加坡', '失敗', '12,904']], sel: '目前選取', auto: '自動部署', build: '建置 3 / 5', views: ['清單', '看板'], people: [['Ada Lovelace', '擁有者'], ['Alan Turing', '管理員']], alertTitle: '預覽已就緒', alertBody: '打開預覽檢查這次的變更。' },
+};
+const STATUS_BADGE = ['badge-success', 'badge-info', 'badge-success', 'badge-danger'];
+const upIcon = '<svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg>';
+const repState = { nav: 0, tab: 0, row: 0 };
+
+function repHtml(style) {
+	const r = REP_TEXT[lang] ?? REP_TEXT.en;
+	const row = r.rows[repState.row];
+	return `
+	<div class="window kp-rep-window">
+		<div class="window-bar">
+			<span class="window-controls" aria-hidden="true"><span></span><span></span><span></span></span>
+			<span class="window-title">${esc(r.ws)}</span>
+		</div>
+		<div class="window-body kp-rep">
+			<div class="kp-rep-bar">
+				<div class="kp-rep-brand"><span class="avatar avatar-sm avatar-square" role="img" aria-label="Atlas">A</span><strong>${esc(r.ws)}</strong><span class="badge badge-sm badge-dot badge-success">${esc(style.id)}</span></div>
+				<div class="kp-rep-actions">
+					<div class="segmented segmented-sm" role="radiogroup" aria-label="View">${r.views.map((v, i) => `<label class="segmented-item"><input type="radio" class="segmented-input" name="rep-view" ${i === 0 ? 'checked' : ''}>${esc(v)}</label>`).join('')}</div>
+					<button type="button" class="btn btn-sm">${esc(r.share)}</button>
+					<button type="button" class="btn btn-sm btn-primary">${esc(r.publish)}</button>
+				</div>
+			</div>
+			<div class="kp-rep-body">
+				<aside class="kp-rep-side">
+					<nav class="nav" aria-label="Workspace">${r.nav.map((n, i) => `<a class="nav-item" href="#" data-rep-nav="${i}" ${i === repState.nav ? 'aria-current="page"' : ''}>${esc(n)}${i === 1 ? '<span class="nav-end">4</span>' : ''}</a>`).join('')}</nav>
+				</aside>
+				<section class="kp-rep-main">
+					<h3 class="heading kp-rep-heading">${esc(r.nav[repState.nav])}</h3>
+					<nav class="tabs tabs-sm" aria-label="Section">${r.tabs.map((n, i) => `<a class="tabs-item" href="#" data-rep-tab="${i}" ${i === repState.tab ? 'aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</nav>
+					<div class="kp-rep-stats">${r.stats.map(([l, v, d]) => `<div class="card card-flat"><div class="card-body"><div class="stat"><p class="stat-label">${esc(l)}</p><div class="stat-row"><p class="stat-value">${esc(v)}</p><p class="stat-delta stat-delta-up">${upIcon}${esc(d)}</p></div></div></div></div>`).join('')}</div>
+					<table class="table table-interactive">
+						<thead><tr class="table-row">${r.cols.map((c, i) => `<th class="table-heading${i === 3 ? ' table-numeric' : ''}" scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+						<tbody>${r.rows.map((x, i) => `<tr class="table-row" data-rep-row="${i}" ${i === repState.row ? 'aria-selected="true"' : ''}><th class="table-cell table-primary" scope="row">${esc(x[0])}</th><td class="table-cell">${esc(x[1])}</td><td class="table-cell"><span class="badge badge-sm badge-dot ${STATUS_BADGE[i]}">${esc(x[2])}</span></td><td class="table-cell table-numeric">${esc(x[3])}</td></tr>`).join('')}</tbody>
+					</table>
+				</section>
+				<aside class="kp-rep-aux">
+					<article class="card">
+						<header class="card-header"><h3 class="card-title">${esc(row[0])}</h3><p class="card-description">${esc(r.sel)} · ${esc(row[1])}</p></header>
+						<div class="card-body"><ul class="list">${r.people.map(([n, role]) => `<li class="list-row"><span class="avatar avatar-sm" role="img" aria-label="${esc(n)}">${esc(n.split(' ').map((w) => w[0]).join(''))}</span><div class="list-body"><p class="list-title">${esc(n)}</p></div><span class="list-end">${esc(role)}</span></li>`).join('')}</ul></div>
+					</article>
+					<label class="check"><input type="checkbox" role="switch" class="switch" checked> ${esc(r.auto)}</label>
+					<label class="field">${esc(r.build)}<progress class="progress" value="3" max="5">60%</progress></label>
+					<div class="alert alert-info" role="status"><div class="alert-body"><p class="alert-title">${esc(r.alertTitle)}</p><p class="alert-description">${esc(r.alertBody)}</p></div></div>
+				</aside>
+			</div>
+		</div>
+	</div>`;
+}
+
+const DOCK_TEXT = {
+	en: { actions: 'Actions', forms: 'Forms', feedback: 'Feedback', data: 'Data', primary: 'Primary', secondary: 'Secondary', quiet: 'Quiet', synced: 'Synced', draft: 'Draft', name: 'Project name', notify: 'Email notifications', storage: '7.4 of 10 GB used', saved: 'Changes saved', topics: ['Design', 'Research', 'Ops'] },
+	'zh-Hant': { actions: '動作', forms: '表單', feedback: '回饋', data: '資料', primary: '主要', secondary: '次要', quiet: '安靜', synced: '已同步', draft: '草稿', name: '專案名稱', notify: 'Email 通知', storage: '已使用 7.4 / 10 GB', saved: '變更已儲存', topics: ['設計', '研究', '維運'] },
+};
+function dockHtml() {
+	const d = DOCK_TEXT[lang] ?? DOCK_TEXT.en;
+	const tile = (title, body) => `<div class="kp-dock-tile"><p class="kp-dock-head">${esc(title)}</p>${body}</div>`;
+	return `<div class="kp-dock-grid">
+		${tile(d.actions, `<div class="kp-row"><button type="button" class="btn btn-primary btn-sm">${esc(d.primary)}</button><button type="button" class="btn btn-sm">${esc(d.secondary)}</button><button type="button" class="btn btn-quiet btn-sm">${esc(d.quiet)}</button></div><div class="kp-row"><span class="badge badge-dot badge-success">${esc(d.synced)}</span><span class="badge badge-outline">${esc(d.draft)}</span><span class="kbd">⌘S</span></div>`)}
+		${tile(d.forms, `<label class="field">${esc(d.name)}<input class="input input-sm" value="Kallopis"></label><label class="check"><input type="checkbox" role="switch" class="switch" checked> ${esc(d.notify)}</label>`)}
+		${tile(d.feedback, `<div class="alert alert-success" role="status"><div class="alert-body"><p class="alert-title">${esc(d.saved)}</p></div></div><label class="field">${esc(d.storage)}<meter class="meter" min="0" max="10" low="6" high="9" optimum="0" value="7.4"></meter></label>`)}
+		${tile(d.data, `<div class="kp-row" role="group" aria-label="Topics">${d.topics.map((x, i) => `<label class="chip"><input type="checkbox" class="chip-input" ${i === 0 ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div><div class="kp-row"><span class="avatar-group"><span class="avatar avatar-sm" role="img" aria-label="Ada">AL</span><span class="avatar avatar-sm" role="img" aria-label="Alan">AT</span><span class="avatar avatar-sm" role="img" aria-label="Grace">GH</span></span><span class="spinner spinner-sm" role="status" aria-label="Loading"></span></div>`)}
+	</div>`;
+}
+
+// 類別卡的縮圖：每類挑一個不需要腳本就能靜態呈現的代表元件
+const CATEGORY_SAMPLE = { Actions: 'button', Forms: 'segmented', Navigation: 'tabs', Overlays: 'menu', Feedback: 'alert', 'Data display': 'stat', Content: 'list', Typography: 'heading', Media: 'window', Structure: 'accordion', Materials: 'surface', Layouts: 'auto-grid' };
+const SAMPLE_HTML = {
+	// 版面類只有排列沒有外觀，縮圖放幾張卡片才看得出格線
+	'auto-grid': `<div class="auto-grid">${['Atlas', 'Borealis', 'Cinder', 'Delta'].map((n) => `<article class="card card-flat"><div class="card-body"><p class="card-title">${n}</p><p class="card-description">${n.toLowerCase()}.dev</p></div></article>`).join('')}</div>`,
+	// 浮層類元件預設隱藏，縮圖改用靜態的選單面板表示
+	menu: '<div class="kp-static-menu sheet sheet-floating"><button type="button" class="menu-item" tabindex="-1">Rename</button><button type="button" class="menu-item" tabindex="-1">Duplicate</button><hr class="menu-separator"><button type="button" class="menu-item menu-item-danger" tabindex="-1">Delete</button></div>',
+};
+const sampleOf = (category) => {
+	const name = CATEGORY_SAMPLE[category];
+	return SAMPLE_HTML[name] ?? contracts.find((c) => c.name === name)?.example ?? contracts.find((c) => c.category === category)?.example ?? '';
+};
+
+const href = {
+	style: (id) => `#/styles/${encodeURIComponent(id)}`,
+	library: (id, cat) => `#/styles/${encodeURIComponent(id)}/${encodeURIComponent(cat)}`,
+	studio: (id, path = '#/') => `${STUDIO}?style=${encodeURIComponent(id)}${path}`,
+};
+
+function swatchHtml(pkg) {
+	const keys = [
+		['--color-surface-base', 'surface-base'], ['--color-surface-raised', 'surface-raised'], ['--color-surface-tray', 'surface-tray'],
+		['--color-text-strong', 'text-strong'], ['--color-text-muted', 'text-muted'], ['--color-line-contour', 'line-contour'],
+		['--color-brand', 'brand'], ['--color-success', 'success'], ['--color-warning', 'warning'], ['--color-danger', 'danger'],
+	];
+	return keys.map(([name, label]) => `<div class="kp-swatch"><span class="kp-swatch-chip" style="background:var(${name})"></span><span class="kp-swatch-name">${label}</span>${pkg.tokens?.[name] ? '<span class="kp-swatch-mark" title="overridden">●</span>' : ''}</div>`).join('')
+		+ ['--radius-control', '--radius-surface'].map((name) => `<div class="kp-swatch"><span class="kp-swatch-chip kp-swatch-radius" style="border-radius:var(${name})"></span><span class="kp-swatch-name">${name.slice(2)}</span></div>`).join('');
+}
+
+function renderStylePage(id) {
+	const style = STYLES.find((s) => s.id === id) ?? STYLES.find((s) => s.id === DEFAULT_STYLE);
+	const pkg = packages[style.id];
+	document.getElementById('style-meta').textContent = `${style.id} · master-ui ${themeJson.version}`;
+	document.getElementById('style-title').textContent = local(style.name);
+	document.getElementById('style-desc').textContent = local(style.desc);
+	document.getElementById('style-open-studio').href = href.studio(style.id);
+	document.getElementById('style-open-export').href = href.studio(style.id, '#/export');
+	document.getElementById('style-edit-tokens').href = href.studio(style.id, '#/theme');
+	document.getElementById('style-base-badge').textContent = t('baseLabel', pkg.base);
+
+	// 同家族的變體（立體浮層、Master UI）
+	const family = STYLES.filter((s) => s.family === style.family);
+	const bar = document.getElementById('style-variant-bar');
+	bar.hidden = family.length < 2;
+	document.getElementById('style-variant-tabs').innerHTML = family.map((s) => `<a class="mini-tab" role="tab" href="${href.style(s.id)}" aria-selected="${s.id === style.id}">${esc(local(s.name).replace(/^Master UI · /, ''))}</a>`).join('');
+
+	stage(document.getElementById('style-rep-stage'), style.id, repHtml(style));
+	stage(document.getElementById('style-live-dock'), style.id, dockHtml());
+	const side = document.querySelector('.kp-token-side');
+	side.dataset.kpStyle = style.id;
+	side.dataset.kpMode = mode;
+	document.getElementById('style-swatches').innerHTML = swatchHtml(pkg);
+
+	// 元件類別卡：縮圖是該類代表元件的真實 HTML
+	const grid = document.getElementById('style-category-grid');
+	grid.innerHTML = CATEGORIES.map((cat) => {
+		const n = contracts.filter((c) => c.category === cat).length;
+		return `<a class="category-card kp-category-card" href="${href.library(style.id, cat)}"><div class="category-visual kp-category-visual" data-cat="${esc(cat)}"></div><span class="category-label">${esc(local(CATEGORY_NAMES[cat]))}<small>${esc(t('componentsCount', n))}</small></span></a>`;
+	}).join('');
+	for (const el of grid.querySelectorAll('[data-cat]')) stage(el, style.id, `<div class="kp-mini" inert>${sampleOf(el.dataset.cat)}</div>`);
+
+	renderOtherStyles(style.id);
+}
+
+function renderOtherStyles(currentId) {
+	const grid = document.getElementById('other-styles-grid');
+	grid.innerHTML = STYLES.filter((s) => s.id !== currentId).map((s) => `
+		<a class="style-grid-card" href="${href.style(s.id)}">
+			<div class="rep-canvas kp-other-canvas" data-other="${s.id}"></div>
+			<div class="revolve-card-footer"><span class="revolve-card-name">${esc(local(s.name))}</span><span class="revolve-card-arrow">↗</span></div>
+		</a>`).join('');
+	for (const el of grid.querySelectorAll('[data-other]')) {
+		stage(el, el.dataset.other, `<div class="kp-other" inert><span class="badge badge-dot badge-success">${esc(el.dataset.other)}</span><div class="kp-row"><button type="button" class="btn btn-sm btn-primary">Primary</button><button type="button" class="btn btn-sm">Secondary</button></div><div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div></div>`);
+	}
+}
+
+// ---------- 素材庫 ----------
+function renderLibrary(id, category) {
+	const style = STYLES.find((s) => s.id === id) ?? STYLES.find((s) => s.id === DEFAULT_STYLE);
+	const cat = CATEGORIES.includes(category) ? category : CATEGORIES[0];
+	const items = contracts.filter((c) => c.category === cat);
+	document.getElementById('library-meta').textContent = `${local(style.name)} · ${t('componentsCount', items.length)}`;
+	document.getElementById('library-title').textContent = local(CATEGORY_NAMES[cat]);
+	document.getElementById('library-back').href = href.style(style.id);
+	const select = document.getElementById('library-style-select');
+	select.innerHTML = STYLES.map((s) => `<option value="${s.id}" ${s.id === style.id ? 'selected' : ''}>${esc(local(s.name))}</option>`).join('');
+	select.onchange = () => { location.hash = href.library(select.value, cat); };
+	document.getElementById('library-cat-tabs').innerHTML = CATEGORIES.map((c) => `<a class="mini-tab" href="${href.library(style.id, c)}" aria-selected="${c === cat}">${esc(local(CATEGORY_NAMES[c]))}</a>`).join('');
+
+	const grid = document.getElementById('library-grid');
+	grid.innerHTML = items.map((c) => `
+		<article class="kp-lib-item" id="lib-${c.name}">
+			<header class="kp-lib-head">
+				<div><h3>${esc(c.title)}</h3><code>.${esc(rootClassOf(c.name))}</code>${c.script === 'required' ? `<span class="kp-lib-tag">${esc(t('needsScript'))}</span>` : c.script === 'optional' ? `<span class="kp-lib-tag soft">${esc(t('optionalScript'))}</span>` : ''}</div>
+				<div class="kp-lib-actions"><button type="button" class="klp-btn" data-copy="${esc(c.name)}">${esc(t('copyHtml'))}</button><a class="klp-btn" href="${href.studio(style.id, `#/components/${encodeURIComponent(c.name)}`)}">${esc(t('openInStudio'))}</a></div>
+			</header>
+			<p class="kp-lib-desc">${esc(c.description)}</p>
+			<div class="kp-stage kp-lib-stage" data-lib="${esc(c.name)}"></div>
+		</article>`).join('');
+	for (const el of grid.querySelectorAll('[data-lib]')) stage(el, style.id, contracts.find((c) => c.name === el.dataset.lib).example);
+	for (const btn of grid.querySelectorAll('[data-copy]')) {
+		btn.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(contracts.find((c) => c.name === btn.dataset.copy).example);
+				btn.textContent = t('copied');
+				setTimeout(() => { btn.textContent = t('copyHtml'); }, 1200);
+			} catch {
+				// 剪貼簿被拒時不做事
+			}
+		});
+	}
+}
+
+// ---------- 路由 ----------
+function parseRoute() {
+	const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+	if (parts[0] === 'styles' && parts[1]) return parts[2] ? { view: 'library', id: parts[1], cat: parts[2] } : { view: 'style', id: parts[1] };
+	return { view: 'home' };
+}
+
+let lastView = null;
+function render() {
+	const r = parseRoute();
+	for (const pane of document.querySelectorAll('.view-pane')) pane.hidden = pane.id !== `view-${r.view}`;
+	navMenuBtns.forEach((btn) => {
+		const current = btn.dataset.menu === 'design' ? r.view !== 'home' : btn.dataset.menu === 'home' && r.view === 'home';
+		btn.setAttribute('aria-current', current ? 'page' : 'false');
+	});
+	if (r.view === 'style') renderStylePage(r.id);
+	if (r.view === 'library') renderLibrary(r.id, r.cat);
+	if (r.view === 'home') renderMasterCards();
+	closeMegaMenu();
+	if (lastView !== null) window.scrollTo({ top: 0, behavior: 'smooth' });
+	lastView = r.view;
+}
+
+// ---------- 外框：語言、日夜、Mega 選單、Hero 光暈（沿用舊站行為） ----------
+const rootEl = document.documentElement;
+const langToggleLabel = document.getElementById('lang-toggle-label');
+const toggleBtn = document.getElementById('global-mode-toggle');
+
+function applyLanguage(next) {
+	lang = next;
+	rootEl.lang = next;
+	rootEl.dataset.klpLang = next;
+	langToggleLabel.textContent = t('langBadge');
+	for (const node of document.querySelectorAll('[data-i18n]')) {
+		const v = (i18n[lang] ?? i18n.en)[node.dataset.i18n];
+		if (typeof v === 'string') node.textContent = v;
+	}
+	render();
+}
+document.getElementById('lang-toggle-btn').addEventListener('click', () => applyLanguage(lang === 'en' ? 'zh-Hant' : 'en'));
+
+function applyMode(next) {
+	mode = next;
+	rootEl.dataset.klpMode = next;
+	toggleBtn.setAttribute('aria-checked', String(next === 'dark'));
+	for (const canvas of document.querySelectorAll('.rep-canvas[data-klp-mode]')) canvas.dataset.klpMode = next;
+	syncModes();
+}
+toggleBtn.addEventListener('click', () => {
+	const next = mode === 'light' ? 'dark' : 'light';
+	if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return applyMode(next);
+	const rect = toggleBtn.getBoundingClientRect();
+	const cx = rect.left + rect.width / 2;
+	const cy = rect.top + rect.height / 2;
+	const end = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+	document.startViewTransition(() => applyMode(next)).ready.then(() => {
+		rootEl.animate(
+			{ clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${end}px at ${cx}px ${cy}px)`] },
+			{ duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
+		);
+	});
+});
+
+const topbarEl = document.getElementById('site-topbar');
+const navMenuBtns = [...document.querySelectorAll('.topbar-nav button[data-menu]')];
+const megaPanels = [...document.querySelectorAll('.mega-panel[data-panel]')];
+let openMenuKey = null;
+let closeTimer = null;
+function openMegaMenu(key) {
+	clearTimeout(closeTimer);
+	openMenuKey = key;
+	megaPanels.forEach((p) => { p.hidden = p.dataset.panel !== key; });
+	navMenuBtns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.menu === key)));
+	requestAnimationFrame(() => topbarEl.classList.add('expanded'));
+}
+function closeMegaMenu() {
+	openMenuKey = null;
+	topbarEl.classList.remove('expanded');
+	navMenuBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+	clearTimeout(closeTimer);
+	closeTimer = setTimeout(() => { if (!openMenuKey) megaPanels.forEach((p) => { p.hidden = true; }); }, 290);
+}
+navMenuBtns.forEach((btn) => {
+	btn.addEventListener('mouseenter', () => openMegaMenu(btn.dataset.menu));
+	btn.addEventListener('focus', () => openMegaMenu(btn.dataset.menu));
+	btn.addEventListener('click', () => {
+		if (btn.dataset.menu === 'home') location.hash = '#/';
+		if (btn.dataset.menu === 'design') location.hash = href.style(DEFAULT_STYLE);
+	});
+});
+topbarEl.addEventListener('mouseleave', closeMegaMenu);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMegaMenu(); });
+document.addEventListener('click', (e) => { if (!topbarEl.contains(e.target)) closeMegaMenu(); });
+
+const heroBoxEl = document.getElementById('hero-top');
+if (heroBoxEl) {
+	let tx = 0, ty = 0, cx = 0, cy = 0, tpx = 50, tpy = 42, cpx = 50, cpy = 42, raf = null;
+	const tick = () => {
+		cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1; cpx += (tpx - cpx) * 0.12; cpy += (tpy - cpy) * 0.12;
+		heroBoxEl.style.setProperty('--mx', cx.toFixed(4));
+		heroBoxEl.style.setProperty('--my', cy.toFixed(4));
+		heroBoxEl.style.setProperty('--cursor-x', `${cpx.toFixed(2)}%`);
+		heroBoxEl.style.setProperty('--cursor-y', `${cpy.toFixed(2)}%`);
+		raf = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001 || Math.abs(tpx - cpx) > 0.05 ? requestAnimationFrame(tick) : null;
+	};
+	addEventListener('pointermove', (e) => {
+		const rect = heroBoxEl.getBoundingClientRect();
+		if (!rect.width || !rect.height) return;
+		const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+		const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+		tx = (nx - 0.5) * 2; ty = (ny - 0.5) * 2; tpx = nx * 100; tpy = ny * 100;
+		raf ??= requestAnimationFrame(tick);
+	}, { passive: true });
+	heroBoxEl.addEventListener('pointerleave', () => { tx = 0; ty = 0; tpx = 50; tpy = 42; raf ??= requestAnimationFrame(tick); });
+}
+
+// 導向：站內錨點、風格頁、Studio 與外部連結
+document.addEventListener('click', (e) => {
+	const jump = e.target.closest('[data-jump-home]');
+	if (jump) {
+		const target = jump.dataset.jumpHome;
+		if (parseRoute().view !== 'home') location.hash = '#/';
+		requestAnimationFrame(() => document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' }));
+		return closeMegaMenu();
+	}
+	const open = e.target.closest('[data-open-preview], .style-grid-card[data-theme-id]');
+	if (open) {
+		location.hash = href.style(open.dataset.openPreview ?? open.dataset.themeId);
+		return;
+	}
+	const link = e.target.closest('[data-href]');
+	if (link) {
+		e.preventDefault();
+		if (link.hasAttribute('data-external')) window.open(link.dataset.href, '_blank', 'noopener');
+		else location.href = link.dataset.href;
+	}
+});
+for (const id of ['header-preview-btn', 'hero-open-style-btn']) {
+	document.getElementById(id)?.addEventListener('click', () => { location.href = STUDIO; });
+}
+document.getElementById('brand-home-btn').addEventListener('click', () => { location.hash = '#/'; });
+document.getElementById('footer-back-top')?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+
+addEventListener('hashchange', render);
+updateCounts();
+applyMode(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyLanguage(navigator.language?.startsWith('zh') ? 'zh-Hant' : 'en');

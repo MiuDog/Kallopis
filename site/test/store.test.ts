@@ -20,8 +20,25 @@ beforeEach(() => {
 });
 
 describe('預設與切換', () => {
-	test('沒有保存內容時使用預設主題，且沒有任何覆寫', () => {
+	test('沒有保存內容時使用預設主題（Kallopis 暖紙）', () => {
 		expect(getPackage().id).toBe(DEFAULT_THEME_ID);
+		expect(DEFAULT_THEME_ID).toBe('parchment');
+		expect(getPackage().base).toBe('paper');
+		expect(modifiedCount()).toBe(Object.keys(getPackage().tokens).length);
+	});
+
+	test('公開站台帶 ?style= 進來時開啟該風格，並移除參數', () => {
+		history.replaceState(null, '', '/studio/?style=swiss-brutal#/theme');
+		reloadForTest();
+		expect(getPackage().id).toBe('swiss-brutal');
+		expect(location.search).toBe('');
+		expect(location.hash).toBe('#/theme');
+		reloadForTest();
+		expect(getPackage().id).toBe('swiss-brutal');
+	});
+
+	test('master-ui 原生的 Moonstone 沒有任何覆寫', () => {
+		expect(selectTheme('moonstone').ok).toBe(true);
 		expect(modifiedCount()).toBe(0);
 		expect(themeCss()).toBe('@layer theme, base, defaults, components, utilities;\n');
 	});
@@ -37,6 +54,7 @@ describe('預設與切換', () => {
 
 describe('修改', () => {
 	test('token 與元件變數修改後輸出到 CSS，還原後移除', () => {
+		selectTheme('moonstone');
 		expect(setToken('--color-brand', 'oklch(60% .2 280)').ok).toBe(true);
 		expect(setComponentProperty('button', '--btn-height', '3rem').ok).toBe(true);
 		expect(modifiedCount()).toBe(2);

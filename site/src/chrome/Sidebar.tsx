@@ -34,6 +34,8 @@ export function Sidebar({ route, onNavigate }: Props) {
 						{p.label}
 					</a>
 				))}
+				{/* Studio 部署在公開站台的 studio/ 底下，上一層就是風格素材首頁 */}
+				<a className="nav-item" href="../">回到 Kallopis 首頁</a>
 			</nav>
 			<label className="field studio-search">
 				<span className="studio-visually-hidden">搜尋元件</span>

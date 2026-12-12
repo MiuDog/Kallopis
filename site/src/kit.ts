@@ -63,13 +63,14 @@ export const context = {
 };
 
 const themeModules = import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' }) as Record<string, DesignPackage>;
-const themeOrder = ['moonstone', 'moonstone-light', 'moonstone-dark', 'paper', 'paper-light', 'paper-dark'];
+// 預設是 Kallopis 原本的暖紙風格，其次是舊站的其他風格，master-ui 原生的 Moonstone／Paper 排在後面
+const themeOrder = ['parchment', 'elevation', 'micro-elevation', 'modern-minimal', 'dev-precision', 'quant-terminal', 'data-notebook', 'studio-canvas', 'swiss-brutal', 'enterprise-clarity', 'clinical-calm', 'cyber-neon', 'spatial-glass', 'moonstone', 'moonstone-light', 'moonstone-dark', 'paper', 'paper-light', 'paper-dark'];
 export const themes = Object.values(themeModules).sort((a, b) => {
 	const ia = themeOrder.indexOf(a.id);
 	const ib = themeOrder.indexOf(b.id);
 	return (ia === -1 ? themeOrder.length : ia) - (ib === -1 ? themeOrder.length : ib) || a.id.localeCompare(b.id);
 });
-export const DEFAULT_THEME_ID = 'moonstone';
+export const DEFAULT_THEME_ID = 'parchment';
 
 export function getContract(name: string) {
 	return contracts.find((c) => c.name === name);

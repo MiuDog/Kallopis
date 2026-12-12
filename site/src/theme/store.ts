@@ -28,7 +28,25 @@ export function parse(input: unknown): Parsed {
 }
 
 // 讀 localStorage；內容無法解析或不合法時捨棄，回到預設主題
+// 公開站台的「在 Studio 編輯」會帶 ?style=<id>：載入該內建風格後移除參數，重新整理時不會再覆蓋編輯
+function requestedStyle(): DesignPackage | null {
+	if (typeof location === 'undefined') return null;
+	const id = new URLSearchParams(location.search).get('style');
+	if (!id) return null;
+	history.replaceState(null, '', location.pathname + location.hash);
+	return themes.some((t) => t.id === id) ? builtin(id) : null;
+}
+
 function load(): DesignPackage {
+	const requested = requestedStyle();
+	if (requested) {
+		try {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(requested));
+		} catch {
+			// 儲存空間不足或被停用時只保留在記憶體
+		}
+		return requested;
+	}
 	try {
 		const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(STORAGE_KEY);
 		if (raw) {
