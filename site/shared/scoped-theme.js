@@ -5,15 +5,23 @@
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import tokenList from '../../kit/dist/tokens.json';
+import baseValues from '../../kit/dist/base-values.json';
+import { derive } from '../../kit/lib/derive.mjs';
 
 const baseTokens = themeJson.tokens;
 const paperValues = new Map(tokenList.tokens.filter((t) => t.paper !== null).map((t) => [t.name, t.paper]));
 const rootClass = new Map(contractsJson.contracts.map((c) => [c.name, c.classes.find((k) => k.kind === 'root')?.name ?? c.name]));
 
+// 設計包最終的覆寫：參數推導的 token，再疊上進階手改（v3）
+export function packageTokens(pkg) {
+	return { ...derive(pkg.params ?? {}, pkg.base, baseValues), ...(pkg.tokens ?? {}) };
+}
+
 export function scopedThemeCss(pkg, selector) {
+	const overrides = packageTokens(pkg);
 	const tokens = baseTokens.map(({ name, value }) => {
 		const base = pkg.base === 'paper' && paperValues.has(name) ? paperValues.get(name) : value;
-		return `${name}:${pkg.tokens?.[name] ?? base}`;
+		return `${name}:${overrides[name] ?? base}`;
 	});
 	let css = `@layer theme{${selector}{${tokens.join(';')}}}\n`;
 	const rules = Object.entries(pkg.components ?? {}).map(

@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "cyber-neon",
 	"name": "Cyber Neon（霓虹電競）",
 	"description": "深紫黑曜底色搭配洋紅與電光青亮點，適合影音剪輯、串流控制與遊戲社群介面。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "moonstone",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#f5f2fb, #0d0a16)",
-		"--color-surface-tray": "light-dark(#e0d7f5, #221a3b)",
-		"--color-surface-raised": "light-dark(#ffffff, #181229)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #181229)",
-		"--color-surface-floating": "light-dark(#ffffff, #181229)",
-		"--color-surface-inset": "light-dark(#eae4f7, #080610)",
-		"--color-text-strong": "light-dark(#1b1130, #f5f3ff)",
-		"--color-text-body": "light-dark(#1b1130, #f5f3ff)",
-		"--color-text-muted": "light-dark(#534375, #b3a4d6)",
-		"--color-text-disabled": "light-dark(#766799, #7f6fa3)",
-		"--color-line-contour": "light-dark(#d4c7ee, #2e234d)",
-		"--color-line-divider": "light-dark(#d4c7ee, #2e234d)",
-		"--color-line-strong": "light-dark(#9a82cc, #523e85)",
-		"--color-brand": "light-dark(#a21caf, #e879f9)",
-		"--color-brand-text": "light-dark(#a21caf, #e879f9)",
-		"--color-info": "light-dark(#0284c7, #38bdf8)",
-		"--color-success": "light-dark(#059669, #22d3ee)",
-		"--color-warning": "light-dark(#d97706, #fbbf24)",
-		"--color-danger": "light-dark(#e11d48, #fb7185)",
-		"--radius-control": "8px",
-		"--radius-surface": "12px",
-		"--radius-chip": "8px"
-	}
+	"params": {
+		"brand": {
+			"hue": 323.9,
+			"chroma": 0.2258,
+			"lightness": 0.518
+		},
+		"status": {
+			"info": -20,
+			"success": 13,
+			"warning": -4,
+			"danger": -7
+		},
+		"neutral": {
+			"hue": 36,
+			"chroma": 20,
+			"contrast": 0.97,
+			"light": -0.02,
+			"dark": -0.039
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

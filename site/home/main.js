@@ -42,7 +42,7 @@ const i18n = {
 		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
-		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search', browseTagHint: 'Pick tags to narrow down. Styles must match every tag you pick.',
+		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search',
 		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches', browseEmptyBody: 'Remove a tag or try another word.',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
@@ -65,7 +65,7 @@ const i18n = {
 		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
-		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋', browseTagHint: '點選標籤縮小範圍；結果會同時符合所有選取的標籤。',
+		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋',
 		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片', browseEmptyBody: '移除一個標籤，或換個關鍵字。',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
@@ -249,7 +249,7 @@ function swatchHtml(pkg) {
 		['--color-text-strong', 'text-strong'], ['--color-text-muted', 'text-muted'], ['--color-line-contour', 'line-contour'],
 		['--color-brand', 'brand'], ['--color-success', 'success'], ['--color-warning', 'warning'], ['--color-danger', 'danger'],
 	];
-	return keys.map(([name, label]) => `<div class="kp-swatch"><span class="kp-swatch-chip" style="background:var(${name})"></span><span class="kp-swatch-name">${label}</span>${pkg.tokens?.[name] ? '<span class="kp-swatch-mark" title="overridden">●</span>' : ''}</div>`).join('')
+	return keys.map(([name, label]) => `<div class="kp-swatch"><span class="kp-swatch-chip" style="background:var(${name})"></span><span class="kp-swatch-name">${label}</span></div>`).join('')
 		+ ['--radius-control', '--radius-surface'].map((name) => `<div class="kp-swatch"><span class="kp-swatch-chip kp-swatch-radius" style="border-radius:var(${name})"></span><span class="kp-swatch-name">${name.slice(2)}</span></div>`).join('');
 }
 
@@ -306,8 +306,8 @@ function renderOtherStyles(currentId) {
 }
 
 // ---------- 設計頁：所有風格的瀏覽頁（瀑布流＋搜尋＋標籤篩選） ----------
-// 點卡片以該風格為範本進入 Studio（?style=<id>）；next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
-const STUDIO_PAGES = ['theme', 'export'];
+// 點卡片以該風格為範本進入 Studio（?style=<id>）；Studio 只有一頁（風格面板＋全部元件），元件卡會捲到該元件
+const STUDIO_PAGES = [];
 const TAG_LABELS = Object.assign({}, ...TAG_GROUPS.map((g) => g.tags));
 // applied 是目前套用的條件；draft 是搜尋框裡還沒按「搜尋」的條件。標籤一律取交集
 const browse = { applied: { query: '', tags: new Set() }, draft: { query: '', tags: new Set() }, open: false, next: undefined };
@@ -380,7 +380,7 @@ function renderSearchBox() {
 	if (!browse.open) return;
 	const feed = buildFeed();
 	const countWith = (tag) => feed.filter((item) => itemMatches(item, { query: draft.query, tags: new Set([...draft.tags, tag]) })).length;
-	panel.innerHTML = `<p class="kp-tag-hint">${esc(t('browseTagHint'))}</p>` + TAG_GROUPS.map((g) => `
+	panel.innerHTML = TAG_GROUPS.map((g) => `
 		<div class="kp-tag-group" role="group" aria-label="${esc(local(g.name))}">
 			<span class="kp-tag-group-name">${esc(local(g.name))}</span>
 			${Object.entries(g.tags).map(([tag, label]) => {
@@ -401,17 +401,20 @@ function renderDesignPicker(next) {
 	document.getElementById('browse-empty').hidden = list.length > 0;
 	// 從首頁「使用」選單進來時（#/design/export 等），風格與屬性卡進 Studio 的該頁；元件卡一律開該元件
 	const nextPath = STUDIO_PAGES.includes(next) ? `#/${next}` : null;
-	const cards = list.map((item) => {
+	const cards = list.map((item, i) => {
+		const tipId = `browse-tip-${i}`;
 		const card = document.createElement('article');
 		card.className = `kp-browse-card kp-browse-${item.kind}`;
 		const link = href.studio(item.style.id, item.kind === 'component' ? item.path : nextPath ?? item.path);
 		card.innerHTML = `
 			<div class="kp-browse-stage" data-browse="${item.style.id}"></div>
 			<div class="kp-browse-body">
-				<span class="kp-browse-kind">${esc(local(TAG_LABELS[item.kind]))}</span>
-				<h2><a class="kp-browse-link" href="${link}">${esc(item.title)}</a></h2>
-				${item.kind === 'style' ? `<p>${esc(item.desc)}</p>` : `<p class="kp-browse-desc-sm">${esc(item.desc)}</p>`}
-				${item.kind === 'style' ? `<div class="kp-browse-card-tags">${item.style.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-card-tag="${esc(tag)}" aria-pressed="${applied.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>` : ''}
+				<h2><a class="kp-browse-link" href="${link}" aria-describedby="${tipId}">${esc(item.title)}</a></h2>
+				<div class="kp-browse-tip" role="tooltip" id="${tipId}">
+					<span class="kp-browse-kind">${esc(local(TAG_LABELS[item.kind]))}</span>
+					<p>${esc(item.desc)}</p>
+					${item.kind === 'style' ? `<div class="kp-browse-card-tags">${item.style.tags.map((tag) => `<span class="kp-tag kp-tag-sm">${esc(local(TAG_LABELS[tag]))}</span>`).join('')}</div>` : ''}
+				</div>
 			</div>`;
 		stage(card.querySelector('[data-browse]'), item.style.id, `<div class="kp-browse-sample" inert>${item.html}</div>`);
 		return card;
@@ -447,7 +450,7 @@ function setBrowseOpen(open) {
 	browse.open = open;
 	renderSearchBox();
 }
-// 按「搜尋」或 Enter 才套用條件，並收起標籤面板
+// 按「搜尋」或 Enter 套用文字條件並收起標籤面板（標籤點下就已套用）
 function applySearch() {
 	browse.applied = copyFilter(browse.draft);
 	browse.open = false;
@@ -485,8 +488,10 @@ filtersEl.addEventListener('click', (e) => {
 	if (!key) return;
 	if (browse.draft.tags.has(key)) browse.draft.tags.delete(key);
 	else browse.draft.tags.add(key);
+	// 點標籤立即篩選（交集），面板保持展開方便繼續加選
+	browse.applied = copyFilter(browse.draft);
 	browse.open = true;
-	renderSearchBox();
+	renderDesignPicker(browse.next);
 	searchInput.focus({ preventScroll: true });
 });
 // 點面板以外或按 Esc 收起面板（未按搜尋的變更保留在框內）
@@ -495,17 +500,6 @@ document.addEventListener('pointerdown', (e) => {
 });
 filtersEl.addEventListener('keydown', (e) => {
 	if (e.key === 'Escape') setBrowseOpen(false);
-});
-// 卡片上的標籤：直接加入條件並搜尋
-document.getElementById('browse-grid').addEventListener('click', (e) => {
-	const b = e.target.closest('[data-card-tag]');
-	if (!b) return;
-	const tag = b.dataset.cardTag;
-	browse.draft = copyFilter(browse.applied);
-	if (browse.draft.tags.has(tag)) browse.draft.tags.delete(tag);
-	else browse.draft.tags.add(tag);
-	applySearch();
-	scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // ---------- 素材庫 ----------

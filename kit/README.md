@@ -26,7 +26,7 @@ Kallopis 的唯一視覺標準：原樣搬入的 [master-ui](https://ui.master.c
 | --- | --- |
 | `vendor/master-ui/` | `@master/ui` 2.4.0 npm 套件，原樣、不得修改（MIT） |
 | `vendor/master-ui.lock.json` | 上面每個檔案的 sha256 與套件 integrity |
-| `schemas/design-package.v2.json` | 設計包格式 |
+| `schemas/design-package.v3.json` | 設計包格式 |
 | `themes/*.kallopis.json` | 內建設計包 |
 | `lib/package.mjs` | 設計包解析、驗證、CSS 輸出 |
 | `lib/catalog-html.mjs` | 離線單頁 catalog 產生器 |

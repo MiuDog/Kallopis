@@ -12,18 +12,19 @@ const lock = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../kit/vendo
 beforeEach(() => {
 	localStorage.clear();
 	reloadForTest();
-	setMeta({ id: 'mine', name: '我的主題', base: 'paper' });
-	setToken('--color-brand', '#ff0066');
+	selectTheme('paper');
+	setMeta({ id: 'mine', name: '我的主題' });
+	setToken('--color-brand', '#0066ff');
 	setComponentProperty('button', '--btn-height', '3rem');
 });
 
 test('設計包與主題 CSS 含有修改', () => {
 	const file = packageJson(getPackage());
 	expect(file.filename).toBe('mine.kallopis.json');
-	expect(JSON.parse(file.data as string)).toMatchObject({ version: 2, tokens: { '--color-brand': '#ff0066' } });
+	expect(JSON.parse(file.data as string)).toMatchObject({ version: 3, tokens: { '--color-brand': '#0066ff' } });
 	const css = tokensCss(getPackage());
 	expect(css).toContain('master-ui/dist/themes/paper.css');
-	expect(css).toContain('--color-brand: #ff0066;');
+	expect(css).toContain('--color-brand: #0066ff;');
 	expect(css).toContain('--btn-height: 3rem;');
 });
 
@@ -33,7 +34,7 @@ test('不合法的設計包無法匯出', () => {
 
 test('離線 catalog 內嵌基準 CSS、修改與全部元件，沒有外部資源', async () => {
 	const html = await catalogHtml(getPackage());
-	expect(html).toContain('--color-brand: #ff0066;');
+	expect(html).toContain('--color-brand: #0066ff;');
 	expect(html).toContain('paper theme');
 	expect(html).toContain('id="button"');
 	expect(html).toContain('break-inside: avoid');
@@ -44,7 +45,7 @@ test('zip 含原樣的 master-ui 檔與主題，設計包可匯回', async () =>
 	const zip = await kitZip(getPackage());
 	expect(zip.filename).toBe('mine-kit.zip');
 	const files = unzipSync(zip.data as Uint8Array);
-	for (const required of ['index.html', 'README.md', 'catalog.html', 'AGENTS.md', 'theme/mine.css', 'theme/mine.kallopis.json', 'master-ui/LICENSE', 'master-ui/dist/standalone.css', 'master-ui/dist/themes/paper.css', 'master-ui/behaviors/index.js', 'schemas/design-package.v2.json']) {
+	for (const required of ['index.html', 'README.md', 'catalog.html', 'AGENTS.md', 'theme/mine.css', 'theme/mine.kallopis.json', 'master-ui/LICENSE', 'master-ui/dist/standalone.css', 'master-ui/dist/themes/paper.css', 'master-ui/behaviors/index.js', 'schemas/design-package.v3.json']) {
 		expect(files[`mine-kit/${required}`], required).toBeDefined();
 	}
 	// master-ui 檔必須與鎖定的發行版逐位元組相同
@@ -59,5 +60,5 @@ test('zip 含原樣的 master-ui 檔與主題，設計包可匯回', async () =>
 	selectTheme('moonstone');
 	expect(getPackage().tokens).toEqual({});
 	expect(importPackage(exported).ok).toBe(true);
-	expect(getPackage()).toMatchObject({ id: 'mine', base: 'paper', tokens: { '--color-brand': '#ff0066' }, components: { button: { '--btn-height': '3rem' } } });
+	expect(getPackage()).toMatchObject({ id: 'mine', base: 'paper', tokens: { '--color-brand': '#0066ff' }, components: { button: { '--btn-height': '3rem' } } });
 });

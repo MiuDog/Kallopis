@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "data-notebook",
 	"name": "Data Notebook（資料筆記）",
 	"description": "資料科學與分析筆記語彙：模組化程式碼儲存格、俐落實驗室白／深海藍底色與清晰圖表色階。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "paper",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#f3f7fa, #0b131e)",
-		"--color-surface-tray": "light-dark(#e1ecf4, #18293d)",
-		"--color-surface-raised": "light-dark(#ffffff, #132132)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #132132)",
-		"--color-surface-floating": "light-dark(#ffffff, #132132)",
-		"--color-surface-inset": "light-dark(#e8f0f6, #080e17)",
-		"--color-text-strong": "light-dark(#0f1f2e, #ebf4fb)",
-		"--color-text-body": "light-dark(#0f1f2e, #ebf4fb)",
-		"--color-text-muted": "light-dark(#475d70, #94adc4)",
-		"--color-text-disabled": "light-dark(#6b8296, #6a849d)",
-		"--color-line-contour": "light-dark(#d1dfea, #21364e)",
-		"--color-line-divider": "light-dark(#d1dfea, #21364e)",
-		"--color-line-strong": "light-dark(#95b0c7, #385678)",
-		"--color-brand": "light-dark(#0284c7, #38bdf8)",
-		"--color-brand-text": "light-dark(#0284c7, #38bdf8)",
-		"--color-info": "light-dark(#0284c7, #38bdf8)",
-		"--color-success": "light-dark(#059669, #34d399)",
-		"--color-warning": "light-dark(#d97706, #fbbf24)",
-		"--color-danger": "light-dark(#e11d48, #fb7185)",
-		"--radius-control": "6px",
-		"--radius-surface": "10px",
-		"--radius-chip": "6px"
-	}
+	"params": {
+		"brand": {
+			"hue": 242,
+			"chroma": 0.1389,
+			"lightness": 0.5876
+		},
+		"status": {
+			"info": -20,
+			"success": 13,
+			"warning": -4,
+			"danger": -7
+		},
+		"neutral": {
+			"hue": 150,
+			"chroma": 2.4,
+			"contrast": 0.97,
+			"light": -0.01,
+			"dark": 0
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

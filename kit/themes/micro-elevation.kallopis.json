@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "micro-elevation",
 	"name": "Micro Elevation（微立體）",
 	"description": "溫潤深炭灰分層表面，結合微浮陰影與頂部微亮邊、琥珀金強調色與低對比膠囊選取態，適合長時間專注知識工作台。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "moonstone",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#e8e5de, #1a1a18)",
-		"--color-surface-tray": "light-dark(#e9e6df, #2a2925)",
-		"--color-surface-raised": "light-dark(#ffffff, #353430)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #353430)",
-		"--color-surface-floating": "light-dark(#ffffff, #353430)",
-		"--color-surface-inset": "light-dark(#e2dfd7, #1e1d1b)",
-		"--color-text-strong": "light-dark(#22201c, #edeae4)",
-		"--color-text-body": "light-dark(#22201c, #edeae4)",
-		"--color-text-muted": "light-dark(#6a655b, #a8a49b)",
-		"--color-text-disabled": "light-dark(#8d887d, #6f6b63)",
-		"--color-line-contour": "light-dark(#d8d4ca, #3c3a36)",
-		"--color-line-divider": "light-dark(#d8d4ca, #3c3a36)",
-		"--color-line-strong": "light-dark(#bdb8ac, #524f49)",
-		"--color-brand": "light-dark(#b5852a, #d4a853)",
-		"--color-brand-text": "light-dark(#b5852a, #d4a853)",
-		"--color-info": "#5499df",
-		"--color-success": "#51b77b",
-		"--color-warning": "#f6b52e",
-		"--color-danger": "#fa6c73",
-		"--radius-control": "6px",
-		"--radius-surface": "8px",
-		"--radius-chip": "6px"
-	}
+	"params": {
+		"brand": {
+			"hue": 79.2,
+			"chroma": 0.035,
+			"lightness": 0.6481
+		},
+		"status": {
+			"info": -11,
+			"success": 5,
+			"warning": 30,
+			"danger": -5
+		},
+		"neutral": {
+			"hue": -178,
+			"chroma": 10,
+			"contrast": 0.87,
+			"light": -0.064,
+			"dark": 0.023
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

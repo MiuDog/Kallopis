@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "studio-canvas",
 	"name": "Studio Canvas（設計畫布）",
 	"description": "專為設計與創作工具打造的零色偏中性灰畫布，搭配高密度屬性面板與鮮明選取框線。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "moonstone",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#e5e5e5, #1e1e1e)",
-		"--color-surface-tray": "light-dark(#e8e8e8, #383838)",
-		"--color-surface-raised": "light-dark(#ffffff, #2f2f2f)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #2f2f2f)",
-		"--color-surface-floating": "light-dark(#ffffff, #2f2f2f)",
-		"--color-surface-inset": "light-dark(#dcdcdc, #161616)",
-		"--color-text-strong": "light-dark(#171717, #f5f5f5)",
-		"--color-text-body": "light-dark(#171717, #f5f5f5)",
-		"--color-text-muted": "light-dark(#525252, #b3b3b3)",
-		"--color-text-disabled": "light-dark(#737373, #8c8c8c)",
-		"--color-line-contour": "light-dark(#d4d4d4, #404040)",
-		"--color-line-divider": "light-dark(#d4d4d4, #404040)",
-		"--color-line-strong": "light-dark(#a3a3a3, #5c5c5c)",
-		"--color-brand": "light-dark(#0d99ff, #38bdf8)",
-		"--color-brand-text": "light-dark(#0d99ff, #38bdf8)",
-		"--color-info": "light-dark(#0d99ff, #38bdf8)",
-		"--color-success": "light-dark(#14ae5c, #34d399)",
-		"--color-warning": "light-dark(#d97706, #fbbf24)",
-		"--color-danger": "light-dark(#f24822, #fb7185)",
-		"--radius-control": "6px",
-		"--radius-surface": "8px",
-		"--radius-chip": "6px"
-	}
+	"params": {
+		"brand": {
+			"hue": 249.2,
+			"chroma": 0.1827,
+			"lightness": 0.6698
+		},
+		"status": {
+			"info": -13,
+			"success": 2,
+			"warning": 5,
+			"danger": 9
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 0,
+			"contrast": 0.92,
+			"light": -0.064,
+			"dark": 0.041
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

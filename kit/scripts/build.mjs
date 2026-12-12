@@ -34,6 +34,8 @@ const tokens = [...kit.context.base.values()].map((t) => ({
 	paper: baseValue(kit.context, t.name, 'paper'),
 	usedBy: usedBy.get(t.name) ?? [],
 }));
+// 產生器與規則的基準值：瀏覽器不必解析 master-ui 的整份 CSS
+fs.writeFileSync(path.join(dist, 'base-values.json'), JSON.stringify({ generatedBy: 'kit/scripts/build.mjs', masterUi: kit.lock.version, ...kit.context.baseValues }) + '\n');
 fs.writeFileSync(path.join(dist, 'tokens.json'), JSON.stringify({ generatedBy: 'kit/scripts/build.mjs', masterUi: kit.lock.version, tokens }, null, '\t') + '\n');
 
 const moonstone = kit.themes.find((t) => t.data.id === 'moonstone').data;

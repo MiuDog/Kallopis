@@ -1,87 +1,119 @@
-// 編輯狀態：預設主題、切換、修改與還原、不合法值保留上一個合法狀態、匯入拒絕、localStorage 保存與損壞時回到預設。
+// 編輯狀態（設計包 v3）：預設範本、?style= 進入、參數修改與規則拒絕（保留上一個合法狀態並記下原因）、
+// 進階手改、還原到範本、匯入拒絕、localStorage 保存與損壞時回到預設。
 import { beforeEach, describe, expect, test } from 'vitest';
 import { DEFAULT_THEME_ID } from '../src/kit';
-import { getPackage, importPackage, modifiedCount, reloadForTest, resetAll, selectTheme, setComponentProperty, setMeta, setToken, STORAGE_KEY, themeCss, tryToken } from '../src/theme/store';
+import {
+	currentParams,
+	getPackage,
+	getRejection,
+	importPackage,
+	modifiedCount,
+	reloadForTest,
+	resetAll,
+	selectTheme,
+	setComponentProperty,
+	setMeta,
+	setParam,
+	setToken,
+	STORAGE_KEY,
+	themeCss,
+	tryToken,
+} from '../src/theme/store';
 
 const custom = {
 	format: 'kallopis.design-package',
-	version: 2,
+	version: 3,
 	id: 'acme',
 	name: 'Acme',
 	base: 'paper',
 	scheme: 'dark',
-	tokens: { '--color-brand': 'oklch(62% .2 30)' },
+	params: { brand: { hue: 250, chroma: 0.12, lightness: 0.5 }, radius: { scale: 0.5 } },
+	tokens: {},
 	components: { button: { '--btn-height': '2rem' } },
 };
 
 beforeEach(() => {
 	localStorage.clear();
+	history.replaceState(null, '', '/studio/');
 	reloadForTest();
 });
 
-describe('預設與切換', () => {
-	test('沒有保存內容時使用預設主題（Kallopis 暖紙）', () => {
+describe('預設與範本', () => {
+	test('沒有保存內容時使用預設範本（Kallopis 暖紙），尚未修改', () => {
 		expect(getPackage().id).toBe(DEFAULT_THEME_ID);
 		expect(DEFAULT_THEME_ID).toBe('parchment');
-		expect(getPackage().base).toBe('paper');
-		expect(modifiedCount()).toBe(Object.keys(getPackage().tokens).length);
+		expect(getPackage()).toMatchObject({ base: 'paper', version: 3 });
+		expect(modifiedCount()).toBe(0);
 	});
 
-	test('公開站台帶 ?style= 進來時開啟該風格，並移除參數', () => {
-		history.replaceState(null, '', '/studio/?style=swiss-brutal#/theme');
+	test('公開站台帶 ?style= 進來時開啟該範本，並移除參數', () => {
+		history.replaceState(null, '', '/studio/?style=swiss-brutal#/components/button');
 		reloadForTest();
 		expect(getPackage().id).toBe('swiss-brutal');
 		expect(location.search).toBe('');
-		expect(location.hash).toBe('#/theme');
+		expect(location.hash).toBe('#/components/button');
 		reloadForTest();
 		expect(getPackage().id).toBe('swiss-brutal');
 	});
 
-	test('master-ui 原生的 Moonstone 沒有任何覆寫', () => {
+	test('master-ui 原生的 Moonstone 不輸出任何覆寫', () => {
 		expect(selectTheme('moonstone').ok).toBe(true);
 		expect(modifiedCount()).toBe(0);
 		expect(themeCss()).toBe('@layer theme, base, defaults, components, utilities;\n');
 	});
-
-	test('切換內建主題並保存', () => {
-		expect(selectTheme('paper-dark').ok).toBe(true);
-		expect(getPackage()).toMatchObject({ base: 'paper', scheme: 'dark' });
-		expect(themeCss()).toContain('color-scheme: dark;');
-		reloadForTest();
-		expect(getPackage().id).toBe('paper-dark');
-	});
 });
 
-describe('修改', () => {
-	test('token 與元件變數修改後輸出到 CSS，還原後移除', () => {
+describe('參數與規則', () => {
+	test('調參數會推導 token 並輸出到 CSS', () => {
 		selectTheme('moonstone');
-		expect(setToken('--color-brand', 'oklch(60% .2 280)').ok).toBe(true);
-		expect(setComponentProperty('button', '--btn-height', '3rem').ok).toBe(true);
-		expect(modifiedCount()).toBe(2);
-		expect(themeCss()).toContain('--color-brand: oklch(60% .2 280);');
-		expect(themeCss()).toMatch(/@layer components \{\n\t\.btn \{\n\t\t--btn-height: 3rem;/);
-		setToken('--color-brand', null);
-		setComponentProperty('button', '--btn-height', null);
-		expect(getPackage().tokens).toEqual({});
-		expect(getPackage().components).toBeUndefined();
+		expect(setParam('radius.scale', 0.5).ok).toBe(true);
+		expect(currentParams().radius.scale).toBe(0.5);
+		expect(themeCss()).toContain('--radius-control: .3125rem;');
+		expect(modifiedCount()).toBe(1);
+		expect(getRejection()).toBeNull();
 	});
 
-	test('不合法的值被拒絕，套用中的值維持上一個合法值', () => {
-		setToken('--radius-control', '.5rem');
-		const result = setToken('--radius-control', 'red');
+	test('違反規則的參數被拒絕：保留上一個合法值，記下規則編號', () => {
+		selectTheme('moonstone');
+		setParam('neutral.contrast', 0.9);
+		const result = setParam('neutral.contrast', 0.5);
 		expect(result.ok).toBe(false);
-		expect(getPackage().tokens['--radius-control']).toBe('.5rem');
+		expect(currentParams().neutral.contrast).toBe(0.9);
+		expect(getRejection()?.rules.some((v) => v.rule === 'R4')).toBe(true);
+		expect(getRejection()?.what).toBe('灰階對比幅度');
+		expect(setParam('neutral.contrast', 1).ok).toBe(true);
+		expect(getRejection()).toBeNull();
+	});
+
+	test('主色撞到危險色的色相被 R7 拒絕', () => {
+		selectTheme('moonstone');
+		setParam('brand.chroma', 0.18);
+		const result = setParam('brand.hue', 28);
+		expect(result.ok).toBe(false);
+		expect(getRejection()?.rules.some((v) => v.rule === 'R7')).toBe(true);
+	});
+
+	test('進階手改與元件變數一樣要合法；不合法時維持上一個合法值', () => {
+		selectTheme('moonstone');
+		expect(setToken('--radius-surface', '1rem').ok).toBe(true);
+		expect(setToken('--radius-surface', 'red').ok).toBe(false);
+		expect(getPackage().tokens['--radius-surface']).toBe('1rem');
+		expect(setToken('--radius-chip', '9rem').ok).toBe(false);
 		expect(tryToken('--radius-control', '1px; } body {').ok).toBe(false);
+		expect(setComponentProperty('button', '--btn-height', '3rem').ok).toBe(true);
 		expect(setComponentProperty('button', '--not-a-prop', '1px').ok).toBe(false);
 		expect(setMeta({ id: 'Bad Id' }).ok).toBe(false);
-		expect(getPackage().id).toBe(DEFAULT_THEME_ID);
+		expect(modifiedCount()).toBe(2);
 	});
 
-	test('還原全部只清掉修改，保留名稱與基準', () => {
-		setMeta({ name: '我的', base: 'paper' });
-		setToken('--color-brand', '#ff0066');
+	test('還原回到範本，保留名稱', () => {
+		setMeta({ name: '我的' });
+		setParam('radius.scale', 0.5);
+		setToken('--color-brand', '#0066ff');
+		expect(modifiedCount()).toBe(2);
 		resetAll();
-		expect(getPackage()).toMatchObject({ name: '我的', base: 'paper', tokens: {} });
+		expect(modifiedCount()).toBe(0);
+		expect(getPackage()).toMatchObject({ name: '我的', id: DEFAULT_THEME_ID, tokens: {} });
 	});
 });
 
@@ -89,32 +121,38 @@ describe('匯入', () => {
 	test('合法設計包取代目前狀態', () => {
 		expect(importPackage(JSON.stringify(custom)).ok).toBe(true);
 		expect(getPackage()).toMatchObject({ id: 'acme', base: 'paper' });
-		expect(themeCss()).toContain('--color-brand: oklch(62% .2 30);');
+		expect(themeCss()).toContain('--color-brand: oklch(50% .12 250);');
+		// Studio 的明暗一律跟隨網頁，匯入檔的固定明暗不採用
+		expect(getPackage().scheme).toBe('auto');
+		expect(themeCss()).not.toContain('color-scheme');
 	});
 
 	test.each([
 		['非 JSON', '{'],
 		['舊版 v1', JSON.stringify({ ...custom, version: 1 })],
+		['v2（沒有參數）', JSON.stringify({ ...custom, version: 2 })],
 		['未知 token', JSON.stringify({ ...custom, tokens: { '--klp-color-accent': '#fff' } })],
 		['不合法的值', JSON.stringify({ ...custom, tokens: { '--color-brand': '12px' } })],
-	])('拒絕%s，狀態不變', (_, input) => {
-		setToken('--color-brand', '#123456');
+		['違反規則', JSON.stringify({ ...custom, params: { neutral: { contrast: 0.5 } } })],
+	])('拒絕%s，狀態不變並記下原因', (_, input) => {
+		setParam('radius.scale', 0.8);
 		const before = structuredClone(getPackage());
 		const result = importPackage(input);
 		expect(result.ok).toBe(false);
 		if (!result.ok) expect(result.errors.length).toBeGreaterThan(0);
 		expect(getPackage()).toEqual(before);
+		expect(getRejection()?.what).toBe('匯入');
 	});
 });
 
 describe('保存', () => {
 	test('修改寫入 localStorage，重新載入後還原', () => {
-		setToken('--color-brand', '#ff0066');
+		setParam('radius.scale', 0.5);
 		reloadForTest();
-		expect(getPackage().tokens['--color-brand']).toBe('#ff0066');
+		expect(currentParams().radius.scale).toBe(0.5);
 	});
 
-	test('損壞或不合法的保存內容回到預設主題', () => {
+	test('損壞或不合法的保存內容回到預設範本', () => {
 		localStorage.setItem(STORAGE_KEY, '{not json');
 		reloadForTest();
 		expect(getPackage().id).toBe(DEFAULT_THEME_ID);

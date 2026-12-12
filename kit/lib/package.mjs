@@ -7,8 +7,11 @@
 // 驗證順序固定：JSON → format／version → JSON Schema → 未知 token、元件或變數 → 值的語法 → 變數參照。
 // 任一階段失敗即回傳錯誤清單，不丟例外、不回傳部分結果。
 
+import { derive, normalizeParams, paramErrors } from './derive.mjs';
+import { checkRules } from './rules.mjs';
+
 export const PACKAGE_FORMAT = 'kallopis.design-package';
-export const PACKAGE_VERSION = 2;
+export const PACKAGE_VERSION = 3;
 export const BASES = ['moonstone', 'paper'];
 export const SCHEMES = ['auto', 'light', 'dark'];
 
@@ -32,6 +35,10 @@ export function validateSchema(value, schema, root = schema, at = '') {
 		if (schema.minLength !== undefined && value.length < schema.minLength) errors.push({ path: at, code: 'schema', message: `長度至少 ${schema.minLength}` });
 		if (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)) errors.push({ path: at, code: 'schema', message: `格式不符：${schema.pattern}` });
 	}
+	if (typeof value === 'number') {
+		if (schema.minimum !== undefined && value < schema.minimum) errors.push({ path: at, code: 'range', message: `不可小於 ${schema.minimum}` });
+		if (schema.maximum !== undefined && value > schema.maximum) errors.push({ path: at, code: 'range', message: `不可大於 ${schema.maximum}` });
+	}
 	if (isPlainObject(value)) {
 		for (const key of schema.required ?? []) {
 			if (!(key in value)) errors.push({ path: join(at, key), code: 'schema', message: '缺少必要欄位' });
@@ -52,6 +59,7 @@ function matchesType(value, type) {
 		case 'object': return isPlainObject(value);
 		case 'string': return typeof value === 'string';
 		case 'integer': return Number.isInteger(value);
+		case 'number': return typeof value === 'number' && Number.isFinite(value);
 		default: return false;
 	}
 }
@@ -140,7 +148,8 @@ export function parsePackage(input, context) {
 
 	// 1. format 與 version
 	if (data.format !== PACKAGE_FORMAT) return fail([{ path: 'format', code: 'format', message: `不是 Kallopis 設計包（format 必須是 "${PACKAGE_FORMAT}"）` }]);
-	if (data.version === 1) return fail([{ path: 'version', code: 'version', message: '這是舊版（v1，klp token）的設計包；Kit 改用 master-ui 後只接受 version 2' }]);
+	if (data.version === 1) return fail([{ path: 'version', code: 'version', message: '這是舊版（v1，klp token）的設計包；目前只接受 version 3' }]);
+	if (data.version === 2) return fail([{ path: 'version', code: 'version', message: '這是 v2 設計包（只有 token，沒有參數）。v3 以 params 描述主色、輔色、灰階、圓角與字級，token 只放進階手改；請在 Studio 選一個相近的內建風格重新調整，或執行 kit/scripts/fit-v3.mjs 轉換' }]);
 	if (data.version !== PACKAGE_VERSION) return fail([{ path: 'version', code: 'version', message: `不支援的版本 ${JSON.stringify(data.version)}，目前只接受 ${PACKAGE_VERSION}` }]);
 
 	// 2. JSON Schema
@@ -183,8 +192,16 @@ export function parsePackage(input, context) {
 		}
 		if (values.size) components.set(component, values);
 	}
+	errors.push(...paramErrors(data.params));
 	if (errors.length) return fail(errors);
-	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', tokens, components };
+
+	// 6. 參數推導＋進階手改，再檢查規則 R1～R7（Studio v2 規格 SV-04）；任一條不符就拒絕
+	const params = normalizeParams(data.params, context.baseValues, data.base);
+	const manual = Object.fromEntries(tokens);
+	const effective = { ...derive(params, data.base, context.baseValues), ...manual };
+	const violations = checkRules(effective, data.base, context.baseValues, { params, manual });
+	if (violations.length) return fail(violations.map((v) => ({ path: v.rule, code: 'rule', message: v.message, violation: v })));
+	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', params, manual: tokens, tokens: new Map(Object.entries(effective)), components };
 }
 
 // 值的語法檢查：不執行瀏覽器，只擋明顯錯誤與會跳出宣告的字元

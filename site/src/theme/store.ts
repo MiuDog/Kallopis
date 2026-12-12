@@ -1,33 +1,40 @@
-// 編輯狀態的唯一擁有者：目前的設計包（v2，只記和基準不同的值）。
-// 每次修改都先交給 kit 的 parsePackage 驗證，合法才採用；不合法時保留上一個合法狀態並回傳錯誤。
-// 套用：只換舞台（[data-kp-style="studio"]），網頁外框維持 Kallopis 設計（Studio v2 規格 SV-09）。
+// 編輯狀態的唯一擁有者：目前的設計包（v3：參數＋進階手改）。
+// 每次修改都先交給 kit 的 parsePackage：推導 token 後檢查規則 R1～R7，合法才採用；
+// 不合法時保留上一個合法狀態，並記下被拒絕的原因（規則編號與差距）讓側欄顯示（Studio v2 規格 SV-04、SV-D3）。
+// 套用：只換舞台（[data-kp-style="studio"]），網頁外框維持 Kallopis 設計（SV-09）。
 import { useSyncExternalStore } from 'react';
 import { parsePackage, toCss, formatError } from '../../../kit/lib/package.mjs';
-import { context, themes, DEFAULT_THEME_ID, type Base, type DesignPackage, type Scheme } from '../kit';
+import { normalizeParams, PARAMS } from '../../../kit/lib/derive.mjs';
+import { baseValues, context, themes, DEFAULT_THEME_ID, type DesignPackage, type Params } from '../kit';
 import { scopedThemeCss } from '../../shared/scoped-theme.js';
 
-export const STORAGE_KEY = 'kallopis.studio.v2';
+export const STORAGE_KEY = 'kallopis.studio.v3';
 export const STAGE_SELECTOR = '[data-kp-style="studio"]';
 
-export type Result = { ok: true } | { ok: false; errors: string[] };
-type Parsed = { ok: true; base: Base; scheme: Scheme; tokens: Map<string, string>; components: Map<string, Map<string, string>> } | { ok: false; errors: string[] };
+export type Violation = { rule: string; mode: string; tokens: string[]; actual: string; need: string; message: string };
+export type Result = { ok: true } | { ok: false; errors: string[]; rules?: Violation[] };
+type Parsed = { ok: true; tokens: Map<string, string> } | { ok: false; errors: string[]; rules?: Violation[] };
+export type ParamKey = keyof typeof PARAMS;
+export const PARAM_SPECS = PARAMS as Record<string, { min: number; max: number; step: number; label: string; unit?: string; unitValue?: number }>;
 
 const listeners = new Set<() => void>();
 let pkg: DesignPackage = load();
+// 最近一次被拒絕的修改（成功修改後清除）
+let rejection: { what: string; errors: string[]; rules: Violation[] } | null = null;
 
 function builtin(id = DEFAULT_THEME_ID): DesignPackage {
-	return structuredClone(themes.find((t) => t.id === id) ?? themes[0]!);
+	return { ...structuredClone(themes.find((t) => t.id === id) ?? themes[0]!), scheme: 'auto' };
 }
 
-// kit 的 parsePackage 包一層型別，錯誤轉成可顯示的文字
+// kit 的 parsePackage 包一層型別，錯誤轉成可顯示的文字；規則違反另外保留結構化資料
 export function parse(input: unknown): Parsed {
-	const parsed = parsePackage(input, context) as { ok: boolean; errors?: unknown[] } & Record<string, unknown>;
+	const parsed = parsePackage(input, context) as { ok: boolean; errors?: { code: string; violation?: Violation }[] } & Record<string, unknown>;
 	if (parsed.ok) return parsed as unknown as Parsed;
-	return { ok: false, errors: (parsed.errors ?? []).map((e) => formatError(e) as string) };
+	const errors = parsed.errors ?? [];
+	return { ok: false, errors: errors.map((e) => formatError(e) as string), rules: errors.filter((e) => e.code === 'rule').map((e) => e.violation!) };
 }
 
-// 讀 localStorage；內容無法解析或不合法時捨棄，回到預設主題
-// 公開站台的「在 Studio 編輯」會帶 ?style=<id>：載入該內建風格後移除參數，重新整理時不會再覆蓋編輯
+// 公開站台的設計頁會帶 ?style=<id>：載入該內建風格後移除參數，重新整理時不會再覆蓋編輯
 function requestedStyle(): DesignPackage | null {
 	if (typeof location === 'undefined') return null;
 	const id = new URLSearchParams(location.search).get('style');
@@ -36,14 +43,18 @@ function requestedStyle(): DesignPackage | null {
 	return themes.some((t) => t.id === id) ? builtin(id) : null;
 }
 
+function save(target: DesignPackage = pkg) {
+	try {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+	} catch {
+		// 儲存空間不足或被停用時只保留在記憶體
+	}
+}
+
 function load(): DesignPackage {
 	const requested = requestedStyle();
 	if (requested) {
-		try {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(requested));
-		} catch {
-			// 儲存空間不足或被停用時只保留在記憶體
-		}
+		save(requested);
 		return requested;
 	}
 	try {
@@ -58,34 +69,61 @@ function load(): DesignPackage {
 	return builtin();
 }
 
-function commit(next: DesignPackage): Result {
-	const parsed = parse(next);
-	if (!parsed.ok) return parsed;
-	pkg = next;
-	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(pkg));
-	} catch {
-		// 儲存空間不足或被停用時只保留在記憶體
-	}
-	apply();
+const notify = () => {
 	for (const listener of listeners) listener();
+};
+
+// Studio 的明暗一律跟隨網頁（日夜切換）：範本或匯入檔裡固定的明暗不採用
+function commit(input: DesignPackage, what = '修改'): Result {
+	const next = input && typeof input === 'object' ? { ...input, scheme: 'auto' as const } : input;
+	const parsed = parse(next);
+	if (!parsed.ok) {
+		rejection = { what, errors: parsed.errors, rules: parsed.rules ?? [] };
+		notify();
+		return parsed;
+	}
+	pkg = next;
+	rejection = null;
+	save();
+	apply();
+	notify();
 	return { ok: true };
 }
 
-const edit = (change: (draft: DesignPackage) => void): Result => {
+const edit = (change: (draft: DesignPackage) => void, what?: string): Result => {
 	const draft = structuredClone(pkg);
 	change(draft);
-	return commit(draft);
+	return commit(draft, what);
 };
 
 export const getPackage = () => pkg;
+export const getRejection = () => rejection;
+export function clearRejection() {
+	rejection = null;
+	notify();
+}
 
-// value 為 null 表示回到基準值
+// 目前參數（缺漏的補上單位值）
+export function currentParams(target: DesignPackage = pkg) {
+	return normalizeParams(target.params ?? {}, baseValues, target.base) as Required<{ [G in keyof Params]: Required<NonNullable<Params[G]>> }>;
+}
+
+// 調一個參數；違反規則時不採用（滑桿停在最後一個合法值）
+export function setParam(key: ParamKey, value: number): Result {
+	const [group, name] = key.split('.') as [keyof Params, string];
+	return edit((d) => {
+		const params = currentParams(d) as Record<string, Record<string, number>>;
+		params[group]![name] = value;
+		d.params = params as Params;
+	}, PARAM_SPECS[key]!.label);
+}
+
+// 進階：單一 token；value 為 null 表示回到參數推導的值
 export function setToken(name: string, value: string | null): Result {
 	return edit((d) => {
 		if (value === null) delete d.tokens[name];
 		else d.tokens[name] = value;
-	});
+	}, name);
 }
 
 export function setComponentProperty(component: string, name: string, value: string | null): Result {
@@ -98,51 +136,66 @@ export function setComponentProperty(component: string, name: string, value: str
 		else delete components[component];
 		if (Object.keys(components).length) d.components = components;
 		else delete d.components;
-	});
+	}, `${component} ${name}`);
 }
 
-export function setMeta(meta: Partial<Pick<DesignPackage, 'id' | 'name' | 'description' | 'author' | 'base' | 'scheme'>>): Result {
-	return edit((d) => Object.assign(d, meta));
+export function setMeta(meta: Partial<Pick<DesignPackage, 'id' | 'name' | 'description' | 'author'>>): Result {
+	return edit((d) => Object.assign(d, meta), '設計包資訊');
 }
 
 export function selectTheme(id: string): Result {
-	return commit(builtin(id));
+	return commit(builtin(id), '切換範本');
+}
+
+// 範本：同 id 的內建風格；匯入的設計包以單位參數為範本
+export function template(target: DesignPackage = pkg): DesignPackage {
+	const found = themes.find((t) => t.id === target.id);
+	return found ? structuredClone(found) : { ...structuredClone(target), params: {}, tokens: {}, components: undefined };
 }
 
 export function resetAll(): Result {
-	return edit((d) => {
-		d.tokens = {};
-		delete d.components;
-	});
+	const t = template();
+	return commit({ ...t, id: pkg.id, name: pkg.name }, '還原');
 }
 
-// 匯入：JSON 文字或物件；不合法時不改變目前狀態
+// 和範本不同的參數數＋進階手改數＋元件變數數
+export function modifiedCount(target: DesignPackage = pkg) {
+	const now = currentParams(target) as Record<string, Record<string, number>>;
+	const was = currentParams(template(target)) as Record<string, Record<string, number>>;
+	let n = 0;
+	for (const key of Object.keys(PARAM_SPECS)) {
+		const [g, k] = key.split('.') as [string, string];
+		if (Math.abs(now[g]![k]! - was[g]![k]!) > 1e-9) n++;
+	}
+	return n + Object.keys(target.tokens).length + Object.values(target.components ?? {}).reduce((m, p) => m + Object.keys(p).length, 0);
+}
+
+// 匯入：JSON 文字或物件；不合法（含違反規則）時不改變目前狀態
 export function importPackage(input: string | unknown): Result {
 	let data = input;
 	if (typeof input === 'string') {
 		try {
 			data = JSON.parse(input);
 		} catch (error) {
-			return { ok: false, errors: [`不是合法的 JSON：${(error as Error).message}`] };
+			const errors = [`不是合法的 JSON：${(error as Error).message}`];
+			rejection = { what: '匯入', errors, rules: [] };
+			notify();
+			return { ok: false, errors };
 		}
 	}
-	return commit(data as DesignPackage);
+	return commit(data as DesignPackage, '匯入');
 }
 
-// 試算單一值是否合法（不改變狀態），讓輸入框在提交前就能顯示錯誤
+// 試算單一值是否合法（不改變狀態）
 export function tryToken(name: string, value: string): Result {
 	const parsed = parse({ ...pkg, tokens: { ...pkg.tokens, [name]: value } });
 	return parsed.ok ? { ok: true } : parsed;
 }
 
 export function themeCss(target: DesignPackage = pkg, selector = ':root'): string {
-	const parsed = parse(target);
-	if (!parsed.ok) throw new Error(parsed.errors.join('；'));
+	const parsed = parsePackage(target, context) as { ok: boolean; errors?: unknown[] };
+	if (!parsed.ok) throw new Error((parsed.errors ?? []).map((e) => formatError(e)).join('；'));
 	return toCss(parsed, context, selector) as string;
-}
-
-export function modifiedCount(target: DesignPackage = pkg) {
-	return Object.keys(target.tokens).length + Object.values(target.components ?? {}).reduce((n, p) => n + Object.keys(p).length, 0);
 }
 
 export function apply() {
@@ -165,7 +218,12 @@ export function usePackage() {
 	return useSyncExternalStore(subscribe, getPackage, getPackage);
 }
 
+export function useRejection() {
+	return useSyncExternalStore(subscribe, getRejection, getRejection);
+}
+
 // 測試用：重新從 localStorage 載入
 export function reloadForTest() {
 	pkg = load();
+	rejection = null;
 }

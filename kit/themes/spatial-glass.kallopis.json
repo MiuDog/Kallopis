@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "spatial-glass",
 	"name": "Spatial Glass（液態玻璃）",
 	"description": "空間運算液態玻璃語彙：高通透光學模糊、高光亮邊與懸浮式操控列。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "moonstone",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#eef2ff, #0f1221)",
-		"--color-surface-tray": "light-dark(#dde3fa, #232b4d)",
-		"--color-surface-raised": "light-dark(#ffffff, #1a203b)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #1a203b)",
-		"--color-surface-floating": "light-dark(#ffffff, #1a203b)",
-		"--color-surface-inset": "light-dark(#e4e8fa, #0a0d18)",
-		"--color-text-strong": "light-dark(#161a33, #f2f4ff)",
-		"--color-text-body": "light-dark(#161a33, #f2f4ff)",
-		"--color-text-muted": "light-dark(#4a5278, #a5b0db)",
-		"--color-text-disabled": "light-dark(#727ba3, #7985b3)",
-		"--color-line-contour": "light-dark(#cfd6f2, #2d365e)",
-		"--color-line-divider": "light-dark(#cfd6f2, #2d365e)",
-		"--color-line-strong": "light-dark(#98a4d6, #4a5894)",
-		"--color-brand": "light-dark(#4f46e5, #818cf8)",
-		"--color-brand-text": "light-dark(#4f46e5, #818cf8)",
-		"--color-info": "light-dark(#2563eb, #60a5fa)",
-		"--color-success": "light-dark(#059669, #34d399)",
-		"--color-warning": "light-dark(#d97706, #fbbf24)",
-		"--color-danger": "light-dark(#dc2626, #fb7185)",
-		"--radius-control": "12px",
-		"--radius-surface": "18px",
-		"--radius-chip": "12px"
-	}
+	"params": {
+		"brand": {
+			"hue": 277,
+			"chroma": 0.2301,
+			"lightness": 0.5106
+		},
+		"status": {
+			"info": 1,
+			"success": 13,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 7,
+			"chroma": 20,
+			"contrast": 0.95,
+			"light": -0.024,
+			"dark": -0.007
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

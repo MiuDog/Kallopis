@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "enterprise-clarity",
 	"name": "Enterprise Clarity（企業清晰）",
 	"description": "企業級 SaaS 信任藍語彙：清晰資訊層級與穩健表單秩序，適合管理後台與審批系統。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "paper",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#f6f9fc, #0a1220)",
-		"--color-surface-tray": "light-dark(#e3ebf3, #192842)",
-		"--color-surface-raised": "light-dark(#ffffff, #132036)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #132036)",
-		"--color-surface-floating": "light-dark(#ffffff, #132036)",
-		"--color-surface-inset": "light-dark(#edf2f7, #070d18)",
-		"--color-text-strong": "light-dark(#0a2540, #f0f6fc)",
-		"--color-text-body": "light-dark(#0a2540, #f0f6fc)",
-		"--color-text-muted": "light-dark(#425466, #9fb3c8)",
-		"--color-text-disabled": "light-dark(#697386, #7289a1)",
-		"--color-line-contour": "light-dark(#d8e1eb, #223654)",
-		"--color-line-divider": "light-dark(#d8e1eb, #223654)",
-		"--color-line-strong": "light-dark(#a3b5c9, #3b567d)",
-		"--color-brand": "light-dark(#1d4ed8, #60a5fa)",
-		"--color-brand-text": "light-dark(#1d4ed8, #60a5fa)",
-		"--color-info": "light-dark(#2563eb, #60a5fa)",
-		"--color-success": "light-dark(#059669, #34d399)",
-		"--color-warning": "light-dark(#d97706, #fbbf24)",
-		"--color-danger": "light-dark(#dc2626, #f87171)",
-		"--radius-control": "6px",
-		"--radius-surface": "10px",
-		"--radius-chip": "6px"
-	}
+	"params": {
+		"brand": {
+			"hue": 264.4,
+			"chroma": 0.2172,
+			"lightness": 0.4882
+		},
+		"status": {
+			"info": 1,
+			"success": 13,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 158,
+			"chroma": 2,
+			"contrast": 0.94,
+			"light": -0.003,
+			"dark": -0.003
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

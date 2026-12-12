@@ -1,35 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "swiss-brutal",
 	"name": "Swiss Brutal（瑞士粗獷）",
 	"description": "0px 直角、1.5px 實線邊框、安全橘高對比訊號色與嚴謹瑞士網格結構。",
 	"author": "Kallopis（由舊網站風格轉換）",
 	"base": "paper",
 	"scheme": "auto",
-	"tokens": {
-		"--color-surface-base": "light-dark(#f4f3ee, #0e0e0e)",
-		"--color-surface-tray": "light-dark(#e2dfd5, #242424)",
-		"--color-surface-raised": "light-dark(#ffffff, #1b1b1b)",
-		"--color-surface-raised-low": "light-dark(#ffffff, #1b1b1b)",
-		"--color-surface-floating": "light-dark(#ffffff, #1b1b1b)",
-		"--color-surface-inset": "light-dark(#eae8e0, #080808)",
-		"--color-text-strong": "light-dark(#111111, #f7f7f5)",
-		"--color-text-body": "light-dark(#111111, #f7f7f5)",
-		"--color-text-muted": "light-dark(#3f3f3f, #b8b8b2)",
-		"--color-text-disabled": "light-dark(#666666, #858580)",
-		"--color-line-contour": "light-dark(#111111, #525252)",
-		"--color-line-divider": "light-dark(#111111, #525252)",
-		"--color-line-strong": "light-dark(#000000, #e5e5e5)",
-		"--color-brand": "light-dark(#e64a19, #ff6b35)",
-		"--color-brand-text": "light-dark(#e64a19, #ff6b35)",
-		"--color-info": "light-dark(#1d4ed8, #60a5fa)",
-		"--color-success": "light-dark(#15803d, #4ade80)",
-		"--color-warning": "light-dark(#b45309, #facc15)",
-		"--color-danger": "light-dark(#b91c1c, #f87171)",
-		"--radius-control": "0px",
-		"--radius-surface": "0px",
-		"--radius-chip": "0px"
-	}
+	"params": {
+		"brand": {
+			"hue": 36.2,
+			"chroma": 0.2004,
+			"lightness": 0.624
+		},
+		"status": {
+			"info": 2,
+			"success": 0,
+			"warning": 5,
+			"danger": -20
+		},
+		"neutral": {
+			"hue": 7,
+			"chroma": 2.2,
+			"contrast": 1.03,
+			"light": -0.02,
+			"dark": -0.021
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
 }

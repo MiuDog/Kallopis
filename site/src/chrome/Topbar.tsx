@@ -1,20 +1,27 @@
-// 頂列：與首頁同一套懸浮玻璃頂列與同樣的四個入口；Studio 就是「設計」，所以這裡「設計」為目前頁。
-// Studio 自己的頁面（總覽、主題編輯、匯出）放在左側導覽上方的分頁。
+// 頂列：與首頁同一套懸浮玻璃頂列與同樣的四個入口；Studio 就是「設計」，所以「設計」為目前頁。
+// 右側是設計包的匯入與匯出（風格檔案）；換範本回設計頁挑選，使用在網站的「使用」，與 Studio 解耦。
 import { useRef } from 'react';
-import type { Route } from '../route';
+import { download, packageJson } from '../export/bundle';
+import { importPackage, usePackage } from '../theme/store';
 import { toggleMode, useMode } from './mode';
-import { ThemeBar } from './ThemeBar';
 
-const NAV: { label: string; href: string; current?: (r: Route) => boolean; external?: boolean }[] = [
+const NAV: { label: string; href: string; current?: boolean; external?: boolean }[] = [
 	{ label: '主頁', href: '../' },
-	{ label: '設計', href: '#/', current: (r) => r.page !== 'export' },
-	{ label: '使用', href: '#/export', current: (r) => r.page === 'export' },
+	{ label: '設計', href: '../#/design', current: true },
+	{ label: '使用', href: '../#/styles/parchment' },
 	{ label: '社群', href: 'https://github.com/MiuDog/Kallopis', external: true },
 ];
 
-export function Topbar({ route }: { route: Route }) {
+export function Topbar() {
 	const mode = useMode();
+	const pkg = usePackage();
 	const toggle = useRef<HTMLButtonElement>(null);
+	const file = useRef<HTMLInputElement>(null);
+	// 匯入不合法（含違反規則）時不改變目前風格，原因顯示在左側面板
+	const run = async (f: File | undefined) => {
+		if (f) importPackage(await f.text());
+		if (file.current) file.current.value = '';
+	};
 	return (
 		<div className="nav-shell">
 			<header className="topbar">
@@ -35,7 +42,7 @@ export function Topbar({ route }: { route: Route }) {
 							<button
 								key={n.label}
 								type="button"
-								aria-current={n.current?.(route) ? 'page' : undefined}
+								aria-current={n.current ? 'page' : undefined}
 								onClick={() => (n.external ? window.open(n.href, '_blank', 'noopener') : (location.href = n.href))}
 							>
 								<span>{n.label}</span>
@@ -43,7 +50,15 @@ export function Topbar({ route }: { route: Route }) {
 						))}
 					</nav>
 					<div className="topbar-actions">
-						<ThemeBar />
+						<div className="studio-file-actions">
+							<button type="button" className="klp-btn studio-btn-sm" onClick={() => file.current?.click()}>
+								匯入
+							</button>
+							<button type="button" className="klp-btn studio-btn-sm" onClick={() => download(packageJson(pkg))}>
+								匯出
+							</button>
+							<input ref={file} type="file" accept=".json,application/json" hidden aria-label="選擇設計包檔案" onChange={(e) => run(e.target.files?.[0])} />
+						</div>
 						<button
 							ref={toggle}
 							type="button"
