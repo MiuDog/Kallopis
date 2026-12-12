@@ -59,4 +59,38 @@ export function fontWatcher(lookup) {
 	return { observe: (el) => io.observe(el) };
 }
 
+/** 字族名稱正規化：FontFace.family 可能帶引號 */
+export const normalizeFamily = (family) => String(family).trim().replace(/^(['"])(.*)\1$/, '$2').trim().toLowerCase();
+
+/** 設計包用到的字族（正規化後） */
+export const packageFamilies = (pkg) => fontFamilies(pkg?.fonts).map(normalizeFamily);
+
+/**
+ * 字型檔真的下載完成時通知（document.fonts 的 loadingdone）。同一個畫格內的多次通知合併成一次，
+ * 回呼收到這段期間載好的字族（正規化後）。字型 CSS 只宣告 @font-face，字型檔要等文字排版用到才下載，
+ * 所以這裡才是「字型已經改變文字寬度」的時間點。
+ * @param {(families: Set<string>) => void} cb
+ */
+export function onFontsLoaded(cb, fontSet = typeof document === 'undefined' ? undefined : document.fonts) {
+	if (!fontSet?.addEventListener) return () => {};
+	let pending = null;
+	const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
+	const flush = () => {
+		const families = pending;
+		pending = null;
+		if (families?.size) cb(families);
+	};
+	const listener = (e) => {
+		const faces = e.fontfaces ?? [];
+		if (!faces.length) return;
+		if (!pending) {
+			pending = new Set();
+			raf(flush);
+		}
+		for (const face of faces) pending.add(normalizeFamily(face.family));
+	};
+	fontSet.addEventListener('loadingdone', listener);
+	return () => fontSet.removeEventListener('loadingdone', listener);
+}
+
 export const fontCatalogFonts = fontCatalog.fonts;

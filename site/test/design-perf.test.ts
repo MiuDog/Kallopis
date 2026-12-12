@@ -4,8 +4,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, test } from 'vitest';
+import { themes } from '../src/kit';
+import { packageFamilies } from '../shared/fonts.js';
 
 const stats = { forced: 0, reads: 0, created: 0 };
+// 哪些卡片被量了高度（measureCards 每張卡讀一次 offsetHeight）
+const heightReads = new Set<Element>();
+const fontSet = Object.assign(new EventTarget(), { ready: new Promise(() => {}) });
 let dirty = false;
 const reset = () => Object.assign(stats, { forced: 0, reads: 0, created: 0 });
 
@@ -14,7 +19,7 @@ beforeAll(async () => {
 	document.documentElement.innerHTML = html.replace(/<script[\s\S]*?<\/script>/g, '');
 	location.hash = '#/design';
 	(globalThis as any).ResizeObserver = class { observe() {} disconnect() {} };
-	(document as any).fonts = { ready: new Promise(() => {}) };
+	(document as any).fonts = fontSet;
 	// jsdom 沒有排版：給格線 1400px（6 欄）、其他元素 220px 的寬度，讓縮放與量測的程式都會跑到
 	Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get() { return this.id === 'browse-grid' ? 1400 : 220; } });
 	// 寫入（樣式、DOM）之後的第一次排版讀取，在瀏覽器裡就是一次強制重排
@@ -30,7 +35,7 @@ beforeAll(async () => {
 	Element.prototype.getBoundingClientRect = function () { read(); return gbcr.call(this); };
 	for (const prop of ['offsetHeight', 'offsetWidth'] as const) {
 		const d = Object.getOwnPropertyDescriptor(HTMLElement.prototype, prop)!;
-		Object.defineProperty(HTMLElement.prototype, prop, { configurable: true, get() { read(); return d.get!.call(this); } });
+		Object.defineProperty(HTMLElement.prototype, prop, { configurable: true, get() { read(); if (prop === 'offsetHeight') heightReads.add(this); return d.get!.call(this); } });
 	}
 	const gcs = window.getComputedStyle;
 	window.getComputedStyle = function (el: Element, p?: string | null) { read(); return gcs.call(window, el, p); } as typeof window.getComputedStyle;
@@ -110,6 +115,32 @@ describe('設計頁篩選', () => {
 		clickTag('screen');
 		expect(cards().length).toBe(total);
 		for (const c of cards()) expect((c.querySelector('[data-kp-style]') as HTMLElement).dataset.kpMode).toBe(mode);
+	});
+
+	test('字型檔晚到時只重量用到該字族的卡片', async () => {
+		const styleOf = (c: Element) => (c.querySelector('[data-kp-style]') as HTMLElement).dataset.kpStyle!;
+		const family = packageFamilies(themes.find((t) => t.id === styleOf(cards()[0]))!)[0];
+		const using = new Set(themes.filter((t) => packageFamilies(t).includes(family)).map((t) => t.id));
+		const expected = cards().filter((c) => using.has(styleOf(c)));
+		reset();
+		heightReads.clear();
+		const e = new Event('loadingdone');
+		(e as any).fontfaces = [{ family: `"${family}"` }];
+		fontSet.dispatchEvent(e);
+		fontSet.dispatchEvent(e);
+		await new Promise((r) => setTimeout(r, 50));
+		expect(stats.created).toBe(0);
+		expect(stats.forced).toBeLessThanOrEqual(12);
+		expect(expected.length).toBeGreaterThan(0);
+		const measured = [...heightReads].filter((el) => el.classList.contains('kp-browse-card'));
+		expect(new Set(measured)).toEqual(new Set(expected));
+		// 沒有風格用到的字族（例如外框自己的字型）不重排
+		reset();
+		const other = new Event('loadingdone');
+		(other as any).fontfaces = [{ family: 'Kallopis Frame Font' }];
+		fontSet.dispatchEvent(other);
+		await new Promise((r) => setTimeout(r, 50));
+		expect(stats).toEqual({ forced: 0, reads: 0, created: 0 });
 	});
 
 	test('切換語言只在第一次建該語言的卡片，切回來直接沿用', () => {

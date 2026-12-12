@@ -13,7 +13,7 @@ import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import { scopedThemeCss } from '../shared/scoped-theme.js';
-import { fontWatcher } from '../shared/fonts.js';
+import { fontWatcher, onFontsLoaded, packageFamilies } from '../shared/fonts.js';
 import { hasScreen, screenHtml, screenTitle } from '../shared/screens/index.js';
 import { icon } from '../shared/screens/ui.js';
 import { planMasonry, seededRandom, shuffle, spreadOrder } from './masonry.js';
@@ -461,6 +461,17 @@ const masonry = {
 		this.width = 0;
 		this.layout();
 	},
+	// 只丟掉這些卡片量過的尺寸（例如它們的字型剛載好），重新排版時只重量這幾張
+	refit(cards) {
+		let shown = false;
+		for (const card of cards) {
+			if (!this.fits.delete(card)) continue;
+			if (this.cards.includes(card)) shown = true;
+		}
+		if (!shown) return;
+		this.version++;
+		this.layout();
+	},
 	layout() {
 		const grid = document.getElementById('browse-grid');
 		if (!grid || grid.closest('[hidden]')) return;
@@ -523,6 +534,23 @@ const masonry = {
 new ResizeObserver(() => masonry.layout()).observe(document.getElementById('browse-grid'));
 // 字型載入後寬度會變，重新縮放
 document.fonts?.ready.then(() => masonry.invalidate());
+// 風格字型在卡片捲進畫面附近才下載，晚於第一次 ready；字型檔載好時只重量用到這些字族的卡片，
+// 否則卡片仍用備用字型量到的縮放，較寬的字型會讓預覽右側被切掉
+const stylesByFamily = new Map();
+for (const s of STYLES) {
+	for (const family of packageFamilies(packages[s.id])) {
+		if (!stylesByFamily.has(family)) stylesByFamily.set(family, new Set());
+		stylesByFamily.get(family).add(s.id);
+	}
+}
+onFontsLoaded((families) => {
+	const ids = new Set();
+	for (const family of families) for (const id of stylesByFamily.get(family) ?? []) ids.add(id);
+	if (!ids.size) return;
+	const hit = [];
+	for (const card of browseCards.values()) if (ids.has(card.firstElementChild?.dataset.kpStyle)) hit.push(card);
+	masonry.refit(hit);
+});
 
 const copyFilter = (f) => ({ query: f.query, tags: new Set(f.tags) });
 function setBrowseOpen(open) {
