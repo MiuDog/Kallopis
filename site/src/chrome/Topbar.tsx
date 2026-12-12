@@ -2,7 +2,7 @@
 // 右側是設計包的匯入與匯出（風格檔案）；換範本回設計頁挑選，使用在網站的「使用」，與 Studio 解耦。
 import { useRef } from 'react';
 import { download, packageJson } from '../export/bundle';
-import { importPackage, usePackage } from '../theme/store';
+import { importPackage, modifiedCount, resetAll, usePackage } from '../theme/store';
 import { toggleMode, useMode } from './mode';
 
 const NAV: { label: string; href: string; current?: boolean; external?: boolean }[] = [
@@ -15,6 +15,7 @@ const NAV: { label: string; href: string; current?: boolean; external?: boolean 
 export function Topbar() {
 	const mode = useMode();
 	const pkg = usePackage();
+	const changed = modifiedCount(pkg);
 	const toggle = useRef<HTMLButtonElement>(null);
 	const file = useRef<HTMLInputElement>(null);
 	// 匯入不合法（含違反規則）時不改變目前風格，原因顯示在左側面板
@@ -51,6 +52,11 @@ export function Topbar() {
 					</nav>
 					<div className="topbar-actions">
 						<div className="studio-file-actions">
+							{changed > 0 && (
+								<button type="button" className="klp-btn studio-btn-sm" onClick={() => resetAll()}>
+									還原 {changed} 項
+								</button>
+							)}
 							<button type="button" className="klp-btn studio-btn-sm" onClick={() => file.current?.click()}>
 								匯入
 							</button>
