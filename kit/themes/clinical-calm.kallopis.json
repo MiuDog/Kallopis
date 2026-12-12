@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "clinical-calm",
+	"name": "Clinical Calm（醫療潔淨）",
+	"description": "醫療與生技領域專屬的高清晰度潔淨介面，採柔和青綠訊號與充裕留白降低判讀疲勞。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 184.7,
+			"chroma": 0.1038,
+			"lightness": 0.6002
+		},
+		"status": {
+			"info": -20,
+			"success": 13,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 93,
+			"chroma": 2.3,
+			"contrast": 0.95,
+			"light": -0.012,
+			"dark": 0.007
+		},
+		"radius": {
+			"scale": 2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

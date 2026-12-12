@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "enterprise-clarity",
+	"name": "Enterprise Clarity（企業清晰）",
+	"description": "企業級 SaaS 信任藍語彙：清晰資訊層級與穩健表單秩序，適合管理後台與審批系統。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 264.4,
+			"chroma": 0.2172,
+			"lightness": 0.4882
+		},
+		"status": {
+			"info": 1,
+			"success": 13,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 158,
+			"chroma": 2,
+			"contrast": 0.94,
+			"light": -0.003,
+			"dark": -0.003
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

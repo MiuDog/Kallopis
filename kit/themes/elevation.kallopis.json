@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "elevation",
+	"name": "Elevation（立體）",
+	"description": "取自 Craft 的立體色塊與半透明磨砂玻璃語彙：放大圓角與多層浮起陰影比例，結合鮮明色塊容器、玻璃浮層與清晰對比，與微立體形成立體度光譜。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 262.9,
+			"chroma": 0.2152,
+			"lightness": 0.5461
+		},
+		"status": {
+			"info": -11,
+			"success": 5,
+			"warning": 18,
+			"danger": -5
+		},
+		"neutral": {
+			"hue": -174,
+			"chroma": 10.8,
+			"contrast": 0.99,
+			"light": -0.019,
+			"dark": -0.007
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

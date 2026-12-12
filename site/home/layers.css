@@ -1,0 +1,3 @@
+/* 公開站台的 cascade layer 順序：舊站外框（site）在 master-ui 的 base 之後、元件之前，
+   讓外框的元素選擇器（button、input…）不會蓋掉預覽中的 master-ui 元件。 */
+@layer theme, base, site, defaults, components, utilities;

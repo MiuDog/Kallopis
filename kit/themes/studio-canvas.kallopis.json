@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "studio-canvas",
+	"name": "Studio Canvas（設計畫布）",
+	"description": "專為設計與創作工具打造的零色偏中性灰畫布，搭配高密度屬性面板與鮮明選取框線。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 249.2,
+			"chroma": 0.1827,
+			"lightness": 0.6698
+		},
+		"status": {
+			"info": -13,
+			"success": 2,
+			"warning": 5,
+			"danger": 9
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 0,
+			"contrast": 0.92,
+			"light": -0.064,
+			"dark": 0.041
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

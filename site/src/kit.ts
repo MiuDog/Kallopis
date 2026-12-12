@@ -3,8 +3,9 @@ import { loadBase, loadComponentProperties } from '../../kit/lib/package.mjs';
 import { CATEGORY_LABELS, SCRIPT_LABELS, KIND_LABELS } from '../../kit/lib/catalog-html.mjs';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
-import packageSchema from '../../kit/schemas/design-package.v2.json';
+import packageSchema from '../../kit/schemas/design-package.v3.json';
 import tokenList from '../../kit/dist/tokens.json';
+import baseValuesJson from '../../kit/dist/base-values.json';
 
 export type ContractClass = { name: string; kind: 'root' | 'part' | 'modifier'; of?: string; exclusive?: string; elements?: string[]; description: string };
 export type Contract = {
@@ -29,6 +30,16 @@ export type Contract = {
 export type TokenType = 'color' | 'shadow' | 'fontFamily' | 'fontWeight' | 'dimension' | 'duration' | 'easing';
 export type TokenInfo = { name: string; type: TokenType; typeLabel: string; moonstone: string | null; paper: string | null; usedBy: string[] };
 export type Base = 'moonstone' | 'paper';
+// 設計參數（設計包 v3）；範圍與標籤見 kit/lib/derive.mjs 的 PARAMS
+export type Params = {
+	brand?: { hue?: number; chroma?: number; lightness?: number };
+	status?: { info?: number; success?: number; warning?: number; danger?: number };
+	neutral?: { hue?: number; chroma?: number; contrast?: number; light?: number; dark?: number };
+	radius?: { scale?: number };
+	type?: { scale?: number };
+};
+export type BaseValues = Record<Base, Record<string, { raw: string; ref: boolean; light: string | null; dark: string | null }>>;
+export const baseValues = baseValuesJson as unknown as BaseValues;
 export type Scheme = 'auto' | 'light' | 'dark';
 export type DesignPackage = {
 	$schema?: string;
@@ -40,6 +51,7 @@ export type DesignPackage = {
 	author?: string;
 	base: Base;
 	scheme?: Scheme;
+	params: Params;
 	tokens: Record<string, string>;
 	components?: Record<string, Record<string, string>>;
 };
@@ -60,16 +72,18 @@ export const context = {
 	base: loadBase(themeJson),
 	components: loadComponentProperties(contracts),
 	variants: { paper: new Map(tokens.filter((t) => t.paper !== null).map((t) => [t.name, t.paper!])) },
+	baseValues,
 };
 
 const themeModules = import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' }) as Record<string, DesignPackage>;
-const themeOrder = ['moonstone', 'moonstone-light', 'moonstone-dark', 'paper', 'paper-light', 'paper-dark'];
+// 預設是 Kallopis 原本的暖紙風格，其次是舊站的其他風格，master-ui 原生的 Moonstone／Paper 排在後面
+const themeOrder = ['parchment', 'elevation', 'micro-elevation', 'modern-minimal', 'dev-precision', 'quant-terminal', 'data-notebook', 'studio-canvas', 'swiss-brutal', 'enterprise-clarity', 'clinical-calm', 'cyber-neon', 'spatial-glass', 'moonstone', 'moonstone-light', 'moonstone-dark', 'paper', 'paper-light', 'paper-dark'];
 export const themes = Object.values(themeModules).sort((a, b) => {
 	const ia = themeOrder.indexOf(a.id);
 	const ib = themeOrder.indexOf(b.id);
 	return (ia === -1 ? themeOrder.length : ia) - (ib === -1 ? themeOrder.length : ib) || a.id.localeCompare(b.id);
 });
-export const DEFAULT_THEME_ID = 'moonstone';
+export const DEFAULT_THEME_ID = 'parchment';
 
 export function getContract(name: string) {
 	return contracts.find((c) => c.name === name);

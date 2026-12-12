@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "quant-terminal",
+	"name": "Quant Terminal（金融終端）",
+	"description": "高資訊密度金融交易終端語彙：等寬對齊數值、零延遲狀態回饋與克制的紅綠漲跌訊號色。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 186.4,
+			"chroma": 0.0861,
+			"lightness": 0.5109
+		},
+		"status": {
+			"info": -19,
+			"success": 0,
+			"warning": 0,
+			"danger": 3
+		},
+		"neutral": {
+			"hue": 150,
+			"chroma": 2.3,
+			"contrast": 1.01,
+			"light": -0.025,
+			"dark": -0.032
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

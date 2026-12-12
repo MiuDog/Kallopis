@@ -10,12 +10,13 @@
 2. `vendor/master-ui/dist/theme.json`：212 個主題 token。色彩多為 `light-dark(淺, 深)` 的 oklch。
 3. `vendor/master-ui/dist/standalone.css`：整套元件與 Moonstone 主題的純 CSS；`dist/themes/paper.css` 是 Paper 主題版。這就是標準答案。
 4. `vendor/master-ui/behaviors/`：沒有原生元素的互動（combobox、menu、tabs、tree、toast……）的參考腳本，`attach()` 會找出頁面上所有樣式並掛上。
-5. `themes/*.kallopis.json`：內建設計包；`schemas/design-package.v2.json` 是格式。
+5. `themes/*.kallopis.json`：內建設計包；`schemas/design-package.v3.json` 是格式。
 
 ## 規則
 
 - **不改 master-ui**：`vendor/master-ui/` 逐檔以 `vendor/master-ui.lock.json` 的雜湊鎖定，任何修改都會讓 `node scripts/check.mjs` 失敗。客製一律寫在設計包。
-- **設計包只寫差異**：`tokens` 以 master-ui 的 CSS 變數名稱為鍵、CSS 值為字串（例如 `"--color-brand": "oklch(60% .2 280)"`）；`components` 以規格名稱分組，只能設定該規格 `properties` 列出的變數；`base` 選 `moonstone` 或 `paper`；`scheme` 選 `auto`、`light`、`dark`。
+- **設計包以參數為主（v3）**：`params` 描述主色、輔色（狀態色相微調）、灰階、圓角與字級，`lib/derive.mjs` 推導出 token；結果必須通過 `lib/rules.mjs` 的規則 R1～R7（層級順序、文字對比 ≥ 4.5:1、灰階線性、狀態色相距 ≥ 30° 等），不符的設計包會被拒絕。
+- **進階手改只寫差異**：`tokens` 以 master-ui 的 CSS 變數名稱為鍵、CSS 值為字串（例如 `"--color-brand": "oklch(60% .2 280)"`）；`components` 以規格名稱分組，只能設定該規格 `properties` 列出的變數；`base` 選 `moonstone` 或 `paper`；`scheme` 選 `auto`、`light`、`dark`。
 - **載入順序**：master-ui 的 CSS 在前，設計包輸出的 CSS 在後。輸出把 token 放進 `@layer theme`、固定明暗放進 `@layer base`、元件變數放進 `@layer components`，依 master-ui 的層規則生效。
 - **標記照規格寫**：class 只用規格列出的；狀態用規格 `states` 指定的屬性（`aria-pressed`、`aria-current`、`disabled`……），不要自創狀態 class。
 - **框架差異由移植負責**：框架做不到的原生能力（例如 `appearance: base-select`、invoker commands），依規格的 `platform` 欄位做降級並明確記錄。

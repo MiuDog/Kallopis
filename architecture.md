@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
 	MU[kit/vendor/master-ui 原樣] --> Kit[kit/ 設計包、驗證、檢查器]
-	Kit --> Site[site/ Studio]
+	Kit --> Site[site/ 首頁素材庫＋Studio]
 	Kit --> Ports[外部移植：AI 依 Kit 產生的框架實作]
 	Site --> Pages[GitHub Pages]
 	Site --> Exports[設計包、主題 CSS、zip、離線 HTML、列印]
@@ -14,7 +14,7 @@ flowchart LR
 | 模組 | 架構 | 責任 |
 | --- | --- | --- |
 | `kit/` | [kit/architecture.md](kit/architecture.md) | 唯一視覺標準；master-ui 原樣鎖定；零相依 `lib/` 供 Node 與瀏覽器共用 |
-| `site/` | [site/architecture.md](site/architecture.md) | Studio：瀏覽、編輯、匯入、匯出、Pages 發布 |
+| `site/` | [site/architecture.md](site/architecture.md) | 首頁風格素材庫與 Studio（瀏覽、編輯、匯入、匯出），Pages 發布 |
 
 相依方向：`site/` 只讀 `kit/` 的 `lib/`、`vendor/master-ui/`、`themes/`、`schemas/`、`dist/`；`kit/` 不依賴任何其他目錄。
 

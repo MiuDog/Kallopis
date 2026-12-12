@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "data-notebook",
+	"name": "Data Notebook（資料筆記）",
+	"description": "資料科學與分析筆記語彙：模組化程式碼儲存格、俐落實驗室白／深海藍底色與清晰圖表色階。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 242,
+			"chroma": 0.1389,
+			"lightness": 0.5876
+		},
+		"status": {
+			"info": -20,
+			"success": 13,
+			"warning": -4,
+			"danger": -7
+		},
+		"neutral": {
+			"hue": 150,
+			"chroma": 2.4,
+			"contrast": 0.97,
+			"light": -0.01,
+			"dark": 0
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

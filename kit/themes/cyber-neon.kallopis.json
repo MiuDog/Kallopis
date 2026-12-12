@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "cyber-neon",
+	"name": "Cyber Neon（霓虹電競）",
+	"description": "深紫黑曜底色搭配洋紅與電光青亮點，適合影音剪輯、串流控制與遊戲社群介面。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 323.9,
+			"chroma": 0.2258,
+			"lightness": 0.518
+		},
+		"status": {
+			"info": -20,
+			"success": 13,
+			"warning": -4,
+			"danger": -7
+		},
+		"neutral": {
+			"hue": 36,
+			"chroma": 20,
+			"contrast": 0.97,
+			"light": -0.02,
+			"dark": -0.039
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

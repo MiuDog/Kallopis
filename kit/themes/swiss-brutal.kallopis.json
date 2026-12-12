@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "swiss-brutal",
+	"name": "Swiss Brutal（瑞士粗獷）",
+	"description": "0px 直角、1.5px 實線邊框、安全橘高對比訊號色與嚴謹瑞士網格結構。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 36.2,
+			"chroma": 0.2004,
+			"lightness": 0.624
+		},
+		"status": {
+			"info": 2,
+			"success": 0,
+			"warning": 5,
+			"danger": -20
+		},
+		"neutral": {
+			"hue": 7,
+			"chroma": 2.2,
+			"contrast": 1.03,
+			"light": -0.02,
+			"dark": -0.021
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

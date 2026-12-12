@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "micro-elevation",
+	"name": "Micro Elevation（微立體）",
+	"description": "溫潤深炭灰分層表面，結合微浮陰影與頂部微亮邊、琥珀金強調色與低對比膠囊選取態，適合長時間專注知識工作台。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 79.2,
+			"chroma": 0.035,
+			"lightness": 0.6481
+		},
+		"status": {
+			"info": -11,
+			"success": 5,
+			"warning": 30,
+			"danger": -5
+		},
+		"neutral": {
+			"hue": -178,
+			"chroma": 10,
+			"contrast": 0.87,
+			"light": -0.064,
+			"dark": 0.023
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

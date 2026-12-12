@@ -1,4 +1,4 @@
-# GitHub Pages：建置 Kit 與 Studio 後發布。首頁即 Studio；kit/ 下另附離線 catalog 與原始檔供直接取用。
+# GitHub Pages：建置 Kit 與網站後發布。根目錄是風格素材首頁（舊版外框＋master-ui 預覽），studio/ 是 Style Studio；kit/ 下另附離線 catalog 與原始檔供直接取用。
 name: Pages
 
 on:

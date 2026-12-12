@@ -1,12 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "moonstone-light",
 	"name": "Moonstone 淺色",
 	"description": "Moonstone 固定淺色。",
 	"author": "master-ui（MIT）",
 	"base": "moonstone",
 	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 284.1,
+			"chroma": 0.2478,
+			"lightness": 0.5678
+		},
+		"status": {
+			"info": 0,
+			"success": 0,
+			"warning": 0,
+			"danger": 0
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 1,
+			"contrast": 1,
+			"light": 0,
+			"dark": 0
+		},
+		"radius": {
+			"scale": 1
+		},
+		"type": {
+			"scale": 1
+		}
+	},
 	"tokens": {}
 }

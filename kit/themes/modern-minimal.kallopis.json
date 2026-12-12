@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "modern-minimal",
+	"name": "Modern Minimal (Editorial)（現代簡約風）",
+	"description": "取自 open-tag 的 Quietly Editorial 設計語彙：米白畫布 #F5F5F5、暖炭墨黑 #292524、1px 細線分隔、EB Garamond 編輯襯線與柔和漸層光暈點綴。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 155,
+			"chroma": 0.0063,
+			"lightness": 0.2685
+		},
+		"status": {
+			"info": 3,
+			"success": -1,
+			"warning": 8,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 0.2,
+			"contrast": 1.08,
+			"light": -0.014,
+			"dark": -0.038
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

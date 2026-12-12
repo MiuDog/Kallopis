@@ -1,12 +1,38 @@
 {
-	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
 	"format": "kallopis.design-package",
-	"version": 2,
+	"version": 3,
 	"id": "paper",
 	"name": "Paper",
 	"description": "master-ui 第二套主題：沒有光源，每個面一種平色，邊緣是細線，圓角較小，中性色偏暖。依系統切換明暗。",
 	"author": "master-ui（MIT）",
 	"base": "paper",
 	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 155,
+			"chroma": 0.13,
+			"lightness": 0.5
+		},
+		"status": {
+			"info": 0,
+			"success": 0,
+			"warning": 0,
+			"danger": 0
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 1,
+			"contrast": 1,
+			"light": 0,
+			"dark": 0
+		},
+		"radius": {
+			"scale": 1
+		},
+		"type": {
+			"scale": 1
+		}
+	},
 	"tokens": {}
 }

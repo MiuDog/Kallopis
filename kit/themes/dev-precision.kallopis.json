@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "dev-precision",
+	"name": "Dev Precision（開發精密）",
+	"description": "專為程式開發與 IDE 工具打造：冷調深岩分層、銳利細線、電光靛藍強調色與鍵盤優先操作節奏。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 277,
+			"chroma": 0.2301,
+			"lightness": 0.5106
+		},
+		"status": {
+			"info": 1,
+			"success": -1,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 0,
+			"chroma": 9.2,
+			"contrast": 0.99,
+			"light": -0.013,
+			"dark": -0.035
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "spatial-glass",
+	"name": "Spatial Glass（液態玻璃）",
+	"description": "空間運算液態玻璃語彙：高通透光學模糊、高光亮邊與懸浮式操控列。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 277,
+			"chroma": 0.2301,
+			"lightness": 0.5106
+		},
+		"status": {
+			"info": 1,
+			"success": 13,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"hue": 7,
+			"chroma": 20,
+			"contrast": 0.95,
+			"light": -0.024,
+			"dark": -0.007
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

@@ -1,4 +1,4 @@
-// 設計包 v2 與 master-ui 原樣搬入的正反案例：內建主題必須通過；不合法輸入必須回傳錯誤而非丟例外；改動 vendor 檔必須被抓到。
+// 設計包 v3 與 master-ui 原樣搬入的正反案例：內建主題必須通過；不合法輸入必須回傳錯誤而非丟例外；改動 vendor 檔必須被抓到。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ const kit = readKit();
 const context = kit.context;
 
 function minimal(extra = {}) {
-	return { format: 'kallopis.design-package', version: 2, id: 'test-theme', name: '測試', base: 'moonstone', tokens: {}, ...extra };
+	return { format: 'kallopis.design-package', version: 3, id: 'test-theme', name: '測試', base: 'moonstone', params: {}, tokens: {}, ...extra };
 }
 
 function expectReject(input, code) {
@@ -42,7 +42,7 @@ for (const { file, data } of kit.themes) {
 test('覆寫 token 與元件變數輸出 CSS', () => {
 	const result = parsePackage(minimal({
 		scheme: 'dark',
-		tokens: { '--color-brand': 'oklch(60% .2 280)', '--radius-control': '.25rem', '--shadow-raised': 'none' },
+		tokens: { '--color-brand': 'oklch(60% .2 280)', '--radius-chip': '.25rem', '--shadow-raised': 'none' },
 		components: { button: { '--btn-height': '2.5rem' } },
 	}), context);
 	assert.equal(result.ok, true, JSON.stringify(result.errors));
@@ -62,7 +62,12 @@ test('拒絕：非 JSON、格式、舊版 v1、schema', () => {
 	expectReject('{', 'json');
 	expectReject({ ...minimal(), format: 'other' }, 'format');
 	expectReject({ ...minimal(), version: 1 }, 'version');
-	expectReject({ ...minimal(), version: 3 }, 'version');
+	expectReject({ ...minimal(), version: 2 }, 'version');
+	expectReject({ ...minimal(), version: 4 }, 'version');
+	expectReject({ ...minimal(), params: undefined }, 'schema');
+	expectReject(minimal({ params: { brand: { hue: 400 } } }), 'range');
+	expectReject(minimal({ params: { brand: { hue: '1' } } }), 'schema');
+	expectReject(minimal({ params: { glow: {} } }), 'schema');
 	expectReject({ ...minimal(), id: 'Bad Id' }, 'schema');
 	expectReject({ ...minimal(), base: 'light' }, 'schema');
 	expectReject({ ...minimal(), extra: 1 }, 'schema');

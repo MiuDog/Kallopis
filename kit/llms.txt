@@ -17,6 +17,6 @@
 ## 主題
 
 - [vendor/master-ui/dist/theme.json](vendor/master-ui/dist/theme.json)：212 個 token
-- [schemas/design-package.v2.json](schemas/design-package.v2.json)：設計包格式
+- [schemas/design-package.v3.json](schemas/design-package.v3.json)：設計包格式
 - [themes/](themes/)：內建設計包（Moonstone、Paper，各有跟隨系統、淺色、深色）
 - [lib/package.mjs](lib/package.mjs)：設計包驗證與 CSS 輸出（零相依，Node 與瀏覽器共用）

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "parchment",
+	"name": "Kallopis Parchment（暖紙預設）",
+	"description": "Kallopis 原始暖紙視覺基準：parchment 層次與低對比中性控制項，支援四種標準模式。",
+	"author": "Kallopis（由舊網站風格轉換）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 155,
+			"chroma": 0,
+			"lightness": 0.2308
+		},
+		"status": {
+			"info": -11,
+			"success": 5,
+			"warning": 18,
+			"danger": -5
+		},
+		"neutral": {
+			"hue": -3,
+			"chroma": 2.4,
+			"contrast": 0.89,
+			"light": -0.065,
+			"dark": 0.054
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

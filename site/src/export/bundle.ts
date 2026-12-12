@@ -21,7 +21,7 @@ const vendorFiles = import.meta.glob(
 	],
 	{ query: '?raw', import: 'default' },
 ) as Record<string, () => Promise<string>>;
-const kitFiles = import.meta.glob(['../../../kit/schemas/design-package.v2.json', '../../../kit/AGENTS.md', '../../../kit/llms.txt'], { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
+const kitFiles = import.meta.glob(['../../../kit/schemas/design-package.v3.json', '../../../kit/AGENTS.md', '../../../kit/llms.txt'], { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
 const baseCssPath = (pkg: DesignPackage) => `${VENDOR}dist/${pkg.base === 'paper' ? 'themes/paper.css' : 'standalone.css'}`;
 
@@ -74,7 +74,7 @@ function readme(pkg: DesignPackage) {
 
 - \`${base}\`：master-ui ${masterUiVersion} 的整套元件與基準主題（原樣，MIT 授權，見 master-ui/LICENSE）
 - \`theme/${pkg.id}.css\`：這個設計包的覆寫，載入在上一個檔案之後
-- \`theme/${pkg.id}.kallopis.json\`：設計包本身，可再匯入 Kallopis Studio 編輯；格式見 schemas/design-package.v2.json
+- \`theme/${pkg.id}.kallopis.json\`：設計包本身，可再匯入 Kallopis Studio 編輯；格式見 schemas/design-package.v3.json
 - \`master-ui/dist/contracts.json\`：每個元件的 class、狀態、鍵盤與正確標記
 - \`master-ui/behaviors/\`：需要腳本的元件（下拉、分頁、樹狀等）的參考行為，\`import { attach } from './master-ui/behaviors/index.js'; attach();\`
 - \`catalog.html\`：離線元件目錄，可直接開啟或列印

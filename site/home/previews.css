@@ -1,0 +1,464 @@
+/* 預覽容器：每個 [data-kp-style] 都是一塊套了某個設計包的 master-ui 畫布。
+   外框沿用舊站樣式，畫布內的顏色、圓角全部取自 master-ui token，不再讀 --klp-colors-*。 */
+@layer site {
+	[data-kp-style] {
+		color-scheme: light;
+		color: var(--color-text-body);
+	}
+	[data-kp-style][data-kp-mode="dark"] {
+		color-scheme: dark;
+	}
+	.kp-stage {
+		background: var(--color-surface-base);
+		border-radius: 20px;
+		box-shadow: 0 0 0 1px var(--color-line-contour);
+	}
+	.kp-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	/* 主頁：Master UI 原生風格卡 */
+	.kp-card-canvas {
+		background: var(--color-surface-base);
+		padding: 14px;
+	}
+	.kp-mini-app {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.kp-mini-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+	}
+	.kp-mini-card {
+		padding: 8px 10px;
+	}
+	.kp-mini-value {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 650;
+		color: var(--color-text-strong);
+	}
+	.kp-card-canvas .btn {
+		pointer-events: none;
+	}
+
+	/* 風格頁：畫面預覽 */
+	.kp-rep-stage {
+		padding: 18px;
+		background: var(--color-surface-tray);
+	}
+	.kp-rep-window {
+		width: 100%;
+	}
+	.kp-rep {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 14px;
+		background: var(--color-surface-base);
+	}
+	.kp-rep-bar,
+	.kp-rep-brand,
+	.kp-rep-actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+	.kp-rep-bar {
+		justify-content: space-between;
+	}
+	.kp-rep-brand strong {
+		color: var(--color-text-strong);
+	}
+	.kp-rep-body {
+		display: grid;
+		grid-template-columns: 170px minmax(0, 1fr) 230px;
+		gap: 16px;
+		align-items: start;
+	}
+	.kp-rep-main,
+	.kp-rep-aux {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		min-width: 0;
+	}
+	.kp-rep-heading {
+		margin: 0;
+	}
+	.kp-rep-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+	}
+	.kp-rep .table-row[aria-selected="true"] {
+		background: var(--color-surface-tray);
+	}
+	@media (max-width: 1100px) {
+		.kp-rep-body {
+			grid-template-columns: 150px minmax(0, 1fr);
+		}
+		.kp-rep-aux {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 720px) {
+		.kp-rep-body,
+		.kp-rep-aux,
+		.kp-rep-stats {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* 風格頁：即時元件列 */
+	.kp-dock {
+		padding: 18px;
+	}
+	.kp-dock-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.kp-dock-tile {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 14px;
+		border-radius: var(--radius-surface);
+		background: var(--color-surface-raised);
+		box-shadow: var(--shadow-flat);
+	}
+	.kp-dock-head {
+		margin: 0;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--color-text-muted);
+	}
+	@media (max-width: 720px) {
+		.kp-dock-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* 風格頁：右側 token 面板（外框是舊站卡片，色票讀風格 token） */
+		.kp-swatches {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+	.kp-swatch {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 12px;
+		color: var(--klp-colors-textMuted);
+	}
+	.kp-swatch-chip {
+		flex: none;
+		width: 28px;
+		height: 28px;
+		border-radius: 8px;
+		box-shadow: inset 0 0 0 1px var(--color-line-contour);
+	}
+	.kp-swatch-radius {
+		background: var(--color-surface-tray);
+	}
+	.kp-swatch-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.kp-swatch-mark {
+		color: var(--color-brand);
+		font-size: 9px;
+	}
+	.kp-side-note {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--klp-colors-textMuted);
+	}
+	.kp-token-side .klp-btn {
+		text-align: center;
+	}
+
+	/* 元件類別卡：縮圖是代表元件的真實 HTML，縮小後不可互動 */
+	.kp-category-card {
+		text-decoration: none;
+	}
+	#style-category-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	@media (max-width: 1000px) {
+		#style-category-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.kp-category-visual {
+		position: relative;
+		overflow: hidden;
+		display: block;
+		background: var(--color-surface-base);
+		padding: 14px;
+	}
+	/* 以 transform 縮小：版面寬度先放大到 125%，縮成 80% 後剛好填滿 */
+	.kp-mini {
+		width: 125%;
+		transform: scale(0.8);
+		transform-origin: top left;
+		pointer-events: none;
+	}
+	.kp-static-menu {
+		display: flex;
+		flex-direction: column;
+		padding: 4px;
+		max-width: 200px;
+		margin-inline: auto;
+	}
+	.category-label small {
+		display: block;
+		margin-top: 2px;
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--klp-colors-textMuted);
+	}
+
+	/* 其他風格卡 */
+	.kp-other-canvas {
+		background: var(--color-surface-base);
+	}
+	.kp-other {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 14px;
+	}
+	.kp-other-swatches {
+		display: flex;
+		gap: 6px;
+	}
+	.kp-other-swatches span {
+		flex: 1;
+		height: 22px;
+		border-radius: var(--radius-control);
+		box-shadow: inset 0 0 0 1px var(--color-line-contour);
+	}
+
+	/* 素材庫 */
+	.kp-style-select {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.kp-style-dd { width: 15rem; }
+	.kp-style-dd .kp-dd-trigger { background: var(--klp-colors-component); box-shadow: var(--elev-btn); }
+	.kp-cat-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 20px;
+	}
+	.kp-cat-tabs .mini-tab {
+		text-decoration: none;
+	}
+	.kp-library-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+		gap: 18px;
+	}
+	.kp-lib-item {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-width: 0;
+		padding: 18px;
+		border-radius: 20px;
+		background: var(--klp-colors-surface);
+		box-shadow: var(--elev-card);
+	}
+	.kp-lib-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.kp-lib-head h3 {
+		margin: 0 0 4px;
+		font-size: 17px;
+	}
+	.kp-lib-head code {
+		font-size: 12px;
+		color: var(--klp-colors-textMuted);
+		margin-right: 8px;
+	}
+	.kp-lib-tag {
+		display: inline-block;
+		font-size: 11px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: var(--klp-colors-accent);
+		color: var(--klp-colors-onStatus, #fff);
+	}
+	.kp-lib-tag.soft {
+		background: var(--klp-colors-surfaceInset);
+		color: var(--klp-colors-textMuted);
+	}
+	.kp-lib-actions {
+		display: flex;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+	.kp-lib-actions .klp-btn {
+		text-decoration: none;
+	}
+	.kp-lib-desc {
+		margin: 0;
+		font-size: 13.5px;
+		line-height: 1.55;
+		color: var(--klp-colors-textMuted);
+	}
+	.kp-lib-stage {
+		padding: 20px;
+		min-height: 120px;
+		overflow: auto;
+	}
+
+	/* 設計頁：所有風格的瀏覽頁（瀑布流） */
+	.kp-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.kp-browse-filters {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 14px;
+		border-radius: 20px;
+		background: var(--klp-colors-surface);
+		box-shadow: var(--elev-card);
+	}
+	.kp-search { display: flex; align-items: center; gap: 10px; }
+	.kp-search-box {
+		flex: 1;
+		min-width: 0;
+		min-height: 44px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		padding: 5px 8px 5px 14px;
+		border-radius: 999px;
+		background: var(--klp-colors-component);
+		box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+		cursor: text;
+	}
+	.kp-browse-filters.is-open .kp-search-box { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 0 2px var(--klp-colors-borderStrong); }
+	.kp-search-icon { flex: none; width: 16px; height: 16px; color: var(--klp-colors-textMuted); }
+	.kp-search-chips { display: contents; }
+	.kp-search-chips .kp-tag span { margin-left: 2px; opacity: .7; }
+	.kp-search-input { flex: 1 1 8rem; min-width: 6rem; height: 32px; border: 0; background: transparent; color: var(--klp-colors-text); font: inherit; font-size: 14px; outline: none; }
+	.kp-search-input::-webkit-search-cancel-button { display: none; }
+	.kp-search-clear { border: 0; background: none; padding: 0 8px; font: inherit; font-size: 12.5px; color: var(--klp-colors-textMuted); cursor: pointer; }
+	.kp-search-clear:hover { color: var(--klp-colors-text); }
+	.kp-search-clear[hidden] { display: none; }
+	.kp-search-submit { height: 44px; padding: 0 22px; }
+	.kp-browse-tags { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; animation: kp-dd-in 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+	.kp-browse-tags[hidden] { display: none; }
+	.kp-tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+	.kp-tag-group-name { min-width: 4.5em; font-size: 12px; font-weight: 650; color: var(--klp-colors-textMuted); }
+	.kp-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		height: 30px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: 999px;
+		background: var(--klp-colors-stageSurface);
+		color: var(--klp-colors-text);
+		font: inherit;
+		font-size: 12.5px;
+		cursor: pointer;
+		transition: background 140ms ease, color 140ms ease;
+	}
+	.kp-tag small { font-size: 11px; color: var(--klp-colors-textMuted); }
+	.kp-tag:hover:not(:disabled) { background: var(--klp-colors-surfaceMuted); }
+	.kp-tag[aria-pressed="true"] { background: var(--pill-solid-bg); color: var(--pill-solid-text); font-weight: 600; }
+	.kp-tag:disabled { opacity: .4; cursor: not-allowed; }
+	.kp-tag-sm { height: 24px; padding: 0 9px; font-size: 11.5px; }
+	.kp-browse { gap: 20px; }
+	.kp-browse-count { margin: 4px 4px 0; font-size: 13px; color: var(--klp-colors-textMuted); }
+	.kp-masonry { display: flex; align-items: flex-start; gap: 20px; }
+	.kp-masonry-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+	.kp-browse-card {
+		position: relative;
+		cursor: pointer;
+		border-radius: 20px;
+		background: var(--klp-colors-surface);
+		box-shadow: var(--elev-card);
+		overflow: hidden;
+		transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.kp-browse-card:hover { box-shadow: var(--elev-card-hover); transform: translateY(-3px); }
+	/* 整張卡都是連結：標題連結的 ::after 蓋滿卡片 */
+	.kp-browse-link { color: inherit; }
+	.kp-browse-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+	.kp-browse-link:focus-visible { outline: none; }
+	.kp-browse-card:has(.kp-browse-link:focus-visible) { outline: 2px solid var(--klp-colors-accent); outline-offset: 3px; }
+	.kp-browse-stage { background: var(--color-surface-base); }
+	.kp-browse-sample { display: flex; flex-direction: column; gap: 12px; padding: 18px; pointer-events: none; }
+	.kp-browse-sample > .badge { align-self: flex-start; }
+	.kp-browse-component { display: flow-root; max-height: 320px; overflow: hidden; }
+	.kp-browse-kind { font-size: 11px; font-weight: 650; color: var(--klp-colors-textMuted); }
+	.kp-browse-component + *, .kp-browse-sample > :last-child { margin-bottom: 0; }
+	.kp-prop-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+	.kp-prop-chip { height: 64px; border-radius: var(--radius-control); display: flex; align-items: flex-end; padding: 6px; box-shadow: inset 0 0 0 1px var(--color-line-contour); }
+	.kp-prop-chip small { font-size: 10px; color: var(--color-brand-ink); mix-blend-mode: normal; text-shadow: 0 1px 2px rgb(0 0 0 / .3); }
+	.kp-prop-surfaces span { height: 22px; border-radius: var(--radius-chip); box-shadow: inset 0 0 0 1px var(--color-line-contour); }
+	.kp-prop-radius { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; }
+	.kp-prop-radius span { aspect-ratio: 1; background: var(--color-surface-raised); box-shadow: inset 0 0 0 1.5px var(--color-line-strong); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; }
+	.kp-prop-radius small { font-size: 9px; color: var(--color-text-muted); }
+	.kp-prop-type p { margin: 0 0 6px; color: var(--color-text-strong); line-height: 1.3; }
+	.kp-prop-type span { display: inline-block; width: 5.5em; font-size: 10px; color: var(--color-text-muted); font-family: var(--font-family-figures, monospace); }
+	/* 卡片下方只放名稱；類型、說明與標籤在滑過或聚焦時以提示框浮在預覽上 */
+	.kp-browse-body { position: relative; padding: 12px 18px 14px; }
+	.kp-browse-body h2 { margin: 0; font-size: 15px; letter-spacing: -0.01em; }
+	.kp-browse-tip {
+		position: absolute;
+		inset-inline: 10px;
+		bottom: calc(100% + 6px);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 10px 12px;
+		border-radius: 12px;
+		background: var(--pill-solid-bg);
+		color: var(--pill-solid-text);
+		box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+		pointer-events: none;
+		opacity: 0;
+		translate: 0 4px;
+		transition: opacity 140ms ease, translate 140ms ease;
+	}
+	.kp-browse-card:hover .kp-browse-tip, .kp-browse-card:focus-within .kp-browse-tip { opacity: 1; translate: 0 0; }
+	.kp-browse-tip p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+	.kp-browse-tip .kp-browse-kind { color: inherit; opacity: .7; }
+	.kp-browse-card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+	.kp-browse-tip .kp-tag { background: rgb(255 255 255 / .14); color: inherit; box-shadow: none; }
+	@media (prefers-reduced-motion: reduce) { .kp-browse-tip { transition: none; translate: none; } }
+	.kp-browse-empty { padding: 48px 24px; text-align: center; color: var(--klp-colors-textMuted); }
+	.kp-browse-empty p { margin: 6px 0 0; }
+}
