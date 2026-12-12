@@ -1,163 +1,151 @@
-// 編輯狀態的唯一擁有者：基準設計包＋覆寫值。透過 kit 的 parsePackage 解析，再把 toCss 輸出寫進 <style>，外框與預覽一起換膚。
+// 編輯狀態的唯一擁有者：目前的設計包（v2，只記和基準不同的值）。
+// 每次修改都先交給 kit 的 parsePackage 驗證，合法才採用；不合法時保留上一個合法狀態並回傳錯誤。
+// 套用：<link> 載入 master-ui 的基準 CSS（Moonstone 或 Paper），<style> 寫入 toCss 輸出，外框與預覽一起換膚。
 import { useSyncExternalStore } from 'react';
-import { parsePackage, toCss, formatError, flattenTree } from '../../../kit/lib/package.mjs';
-import { base, schema, themes, DEFAULT_THEME_ID, type DesignPackage } from '../kit';
+import { parsePackage, toCss, formatError } from '../../../kit/lib/package.mjs';
+import { context, themes, DEFAULT_THEME_ID, type Base, type DesignPackage, type Scheme } from '../kit';
+import moonstoneUrl from '../../../kit/vendor/master-ui/dist/standalone.css?url';
+import paperUrl from '../../../kit/vendor/master-ui/dist/themes/paper.css?url';
 
-export const STORAGE_KEY = 'kallopis.studio.v1';
-const COMPONENTS_PREFIX = 'components.';
+export const STORAGE_KEY = 'kallopis.studio.v2';
+export const BASE_URLS: Record<Base, string> = { moonstone: moonstoneUrl, paper: paperUrl };
 
-export type Overrides = Record<string, unknown>;
-export type StudioState = { pkg: DesignPackage; overrides: Overrides };
-export type ResolvedEntry = { path: string; type: string; cssVar: string; value: unknown; resolved: unknown; aliasOf: string | null; css: string; description: string; overridden: boolean };
 export type Result = { ok: true } | { ok: false; errors: string[] };
+type Parsed = { ok: true; base: Base; scheme: Scheme; tokens: Map<string, string>; components: Map<string, Map<string, string>> } | { ok: false; errors: string[] };
 
 const listeners = new Set<() => void>();
-let state: StudioState = load();
-let resolved = resolve(state) ?? resolve(defaultState())!;
+let pkg: DesignPackage = load();
 
-function defaultState(): StudioState {
-	return { pkg: themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0]!, overrides: {} };
+function builtin(id = DEFAULT_THEME_ID): DesignPackage {
+	return structuredClone(themes.find((t) => t.id === id) ?? themes[0]!);
+}
+
+// kit 的 parsePackage 包一層型別，錯誤轉成可顯示的文字
+export function parse(input: unknown): Parsed {
+	const parsed = parsePackage(input, context) as { ok: boolean; errors?: unknown[] } & Record<string, unknown>;
+	if (parsed.ok) return parsed as unknown as Parsed;
+	return { ok: false, errors: (parsed.errors ?? []).map((e) => formatError(e) as string) };
 }
 
 // 讀 localStorage；內容無法解析或不合法時捨棄，回到預設主題
-function load(): StudioState {
+function load(): DesignPackage {
 	try {
 		const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(STORAGE_KEY);
 		if (raw) {
-			const saved = JSON.parse(raw) as StudioState;
-			if (saved && typeof saved === 'object' && saved.pkg && resolve(saved)) return { pkg: saved.pkg, overrides: saved.overrides ?? {} };
+			const saved = JSON.parse(raw) as DesignPackage;
+			if (parse(saved).ok) return saved;
 		}
 	} catch {
 		// 損壞的儲存內容直接捨棄
 	}
-	return defaultState();
+	return builtin();
 }
 
-// 把扁平覆寫值併入設計包：token 路徑放 tokens，components.* 放 components
-export function toPackage(s: StudioState): DesignPackage {
-	const pkg: DesignPackage = structuredClone(s.pkg);
-	for (const [path, value] of Object.entries(s.overrides)) {
-		const isComponent = path.startsWith(COMPONENTS_PREFIX);
-		const segments = (isComponent ? path.slice(COMPONENTS_PREFIX.length) : path).split('.');
-		let node = ((isComponent ? (pkg.components ??= {}) : (pkg.tokens ??= {})) as Record<string, unknown>);
-		for (const segment of segments.slice(0, -1)) node = (node[segment] ??= {}) as Record<string, unknown>;
-		node[segments.at(-1)!] = { $value: value };
-	}
-	return pkg;
-}
-
-type Parsed = { ok: true; package: DesignPackage; tokens: Map<string, ResolvedEntry> } | { ok: false; errors: string[] };
-
-// kit 的 parsePackage 包一層型別，錯誤轉成可顯示的文字
-export function parse(input: unknown): Parsed {
-	const parsed = parsePackage(input, { schema, base }) as { ok: boolean; package?: DesignPackage; tokens?: Map<string, ResolvedEntry>; errors?: unknown[] };
-	if (parsed.ok) return { ok: true, package: parsed.package!, tokens: parsed.tokens! };
-	return { ok: false, errors: (parsed.errors ?? []).map((e) => formatError(e) as string) };
-}
-
-function resolve(s: StudioState): Map<string, ResolvedEntry> | null {
-	const parsed = parse(toPackage(s));
-	return parsed.ok ? parsed.tokens : null;
-}
-
-function check(s: StudioState): Result {
-	const parsed = parse(toPackage(s));
-	return parsed.ok ? { ok: true } : { ok: false, errors: parsed.errors };
-}
-
-function commit(next: StudioState) {
-	const tokens = resolve(next);
-	if (!tokens) return;
-	state = next;
-	resolved = tokens;
+function commit(next: DesignPackage): Result {
+	const parsed = parse(next);
+	if (!parsed.ok) return parsed;
+	pkg = next;
 	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(pkg));
 	} catch {
 		// 儲存空間不足或被停用時只保留在記憶體
 	}
 	apply();
-	listeners.forEach((listener) => listener());
+	for (const listener of listeners) listener();
+	return { ok: true };
 }
 
-export function themeCss(tokens = resolved) {
-	return toCss(tokens) as string;
+const edit = (change: (draft: DesignPackage) => void): Result => {
+	const draft = structuredClone(pkg);
+	change(draft);
+	return commit(draft);
+};
+
+export const getPackage = () => pkg;
+
+// value 為 null 表示回到基準值
+export function setToken(name: string, value: string | null): Result {
+	return edit((d) => {
+		if (value === null) delete d.tokens[name];
+		else d.tokens[name] = value;
+	});
 }
 
-// 把目前主題寫進 <style id="klp-studio-theme">
+export function setComponentProperty(component: string, name: string, value: string | null): Result {
+	return edit((d) => {
+		const props = { ...(d.components?.[component] ?? {}) };
+		if (value === null) delete props[name];
+		else props[name] = value;
+		const components = { ...(d.components ?? {}) };
+		if (Object.keys(props).length) components[component] = props;
+		else delete components[component];
+		if (Object.keys(components).length) d.components = components;
+		else delete d.components;
+	});
+}
+
+export function setMeta(meta: Partial<Pick<DesignPackage, 'id' | 'name' | 'description' | 'author' | 'base' | 'scheme'>>): Result {
+	return edit((d) => Object.assign(d, meta));
+}
+
+export function selectTheme(id: string): Result {
+	return commit(builtin(id));
+}
+
+export function resetAll(): Result {
+	return edit((d) => {
+		d.tokens = {};
+		delete d.components;
+	});
+}
+
+// 匯入：JSON 文字或物件；不合法時不改變目前狀態
+export function importPackage(input: string | unknown): Result {
+	let data = input;
+	if (typeof input === 'string') {
+		try {
+			data = JSON.parse(input);
+		} catch (error) {
+			return { ok: false, errors: [`不是合法的 JSON：${(error as Error).message}`] };
+		}
+	}
+	return commit(data as DesignPackage);
+}
+
+// 試算單一值是否合法（不改變狀態），讓輸入框在提交前就能顯示錯誤
+export function tryToken(name: string, value: string): Result {
+	const parsed = parse({ ...pkg, tokens: { ...pkg.tokens, [name]: value } });
+	return parsed.ok ? { ok: true } : parsed;
+}
+
+export function themeCss(target: DesignPackage = pkg, selector = ':root'): string {
+	const parsed = parse(target);
+	if (!parsed.ok) throw new Error(parsed.errors.join('；'));
+	return toCss(parsed, context, selector) as string;
+}
+
+export function modifiedCount(target: DesignPackage = pkg) {
+	return Object.keys(target.tokens).length + Object.values(target.components ?? {}).reduce((n, p) => n + Object.keys(p).length, 0);
+}
+
 export function apply() {
 	if (typeof document === 'undefined') return;
-	let style = document.getElementById('klp-studio-theme');
+	let link = document.getElementById('master-ui') as HTMLLinkElement | null;
+	if (!link) {
+		link = document.createElement('link');
+		link.id = 'master-ui';
+		link.rel = 'stylesheet';
+		document.head.prepend(link);
+	}
+	const href = BASE_URLS[pkg.base];
+	if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+	let style = document.getElementById('studio-theme') as HTMLStyleElement | null;
 	if (!style) {
 		style = document.createElement('style');
-		style.id = 'klp-studio-theme';
+		style.id = 'studio-theme';
 		document.head.append(style);
 	}
 	style.textContent = themeCss();
-	document.documentElement.dataset.klpBase = state.pkg.base;
-}
-
-export function getState() {
-	return state;
-}
-
-export function getResolved() {
-	return resolved;
-}
-
-// 切換內建主題：保留覆寫值（覆寫值對新主題不合法時一併清除）
-export function selectTheme(id: string): Result {
-	const pkg = themes.find((t) => t.id === id);
-	if (!pkg) return { ok: false, errors: [`沒有「${id}」這個內建主題`] };
-	const keep = { pkg, overrides: state.overrides };
-	commit(check(keep).ok ? keep : { pkg, overrides: {} });
-	return { ok: true };
-}
-
-// 修改單一值：先以同一套驗證檢查，不合法就回報錯誤，套用的仍是上一個合法值
-export function setOverride(path: string, value: unknown): Result {
-	const next = { pkg: state.pkg, overrides: { ...state.overrides, [path]: value } };
-	const result = check(next);
-	if (result.ok) commit(next);
-	return result;
-}
-
-export function resetOverride(path: string) {
-	const overrides = { ...state.overrides };
-	delete overrides[path];
-	commit({ pkg: state.pkg, overrides });
-}
-
-export function resetAll() {
-	commit({ pkg: state.pkg, overrides: {} });
-}
-
-// 匯入設計包：只接受 Kallopis 格式；失敗時狀態不變
-export function importPackage(input: string | unknown): Result {
-	const parsed = parse(input);
-	if (!parsed.ok) return { ok: false, errors: parsed.errors };
-	commit({ pkg: parsed.package, overrides: {} });
-	return { ok: true };
-}
-
-// 匯出用：目前編輯結果整理成一份設計包（覆寫值併入，id 與名稱可指定）
-export function exportPackage(meta?: { id?: string; name?: string }): DesignPackage {
-	const pkg = toPackage(state);
-	if (meta?.id) pkg.id = meta.id;
-	if (meta?.name) pkg.name = meta.name;
-	return pkg;
-}
-
-// 設計包本身寫的值（不含覆寫）：判斷「已修改」與重設用
-export function packageValues(pkg = state.pkg): Map<string, unknown> {
-	const out = new Map<string, unknown>();
-	const read = (tree: unknown, prefix: string) => {
-		if (!tree || typeof tree !== 'object') return;
-		const flat = flattenTree(tree as Record<string, unknown>, prefix) as { tokens: Map<string, { $value: unknown }> };
-		for (const [p, node] of flat.tokens) out.set(p, node.$value);
-	};
-	read(pkg.tokens, '');
-	read(pkg.components, 'components');
-	return out;
 }
 
 const subscribe = (listener: () => void) => {
@@ -165,13 +153,11 @@ const subscribe = (listener: () => void) => {
 	return () => listeners.delete(listener);
 };
 
-export function useStudio() {
-	const s = useSyncExternalStore(subscribe, getState, getState);
-	return { state: s, resolved: useSyncExternalStore(subscribe, getResolved, getResolved) };
+export function usePackage() {
+	return useSyncExternalStore(subscribe, getPackage, getPackage);
 }
 
 // 測試用：重新從 localStorage 載入
 export function reloadForTest() {
-	state = load();
-	resolved = resolve(state) ?? resolve(defaultState())!;
+	pkg = load();
 }

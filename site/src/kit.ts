@@ -1,44 +1,35 @@
-// Studio 讀取 Kit 的唯一入口：基準 token、schema、內建設計包與元件規格都從 kit/ 取得，不另存第二份。
-import { loadBase } from '../../kit/lib/package.mjs';
-import { CATEGORY_LABELS } from '../../kit/lib/catalog-html.mjs';
-import baseTree from '../../kit/tokens/base.tokens.json';
-import packageSchema from '../../kit/schemas/design-package.v1.json';
-import catalog from '../../kit/dist/catalog.json';
+// Studio 讀取 Kit 的唯一入口：master-ui 的元件規格與 token、設計包 schema 與內建設計包都從 kit/ 取得，不另存第二份。
+import { loadBase, loadComponentProperties } from '../../kit/lib/package.mjs';
+import { CATEGORY_LABELS, SCRIPT_LABELS, KIND_LABELS } from '../../kit/lib/catalog-html.mjs';
+import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
+import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
+import packageSchema from '../../kit/schemas/design-package.v2.json';
+import tokenList from '../../kit/dist/tokens.json';
 
-export type PropSpec = {
-	type: 'string' | 'enum' | 'boolean';
-	label: string;
-	default?: string | boolean;
-	options?: Record<string, string>;
-	on?: string;
-	off?: string;
-};
-export type Snippet = { id: string; title: string; html: string; note?: string };
+export type ContractClass = { name: string; kind: 'root' | 'part' | 'modifier'; of?: string; exclusive?: string; elements?: string[]; description: string };
 export type Contract = {
-	id: string;
 	name: string;
 	title: string;
+	tier: 'component' | 'layout';
 	category: string;
-	purpose: string;
-	semantics: string;
-	whenToUse: string[];
-	whenNotToUse: string[];
-	rules: string[];
-	classes: Record<string, string>;
-	params: string[];
-	tokens: string[];
-	template: string;
-	props: Record<string, PropSpec>;
-	examples: Snippet[];
-	states: Snippet[];
-	a11y: string[];
-	behavior: string[];
-	responsive: string;
-	zones: string[];
-	related: string[];
-	parity: string[];
+	description: string;
+	use: string;
+	script: 'none' | 'optional' | 'required';
+	behavior?: string;
+	instead?: { when: string; use: string }[];
+	composes?: string[];
+	keyboard?: { keys: string; action: string }[];
+	platform?: { feature: string; fallback: string }[];
+	classes: ContractClass[];
+	states?: { on: string; name: string; mark: string; description: string }[];
+	properties?: { name: string; default: string | null; description: string }[];
+	example: string;
+	tokens?: string[];
 };
-export type TokenInfo = { path: string; type: string; description: string; usedBy: string[] };
+export type TokenType = 'color' | 'shadow' | 'fontFamily' | 'fontWeight' | 'dimension' | 'duration' | 'easing';
+export type TokenInfo = { name: string; type: TokenType; typeLabel: string; moonstone: string | null; paper: string | null; usedBy: string[] };
+export type Base = 'moonstone' | 'paper';
+export type Scheme = 'auto' | 'light' | 'dark';
 export type DesignPackage = {
 	$schema?: string;
 	format: string;
@@ -47,27 +38,50 @@ export type DesignPackage = {
 	name: string;
 	description?: string;
 	author?: string;
-	base: 'light' | 'dark';
-	tokens?: Record<string, unknown>;
-	components?: Record<string, unknown>;
+	base: Base;
+	scheme?: Scheme;
+	tokens: Record<string, string>;
+	components?: Record<string, Record<string, string>>;
 };
 
-export const base = loadBase(baseTree);
-export const schema = packageSchema;
-export const components = (catalog as unknown as { components: Contract[] }).components;
-export const tokens = (catalog as unknown as { tokens: TokenInfo[] }).tokens;
-export const categories = Object.entries(CATEGORY_LABELS as Record<string, string>).map(([id, label]) => ({ id, label }));
+export const contracts = (contractsJson as unknown as { contracts: Contract[] }).contracts;
+export const tokens = (tokenList as unknown as { tokens: TokenInfo[] }).tokens;
+export const masterUiVersion = (themeJson as { version: string }).version;
+export const categoryLabels = CATEGORY_LABELS as Record<string, string>;
+export const scriptLabels = SCRIPT_LABELS as Record<string, string>;
+export const kindLabels = KIND_LABELS as Record<string, string>;
+export const categories = Object.entries(categoryLabels)
+	.map(([id, label]) => ({ id, label, items: contracts.filter((c) => c.category === id) }))
+	.filter((g) => g.items.length);
+
+// parsePackage 需要的脈絡；Paper 的基準值取自 kit 建置出的 tokens.json，不必在瀏覽器解析整份 paper.css
+export const context = {
+	schema: packageSchema,
+	base: loadBase(themeJson),
+	components: loadComponentProperties(contracts),
+	variants: { paper: new Map(tokens.filter((t) => t.paper !== null).map((t) => [t.name, t.paper!])) },
+};
 
 const themeModules = import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' }) as Record<string, DesignPackage>;
-// 內建主題：Kallopis 預設四個在前，其餘依名稱排序
-const themeOrder = ['kallopis-light', 'kallopis-dark', 'kallopis-ultra-dark', 'kallopis-transparent'];
+const themeOrder = ['moonstone', 'moonstone-light', 'moonstone-dark', 'paper', 'paper-light', 'paper-dark'];
 export const themes = Object.values(themeModules).sort((a, b) => {
 	const ia = themeOrder.indexOf(a.id);
 	const ib = themeOrder.indexOf(b.id);
 	return (ia === -1 ? themeOrder.length : ia) - (ib === -1 ? themeOrder.length : ib) || a.id.localeCompare(b.id);
 });
-export const DEFAULT_THEME_ID = 'kallopis-light';
+export const DEFAULT_THEME_ID = 'moonstone';
 
-export function getComponent(id: string) {
-	return components.find((c) => c.id === id);
+export function getContract(name: string) {
+	return contracts.find((c) => c.name === name);
+}
+
+export function rootClass(c: Contract) {
+	return c.classes.find((k) => k.kind === 'root')?.name ?? c.name;
+}
+
+// 某 token 在指定基準下的值；Moonstone 有 9 個掛勾預設為空（null）
+export function baseTokenValue(name: string, base: Base): string | null {
+	const t = tokens.find((x) => x.name === name);
+	if (!t) return null;
+	return base === 'paper' ? t.paper : t.moonstone;
 }

@@ -1,8 +1,7 @@
-// Studio 入口：載入 Kit 字型與元件 CSS，套用目前主題後掛上 React。
+// Studio 入口：載入 master-ui 的 reset 與 Studio 版面 CSS，套用目前主題（基準 CSS 與設計包覆寫）後掛上 React。
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '../../kit/fonts/fonts.css';
-import '../../kit/dist/kit.css';
+import '../../kit/vendor/master-ui/dist/base.css';
 import './studio.css';
 import { apply } from './theme/store';
 import { App } from './App';

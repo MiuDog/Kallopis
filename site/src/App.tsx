@@ -1,136 +1,81 @@
-// 改寫自 PactUI apps/catalog/src/App.tsx（Apache-2.0）：外框改用 Kit 的 app-layout、file-explorer、breadcrumb、tabs、select。
-import { useEffect, useState } from 'react';
+// Studio 外框：master-ui 的 shell 版面（側欄＋主區），窄螢幕時側欄改放進 dialog-drawer。外框本身就是 master-ui 的示範。
+import { useEffect, useRef } from 'react';
 import { Sidebar } from './chrome/Sidebar';
-import { MetaPanel } from './catalog/MetaPanel';
-import { VIEWPORTS, type Viewport } from './catalog/ViewportFrame';
-import { categories, getComponent, themes } from './kit';
+import { ThemeBar } from './chrome/ThemeBar';
+import { getContract } from './kit';
 import { ComponentPage } from './pages/ComponentPage';
 import { ExportPage } from './pages/ExportPage';
-import { FoundationsPage } from './pages/FoundationsPage';
+import { HomePage } from './pages/HomePage';
 import { ThemePage } from './pages/ThemePage';
-import { navigate, useRoute } from './route';
-import { selectTheme, useStudio } from './theme/store';
-
-// 寬螢幕才把說明放在右側；窄螢幕放在內容下方
-function useWide(query = '(min-width: 1200px)') {
-	const [wide, setWide] = useState(() => window.matchMedia(query).matches);
-	useEffect(() => {
-		const mql = window.matchMedia(query);
-		const onChange = () => setWide(mql.matches);
-		mql.addEventListener('change', onChange);
-		return () => mql.removeEventListener('change', onChange);
-	}, [query]);
-	return wide;
-}
+import { useRoute } from './route';
 
 export function App() {
 	const route = useRoute();
-	const { state } = useStudio();
-	const [viewport, setViewport] = useState<Viewport>('auto');
-	const wide = useWide();
-	const contract = route.page === 'component' ? getComponent(route.id) : undefined;
-	const overrideCount = Object.keys(state.overrides).length;
+	const drawer = useRef<HTMLDialogElement>(null);
+	const main = useRef<HTMLElement>(null);
+	const key = JSON.stringify(route);
 
-	let title = '基礎與主題總覽';
-	let crumbs = ['Kallopis Studio'];
+	// 換頁時回到頂端並把焦點移到主區，讓螢幕閱讀器知道內容換了
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		main.current?.focus({ preventScroll: true });
+	}, [key]);
+
 	let body;
-	let meta = null;
+	let title = 'Kallopis Studio';
 	if (route.page === 'component') {
-		if (contract) {
-			title = contract.title;
-			crumbs = ['元件', categories.find((c) => c.id === contract.category)?.label ?? contract.category];
-			body = <ComponentPage contract={contract} viewport={viewport} />;
-			meta = <MetaPanel contract={contract} />;
-		} else {
-			title = '找不到元件';
-			body = (
-				<div className="klp-empty-state">
-					<h2 className="klp-text klp-text--h3">沒有「{route.id}」這個元件</h2>
-					<button type="button" className="klp-button klp-button--primary" onClick={() => navigate({ page: 'foundations' })}>回到總覽</button>
-				</div>
-			);
-		}
+		const contract = getContract(route.id);
+		title = contract ? `${contract.title} · Kallopis Studio` : '找不到元件 · Kallopis Studio';
+		body = contract ? <ComponentPage key={contract.name} contract={contract} /> : <NotFound id={route.id} />;
 	} else if (route.page === 'theme') {
-		title = '編輯主題';
+		title = '主題編輯 · Kallopis Studio';
 		body = <ThemePage />;
 	} else if (route.page === 'export') {
-		title = '匯出';
+		title = '匯出 · Kallopis Studio';
 		body = <ExportPage />;
-	} else {
-		body = <FoundationsPage />;
-	}
+	} else body = <HomePage />;
 
 	useEffect(() => {
-		document.title = `${title} · Kallopis Studio`;
+		document.title = title;
 	}, [title]);
-	// 換頁時舞台捲回頂端
-	useEffect(() => {
-		document.querySelector('.studio-stage-body')?.scrollTo({ top: 0 });
-	}, [route.page, contract?.id]);
 
 	return (
-		<div className="klp-app-layout studio-shell">
-			<div className="klp-app-layout__row">
-				<aside className="klp-app-layout__sidebar studio-sidebar" aria-label="導覽">
-					<div className="studio-brand">
-						<span className="klp-avatar" aria-hidden="true">K</span>
-						<div>
-							<p className="klp-text klp-text--body-strong">Kallopis Studio</p>
-							<p className="klp-text klp-text--caption klp-text--muted">HTML/CSS 風格元件庫</p>
-						</div>
-					</div>
-					<Sidebar route={route} />
-				</aside>
-				<main className="klp-app-layout__stage studio-stage">
-					<header className="klp-app-layout__header studio-header">
-						<div className="klp-stack studio-header__title">
-							<nav aria-label="目前位置">
-								<ol className="klp-breadcrumb">
-									{crumbs.map((c) => <li key={c}><span className="klp-text klp-text--caption klp-text--muted">{c}</span></li>)}
-								</ol>
-							</nav>
-							<h1 className="klp-text klp-text--h2">
-								{title}
-								{contract && <span className="klp-text klp-text--label klp-text--muted"> {contract.name}</span>}
-							</h1>
-						</div>
-						<div className="klp-row studio-header__actions">
-							{route.page === 'component' && contract && (
-								<div role="tablist" aria-label="預覽寬度" className="klp-tabs__list">
-									{VIEWPORTS.map((v) => (
-										<button key={v.value} type="button" role="tab" className="klp-button klp-button--ghost klp-button--sm klp-tabs__tab" aria-selected={viewport === v.value} tabIndex={viewport === v.value ? 0 : -1} onClick={() => setViewport(v.value)}>
-											{v.label}
-										</button>
-									))}
-								</div>
-							)}
-							<div className="klp-field klp-select studio-theme-select">
-								<label className="klp-field__label" htmlFor="studio-theme">主題</label>
-								<select id="studio-theme" value={themes.some((t) => t.id === state.pkg.id) ? state.pkg.id : ''} onChange={(e) => selectTheme(e.target.value)}>
-									{!themes.some((t) => t.id === state.pkg.id) && <option value="">{state.pkg.name}（匯入）</option>}
-									{themes.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-								</select>
-							</div>
-							{overrideCount > 0 && (
-								<button type="button" className="klp-badge klp-badge--info studio-badge-button" onClick={() => navigate({ page: 'theme' })}>已修改 {overrideCount} 項</button>
-							)}
-						</div>
-					</header>
-					<div className="studio-stage-body klp-app-layout__pane">
-						{body}
-						{meta && !wide && (
-							<section className="studio-section studio-inline-meta" aria-label="元件說明">
-								<h2 className="klp-text klp-text--h3">說明</h2>
-								{meta}
-							</section>
-						)}
-					</div>
-				</main>
-				{meta && wide && (
-					<aside className="klp-app-layout__sidebar studio-inspector" aria-label="元件說明">
-						<div className="klp-app-layout__pane studio-inspector__body">{meta}</div>
-					</aside>
-				)}
+		<div className="shell studio-shell">
+			<a className="skip" href="#main">
+				跳到主要內容
+			</a>
+			<div className="shell-sidebar">
+				<Sidebar route={route} />
+			</div>
+			<main className="shell-main studio-main" id="main" tabIndex={-1} ref={main}>
+				<header className="studio-topbar">
+					<button type="button" className="btn btn-quiet btn-sm shell-toggle" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
+						選單
+					</button>
+					<ThemeBar />
+				</header>
+				<div className="studio-page" key={key}>
+					{body}
+				</div>
+			</main>
+			<dialog className="dialog dialog-drawer dialog-drawer-start" ref={drawer} aria-label="導覽" onClick={(e) => e.target === drawer.current && drawer.current?.close()}>
+				<div className="dialog-body">
+					<Sidebar route={route} onNavigate={() => drawer.current?.close()} />
+				</div>
+			</dialog>
+		</div>
+	);
+}
+
+function NotFound({ id }: { id: string }) {
+	return (
+		<div className="empty">
+			<h1 className="empty-title">找不到「{id}」</h1>
+			<p className="empty-description">master-ui 沒有這個元件，可能是名稱改了。從左側目錄選一個元件，或回到總覽。</p>
+			<div className="empty-actions">
+				<a className="btn" href="#/">
+					回到總覽
+				</a>
 			</div>
 		</div>
 	);

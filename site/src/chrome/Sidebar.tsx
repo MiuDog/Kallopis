@@ -1,62 +1,65 @@
-// 側欄：搜尋＋依分類列出元件。只輸出 Kit 的 class（text-field、file-explorer、empty-state）。
+// 側欄：Studio 頁面與 master-ui 元件目錄，元件可依名稱或用途搜尋。全部使用 master-ui 的 nav、input class。
 import { useMemo, useState } from 'react';
-import { categories, components } from '../kit';
-import { navigate, type Route } from '../route';
+import { categories, masterUiVersion } from '../kit';
+import { routeHref, type Route } from '../route';
 
-function matches(query: string, ...hay: string[]) {
-	const q = query.trim().toLowerCase();
-	return !q || hay.some((h) => h.toLowerCase().includes(q));
-}
+type Props = { route: Route; onNavigate?: () => void };
 
-export function Sidebar({ route }: { route: Route }) {
+const PAGES: { route: Route; label: string }[] = [
+	{ route: { page: 'home' }, label: '總覽' },
+	{ route: { page: 'theme' }, label: '主題編輯' },
+	{ route: { page: 'export' }, label: '匯出' },
+];
+
+export function Sidebar({ route, onNavigate }: Props) {
 	const [query, setQuery] = useState('');
-	const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-	const filtered = useMemo(() => components.filter((c) => matches(query, c.title, c.name, c.id, c.purpose)), [query]);
-	const activeId = route.page === 'component' ? route.id : null;
+	const q = query.trim().toLowerCase();
+	const groups = useMemo(
+		() =>
+			categories
+				.map((g) => ({ ...g, items: q ? g.items.filter((c) => `${c.name} ${c.title} ${c.description}`.toLowerCase().includes(q)) : g.items }))
+				.filter((g) => g.items.length),
+		[q],
+	);
+	const current = (r: Route) => (JSON.stringify(r) === JSON.stringify(route) ? 'page' : undefined);
 	return (
-		<>
-			<div className="studio-sidebar__search">
-				<div className="klp-field klp-field--search">
-					<label className="klp-field__label" htmlFor="studio-search">搜尋元件</label>
-					<input id="studio-search" type="search" placeholder="搜尋元件、用途" value={query} onChange={(e) => setQuery(e.target.value)} />
-				</div>
-			</div>
-			<nav aria-label="元件" className="klp-file-explorer klp-app-layout__pane">
-				<div className="klp-file-explorer__section">
-					<ul className="klp-file-explorer__list">
-						<li><button type="button" className="klp-file-explorer__row klp-file-explorer__item" aria-pressed={route.page === 'foundations'} onClick={() => navigate({ page: 'foundations' })}>基礎與主題總覽</button></li>
-						<li><button type="button" className="klp-file-explorer__row klp-file-explorer__item" aria-pressed={route.page === 'theme'} onClick={() => navigate({ page: 'theme' })}>編輯主題</button></li>
-						<li><button type="button" className="klp-file-explorer__row klp-file-explorer__item" aria-pressed={route.page === 'export'} onClick={() => navigate({ page: 'export' })}>匯出</button></li>
-					</ul>
-				</div>
-				{categories.map(({ id, label }) => {
-					const items = filtered.filter((c) => c.category === id);
-					if (!items.length) return null;
-					const open = query.trim() !== '' || !collapsed[id];
-					return (
-						<div className="klp-file-explorer__section" key={id}>
-							<button type="button" className="klp-file-explorer__row klp-file-explorer__folder" aria-expanded={open} onClick={() => setCollapsed((s) => ({ ...s, [id]: open }))}>
-								{label} · {items.length}
-							</button>
-							<ul className="klp-file-explorer__list" hidden={!open}>
-								{items.map((c) => (
-									<li key={c.id}>
-										<button type="button" className="klp-file-explorer__row klp-file-explorer__item" aria-pressed={activeId === c.id} onClick={() => navigate({ page: 'component', id: c.id })}>
-											{c.title}
-										</button>
-									</li>
-								))}
-							</ul>
-						</div>
-					);
-				})}
-				{filtered.length === 0 && (
-					<div className="klp-empty-state">
-						<p className="klp-text klp-text--body-strong">找不到元件</p>
-						<p className="klp-text klp-text--caption klp-text--muted">沒有符合「{query}」的元件。</p>
-					</div>
-				)}
+		<div className="studio-sidebar">
+			<a className="studio-brand" href="#/" onClick={onNavigate}>
+				<span className="heading heading-sm">Kallopis Studio</span>
+				<span className="studio-muted">master-ui {masterUiVersion}</span>
+			</a>
+			<nav className="nav" aria-label="Studio">
+				{PAGES.map((p) => (
+					<a key={p.label} className="nav-item" href={routeHref(p.route)} aria-current={current(p.route)} onClick={onNavigate}>
+						{p.label}
+					</a>
+				))}
 			</nav>
-		</>
+			<label className="field studio-search">
+				<span className="studio-visually-hidden">搜尋元件</span>
+				<input className="input input-sm" type="search" placeholder="搜尋元件，例如 dialog、表格" value={query} onChange={(e) => setQuery(e.target.value)} />
+			</label>
+			<nav className="nav studio-component-nav" aria-label="元件">
+				{groups.map((g) => (
+					<details className="nav-group" key={g.id} open={q !== '' || g.items.some((c) => route.page === 'component' && route.id === c.name)}>
+						<summary className="nav-item nav-toggle">
+							{g.label}
+							<span className="nav-end">{g.items.length}</span>
+						</summary>
+						<div className="nav-sub">
+							{g.items.map((c) => {
+								const r: Route = { page: 'component', id: c.name };
+								return (
+									<a key={c.name} className="nav-item" href={routeHref(r)} aria-current={current(r)} onClick={onNavigate}>
+										{c.title}
+									</a>
+								);
+							})}
+						</div>
+					</details>
+				))}
+				{groups.length === 0 && <p className="studio-muted">沒有符合「{query}」的元件。</p>}
+			</nav>
+		</div>
 	);
 }
