@@ -42,9 +42,8 @@ const i18n = {
 		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
-		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseAny: 'Match any tag', browseAll: 'Match all tags', browseClear: 'Clear filters',
-		browseCount: (n, total) => n === total ? `Showing all ${total} styles` : `${n} of ${total} styles`, browseEmptyTitle: 'No style matches', browseEmptyBody: 'Remove a tag, switch to “Match any tag”, or try another word.',
-		browseUse: 'Start in Studio', browsePreview: 'Preview components',
+		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search', browseTagHint: 'Pick tags to narrow down. Styles must match every tag you pick.',
+		browseCount: (n, total) => n === total ? `Showing all ${total} styles` : `${n} of ${total} styles`, browseEmptyTitle: 'No style matches', browseEmptyBody: 'Remove a tag or try another word.',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -66,9 +65,8 @@ const i18n = {
 		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
-		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseAny: '符合任一標籤', browseAll: '符合全部標籤', browseClear: '清除篩選',
-		browseCount: (n, total) => n === total ? `顯示全部 ${total} 套風格` : `${n} / ${total} 套風格`, browseEmptyTitle: '沒有符合的風格', browseEmptyBody: '移除一個標籤、改成「符合任一標籤」，或換個關鍵字。',
-		browseUse: '以此進入 Studio', browsePreview: '預覽元件',
+		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋', browseTagHint: '點選標籤縮小範圍；結果會同時符合所有選取的標籤。',
+		browseCount: (n, total) => n === total ? `顯示全部 ${total} 套風格` : `${n} / ${total} 套風格`, browseEmptyTitle: '沒有符合的風格', browseEmptyBody: '移除一個標籤，或換個關鍵字。',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -308,10 +306,11 @@ function renderOtherStyles(currentId) {
 }
 
 // ---------- 設計頁：所有風格的瀏覽頁（瀑布流＋搜尋＋標籤篩選） ----------
-// 卡片的「以此進入 Studio」帶 ?style=<id>；next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
+// 點卡片以該風格為範本進入 Studio（?style=<id>）；next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
 const STUDIO_PAGES = ['theme', 'export'];
 const TAG_LABELS = Object.assign({}, ...TAG_GROUPS.map((g) => g.tags));
-const browse = { query: '', tags: new Set(), mode: 'any', next: undefined };
+// applied 是目前套用的條件；draft 是搜尋框裡還沒按「搜尋」的條件。標籤一律取交集
+const browse = { applied: { query: '', tags: new Set() }, draft: { query: '', tags: new Set() }, open: false, next: undefined };
 
 // 每張卡的縮圖輪流用不同高度的樣本，讓瀑布流有高低錯落
 const BROWSE_SAMPLES = [
@@ -323,41 +322,45 @@ const BROWSE_SAMPLES = [
 	() => `<ul class="list">${[['AL', 'Ada Lovelace', 'Owner'], ['AT', 'Alan Turing', 'Editor'], ['GH', 'Grace Hopper', 'Viewer']].map(([i, n, r]) => `<li class="list-row"><span class="avatar avatar-sm" role="img" aria-label="${n}">${i}</span><div class="list-body"><p class="list-title">${n}</p></div><span class="list-end">${r}</span></li>`).join('')}</ul><div class="kp-row"><label class="chip"><input type="checkbox" class="chip-input" checked>Design</label><label class="chip"><input type="checkbox" class="chip-input">Ops</label></div>`,
 ];
 
-function styleMatches(s, tags = browse.tags) {
-	const q = browse.query.trim().toLowerCase();
+function styleMatches(s, { query, tags }) {
+	const q = query.trim().toLowerCase();
 	if (q) {
 		const text = [s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...s.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
 		if (!q.split(/\s+/).every((w) => text.includes(w))) return false;
 	}
-	if (tags.size === 0) return true;
-	const has = (tag) => s.tags.includes(tag);
-	return browse.mode === 'all' ? [...tags].every(has) : [...tags].some(has);
+	return [...tags].every((tag) => s.tags.includes(tag));
 }
 
-function renderDesignPicker(next) {
-	browse.next = next;
+// 搜尋框：已選標籤以膠囊顯示在框內；點進框才展開標籤面板，面板內的數字是「加上這個標籤」後會剩幾套
+function renderSearchBox() {
+	const { draft } = browse;
 	const search = document.getElementById('browse-search');
-	search.placeholder = t('browseSearch');
-	if (search.value !== browse.query) search.value = browse.query;
-	for (const b of document.querySelectorAll('#browse-mode [data-mode]')) {
-		const on = b.dataset.mode === browse.mode;
-		b.setAttribute('aria-checked', String(on));
-		b.setAttribute('aria-selected', String(on));
-	}
-	// 每個未選的標籤旁標出「加上它之後」會有幾套風格；交集模式下為 0 的標籤停用
-	const countWith = (tag) => STYLES.filter((s) => styleMatches(s, new Set([...browse.tags, tag]))).length;
-	document.getElementById('browse-tags').innerHTML = TAG_GROUPS.map((g) => `
+	search.placeholder = draft.tags.size ? '' : t('browseSearch');
+	if (search.value !== draft.query) search.value = draft.query;
+	search.setAttribute('aria-expanded', String(browse.open));
+	document.getElementById('browse-chips').innerHTML = [...draft.tags].map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-chip="${esc(tag)}" aria-pressed="true" aria-label="${esc(local(TAG_LABELS[tag]))} ×">${esc(local(TAG_LABELS[tag]))}<span aria-hidden="true">×</span></button>`).join('');
+	document.getElementById('browse-clear').hidden = draft.tags.size === 0 && !draft.query;
+	const panel = document.getElementById('browse-tags');
+	panel.hidden = !browse.open;
+	document.getElementById('browse-filters').classList.toggle('is-open', browse.open);
+	if (!browse.open) return;
+	const countWith = (tag) => STYLES.filter((s) => styleMatches(s, { query: draft.query, tags: new Set([...draft.tags, tag]) })).length;
+	panel.innerHTML = `<p class="kp-tag-hint">${esc(t('browseTagHint'))}</p>` + TAG_GROUPS.map((g) => `
 		<div class="kp-tag-group" role="group" aria-label="${esc(local(g.name))}">
 			<span class="kp-tag-group-name">${esc(local(g.name))}</span>
 			${Object.entries(g.tags).map(([tag, label]) => {
-				const on = browse.tags.has(tag);
+				const on = draft.tags.has(tag);
 				const n = on ? null : countWith(tag);
 				return `<button type="button" class="kp-tag" data-tag="${esc(tag)}" aria-pressed="${on}" ${!on && n === 0 ? 'disabled' : ''}>${esc(local(label))}${n === null ? '' : `<small>${n}</small>`}</button>`;
 			}).join('')}
 		</div>`).join('');
-	document.getElementById('browse-clear').hidden = browse.tags.size === 0 && !browse.query;
+}
 
-	const list = STYLES.filter((s) => styleMatches(s));
+function renderDesignPicker(next) {
+	browse.next = next;
+	renderSearchBox();
+	const { applied } = browse;
+	const list = STYLES.filter((s) => styleMatches(s, applied));
 	document.getElementById('browse-count').textContent = t('browseCount', list.length, STYLES.length);
 	document.getElementById('browse-empty').hidden = list.length > 0;
 	const path = STUDIO_PAGES.includes(next) ? `#/${next}` : '#/';
@@ -365,15 +368,11 @@ function renderDesignPicker(next) {
 		const card = document.createElement('article');
 		card.className = 'kp-browse-card';
 		card.innerHTML = `
-			<a class="kp-browse-visual" href="${href.studio(s.id, path)}" aria-label="${esc(local(s.name))} · ${esc(t('browseUse'))}"><div class="kp-browse-stage" data-browse="${s.id}"></div></a>
+			<div class="kp-browse-stage" data-browse="${s.id}"></div>
 			<div class="kp-browse-body">
-				<h2>${esc(local(s.name))}</h2>
+				<h2><a class="kp-browse-link" href="${href.studio(s.id, path)}">${esc(local(s.name))}</a></h2>
 				<p>${esc(local(s.desc))}</p>
-				<div class="kp-browse-card-tags">${s.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-tag="${esc(tag)}" aria-pressed="${browse.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>
-				<div class="kp-browse-actions">
-					<a class="klp-btn primary pill" href="${href.studio(s.id, path)}">${esc(t('browseUse'))}</a>
-					<a class="klp-btn pill" href="${href.style(s.id)}">${esc(t('browsePreview'))}</a>
-				</div>
+				<div class="kp-browse-card-tags">${s.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-card-tag="${esc(tag)}" aria-pressed="${applied.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>
 			</div>`;
 		const i = STYLES.indexOf(s);
 		stage(card.querySelector('[data-browse]'), s.id, `<div class="kp-browse-sample" inert><span class="badge badge-dot badge-success">${esc(s.id)}</span>${BROWSE_SAMPLES[i % BROWSE_SAMPLES.length]()}<div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div></div>`);
@@ -404,27 +403,71 @@ const masonry = {
 };
 new ResizeObserver(() => masonry.layout()).observe(document.getElementById('browse-grid'));
 
-document.getElementById('browse-search').addEventListener('input', (e) => {
-	browse.query = e.target.value;
+const copyFilter = (f) => ({ query: f.query, tags: new Set(f.tags) });
+function setBrowseOpen(open) {
+	if (browse.open === open) return;
+	browse.open = open;
+	renderSearchBox();
+}
+// 按「搜尋」或 Enter 才套用條件，並收起標籤面板
+function applySearch() {
+	browse.applied = copyFilter(browse.draft);
+	browse.open = false;
 	renderDesignPicker(browse.next);
+}
+document.getElementById('browse-form').addEventListener('submit', (e) => {
+	e.preventDefault();
+	applySearch();
 });
-document.getElementById('browse-mode').addEventListener('click', (e) => {
-	const b = e.target.closest('[data-mode]');
-	if (!b) return;
-	browse.mode = b.dataset.mode;
-	renderDesignPicker(browse.next);
+const searchInput = document.getElementById('browse-search');
+searchInput.addEventListener('focus', () => setBrowseOpen(true));
+searchInput.addEventListener('click', () => setBrowseOpen(true));
+searchInput.addEventListener('input', (e) => {
+	browse.draft.query = e.target.value;
+	browse.open = true;
+	renderSearchBox();
+});
+searchInput.addEventListener('keydown', (e) => {
+	// 框內是空的時按 Backspace 移除最後一個標籤
+	if (e.key === 'Backspace' && !searchInput.value && browse.draft.tags.size) {
+		browse.draft.tags.delete([...browse.draft.tags].pop());
+		renderSearchBox();
+	}
 });
 document.getElementById('browse-clear').addEventListener('click', () => {
-	browse.tags.clear();
-	browse.query = '';
-	renderDesignPicker(browse.next);
+	browse.draft = { query: '', tags: new Set() };
+	applySearch();
+	searchInput.focus();
 });
-document.getElementById('view-design').addEventListener('click', (e) => {
-	const b = e.target.closest('[data-tag]');
+const filtersEl = document.getElementById('browse-filters');
+filtersEl.addEventListener('click', (e) => {
+	const tagBtn = e.target.closest('[data-tag]');
+	const chip = e.target.closest('[data-chip]');
+	const key = tagBtn?.dataset.tag ?? chip?.dataset.chip;
+	if (!key) return;
+	if (browse.draft.tags.has(key)) browse.draft.tags.delete(key);
+	else browse.draft.tags.add(key);
+	browse.open = true;
+	renderSearchBox();
+	searchInput.focus({ preventScroll: true });
+});
+// 點面板以外或按 Esc 收起面板（未按搜尋的變更保留在框內）
+document.addEventListener('pointerdown', (e) => {
+	if (browse.open && !filtersEl.contains(e.target)) setBrowseOpen(false);
+});
+filtersEl.addEventListener('keydown', (e) => {
+	if (e.key === 'Escape') setBrowseOpen(false);
+});
+// 卡片上的標籤：直接加入條件並搜尋
+document.getElementById('browse-grid').addEventListener('click', (e) => {
+	const b = e.target.closest('[data-card-tag]');
 	if (!b) return;
-	if (browse.tags.has(b.dataset.tag)) browse.tags.delete(b.dataset.tag);
-	else browse.tags.add(b.dataset.tag);
-	renderDesignPicker(browse.next);
+	const tag = b.dataset.cardTag;
+	browse.draft = copyFilter(browse.applied);
+	if (browse.draft.tags.has(tag)) browse.draft.tags.delete(tag);
+	else browse.draft.tags.add(tag);
+	applySearch();
+	scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // ---------- 素材庫 ----------

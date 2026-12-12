@@ -626,16 +626,17 @@
 	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
 	<main id="view-design" class="style-page-shell view-pane kp-browse" hidden>
 		<h1 class="studio-visually-hidden kp-visually-hidden" data-i18n="browseTitle">All styles</h1>
-		<section class="kp-browse-filters" aria-label="Search and filter">
-			<div class="kp-browse-search-row">
-				<input class="nav-search kp-browse-search" id="browse-search" type="search" data-i18n-placeholder="browseSearch" placeholder="Search styles">
-				<div class="lang-tabs kp-browse-mode" role="radiogroup" id="browse-mode">
-					<button type="button" class="mini-tab" role="radio" data-mode="any" data-i18n="browseAny">Match any</button>
-					<button type="button" class="mini-tab" role="radio" data-mode="all" data-i18n="browseAll">Match all</button>
+		<section class="kp-browse-filters" id="browse-filters" aria-label="Search styles">
+			<form class="kp-search" id="browse-form" role="search">
+				<div class="kp-search-box">
+					<svg class="kp-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					<span class="kp-search-chips" id="browse-chips"></span>
+					<input class="kp-search-input" id="browse-search" type="search" autocomplete="off" aria-expanded="false" aria-controls="browse-tags" data-i18n-placeholder="browseSearch" placeholder="Search styles">
+					<button type="button" class="kp-search-clear" id="browse-clear" data-i18n="browseClear" hidden>Clear</button>
 				</div>
-				<button type="button" class="klp-btn kp-browse-clear" id="browse-clear" data-i18n="browseClear" hidden>Clear filters</button>
-			</div>
-			<div class="kp-browse-tags" id="browse-tags"></div>
+				<button type="submit" class="klp-btn primary pill kp-search-submit" data-i18n="browseSubmit">Search</button>
+			</form>
+			<div class="kp-browse-tags" id="browse-tags" hidden></div>
 		</section>
 		<p class="kp-browse-count" id="browse-count" role="status"></p>
 		<div class="kp-masonry" id="browse-grid"></div>

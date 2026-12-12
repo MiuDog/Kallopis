@@ -344,15 +344,39 @@
 		display: flex;
 		flex-direction: column;
 		gap: 14px;
-		padding: 18px 22px;
+		padding: 14px;
 		border-radius: 20px;
 		background: var(--klp-colors-surface);
 		box-shadow: var(--elev-card);
 	}
-	.kp-browse-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-	.kp-browse-search { flex: 1 1 260px; width: auto; height: 40px; font-size: 14px; }
-	.kp-browse-mode { padding: 3px; border-radius: 10px; background: var(--klp-colors-stageSurface); }
-	.kp-browse-tags { display: flex; flex-direction: column; gap: 10px; }
+	.kp-search { display: flex; align-items: center; gap: 10px; }
+	.kp-search-box {
+		flex: 1;
+		min-width: 0;
+		min-height: 44px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		padding: 5px 8px 5px 14px;
+		border-radius: 999px;
+		background: var(--klp-colors-component);
+		box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+		cursor: text;
+	}
+	.kp-browse-filters.is-open .kp-search-box { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 0 2px var(--klp-colors-borderStrong); }
+	.kp-search-icon { flex: none; width: 16px; height: 16px; color: var(--klp-colors-textMuted); }
+	.kp-search-chips { display: contents; }
+	.kp-search-chips .kp-tag span { margin-left: 2px; opacity: .7; }
+	.kp-search-input { flex: 1 1 8rem; min-width: 6rem; height: 32px; border: 0; background: transparent; color: var(--klp-colors-text); font: inherit; font-size: 14px; outline: none; }
+	.kp-search-input::-webkit-search-cancel-button { display: none; }
+	.kp-search-clear { border: 0; background: none; padding: 0 8px; font: inherit; font-size: 12.5px; color: var(--klp-colors-textMuted); cursor: pointer; }
+	.kp-search-clear:hover { color: var(--klp-colors-text); }
+	.kp-search-clear[hidden] { display: none; }
+	.kp-search-submit { height: 44px; padding: 0 22px; }
+	.kp-browse-tags { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; animation: kp-dd-in 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+	.kp-browse-tags[hidden] { display: none; }
+	.kp-tag-hint { margin: 0; font-size: 12px; color: var(--klp-colors-textMuted); }
 	.kp-tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 	.kp-tag-group-name { min-width: 4.5em; font-size: 12px; font-weight: 650; color: var(--klp-colors-textMuted); }
 	.kp-tag {
@@ -380,6 +404,8 @@
 	.kp-masonry { display: flex; align-items: flex-start; gap: 20px; }
 	.kp-masonry-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 	.kp-browse-card {
+		position: relative;
+		cursor: pointer;
 		border-radius: 20px;
 		background: var(--klp-colors-surface);
 		box-shadow: var(--elev-card);
@@ -387,7 +413,13 @@
 		transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 	.kp-browse-card:hover { box-shadow: var(--elev-card-hover); transform: translateY(-3px); }
-	.kp-browse-visual { display: block; }
+	/* 整張卡都是連結：標題連結的 ::after 蓋滿卡片，卡上的標籤浮在上層仍可點 */
+	.kp-browse-link { color: inherit; }
+	.kp-browse-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+	.kp-browse-link:focus-visible { outline: none; }
+	.kp-browse-card:has(.kp-browse-link:focus-visible) { outline: 2px solid var(--klp-colors-accent); outline-offset: 3px; }
+	.kp-browse-card-tags { position: relative; z-index: 1; pointer-events: none; }
+	.kp-browse-card-tags .kp-tag { pointer-events: auto; }
 	.kp-browse-stage { background: var(--color-surface-base); }
 	.kp-browse-sample { display: flex; flex-direction: column; gap: 12px; padding: 18px; pointer-events: none; }
 	.kp-browse-sample > .badge { align-self: flex-start; }
@@ -395,9 +427,6 @@
 	.kp-browse-body h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
 	.kp-browse-body p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--klp-colors-textMuted); }
 	.kp-browse-card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-	.kp-browse-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-	.kp-browse-actions .klp-btn { height: 32px; padding: 0 14px; font-size: 12.5px; }
-	.kp-browse-clear[hidden] { display: none; }
 	.kp-browse-empty { padding: 48px 24px; text-align: center; color: var(--klp-colors-textMuted); }
 	.kp-browse-empty p { margin: 6px 0 0; }
 }
