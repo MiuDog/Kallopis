@@ -153,7 +153,7 @@ test('隨機種子：2～6 欄、各 500 個 seed 都不留白、大卡不並排
 		expect(stats[cols]!.stretched / stats[cols]!.runs).toBeLessThanOrEqual(0.1);
 		expect(stats[cols]!.narrowed / stats[cols]!.runs).toBeLessThanOrEqual(0.02);
 	}
-});
+}, 60_000); // 純計算、2500 次擺放：和其他測試檔並行時 CI 上會超過預設的 5 秒
 
 test('設計頁卡片順序：同一個 seed 順序固定，相鄰兩張不同種類、前兩張不同風格', async () => {
 	const { seededRandom, spreadOrder } = await import('../home/masonry.js');
