@@ -153,10 +153,7 @@
 	}
 
 	/* 風格頁：右側 token 面板（外框是舊站卡片，色票讀風格 token） */
-	.kp-token-side {
-		color: var(--klp-colors-text);
-	}
-	.kp-swatches {
+		.kp-swatches {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;

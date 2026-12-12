@@ -28,7 +28,7 @@ const i18n = {
 		...legacyI18n.en,
 		mHomeStylesDesc: 'Every style, drawn with the same components',
 		mDesignColor: 'Theme Editor', mDesignColorDesc: 'Change colors, radii and type in the Studio',
-		mDesignComp: 'Style Preview', mDesignCompDesc: 'Screen preview, component categories and every style',
+		mDesignComp: 'Style Preview', mDesignCompDesc: 'Pick a style on the home page to preview its components',
 		mDesignLibrary: 'Component Library', mDesignLibraryDesc: 'Browse all master-ui components in the Studio',
 		mUsageLib: 'Download the Kit', mUsageLibDesc: 'Export plain HTML/CSS with your style as a zip',
 		mUsageSkills: 'AI Skills', mUsageSkillsDesc: 'Rules that keep coding agents inside the Kit',
@@ -50,7 +50,7 @@ const i18n = {
 		...legacyI18n['zh-Hant'],
 		mHomeStylesDesc: '每一套風格都用同一組元件呈現',
 		mDesignColor: '主題編輯', mDesignColorDesc: '在 Studio 調整色彩、圓角與字型',
-		mDesignComp: '風格預覽', mDesignCompDesc: '畫面預覽、元件類別與所有風格',
+		mDesignComp: '風格預覽', mDesignCompDesc: '在主頁挑一個風格，預覽它的元件',
 		mDesignLibrary: '元件素材庫', mDesignLibraryDesc: '在 Studio 瀏覽全部 master-ui 元件',
 		mUsageLib: '下載 Kit', mUsageLibDesc: '把套好風格的純 HTML/CSS 匯出成 zip',
 		mUsageSkills: 'AI Skills', mUsageSkillsDesc: '讓寫程式的代理留在 Kit 規範內的規則',
@@ -282,10 +282,11 @@ function renderStylePage(id) {
 
 	stage(document.getElementById('style-rep-stage'), style.id, repHtml(style));
 	stage(document.getElementById('style-live-dock'), style.id, dockHtml());
-	const side = document.querySelector('.kp-token-side');
-	side.dataset.kpStyle = style.id;
-	side.dataset.kpMode = mode;
-	document.getElementById('style-swatches').innerHTML = swatchHtml(pkg);
+	// 面板本身維持 Kallopis 外框，只有色票區讀這個風格的 token
+	const swatches = document.getElementById('style-swatches');
+	swatches.dataset.kpStyle = style.id;
+	swatches.dataset.kpMode = mode;
+	swatches.innerHTML = swatchHtml(pkg);
 
 	// 元件類別卡：縮圖是該類代表元件的真實 HTML
 	const grid = document.getElementById('style-category-grid');
@@ -434,7 +435,8 @@ navMenuBtns.forEach((btn) => {
 	btn.addEventListener('focus', () => openMegaMenu(btn.dataset.menu));
 	btn.addEventListener('click', () => {
 		if (btn.dataset.menu === 'home') location.hash = '#/';
-		if (btn.dataset.menu === 'design') location.hash = href.style(DEFAULT_STYLE);
+		// 「設計」直接進 Studio；元件預覽要從主頁的風格卡片進入
+		if (btn.dataset.menu === 'design') location.href = STUDIO;
 	});
 });
 topbarEl.addEventListener('mouseleave', closeMegaMenu);
@@ -492,5 +494,6 @@ document.getElementById('footer-back-top')?.addEventListener('click', (e) => { e
 
 addEventListener('hashchange', render);
 updateCounts();
-applyMode(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+// 預設淺色；只跟隨站內的日夜切換，不跟系統設定
+applyMode('light');
 applyLanguage(navigator.language?.startsWith('zh') ? 'zh-Hant' : 'en');
