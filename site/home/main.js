@@ -43,7 +43,7 @@ const i18n = {
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
 		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search', browseTagHint: 'Pick tags to narrow down. Styles must match every tag you pick.',
-		browseCount: (n, total) => n === total ? `Showing all ${total} styles` : `${n} of ${total} styles`, browseEmptyTitle: 'No style matches', browseEmptyBody: 'Remove a tag or try another word.',
+		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches', browseEmptyBody: 'Remove a tag or try another word.',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -66,7 +66,7 @@ const i18n = {
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
 		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋', browseTagHint: '點選標籤縮小範圍；結果會同時符合所有選取的標籤。',
-		browseCount: (n, total) => n === total ? `顯示全部 ${total} 套風格` : `${n} / ${total} 套風格`, browseEmptyTitle: '沒有符合的風格', browseEmptyBody: '移除一個標籤，或換個關鍵字。',
+		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片', browseEmptyBody: '移除一個標籤，或換個關鍵字。',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -322,13 +322,47 @@ const BROWSE_SAMPLES = [
 	() => `<ul class="list">${[['AL', 'Ada Lovelace', 'Owner'], ['AT', 'Alan Turing', 'Editor'], ['GH', 'Grace Hopper', 'Viewer']].map(([i, n, r]) => `<li class="list-row"><span class="avatar avatar-sm" role="img" aria-label="${n}">${i}</span><div class="list-body"><p class="list-title">${n}</p></div><span class="list-end">${r}</span></li>`).join('')}</ul><div class="kp-row"><label class="chip"><input type="checkbox" class="chip-input" checked>Design</label><label class="chip"><input type="checkbox" class="chip-input">Ops</label></div>`,
 ];
 
-function styleMatches(s, { query, tags }) {
+// 瀑布流的卡片：整套風格、某風格下的單一元件、某風格的單一屬性（色票、圓角、字級）
+// 每套風格各出一張風格卡、兩張元件卡、一張屬性卡；元件與屬性依風格順序輪替，避免整頁都是同一種
+const SHOWCASE = ['button', 'card', 'alert', 'input', 'tabs', 'table', 'switch', 'progress', 'segmented', 'badge', 'list', 'chip', 'pagination', 'breadcrumb', 'steps'];
+const PROPS = ['palette', 'radius', 'type'];
+const propHtml = {
+	palette: () => `<div class="kp-prop-palette">${['brand', 'info', 'success', 'warning', 'danger'].map((x) => `<span class="kp-prop-chip" style="background:var(--color-${x})"><small>${x}</small></span>`).join('')}</div><div class="kp-prop-palette kp-prop-surfaces">${['surface-raised', 'surface-base', 'surface-tray', 'text-muted', 'text-strong'].map((x) => `<span style="background:var(--color-${x})"></span>`).join('')}</div>`,
+	radius: () => `<div class="kp-prop-radius">${['chip', 'control-sm', 'control', 'control-lg', 'surface'].map((x) => `<span style="border-radius:var(--radius-${x})"><small>${x}</small></span>`).join('')}</div>`,
+	type: () => `<div class="kp-prop-type">${['title', 'body', 'control', 'secondary', 'caption', 'micro'].map((x) => `<p style="font-size:var(--font-size-${x})"><span>${x}</span>Kallopis 風格 Aa</p>`).join('')}</div>`,
+};
+let feedCache = null;
+function buildFeed() {
+	if (feedCache?.lang === lang) return feedCache.items;
+	const items = [];
+	STYLES.forEach((st, i) => {
+		const name = local(st.name);
+		items.push({ key: `style:${st.id}`, kind: 'style', style: st, title: name, desc: local(st.desc), tags: ['style', ...st.tags], path: '#/', text: '',
+			html: `<span class="badge badge-dot badge-success">${esc(st.id)}</span>${BROWSE_SAMPLES[i % BROWSE_SAMPLES.length]()}<div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div>` });
+		for (const k of [0, 1]) {
+			const c = contracts.find((x) => x.name === SHOWCASE[(i * 2 + k) % SHOWCASE.length]);
+			if (!c) continue;
+			items.push({ key: `component:${st.id}:${c.name}`, kind: 'component', style: st, title: `${c.title} · ${name}`, desc: local(CATEGORY_NAMES[c.category] ?? { en: c.category, 'zh-Hant': c.category }), tags: ['component', ...st.tags], path: `#/components/${encodeURIComponent(c.name)}`, text: `${c.name} ${c.title} ${c.description}`, html: `<div class="kp-browse-component">${c.example}</div>` });
+		}
+		const prop = PROPS[i % PROPS.length];
+		const label = { palette: 'propPalette', radius: 'propRadius', type: 'propType' }[prop];
+		items.push({ key: `property:${st.id}:${prop}`, kind: 'property', style: st, title: `${t(label)} · ${name}`, desc: t(`${label}Desc`), tags: ['property', ...st.tags], path: '#/', text: prop, html: propHtml[prop]() });
+	});
+	// 交錯排列：風格、元件、屬性輪流出現
+	const order = { style: 0, component: 1, property: 2 };
+	items.sort((a, b) => STYLES.indexOf(a.style) % 3 - STYLES.indexOf(b.style) % 3 || order[a.kind] - order[b.kind] || STYLES.indexOf(a.style) - STYLES.indexOf(b.style));
+	feedCache = { lang, items };
+	return items;
+}
+
+function itemMatches(item, { query, tags }) {
 	const q = query.trim().toLowerCase();
 	if (q) {
-		const text = [s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...s.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
+		const s = item.style;
+		const text = [item.title, item.desc, item.text, s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...item.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
 		if (!q.split(/\s+/).every((w) => text.includes(w))) return false;
 	}
-	return [...tags].every((tag) => s.tags.includes(tag));
+	return [...tags].every((tag) => item.tags.includes(tag));
 }
 
 // 搜尋框：已選標籤以膠囊顯示在框內；點進框才展開標籤面板，面板內的數字是「加上這個標籤」後會剩幾套
@@ -344,7 +378,8 @@ function renderSearchBox() {
 	panel.hidden = !browse.open;
 	document.getElementById('browse-filters').classList.toggle('is-open', browse.open);
 	if (!browse.open) return;
-	const countWith = (tag) => STYLES.filter((s) => styleMatches(s, { query: draft.query, tags: new Set([...draft.tags, tag]) })).length;
+	const feed = buildFeed();
+	const countWith = (tag) => feed.filter((item) => itemMatches(item, { query: draft.query, tags: new Set([...draft.tags, tag]) })).length;
 	panel.innerHTML = `<p class="kp-tag-hint">${esc(t('browseTagHint'))}</p>` + TAG_GROUPS.map((g) => `
 		<div class="kp-tag-group" role="group" aria-label="${esc(local(g.name))}">
 			<span class="kp-tag-group-name">${esc(local(g.name))}</span>
@@ -360,22 +395,25 @@ function renderDesignPicker(next) {
 	browse.next = next;
 	renderSearchBox();
 	const { applied } = browse;
-	const list = STYLES.filter((s) => styleMatches(s, applied));
-	document.getElementById('browse-count').textContent = t('browseCount', list.length, STYLES.length);
+	const feed = buildFeed();
+	const list = feed.filter((item) => itemMatches(item, applied));
+	document.getElementById('browse-count').textContent = t('browseCount', list.length, feed.length);
 	document.getElementById('browse-empty').hidden = list.length > 0;
-	const path = STUDIO_PAGES.includes(next) ? `#/${next}` : '#/';
-	const cards = list.map((s) => {
+	// 從首頁「使用」選單進來時（#/design/export 等），風格與屬性卡進 Studio 的該頁；元件卡一律開該元件
+	const nextPath = STUDIO_PAGES.includes(next) ? `#/${next}` : null;
+	const cards = list.map((item) => {
 		const card = document.createElement('article');
-		card.className = 'kp-browse-card';
+		card.className = `kp-browse-card kp-browse-${item.kind}`;
+		const link = href.studio(item.style.id, item.kind === 'component' ? item.path : nextPath ?? item.path);
 		card.innerHTML = `
-			<div class="kp-browse-stage" data-browse="${s.id}"></div>
+			<div class="kp-browse-stage" data-browse="${item.style.id}"></div>
 			<div class="kp-browse-body">
-				<h2><a class="kp-browse-link" href="${href.studio(s.id, path)}">${esc(local(s.name))}</a></h2>
-				<p>${esc(local(s.desc))}</p>
-				<div class="kp-browse-card-tags">${s.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-card-tag="${esc(tag)}" aria-pressed="${applied.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>
+				<span class="kp-browse-kind">${esc(local(TAG_LABELS[item.kind]))}</span>
+				<h2><a class="kp-browse-link" href="${link}">${esc(item.title)}</a></h2>
+				${item.kind === 'style' ? `<p>${esc(item.desc)}</p>` : `<p class="kp-browse-desc-sm">${esc(item.desc)}</p>`}
+				${item.kind === 'style' ? `<div class="kp-browse-card-tags">${item.style.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-card-tag="${esc(tag)}" aria-pressed="${applied.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>` : ''}
 			</div>`;
-		const i = STYLES.indexOf(s);
-		stage(card.querySelector('[data-browse]'), s.id, `<div class="kp-browse-sample" inert><span class="badge badge-dot badge-success">${esc(s.id)}</span>${BROWSE_SAMPLES[i % BROWSE_SAMPLES.length]()}<div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div></div>`);
+		stage(card.querySelector('[data-browse]'), item.style.id, `<div class="kp-browse-sample" inert>${item.html}</div>`);
 		return card;
 	});
 	masonry.set(cards);

@@ -1,6 +1,6 @@
-// 總覽：標題卡、套用目前風格的元件樣本（舞台）、接法說明與依用途分組的元件目錄。外框是 Kallopis 設計，只有樣本換膚。
+// 總覽：標題卡、套用目前風格的元件樣本（舞台）與接法說明。元件從左側導覽進入。外框是 Kallopis 設計，只有樣本換膚。
 import { Specimen } from '../catalog/Specimen';
-import { categories, contracts, masterUiVersion, tokens } from '../kit';
+import { contracts, tokens } from '../kit';
 import { routeHref } from '../route';
 import { usePackage } from '../theme/store';
 
@@ -49,31 +49,6 @@ export function HomePage() {
 						<code>{USAGE}</code>
 					</pre>
 				</div>
-			</section>
-
-			<section className="studio-card" aria-labelledby="index-title">
-				<h2 className="studio-h2" id="index-title">
-					元件目錄
-				</h2>
-				<div className="studio-index">
-					{categories.map((g) => (
-						<section key={g.id} className="studio-index-group" aria-label={g.label}>
-							<h3>
-								{g.label} <span className="studio-muted">{g.items.length}</span>
-							</h3>
-							<ul>
-								{g.items.map((c) => (
-									<li key={c.name}>
-										<a className="studio-link" href={routeHref({ page: 'component', id: c.name })}>
-											{c.title}
-										</a>
-									</li>
-								))}
-							</ul>
-						</section>
-					))}
-				</div>
-				<p className="studio-muted">元件 CSS、規格與行為腳本原樣取自 @master/ui {masterUiVersion}（MIT 授權，Aoyue Design LLC）。</p>
 			</section>
 		</>
 	);

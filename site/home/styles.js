@@ -7,6 +7,15 @@ export const DEFAULT_STYLE = 'parchment';
 // 標籤依面向分組；篩選時各組標籤一起參與聯集或交集
 export const TAG_GROUPS = [
 	{
+		id: 'kind',
+		name: { en: 'Type', 'zh-Hant': '類型' },
+		tags: {
+			style: { en: 'Whole style', 'zh-Hant': '整套風格' },
+			component: { en: 'Component', 'zh-Hant': '元件' },
+			property: { en: 'Property', 'zh-Hant': '屬性' },
+		},
+	},
+	{
 		id: 'use',
 		name: { en: 'Use', 'zh-Hant': '用途' },
 		tags: {
