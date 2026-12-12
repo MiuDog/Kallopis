@@ -13,6 +13,7 @@ export const TAG_GROUPS = [
 			style: { en: 'Whole style', 'zh-Hant': '整套風格' },
 			component: { en: 'Component', 'zh-Hant': '元件' },
 			property: { en: 'Property', 'zh-Hant': '屬性' },
+			screen: { en: 'Whole screen', 'zh-Hant': '整個畫面' },
 		},
 	},
 	{

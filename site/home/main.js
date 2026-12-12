@@ -43,7 +43,7 @@ const i18n = {
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
 		browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseClear: 'Clear', browseSubmit: 'Search',
-		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches',
+		browseCount: (n, total) => n === total ? `Showing all ${total} cards` : `${n} of ${total} cards`, propPalette: 'Palette', propRadius: 'Corner radius', propType: 'Type scale', propPaletteDesc: 'Brand, status and surface colors.', propRadiusDesc: 'Chip, control and surface corners.', propTypeDesc: 'From micro labels to titles.', browseEmptyTitle: 'Nothing matches', screenTitle: 'Whole screen', screenDesc: 'A full workspace screen in this style.',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -66,7 +66,7 @@ const i18n = {
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
 		browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseClear: '清除', browseSubmit: '搜尋',
-		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片',
+		browseCount: (n, total) => n === total ? `顯示全部 ${total} 張卡片` : `${n} / ${total} 張卡片`, propPalette: '色票', propRadius: '圓角', propType: '字級', propPaletteDesc: '主色、狀態色與表面色。', propRadiusDesc: '標籤、控制項與容器的圓角。', propTypeDesc: '從最小標籤到標題的字級階層。', browseEmptyTitle: '沒有符合的卡片', screenTitle: '整個畫面', screenDesc: '以這套風格呈現的完整工作區畫面。',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -344,12 +344,15 @@ function buildFeed() {
 			if (!c) continue;
 			items.push({ key: `component:${st.id}:${c.name}`, kind: 'component', style: st, title: `${c.title} · ${name}`, desc: local(CATEGORY_NAMES[c.category] ?? { en: c.category, 'zh-Hant': c.category }), tags: ['component', ...st.tags], path: `#/components/${encodeURIComponent(c.name)}`, text: `${c.name} ${c.title} ${c.description}`, html: `<div class="kp-browse-component">${c.example}</div>` });
 		}
+		// 整個畫面：沿用風格頁的工作區畫面，在瀑布流裡橫跨兩欄
+		items.push({ key: `screen:${st.id}`, kind: 'screen', style: st, title: `${t('screenTitle')} · ${name}`, desc: t('screenDesc'), tags: ['screen', ...st.tags], path: '#/', text: 'screen page layout dashboard', span: 2,
+			html: repHtml(st).replaceAll('name="rep-view"', `name="browse-rep-${st.id}"`) });
 		const prop = PROPS[i % PROPS.length];
 		const label = { palette: 'propPalette', radius: 'propRadius', type: 'propType' }[prop];
 		items.push({ key: `property:${st.id}:${prop}`, kind: 'property', style: st, title: `${t(label)} · ${name}`, desc: t(`${label}Desc`), tags: ['property', ...st.tags], path: '#/', text: prop, html: propHtml[prop]() });
 	});
 	// 交錯排列：風格、元件、屬性輪流出現
-	const order = { style: 0, component: 1, property: 2 };
+	const order = { style: 0, screen: 1, component: 2, property: 3 };
 	items.sort((a, b) => STYLES.indexOf(a.style) % 3 - STYLES.indexOf(b.style) % 3 || order[a.kind] - order[b.kind] || STYLES.indexOf(a.style) - STYLES.indexOf(b.style));
 	feedCache = { lang, items };
 	return items;
@@ -405,6 +408,7 @@ function renderDesignPicker(next) {
 	const cards = list.map((item, i) => {
 		const card = document.createElement('article');
 		card.className = `kp-browse-card kp-browse-${item.kind}`;
+		if (item.span) card.dataset.span = String(item.span);
 		const link = href.studio(item.style.id, item.kind === 'component' ? item.path : nextPath ?? item.path);
 		const descId = `browse-desc-${i}`;
 		// 卡片只有預覽；名稱、類型、說明與標籤放在跟隨游標的提示框（螢幕閱讀器讀連結名稱與隱藏說明）
@@ -476,22 +480,26 @@ function hideTip() {
 	window.addEventListener('scroll', () => tipCard && hideTip(), { passive: true });
 }
 
-// 卡片預覽完整呈現：樣本以至少 FIT_BASE 的寬度排版，內容更寬就跟著放寬，再以 zoom 等比縮到卡片寬度，
-// 所以每張卡的預覽都剛好對齊卡片寬度，不會被裁切
+// 卡片預覽完整呈現：樣本以至少「基準寬度」排版，內容更寬就跟著放寬，再以 zoom 等比縮到卡片寬度，
+// 所以每張卡的預覽都剛好對齊卡片寬度，不會被裁切。整個畫面以桌面寬度排版
 const FIT_BASE = 300;
+const FIT_BASE_SCREEN = 1040;
 function fitSample(card) {
 	const box = card.querySelector('.kp-browse-stage');
 	const sample = box?.firstElementChild;
 	const avail = box?.clientWidth;
 	if (!sample || !avail) return;
+	const base = card.classList.contains('kp-browse-screen') ? FIT_BASE_SCREEN : FIT_BASE;
 	sample.style.zoom = '';
-	sample.style.width = `${Math.max(avail, FIT_BASE)}px`;
-	const need = Math.max(avail, FIT_BASE, sample.scrollWidth);
+	sample.style.width = `${Math.max(avail, base)}px`;
+	const need = Math.max(avail, base, sample.scrollWidth);
 	sample.style.width = `${need}px`;
 	sample.style.zoom = need === avail ? '' : String(avail / need);
 }
 
-// 瀑布流：依容器寬度決定欄數，卡片依序放進目前最矮的一欄，保留由左到右的閱讀順序
+// 瀑布流：依容器寬度決定欄數，卡片依序放進目前最矮的位置，保留由左到右的閱讀順序。
+// 卡片以絕對定位擺放，整個畫面的卡片可以橫跨兩欄（放在相鄰兩欄中較高者之下，兩欄一起往下長）
+const MASONRY_GAP = 16;
 const masonry = {
 	cards: [],
 	cols: 0,
@@ -506,23 +514,33 @@ const masonry = {
 		if (!grid || grid.closest('[hidden]')) return;
 		// 依頁寬決定欄數：每欄至少約 210px，桌面最多 6 欄
 		const width = grid.clientWidth;
-		const cols = Math.max(1, Math.min(6, Math.floor((width + 16) / 226)));
-		if (cols === this.cols && width === this.width) return;
+		const cols = Math.max(1, Math.min(6, Math.floor((width + MASONRY_GAP) / 226)));
+		if (cols === this.cols && width === this.width && grid.childElementCount === this.cards.length) return;
 		this.cols = cols;
 		this.width = width;
-		const columns = Array.from({ length: cols }, () => Object.assign(document.createElement('div'), { className: 'kp-masonry-col' }));
-		grid.replaceChildren(...columns);
-		// 先在同寬的欄裡縮放好每張卡，量出高度，再依序放進最矮的一欄
-		columns[0].append(...this.cards);
-		for (const card of this.cards) fitSample(card);
+		const colW = (width - MASONRY_GAP * (cols - 1)) / cols;
+		const spanOf = (card) => Math.min(cols, Number(card.dataset.span) || 1);
+		grid.replaceChildren(...this.cards);
+		// 先定好寬度並縮放預覽，量出高度，再逐張放進最矮的位置
+		for (const card of this.cards) {
+			card.style.width = `${colW * spanOf(card) + MASONRY_GAP * (spanOf(card) - 1)}px`;
+			fitSample(card);
+		}
 		const heights = this.cards.map((card) => card.offsetHeight);
-		const sums = columns.map(() => 0);
-		const gap = parseFloat(getComputedStyle(columns[0]).rowGap) || 0;
+		const tops = Array(cols).fill(0);
 		this.cards.forEach((card, i) => {
-			const c = sums.indexOf(Math.min(...sums));
-			columns[c].append(card);
-			sums[c] += heights[i] + gap;
+			const span = spanOf(card);
+			let best = 0;
+			let bestTop = Infinity;
+			for (let c = 0; c + span <= cols; c++) {
+				const top = Math.max(...tops.slice(c, c + span));
+				if (top < bestTop - 0.5) [best, bestTop] = [c, top];
+			}
+			card.style.left = `${best * (colW + MASONRY_GAP)}px`;
+			card.style.top = `${bestTop}px`;
+			for (let c = best; c < best + span; c++) tops[c] = bestTop + heights[i] + MASONRY_GAP;
 		});
+		grid.style.height = `${Math.max(0, Math.max(...tops) - MASONRY_GAP)}px`;
 	},
 };
 new ResizeObserver(() => masonry.layout()).observe(document.getElementById('browse-grid'));

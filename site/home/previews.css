@@ -414,8 +414,9 @@
 		background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--klp-colors-text) 9%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
 		mask-image: linear-gradient(to bottom, #000, transparent 85%);
 	}
-	.kp-masonry { display: flex; align-items: flex-start; gap: 16px; }
-	.kp-masonry-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+	/* 瀑布流：卡片由 main.js 絕對定位（可橫跨兩欄），容器高度也由 main.js 設定 */
+	.kp-masonry { position: relative; }
+	.kp-masonry > .kp-browse-card { position: absolute; }
 	.kp-browse-card {
 		position: relative;
 		cursor: pointer;
@@ -436,6 +437,11 @@
 	.kp-browse-sample { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 18px; pointer-events: none; }
 	.kp-browse-sample > .badge { align-self: flex-start; }
 	.kp-browse-component { display: flow-root; }
+	/* 整個畫面：一律用桌面版面排版，再整體縮到卡片寬度 */
+	.kp-browse-screen .kp-browse-sample { padding: 20px; background: var(--color-surface-tray); }
+	.kp-browse-screen .kp-rep-body { grid-template-columns: 170px minmax(0, 1fr) 230px; }
+	.kp-browse-screen .kp-rep-aux { grid-column: auto; display: flex; }
+	.kp-browse-screen .kp-rep-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.kp-browse-kind { font-size: 11px; font-weight: 650; color: var(--klp-colors-textMuted); }
 	.kp-browse-component + *, .kp-browse-sample > :last-child { margin-bottom: 0; }
 	/* 每欄至少容下最長的標籤，兩列等寬對齊；放不下時整張樣本等比縮小（main.js 的 fitSample） */
