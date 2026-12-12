@@ -1,24 +1,29 @@
 # Kallopis
 
-**拿了就能用的 HTML/CSS 風格元件庫，以及線上編輯主題的 Style Studio。**
+**拿了就能用的 HTML/CSS 元件庫，以及線上編輯主題的 Style Studio。**
 
-- **Kit**（[`kit/`](kit/)）：Kallopis 唯一的視覺標準。每個元件是一份只引用 token 的 CSS 加上一份機器可讀的規格；主題是 DTCG 格式的設計包。直接在網頁使用，或交給 AI 在任何框架做出外觀相同的元件。
-- **Studio**（[`site/`](site/)）：GitHub Pages 上的靜態網站。瀏覽元件、匯入設計包、線上調整 token 與元件參數，匯出設計包、zip、離線 HTML 或列印成 PDF。
+- **Kit**（[`kit/`](kit/)）：唯一的視覺標準。140 個元件、212 個主題 token、互動行為腳本與機器可讀規格，原樣採用 [master-ui](https://ui.master.co)（`@master/ui` 2.4.0，MIT）；Kallopis 以「設計包」在其上做主題。
+- **Studio**（[`site/`](site/)）：GitHub Pages 上的靜態網站。瀏覽元件、切換 modifier 與寬度、匯入設計包、線上調整 token 與元件變數，匯出設計包、主題 CSS、zip、離線 HTML 或列印成 PDF。
 
 ## 快速開始
 
 ```html
-<link rel="stylesheet" href="kit/dist/tokens.css">
-<link rel="stylesheet" href="kit/dist/kit.css">
-<body class="klp-theme">
-	<button type="button" class="klp-button klp-button--primary">儲存</button>
-</body>
+<link rel="stylesheet" href="kit/vendor/master-ui/dist/standalone.css">
+<link rel="stylesheet" href="kit/dist/themes/moonstone.css">
+
+<button type="button" class="btn btn-primary">儲存</button>
 ```
 
 `kit/dist/` 由建置產生：
 
 ```powershell
 node kit/scripts/build.mjs
+```
+
+本機開啟 Studio：
+
+```powershell
+npm --prefix site run dev
 ```
 
 給 AI 的入口是 [`kit/AGENTS.md`](kit/AGENTS.md) 與 [`kit/llms.txt`](kit/llms.txt)。
@@ -28,14 +33,13 @@ node kit/scripts/build.mjs
 | 文件 | 內容 |
 | --- | --- |
 | [規格](spec/html-kit-and-style-studio-v1.md) | 已接受的產品需求與驗收條件 |
-| [架構](architecture.md) | 模組、相依方向與切片 |
-| [Kit 說明](kit/README.md) | 使用方式、結構、指令 |
-| [Token 對照](kit/MAPPING.md) | 舊 token 的刪除與合併紀錄 |
+| [架構](architecture.md) | 模組、相依方向與閘門 |
+| [Kit 說明](kit/README.md) | 使用方式、結構、指令、升級 master-ui |
 
 ## 舊版
 
-Flutter、React 套件與舊文件網站已於 2026-12-11 移除，可在 Git 歷史中查閱（最後一個包含它們的 commit 為 `c714026c`）。
+Flutter、React 套件與舊文件網站已於 2026-12-11 移除（最後一個包含它們的 commit 為 `c714026c`）；Kallopis 自製的 klp 元件與設計包 v1 於 2026-12-12 改由 master-ui 取代。兩者都可在 Git 歷史中查閱。
 
 ## 授權
 
-程式碼見 [LICENSE](LICENSE)；字型授權見 [`kit/fonts/`](kit/fonts/)。
+程式碼見 [LICENSE](LICENSE)；master-ui 與其他第三方標示見 [NOTICE](NOTICE)。

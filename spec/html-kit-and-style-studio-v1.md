@@ -99,6 +99,21 @@ Kallopis 的定位收斂為兩件事：
 - KLP-0022 的邊界持續有效：產品擁有畫面與流程，本庫不重建宣告式 runtime。Studio 的編輯範圍只到主題與元件參數，不碰畫面結構。
 - 品牌維持 Kallopis，CSS 前綴 `klp-`／`--klp-`。
 
+## 修訂：2026-12-12 元件改用 master-ui
+
+使用者決定「初始風格元件先使用 master-co/ui，完全照搬」，並在比較分析後選擇「以 master-ui 為底、Kallopis 只保留設計包與 Studio」。本節優先於上方表格與「設計包格式」中與之衝突的內容：
+
+| ID | 修訂後的需求 | 驗收 |
+| --- | --- | --- |
+| CM-02 | 視覺來源改為 master-ui（`@master/ui` 2.4.0，MIT）的發行檔，原樣使用；不再抽取舊 React 風格。 | `kit/vendor/master-ui/` 與 npm 發行版逐檔相同（雜湊鎖定，檢查器把關）。 |
+| CM-03 | 設計包升為 v2：`tokens` 以 master-ui 的 CSS 變數名稱為鍵、CSS 字串為值；`components` 以規格名稱分組，只能設定規格 `properties` 列出的變數；`base` 為 `moonstone`／`paper`，`scheme` 為 `auto`／`light`／`dark`。不再採 DTCG 物件結構（master-ui 的值大量使用 `light-dark()`、oklch 與多層陰影，轉成 DTCG 會失真）。 | `schemas/design-package.v2.json`；Studio 匯出的設計包可原樣匯回；v1 匯入時回傳版本錯誤。 |
+| CM-05 | 內建主題改為 master-ui 的 Moonstone 與 Paper，各有跟隨系統、淺色、深色三個設計包；舊 24 個 v1 設計包退場。 | Studio 主題選單可切換這 6 個設計包。 |
+| HK-01、HK-04 | 元件、規格與行為腳本即 master-ui 的 140 個規格與 57 支參考腳本；Kallopis 不另寫元件。 | Studio 每個規格都有頁面且能預覽。 |
+| HK-02 | 檢查器改為：vendor 未修改、內建設計包合法、入口文件存在。標記檢查使用 master-ui 自帶的 `check`。 | 改動或多放 vendor 檔案時檢查失敗。 |
+| HK-03 | 退場：token 由 master-ui 定義，不再做刪減與 MAPPING。 | — |
+| ST-05 | zip 內容改為：master-ui 原樣檔（CSS、規格、行為、授權）、設計包與其主題 CSS、離線 catalog、使用範例、`AGENTS.md`／`llms.txt`。 | zip 內的 master-ui 檔與鎖定雜湊一致；設計包可匯回。 |
+| 品牌 | 品牌維持 Kallopis；CSS 前綴改用 master-ui 的命名（無前綴），不再使用 `klp-`。 | — |
+
 ## 驗收證據
 
 程式檢查（agent 可判定）：HK-02 檢查器的正反兩種案例都符合預期；Studio 建置成功；以瀏覽器實際操作「改值 → 匯出 zip → 解壓後離線開啟 → 匯入設計包 → 還原」整條流程；Pages 部署後，深層連結與重新整理都能正常載入。
