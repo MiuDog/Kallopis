@@ -1,0 +1,141 @@
+/*
+ * Meter: a native <meter> for a measurement within a known range: storage used, a score, a password's strength.
+ * A thin well with an ink fill, the same shape as a progress bar. The element's own low, high and optimum
+ * attributes decide the tone: ink while the value is where it should be, the warning ink when it is not, and
+ * the danger ink when it is far from it. Say the reading in words beside it.
+ * Chromium and Firefox draw this; Safari keeps the platform's own meter.
+ */
+@layer components.ui {
+  .meter {
+    --meter-height: .375rem;
+    --meter-background: var(--color-surface-inset);
+    display: block;
+    width: 100%;
+    height: var(--meter-height);
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--meter-background);
+    box-shadow: var(--shadow-pressed);
+    vertical-align: middle;
+
+    /*
+     * Chromium draws a meter from a bar and a value inside an inner element that it lays out itself.
+     * Leave that inner element alone: giving it a display of its own moves the bar off the track.
+     */
+    &::-webkit-meter-bar {
+      height: var(--meter-height);
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    &::-webkit-meter-optimum-value, &::-webkit-meter-suboptimum-value, &::-webkit-meter-even-less-good-value {
+      border-radius: 999px;
+      transition: inline-size var(--duration-base) var(--easing-glide);
+    }
+
+    &::-webkit-meter-optimum-value {
+      background: var(--color-surface-inverse);
+    }
+
+    &::-webkit-meter-suboptimum-value {
+      background: var(--color-warning);
+    }
+
+    &::-webkit-meter-even-less-good-value {
+      background: var(--color-danger);
+    }
+
+    /* Firefox paints the platform's meter until appearance is none, then draws its one bar. */
+    @supports (-moz-appearance: none) {
+      overflow: hidden;
+      appearance: none;
+
+      &::-moz-meter-bar {
+        border-radius: 999px;
+        background: var(--color-surface-inverse);
+      }
+
+      &:-moz-meter-sub-optimum::-moz-meter-bar {
+        background: var(--color-warning);
+      }
+
+      &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+        background: var(--color-danger);
+      }
+    }
+
+    &.meter-sm { --meter-height: .25rem; }
+    &.meter-lg { --meter-height: .5rem; }
+
+    /*
+     * Segmented: the track is cut into --meter-steps equal pieces, for a reading that comes in levels: a
+     * password's strength, a signal. The cut is a mask, so the pieces follow the value and its tone.
+     */
+    &.meter-segmented {
+      --meter-steps: 4;
+      --meter-gap: 3px;
+      border-radius: 1.5px;
+      /* A level that is not reached is still a level: the well takes a tint of ink and holds on any surface. */
+      --meter-background: color-mix(in oklab, var(--color-surface-inverse) 20%, var(--color-surface-inset));
+      mask: linear-gradient(90deg, black calc(100% - var(--meter-gap)), transparent 0) 0 0 / calc((100% + var(--meter-gap)) / var(--meter-steps)) 100%;
+
+      &::-webkit-meter-bar {
+        border-radius: 0;
+      }
+
+      &::-webkit-meter-optimum-value, &::-webkit-meter-suboptimum-value, &::-webkit-meter-even-less-good-value {
+        border-radius: 0;
+      }
+
+      /* Firefox's one bar is squared off too, or its round end would show inside a piece. */
+      @supports (-moz-appearance: none) {
+        &::-moz-meter-bar {
+          border-radius: 0;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::-webkit-meter-optimum-value, &::-webkit-meter-suboptimum-value, &::-webkit-meter-even-less-good-value {
+        transition: none;
+      }
+    }
+
+    /* The fill is the reading: kept out of forced colors, it is drawn in the system's highlight on the canvas. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+      forced-color-adjust: none;
+      background: Canvas;
+
+      /* A level not yet reached is the system's gray, as a ring's track is; the inset tint would be an author color. */
+      &.meter-segmented {
+        background-color: GrayText;
+      }
+
+      &::-webkit-meter-optimum-value, &::-webkit-meter-suboptimum-value, &::-webkit-meter-even-less-good-value {
+        background: Highlight;
+      }
+
+      @supports (-moz-appearance: none) {
+        &::-moz-meter-bar {
+          background: Highlight;
+        }
+
+        &:-moz-meter-sub-optimum::-moz-meter-bar {
+          background: Highlight;
+        }
+
+        &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+          background: Highlight;
+        }
+      }
+    }
+  }
+
+  .meter[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,5 +1,0 @@
-/* 組合輸入：建議清單沿用浮層配方 */
-.klp-combo-box__popup { position: fixed; inset: auto; margin: 0; display: flex; flex-direction: column; gap: var(--klp-space-1); padding: var(--klp-space-3) var(--klp-space-2); border: var(--klp-border-hairline) dashed var(--klp-color-divider); border-radius: var(--klp-radius-panel); background: var(--klp-color-overlay); color: var(--klp-color-text); box-shadow: var(--klp-shadow-relief); max-height: min(var(--klp-popover-max-height), 60dvh); overflow: auto; z-index: 10; }
-.klp-combo-box__option { box-sizing: border-box; min-height: var(--klp-menu-item-height); padding: var(--klp-space-2); border-radius: var(--klp-radius-control); cursor: pointer; }
-.klp-combo-box__option:is(:hover, [data-active='true'], [aria-selected='true']) { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-selection-wash) * 100%), var(--klp-color-overlay)); }
-.klp-combo-box__empty { padding: var(--klp-space-1) var(--klp-space-2); color: var(--klp-color-text-muted); }

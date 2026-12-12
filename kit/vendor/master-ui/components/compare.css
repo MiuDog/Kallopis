@@ -1,0 +1,269 @@
+/*
+ * Compare: two pictures of the same thing, one over the other, and a handle that draws the line between them.
+ * The handle is a native range input: it has the keys, the value and the name of a slider. Its thumb is a
+ * pearl grip on a fine line; the picture on top is clipped at the line.
+ * Where scroll-driven animations exist the thumb's own place in the input sets --compare-position, so the
+ * picture follows the handle with no script. Elsewhere a script copies the input's value into the same
+ * property, and without either the pictures stay parted where --compare-position puts them.
+ * The input is one grip wider than the frame, so the middle of the grip runs from one edge to the other.
+ */
+@property --compare-position {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@layer components.ui {
+  /*
+   * A <figure> brings margins of its own, which the frame takes away. It takes them away with no weight, so a
+   * holder that places the frame by its part keeps its place: a compare that is also a card's card-media bleeds
+   * to the card's edges, where a margin of 0 pushed it out past the card's end.
+   */
+  :where(.compare) {
+    margin: 0;
+  }
+
+  .compare {
+    --compare-radius: var(--radius-surface);
+    --compare-grip: 2rem;
+    position: relative;
+    display: grid;
+    min-width: 0;
+    border-radius: calc(var(--compare-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: clip;
+    background: var(--color-surface-chip);
+    user-select: none;
+    -webkit-user-select: none;
+    isolation: isolate;
+
+    /* The line between the two pictures: pearl, with a faint dark edge so it holds on a pale picture. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--compare-position);
+      z-index: 1;
+      width: 1.5px;
+      translate: -50% 0;
+      background: var(--color-on-image);
+      box-shadow: 0 0 0 var(--contour-width) var(--color-on-image-shade), 0 0 6px var(--color-on-image-shade);
+      pointer-events: none;
+    }
+
+    &:dir(rtl)::before {
+      translate: 50% 0;
+    }
+
+    /* The inward edge every picture gets, drawn over both of them. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      corner-shape: inherit;
+      box-shadow: inset 0 0 0 1px var(--color-line-image);
+      pointer-events: none;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      &::before {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* The two pictures share one cell and one size. */
+  .compare-before, .compare-after {
+    display: block;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* The one on top shows from the line to the end. */
+  .compare-after {
+    clip-path: inset(0 0 0 var(--compare-position));
+
+    &:dir(rtl) {
+      clip-path: inset(0 var(--compare-position) 0 0);
+    }
+  }
+
+  /* The handle: a range input across the middle of the frame, with no track and a grip for a thumb. */
+  .compare-range {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: calc(var(--compare-grip) / -2);
+    z-index: 3;
+    width: calc(100% + var(--compare-grip));
+    /*
+     * 4px taller than the grip above and below, where its track stays centered: the focus ring stands 4px outside
+     * the grip, and the input clips what it holds where it is the grip's view timeline.
+     */
+    height: calc(var(--compare-grip) + .5rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    translate: 0 -50%;
+    background: transparent;
+    appearance: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: var(--compare-grip);
+      background: transparent;
+    }
+
+    /* The grip: the pearl thumb of a slider, larger, with a pair of chevrons to say which way it goes. */
+    &::-webkit-slider-thumb {
+      width: var(--compare-grip);
+      height: var(--compare-grip);
+      border: 0;
+      border-radius: 999px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2334353a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 12-4 4 4 4M19 12l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat,
+        linear-gradient(180deg, var(--color-thumb-high), var(--color-thumb-low));
+      box-shadow: 0 0 0 var(--contour-width) var(--color-on-image-shade), 0 1px 2px -.5px var(--color-on-image-shade), 0 3px 6px -2px var(--color-on-image-shade), 0 8px 16px -8px var(--color-on-image-shade);
+      appearance: none;
+      transition: scale var(--duration-quick) var(--easing-glide);
+    }
+
+    &::-moz-range-track {
+      height: var(--compare-grip);
+      background: transparent;
+    }
+
+    &::-moz-range-thumb {
+      width: var(--compare-grip);
+      height: var(--compare-grip);
+      border: 0;
+      border-radius: 999px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2334353a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 12-4 4 4 4M19 12l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat,
+        linear-gradient(180deg, var(--color-thumb-high), var(--color-thumb-low));
+      box-shadow: 0 0 0 var(--contour-width) var(--color-on-image-shade), 0 1px 2px -.5px var(--color-on-image-shade), 0 3px 6px -2px var(--color-on-image-shade), 0 8px 16px -8px var(--color-on-image-shade);
+      transition: scale var(--duration-quick) var(--easing-glide);
+    }
+
+    /* Held, the grip swells a little; a disabled handle is not held and does not answer. */
+    &:active:not(:disabled)::-webkit-slider-thumb {
+      scale: 1.06;
+    }
+
+    &:active:not(:disabled)::-moz-range-thumb {
+      scale: 1.06;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      outline: 2px solid var(--color-on-image);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 var(--contour-width) var(--color-on-image-shade), 0 3px 6px -2px var(--color-on-image-shade);
+    }
+
+    &:focus-visible::-moz-range-thumb {
+      outline: 2px solid var(--color-on-image);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-focus), 0 0 0 var(--contour-width) var(--color-on-image-shade), 0 3px 6px -2px var(--color-on-image-shade);
+    }
+
+    /* On touch the input reaches 44px tall around the grip, which keeps its size; a finger anywhere on it moves the line. */
+    @media (pointer: coarse) {
+      height: max(var(--compare-grip) + .5rem, 2.75rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:active:not(:disabled)::-webkit-slider-thumb {
+        scale: none;
+      }
+
+      &:active:not(:disabled)::-moz-range-thumb {
+        scale: none;
+      }
+    }
+
+    /*
+     * Forced colors: a disc of the system's button text, and the chevrons kept on it. A drawing painted as an image
+     * takes no system color, so here it is the mid grey a background drawing carries, which reads on the light disc
+     * and the dark one; the theme's dark chevrons would vanish on a dark one, and the shorthand alone dropped them.
+     */
+    @media (forced-colors: active) {
+      &::-webkit-slider-thumb {
+        forced-color-adjust: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 12-4 4 4 4M19 12l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat, ButtonText;
+        box-shadow: none;
+      }
+
+      /* A selector list with an unknown vendor pseudo-element is dropped whole, so each engine has its own rule. */
+      &::-moz-range-thumb {
+        forced-color-adjust: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 12-4 4 4 4M19 12l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat, ButtonText;
+        box-shadow: none;
+      }
+
+      &:focus-visible::-webkit-slider-thumb {
+        outline-color: Highlight;
+      }
+
+      &:focus-visible::-moz-range-thumb {
+        outline-color: Highlight;
+      }
+    }
+  }
+
+  /* The handle moves the picture: the grip is a view timeline in its input and the frame reads it. */
+  @supports (view-timeline: --compare-grip inline) and (timeline-scope: --compare-grip) {
+    .compare {
+      timeline-scope: --compare-grip;
+      animation-name: compare-position;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --compare-grip;
+      animation-range: contain;
+
+      &:dir(rtl) {
+        animation-direction: reverse;
+      }
+    }
+
+    .compare-range {
+      overflow: hidden;
+
+      &::-webkit-slider-thumb {
+        view-timeline: --compare-grip inline;
+      }
+    }
+  }
+
+  :is(.compare, .compare-before, .compare-after)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes compare-position {
+  from {
+    --compare-position: 100%;
+  }
+
+  to {
+    --compare-position: 0%;
+  }
+}

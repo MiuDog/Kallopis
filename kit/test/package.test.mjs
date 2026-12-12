@@ -1,123 +1,102 @@
-// 設計包核心的正反案例：內建主題必須通過，各種不合法輸入必須被拒絕且回傳錯誤而非丟例外。
+// 設計包 v2 與 master-ui 原樣搬入的正反案例：內建主題必須通過；不合法輸入必須回傳錯誤而非丟例外；改動 vendor 檔必須被抓到。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { cssVarName, loadBase, parsePackage, resolveTokens, toCss } from '../lib/package.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import { parsePackage, splitLightDark, toCss } from '../lib/package.mjs';
+import { KIT_ROOT, readKit } from '../scripts/kit-files.mjs';
+import { runCheck } from '../scripts/check.mjs';
 
-const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
-const schema = read('../schemas/design-package.v1.json');
-const base = loadBase(read('../tokens/base.tokens.json'));
-const context = { schema, base };
-const themeIds = ['kallopis-light', 'kallopis-dark', 'kallopis-ultra-dark', 'kallopis-transparent'];
+const kit = readKit();
+const context = kit.context;
 
 function minimal(extra = {}) {
-	return { format: 'kallopis.design-package', version: 1, id: 'test-theme', name: '測試', base: 'light', tokens: {}, ...extra };
+	return { format: 'kallopis.design-package', version: 2, id: 'test-theme', name: '測試', base: 'moonstone', tokens: {}, ...extra };
 }
 
 function expectReject(input, code) {
 	const result = parsePackage(input, context);
 	assert.equal(result.ok, false, '應被拒絕');
 	assert.ok(result.errors.some((e) => e.code === code), `應包含 ${code} 錯誤，實際：${JSON.stringify(result.errors)}`);
-	return result.errors;
 }
 
-test('基準 token 結構合法且 CSS 變數名稱不衝突', () => {
-	assert.ok(base.size > 100);
+test('master-ui 基準：212 個 token、140 個規格、Paper 讀得到不同值', () => {
+	assert.equal(context.base.size, 212);
+	assert.equal(kit.contracts.length, 140);
+	assert.ok(context.components.get('button').has('--btn-height'));
+	assert.notEqual(context.variants.paper.get('--radius-control'), context.base.get('--radius-control').value);
 });
 
-for (const id of themeIds) {
-	test(`內建主題 ${id} 通過驗證並輸出 CSS`, () => {
-		const result = parsePackage(read(`../themes/${id}.kallopis.json`), context);
+test('kit 檢查通過（vendor 未修改、內建主題合法）', () => {
+	assert.deepEqual(runCheck().errors, []);
+});
+
+for (const { file, data } of kit.themes) {
+	test(`內建主題 ${file} 通過驗證`, () => {
+		const result = parsePackage(data, context);
 		assert.equal(result.ok, true, JSON.stringify(result.errors));
-		const css = toCss(result.tokens);
-		assert.match(css, /--klp-color-surface: #[0-9a-f]{6,8};/);
-		assert.match(css, /--klp-button-padding-x: var\(--klp-space-4\);/);
-		assert.equal(result.tokens.size, base.size);
 	});
 }
 
-test('深色基準使用深色預設值，覆寫值優先於基準', () => {
-	const light = resolveTokens(minimal(), context);
-	const dark = resolveTokens(minimal({ base: 'dark' }), context);
-	assert.notEqual(light.get('color.text').css, dark.get('color.text').css);
-	const custom = resolveTokens(minimal({ tokens: { color: { text: { $value: '#123456' } } } }), context);
-	assert.equal(custom.get('color.text').css, '#123456');
-	assert.equal(custom.get('color.text').overridden, true);
+test('覆寫 token 與元件變數輸出 CSS', () => {
+	const result = parsePackage(minimal({
+		scheme: 'dark',
+		tokens: { '--color-brand': 'oklch(60% .2 280)', '--radius-control': '.25rem', '--shadow-raised': 'none' },
+		components: { button: { '--btn-height': '2.5rem' } },
+	}), context);
+	assert.equal(result.ok, true, JSON.stringify(result.errors));
+	const css = toCss(result, context);
+	assert.match(css, /^@layer theme, base, defaults, components, utilities;\n@layer base \{\n\t:root \{\n\t\tcolor-scheme: dark;\n\t\}\n\}\n@layer theme \{\n\t:root \{\n\t\t--color-brand: oklch\(60% \.2 280\);/);
+	assert.match(css, /@layer components \{\n\t\.btn \{\n\t\t--btn-height: 2\.5rem;\n\t\}\n\}/);
+	assert.match(toCss(result, context, '.preview'), /\.preview \.btn \{/);
 });
 
-test('元件參數可引用公開 token，別名輸出為 var()', () => {
-	const tokens = resolveTokens(minimal({ components: { button: { paddingX: { $value: '{space.6}' } } } }), context);
-	const entry = tokens.get('components.button.paddingX');
-	assert.equal(entry.cssVar, '--klp-button-padding-x');
-	assert.equal(entry.css, 'var(--klp-space-6)');
-	assert.deepEqual(entry.resolved, { value: 24, unit: 'px' });
-});
-
-test('接受 JSON 字串輸入', () => {
+test('JSON 字串輸入與 light-dark 拆解', () => {
 	assert.equal(parsePackage(JSON.stringify(minimal()), context).ok, true);
+	assert.deepEqual(splitLightDark('light-dark(oklch(98% 0 0 / .5), var(--color-zinc-95))'), ['oklch(98% 0 0 / .5)', 'var(--color-zinc-95)']);
+	assert.equal(splitLightDark('#fff'), null);
 });
 
-test('CSS 變數命名規則', () => {
-	assert.equal(cssVarName('color.surfaceMuted'), '--klp-color-surface-muted');
-	assert.equal(cssVarName('components.button.paddingX'), '--klp-button-padding-x');
-	assert.equal(cssVarName('space.0_5'), '--klp-space-0_5');
+test('拒絕：非 JSON、格式、舊版 v1、schema', () => {
+	expectReject('{', 'json');
+	expectReject({ ...minimal(), format: 'other' }, 'format');
+	expectReject({ ...minimal(), version: 1 }, 'version');
+	expectReject({ ...minimal(), version: 3 }, 'version');
+	expectReject({ ...minimal(), id: 'Bad Id' }, 'schema');
+	expectReject({ ...minimal(), base: 'light' }, 'schema');
+	expectReject({ ...minimal(), extra: 1 }, 'schema');
+	expectReject(minimal({ tokens: { '--color-brand': 3 } }), 'schema');
 });
 
-test('拒絕：不是 JSON', () => {
-	expectReject('{not json', 'json');
+test('拒絕：未知 token、元件、變數', () => {
+	expectReject(minimal({ tokens: { '--klp-color-accent': '#fff' } }), 'unknown-token');
+	expectReject(minimal({ components: { nope: { '--x': '1px' } } }), 'unknown-component');
+	expectReject(minimal({ components: { button: { '--card-padding': '1px' } } }), 'unknown-property');
 });
 
-test('拒絕：format 錯誤', () => {
-	expectReject(minimal({ format: 'pactui-theme' }), 'format');
+test('拒絕：不合法的值與參照', () => {
+	expectReject(minimal({ tokens: { '--color-brand': '12px' } }), 'value');
+	expectReject(minimal({ tokens: { '--color-brand': '#12345' } }), 'value');
+	expectReject(minimal({ tokens: { '--radius-control': 'red' } }), 'value');
+	expectReject(minimal({ tokens: { '--duration-quick': '160' } }), 'value');
+	expectReject(minimal({ tokens: { '--color-brand': 'red; } body { color: red' } }), 'value');
+	expectReject(minimal({ tokens: { '--color-brand': 'oklch(60% .2 280' } }), 'value');
+	expectReject(minimal({ tokens: { '--color-brand': 'red !important' } }), 'value');
+	expectReject(minimal({ tokens: { '--color-brand': 'var(--color-nope)' } }), 'reference');
+	expectReject(minimal({ tokens: { '--color-brand': 'var(--color-brand)' } }), 'reference');
 });
 
-test('拒絕：version 錯誤', () => {
-	expectReject(minimal({ version: 2 }), 'version');
-});
-
-test('拒絕：缺少必要欄位或多出欄位', () => {
-	const { name, ...withoutName } = minimal();
-	expectReject(withoutName, 'schema');
-	expectReject(minimal({ extra: true }), 'schema');
-	expectReject(minimal({ base: 'sepia' }), 'schema');
-});
-
-test('拒絕：token 樹結構錯誤', () => {
-	expectReject(minimal({ tokens: { color: { text: { $value: '#000000', child: {} } } } }), 'schema');
-	expectReject(minimal({ tokens: { color: 'red' } }), 'schema');
-});
-
-test('拒絕：基準中不存在的 token', () => {
-	expectReject(minimal({ tokens: { color: { txet: { $value: '#000000' } } } }), 'unknown-token');
-	expectReject(minimal({ components: { button: { glow: { $value: '{space.2}' } } } }), 'unknown-token');
-});
-
-test('拒絕：$type 與基準不符', () => {
-	expectReject(minimal({ tokens: { color: { text: { $type: 'dimension', $value: { value: 1, unit: 'px' } } } } }), 'type-mismatch');
-});
-
-test('拒絕：值型別錯誤', () => {
-	expectReject(minimal({ tokens: { space: { 2: { $value: '8px' } } } }), 'value');
-	expectReject(minimal({ tokens: { color: { text: { $value: 'red' } } } }), 'value');
-	expectReject(minimal({ tokens: { color: { text: { $value: { colorSpace: 'display-p3', components: [1, 0, 0] } } } } }), 'value');
-	expectReject(minimal({ tokens: { duration: { state: { $value: { value: -1, unit: 'ms' } } } } }), 'value');
-});
-
-test('拒絕：別名指向不存在的 token', () => {
-	expectReject(minimal({ tokens: { color: { text: { $value: '{color.nope}' } } } }), 'alias-missing');
-});
-
-test('拒絕：別名循環', () => {
-	// 基準中 color.interaction → {color.brand}；把 brand 指回 interaction 形成循環
-	expectReject(minimal({ tokens: { color: { brand: { $value: '{color.interaction}' } } } }), 'alias-cycle');
-});
-
-test('拒絕：別名型別不符', () => {
-	expectReject(minimal({ tokens: { color: { text: { $value: '{space.2}' } } } }), 'alias-type');
-});
-
-test('拒絕時不丟例外，resolveTokens 對不合法輸入才丟例外', () => {
-	assert.doesNotThrow(() => parsePackage(null, context));
-	assert.equal(parsePackage(null, context).ok, false);
-	assert.throws(() => resolveTokens(minimal({ version: 9 }), context));
+test('改動 vendor 檔會被檢查器抓到', () => {
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kit-check-'));
+	try {
+		fs.cpSync(KIT_ROOT, tmp, { recursive: true, filter: (src) => path.relative(KIT_ROOT, src) !== 'dist' });
+		fs.appendFileSync(path.join(tmp, 'vendor/master-ui/dist/standalone.css'), '\n.btn{color:red}');
+		fs.writeFileSync(path.join(tmp, 'vendor/master-ui/extra.txt'), 'x');
+		const { errors } = runCheck(tmp);
+		assert.ok(errors.some((e) => e.startsWith('[vendor-modified]')), errors.join('\n'));
+		assert.ok(errors.some((e) => e.startsWith('[vendor-extra]')), errors.join('\n'));
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
 });

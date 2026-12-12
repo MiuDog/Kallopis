@@ -1,2 +1,0 @@
-/* 多選群組：選項垂直排列 */
-.klp-multi-select { display: flex; flex-direction: column; align-items: flex-start; gap: var(--klp-space-gap); }

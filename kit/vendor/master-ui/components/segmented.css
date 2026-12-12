@@ -1,0 +1,279 @@
+/*
+ * Segmented control: a well holding a few options; the current one rises as a sheet.
+ * The track's padding is the inset around each option, and its radius is the option's radius plus
+ * that inset, so the corners stay concentric. Total heights match buttons: 32, 38 and 44px.
+ * With anchor positioning the sheet is one thumb that glides to the current option; elsewhere the
+ * current option carries the sheet itself.
+ * A track longer than its room stays one row and scrolls sideways, as a row of tabs does, with no scrollbar:
+ * where scroll timelines exist the edge where more options wait fades out, and the current option is in view
+ * from the first paint.
+ */
+@property --segmented-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --segmented-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components.ui {
+  .segmented {
+    --segmented-inset: 4px;
+    --segmented-item-height: 1.875rem;
+    --segmented-item-radius: var(--radius-control-sm);
+    --segmented-font-size: var(--font-size-secondary);
+    --icon-size: .875rem;
+    display: inline-flex;
+    gap: 2px;
+    max-width: 100%;
+    padding: var(--segmented-inset);
+    /*
+     * One row, however many options: a track that wrapped read as two controls. What does not fit scrolls along
+     * the row, the block axis clipped, and a sideways swipe stays in the track instead of turning into the
+     * browser's back gesture.
+     */
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: calc(var(--segmented-item-radius) * var(--corner-scale) + var(--segmented-inset));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    box-shadow: var(--shadow-pressed);
+
+    &.segmented-sm {
+      --segmented-inset: 3px;
+      --segmented-item-height: 1.625rem;
+      --segmented-item-radius: var(--radius-chip);
+      --segmented-font-size: var(--font-size-caption);
+      --icon-size: .75rem;
+    }
+
+    &.segmented-lg {
+      --segmented-item-height: 2.25rem;
+      --segmented-item-radius: var(--radius-control);
+      --segmented-font-size: var(--font-size-body);
+      --icon-size: 1rem;
+    }
+
+    /*
+     * The edge where more options wait fades out, as a row of tabs' does, and the edge scrolled past fades too.
+     * Two animations on the track's own scroll timeline open the fade at the start once it has scrolled and close
+     * the one at the end at the end. A mask cuts the lip under the track's edge, so only an animation lays one:
+     * a track whose options fit, whose timeline is inactive, has none. The animation lays a mask that fades both
+     * edges fully, and the rule here slides and stretches it by how far each fade is open, so the part of a fade
+     * that is closed stands outside the track. A value read in a keyframe is not read again as the scroll moves,
+     * and a mask drawn there kept the fades of the first paint.
+     */
+    @supports (animation-timeline: scroll()) {
+      --segmented-fade: 1.5rem;
+      --segmented-run: to right;
+      /* Longhands: tools that fold the timeline into the shorthand write a value no browser reads. */
+      animation-name: segmented-start, segmented-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range: 0 var(--segmented-fade), calc(100% - var(--segmented-fade)) 100%;
+      mask-repeat: no-repeat;
+      mask-size: calc(100% + 2 * var(--segmented-fade) - var(--segmented-start) - var(--segmented-end)) 100%;
+      mask-position: calc(var(--segmented-start) - var(--segmented-fade)) 0;
+      scroll-padding-inline: var(--segmented-fade);
+
+      &:dir(rtl) {
+        --segmented-run: to left;
+        mask-position: calc(var(--segmented-end) - var(--segmented-fade)) 0;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+      animation-name: none;
+    }
+  }
+
+  /* An option: a button with aria-pressed, a link with aria-current, or a label around a .segmented-input radio. */
+  .segmented-item {
+    position: relative;
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-width: 3.5rem;
+    min-height: var(--segmented-item-height);
+    margin: 0;
+    padding: 0 .75rem;
+    border: 0;
+    border-radius: calc(var(--segmented-item-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: var(--color-text-muted);
+    font: var(--font-weight-control) var(--segmented-font-size)/1 var(--font-family-sans);
+    font-feature-settings: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    appearance: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    /* The raised face swaps instantly; only ink and depth ease, so no frame shows a half-transparent face. */
+    transition-property: color, box-shadow;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the strong ink, as under the pointer, so a tap is answered too. */
+    &:active {
+      color: var(--color-text-strong);
+    }
+
+    &:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], :has(.segmented-input:checked)) {
+      @apply --surface-sheet;
+      color: var(--segmented-current-color, var(--color-text-strong));
+      box-shadow: var(--shadow-raised);
+      /* In a track that scrolls, the current option is where it opens, not past the edge. */
+      scroll-initial-target: nearest;
+    }
+
+    &:is(:focus-visible, :has(.segmented-input:focus-visible)) {
+      @apply --focus-ring;
+      z-index: 1;
+    }
+
+    &:is(:disabled, [aria-disabled="true"], :has(.segmented-input:disabled)) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    /*
+     * On touch the target reaches the track's edges above and below the option, across the inset a finger would
+     * otherwise miss; the track keeps its height and its shape, and it clips what reaches past it, since it scrolls.
+     */
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc(-1 * var(--segmented-inset)) 0;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], :has(.segmented-input:checked)) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /*
+       * The radio that has focus is the checked one, so focus is written after the chosen outline, of equal weight,
+       * and stands outside the option where the chosen one stands inside.
+       */
+      &:is(:focus-visible, :has(.segmented-input:focus-visible)) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+
+      /* The disabled ink would be forced back to the text color; the system's own disabled color says it. */
+      &:is(:disabled, [aria-disabled="true"], :has(.segmented-input:disabled)) {
+        color: GrayText;
+      }
+    }
+  }
+
+  /* The radio inside an option covers it invisibly, so the label is the target and the radio keeps its semantics. */
+  .segmented-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    opacity: 0;
+    appearance: none;
+    cursor: inherit;
+  }
+
+  /*
+   * The gliding thumb. The current option names itself as an anchor; the track scopes that name to itself and
+   * draws one sheet on the anchor's edges. When the choice changes the edges transition, so the sheet travels
+   * between options instead of blinking from one to the next.
+   */
+  @supports (anchor-scope: --segmented-thumb) {
+    .segmented {
+      position: relative;
+      anchor-scope: --segmented-thumb;
+
+      /* :has() cannot nest, so the track asks for a current option or a checked radio directly. */
+      &:has(.segmented-item:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]), .segmented-input:checked)::before {
+        content: '';
+        position: absolute;
+        position-anchor: --segmented-thumb;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: calc(var(--segmented-item-radius) * var(--corner-scale));
+        corner-shape: var(--corner-shape);
+        @apply --surface-sheet;
+        box-shadow: var(--shadow-raised);
+        pointer-events: none;
+        transition-property: top, right, bottom, left;
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--easing-glide);
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      /* In forced colors the current option draws its own outline; the thumb has nothing to add. */
+      @media (forced-colors: active) {
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    .segmented-item:is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], :has(.segmented-input:checked)) {
+      anchor-name: --segmented-thumb;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  :is(.segmented, .segmented-item)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes segmented-start {
+  from {
+    --segmented-start: 0px;
+    mask-image: linear-gradient(var(--segmented-run), transparent, black var(--segmented-fade), black calc(100% - var(--segmented-fade)), transparent);
+  }
+
+  to {
+    --segmented-start: var(--segmented-fade);
+    mask-image: linear-gradient(var(--segmented-run), transparent, black var(--segmented-fade), black calc(100% - var(--segmented-fade)), transparent);
+  }
+}
+
+@keyframes segmented-end {
+  from {
+    --segmented-end: var(--segmented-fade);
+  }
+
+  to {
+    --segmented-end: 0px;
+  }
+}

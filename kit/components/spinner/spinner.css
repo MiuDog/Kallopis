@@ -1,8 +1,0 @@
-/* 讀取指示：三點交替動畫 */
-.klp-spinner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--klp-space-gap); }
-.klp-spinner__dots { display: inline-flex; gap: var(--klp-space-1); }
-.klp-spinner__dots i { width: var(--klp-space-1); height: var(--klp-space-1); border-radius: var(--klp-border-hairline); background: currentColor; animation: klp-spinner var(--klp-duration-spinner) ease-in-out infinite alternate; }
-.klp-spinner__dots i:nth-child(2) { animation-delay: calc(var(--klp-duration-spinner) * 0.2); }
-.klp-spinner__dots i:nth-child(3) { animation-delay: calc(var(--klp-duration-spinner) * 0.4); }
-@keyframes klp-spinner { to { opacity: 0.3; transform: translateY(-50%); } }
-@media (prefers-reduced-motion: reduce) { .klp-spinner__dots i { animation: none; } }

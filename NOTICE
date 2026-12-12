@@ -1,11 +1,9 @@
 Kallopis
 Copyright 2026 The Kallopis authors
 
-Portions of site/src (App.tsx, route.ts, catalog/Playground.tsx,
-catalog/ViewportFrame.tsx, catalog/MetaPanel.tsx and theme/store.ts) are
-adapted from PactUI apps/catalog, licensed under the Apache License,
-Version 2.0. Modified: rewritten to render Kallopis Kit HTML contracts
-instead of PactUI React components.
+kit/vendor/master-ui is @master/ui 2.4.0, copied unmodified from the npm
+package. Copyright Aoyue Design LLC, licensed under the MIT License; see
+kit/vendor/master-ui/LICENSE and kit/vendor/master-ui/THIRD_PARTY_NOTICES.md.
 
-Fonts in kit/fonts are licensed under the SIL Open Font License 1.1;
-see the OFL files in that directory.
+site/src/route.ts is adapted from PactUI apps/catalog, licensed under the
+Apache License, Version 2.0. Modified: routes for the Kallopis Studio pages.

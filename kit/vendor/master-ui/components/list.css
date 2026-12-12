@@ -1,0 +1,482 @@
+/*
+ * List: rows of things, each with something to recognize it by, its words, and something at its end:
+ * members, files, settings. Rows sit on hairlines that start at the text, not under the media, so the
+ * column of avatars or icons reads as one edge. A list has no surface of its own.
+ * A row follows one alignment: its media, its words and its end center on one another, which holds while the
+ * words are a title and one line under it. Anything more is list-meta, a line under the words.
+ */
+@layer components.ui {
+  .list {
+    --list-padding-y: .75rem;
+    --list-gap: .75rem;
+    --icon-size: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-body);
+    font-size: var(--font-size-body);
+    line-height: 1.45;
+    list-style: none;
+  }
+
+  /* A row: a list item, or a link or a button when the whole row goes somewhere. */
+  .list-row {
+    --icon-color: var(--color-text-muted);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--list-gap);
+    min-width: 0;
+    margin: 0;
+    padding: var(--list-padding-y) 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-feature-settings: inherit;
+    text-align: start;
+    text-decoration: none;
+    appearance: none;
+  }
+
+  /* What the row is recognized by: an avatar, an icon or a thumbnail. */
+  .list-media {
+    flex: none;
+  }
+
+  /* The words. */
+  .list-body {
+    display: grid;
+    flex: 1 1 0;
+    gap: .0625rem;
+    min-width: 0;
+  }
+
+  /*
+   * The hairline under a row. It spans the row, and where anchor positioning exists it starts at the body's
+   * edge instead: the body names itself as an anchor, scoped to its own row.
+   */
+  .list-row:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 1px;
+    background: var(--color-line-hair);
+    pointer-events: none;
+
+    /* Forced colors would turn the hairline's fill to the canvas: it keeps a system color, as a checklist's does. */
+    @media (forced-colors: active) {
+      background: GrayText;
+    }
+  }
+
+  /*
+   * Rows a filter hides with hidden still follow the last one drawn, which takes no hairline all the same. The
+   * forgiving count is written apart, so a browser that cannot read it keeps the rule above.
+   */
+  .list-row:nth-last-child(1 of :not([hidden]))::after {
+    content: none;
+  }
+
+  @supports (anchor-scope: --list-body) {
+    .list-row {
+      anchor-scope: --list-body;
+    }
+
+    .list-body {
+      anchor-name: --list-body;
+    }
+
+    /* A row with no body has no anchor: its hairline then spans the row, as it does without anchor positioning. */
+    .list-row:not(:last-child)::after {
+      inset-inline-start: anchor(--list-body start, 0px);
+    }
+  }
+
+  /*
+   * A title is set in the row's size unless --list-title-size names one: an article's title in a list of posts is
+   * read before its line of help, a step or two larger. It is read, not declared, so a list or a region sets it.
+   */
+  .list-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-size: var(--list-title-size, inherit);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .list-description {
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /*
+   * A third line: when it happened, a status, a count. It is a part of the row, after the body, not a line of
+   * the body: the media and the end center on the title and its one line of help, as they do in every other
+   * row, and this line stands under the words without pulling them down. A row that holds one is a grid of
+   * three columns whose first and last are as wide as what stands in them, so a row with no media or no end
+   * keeps the words on its edge; the gap becomes a margin of the media and of the end for the same reason.
+   */
+  .list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .125rem .5rem;
+    min-width: 0;
+    /* As tall as a small badge, so a row whose line holds one is as tall as a row whose line is words alone. */
+    min-height: 1.1875rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  .list-row:has(.list-meta) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .25rem 0;
+
+    .list-media {
+      grid-area: 1 / 1;
+      margin-inline-end: var(--list-gap);
+    }
+
+    .list-body {
+      grid-area: 1 / 2;
+    }
+
+    .list-end {
+      grid-area: 1 / 3;
+      margin-inline-start: var(--list-gap);
+    }
+
+    .list-meta {
+      grid-area: 2 / 2 / auto / -1;
+    }
+  }
+
+  /* A value, a status or a control at the end of the row. */
+  .list-end {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .5rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  /*
+   * Interactive: rows that open or select. Each is a rounded target with room at its sides, and answers the
+   * pointer at once; the hairlines step aside, since the rows now part themselves.
+   */
+  .list-interactive {
+    gap: 2px;
+
+    /*
+     * The room at a row's sides. It is read, not declared, here, so a column can set it once for the list and for a
+     * heading over the list that lines up with the rows' words.
+     */
+    .list-row {
+      padding-inline: var(--list-inset, .625rem);
+      border-radius: calc(var(--radius-control) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+
+      /* A row that is pressed is a touch target. */
+      @media (pointer: coarse) {
+        min-height: 2.75rem;
+      }
+
+      /*
+       * The pointer's tone leaves the current row alone: hover is a tone, current is a sheet. A row whose main
+       * link is the current one is the current row.
+       */
+      @media (hover: hover) {
+        &:hover:not([aria-current="page"], [aria-current="true"], [aria-selected="true"], :disabled, [aria-disabled="true"], :has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+          --icon-color: currentColor;
+          background: var(--color-surface-chip);
+        }
+      }
+
+      /*
+       * Pressed: a step deeper than the pointer's tone, so a tap is answered where there is no pointer. A row
+       * that holds a main link is pressed when the link is: a press on a button at its end is the button's.
+       */
+      &:active:not([aria-current="page"], [aria-current="true"], [aria-selected="true"], :disabled, [aria-disabled="true"], :has(.list-link)), &:has(.list-link:active):not(:has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+        background: var(--color-surface-inset-hover);
+      }
+
+      /* Current or selected: the row rises one step as a small sheet, as a nav's current row does. */
+      &:is([aria-current="page"], [aria-current="true"], [aria-selected="true"], :has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+        --icon-color: currentColor;
+        @apply --surface-sheet;
+        color: var(--color-text-strong);
+        box-shadow: var(--shadow-raised);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: -2px;
+      }
+
+      /* A row with a main link is no button itself: its words can be selected, and its controls take the pointer. */
+      &:has(.list-link) {
+        user-select: auto;
+        -webkit-user-select: auto;
+      }
+    }
+
+    .list-row::after {
+      display: none;
+    }
+  }
+
+  /*
+   * The main link of a row may be a <button>, for a row that opens something in place instead of going somewhere: the
+   * browser's border, face, padding and type give way, and it keeps the words' place in the title.
+   */
+  :where(.list-link) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    appearance: none;
+  }
+
+  /*
+   * The main link of a row that also holds controls of its own: a notification with a button at its end, a task
+   * with its checkbox. It goes on the <a>, or the <button>, in the title, in an interactive list or a plain one.
+   * Its target is stretched over the whole row, so the row answers the pointer and the keys as a row that is a
+   * link does, and the ring of its focus is the row's. What a row holds at its end, and a control it is
+   * recognized by, stand over the target and stay their own.
+   */
+  .list-link {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+
+    /*
+     * A button is a box in the line, which the title's ellipsis does not reach: it cuts its own words, as the title
+     * does, or lets them wrap in a list-wrap. A link is words in the line, and keeps to the title's.
+     */
+    &:not(:any-link) {
+      max-width: 100%;
+      overflow: inherit;
+      text-overflow: inherit;
+      vertical-align: top;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: calc(var(--radius-control) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--color-focus);
+        outline-offset: -2px;
+
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+    }
+  }
+
+  .list-row:has(.list-link) :is(.list-end, .list-media:is(.checkbox, .radio, .switch, .btn)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+   * In a list that is not interactive the rows keep their hairlines, which part rows where no pointer passes
+   * over them: a list of records on a phone. A row with a main link still answers the pointer and a press. Its
+   * tone reaches --list-inset past the words on each side, as an interactive row's does, so the words keep the
+   * edge the list starts on and the hairline keeps to the words.
+   */
+  .list:not(.list-interactive) .list-row:has(.list-link) {
+    margin-inline: calc(-1 * var(--list-inset, .625rem));
+    padding-inline: var(--list-inset, .625rem);
+    border-radius: calc(var(--radius-control) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    &:not(:last-child)::after {
+      inset-inline: var(--list-inset, .625rem);
+    }
+
+    @media (hover: hover) {
+      &:has(.list-link:hover):not(:has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+        --icon-color: currentColor;
+        background: var(--color-surface-chip);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone, so a tap is answered where there is no pointer. */
+    &:has(.list-link:active):not(:has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    /*
+     * Current: the row keeps the pointer's tone and its title the strong ink, on its hairlines, and a short mark of
+     * ink stands at the start of the tone, as one does at the start of a table's current row: the tone alone is as
+     * faint as a hover's, and records that are a table on a wide screen and a list on a phone mark the open one
+     * the same way at both widths. The mark keeps clear of the tone's rounded corners and takes no room.
+     */
+    &:has(.list-link:is([aria-current="page"], [aria-current="true"])) {
+      --icon-color: currentColor;
+      background: var(--color-surface-chip);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: .5rem;
+        inset-inline-start: 0;
+        width: 2px;
+        border-radius: 999px;
+        corner-shape: round;
+        background: var(--color-text-strong);
+        pointer-events: none;
+      }
+
+      /* The whole row is the system's highlight; the mark has nothing to add. */
+      @media (forced-colors: active) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+
+        &::before {
+          display: none;
+        }
+
+        & :is(.list-title, .list-description, .list-end) {
+          color: inherit;
+        }
+      }
+    }
+
+    /* A row that is pressed is a touch target. */
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+  }
+
+  @supports (anchor-scope: --list-body) {
+    .list:not(.list-interactive) .list-row:has(.list-link):not(:last-child)::after {
+      inset-inline-start: anchor(--list-body start, var(--list-inset, .625rem));
+    }
+  }
+
+  /*
+   * Wrap: rows whose words are sentences to read to the end, not names to recognize: the categories of a help
+   * center, the options of a menu with a line about each. The title and the description wrap, and the row no
+   * longer centers its parts, which holds for a title and one line under it: its media and its end start with
+   * the words, an icon on the middle of the first line.
+   */
+  .list-wrap {
+    .list-row {
+      align-items: flex-start;
+    }
+
+    .list-title, .list-description {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .list-title {
+      text-wrap: balance;
+    }
+
+    .list-description {
+      text-wrap: pretty;
+    }
+
+    .list-media.icon {
+      margin-block: calc((1lh - var(--icon-size)) / 2);
+    }
+
+    /* The end stands on the title's first line, whose height it cannot read as its own: its type is smaller. */
+    .list-end {
+      min-height: calc(var(--font-size-body) * 1.45);
+    }
+
+    /*
+     * A button there is taller than that line: it centers on it, as a card's action does, reaching as far above
+     * and below it as it is taller. Standing on the row's top, its label sat 9px under a title of one line.
+     */
+    :is(.list-end.btn, .list-end .btn) {
+      margin-block: calc((var(--list-title-size, var(--font-size-body)) * 1.45 - var(--btn-height)) / 2);
+    }
+  }
+
+  /* A row that cannot be opened now steps back and stops answering the pointer. */
+  .list-interactive .list-row:is(:disabled, [aria-disabled="true"]) {
+    --icon-color: currentColor;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+
+    /* Its title, description and end keep inks of their own: they step back with the row, or it reads as live. */
+    & :is(.list-title, .list-description, .list-end) {
+      color: inherit;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .list-interactive .list-row:is([aria-current="page"], [aria-current="true"], [aria-selected="true"], :has(.list-link:is([aria-current="page"], [aria-current="true"]))) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+
+      /*
+       * Opting out is inherited, so the words would keep their theme inks on the highlight: they take its text
+       * color, and so does the focus outline drawn on it.
+       */
+      & :is(.list-title, .list-description, .list-end) {
+        color: inherit;
+      }
+
+      &:focus-visible {
+        outline-color: HighlightText;
+      }
+    }
+
+    .list-interactive .list-row:is(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+
+  :is(.list, .list-row, .list-body, .list-meta, .list-end)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

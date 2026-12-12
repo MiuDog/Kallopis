@@ -1,17 +1,28 @@
-// 產生離線單頁 catalog：內嵌 token CSS 與所有元件 CSS，不發出任何外部請求；附列印樣式（ST-06／ST-07）。
-import { escapeHtml } from './contract.mjs';
-import { cssVarName } from './package.mjs';
+// 產生離線單頁 catalog：內嵌 master-ui 整份 CSS、設計包覆寫與所有元件規格，不發出任何外部請求；附列印樣式。
+// 外框本身也用 master-ui 的 class（shell、nav、card、table、code-block、badge），只額外寫排版用的少量 CSS。
 
 export const CATEGORY_LABELS = {
-	foundation: '基礎', actions: '動作', inputs: '輸入', navigation: '導覽',
-	layout: '版面', feedback: '回饋', overlay: '浮層', data: '資料',
+	Actions: '動作', Forms: '表單', Navigation: '導覽', Overlays: '浮層', Feedback: '回饋', 'Data display': '資料',
+	Content: '內容', Typography: '文字', Media: '媒體', Structure: '結構', Materials: '材質', Layouts: '版面',
 };
+export const SCRIPT_LABELS = { none: '純 CSS', optional: '腳本可選', required: '需要腳本' };
+export const KIND_LABELS = { root: '根', part: '部件', modifier: '變體' };
 
-// contracts：元件規格陣列；tokensCss：目前主題的 :root 變數；kitCss：所有元件 CSS
-export function buildCatalogHtml({ title = 'Kallopis Catalog', themeName = '', tokensCss, kitCss, contracts }) {
-	const groups = Object.keys(CATEGORY_LABELS).map((category) => ({ category, items: contracts.filter((c) => c.category === category) })).filter((g) => g.items.length);
-	const nav = groups.map((g) => `<li><span class="klp-text klp-text--caption klp-text--muted">${CATEGORY_LABELS[g.category]}</span><ul>${g.items.map((c) => `<li><a class="klp-link" href="#${c.id}">${escapeHtml(c.title)}</a></li>`).join('')}</ul></li>`).join('');
-	const sections = groups.flatMap((g) => g.items).map(renderSection).join('\n');
+export function escapeHtml(text) {
+	return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+export function orderedCategories(contracts) {
+	return Object.keys(CATEGORY_LABELS)
+		.map((id) => ({ id, label: CATEGORY_LABELS[id], items: contracts.filter((c) => c.category === id) }))
+		.filter((g) => g.items.length);
+}
+
+// baseCss：master-ui 整份 CSS（standalone 或 paper）；resetCss：base.css；overrideCss：設計包輸出
+export function buildCatalogHtml({ title = 'Kallopis Catalog', themeName = '', baseCss, resetCss = '', overrideCss = '', contracts }) {
+	const groups = orderedCategories(contracts);
+	const nav = groups.map((g) => `<details class="nav-group" open><summary class="nav-item nav-toggle">${g.label}<span class="nav-end">${g.items.length}</span></summary><div class="nav-sub">${g.items.map((c) => `<a class="nav-item" href="#${c.name}">${escapeHtml(c.title)}</a>`).join('')}</div></details>`).join('');
+	const sections = groups.map((g) => `<h2 class="heading heading-xl catalog-group">${g.label}</h2>\n${g.items.map(renderSection).join('\n')}`).join('\n');
 	return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -19,64 +30,77 @@ export function buildCatalogHtml({ title = 'Kallopis Catalog', themeName = '', t
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <style>
-${tokensCss}
-${kitCss}
+${resetCss}
+${baseCss}
+${overrideCss}
 ${CATALOG_CSS}
 </style>
 </head>
-<body class="klp-theme catalog">
-<nav class="catalog-nav" aria-label="元件">
-<p class="klp-text klp-text--h4">${escapeHtml(title)}</p>
-${themeName ? `<p class="klp-text klp-text--caption klp-text--muted">主題：${escapeHtml(themeName)}</p>` : ''}
-<ul>${nav}</ul>
-</nav>
-<main class="catalog-main">
+<body>
+<div class="shell catalog">
+<div class="shell-sidebar">
+<p class="heading heading-sm">${escapeHtml(title)}</p>
+${themeName ? `<p class="catalog-muted">主題：${escapeHtml(themeName)}</p>` : ''}
+<nav class="nav" aria-label="元件">${nav}</nav>
+</div>
+<main class="shell-main" id="main" tabindex="-1">
+<header class="catalog-hero">
+<p class="eyebrow">master-ui ${contracts.length} 個元件</p>
+<h1 class="heading heading-2xl">${escapeHtml(title)}</h1>
+<p class="lead">每個元件的用途、正確標記、狀態與可調變數。元件 CSS 原樣來自 @master/ui（MIT）。</p>
+</header>
 ${sections}
 </main>
+</div>
 </body>
 </html>
 `;
 }
 
-function renderSection(contract) {
-	const list = (items) => items.length ? `<ul>${items.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : '<p class="klp-text klp-text--caption klp-text--muted">無</p>';
-	const snippet = (item) => `<figure class="catalog-snippet"><figcaption class="klp-text klp-text--caption klp-text--muted">${escapeHtml(item.title)}${item.note ? `｜${escapeHtml(item.note)}` : ''}</figcaption><div class="catalog-preview">${item.html}</div></figure>`;
-	const params = contract.params.length
-		? `<table class="klp-table"><thead><tr><th scope="col">參數</th><th scope="col">CSS 變數</th></tr></thead><tbody>${contract.params.map((p) => `<tr><td>${escapeHtml(p)}</td><td><code class="klp-text klp-text--code">${cssVarName(p)}</code></td></tr>`).join('')}</tbody></table>`
-		: '<p class="klp-text klp-text--caption klp-text--muted">無專屬參數，只使用公開 token。</p>';
-	return `<section class="catalog-section" id="${contract.id}" aria-labelledby="${contract.id}-title">
-<header class="catalog-header"><h2 id="${contract.id}-title" class="klp-text klp-text--h3">${escapeHtml(contract.title)} <span class="klp-text klp-text--label klp-text--muted">${escapeHtml(contract.name)}</span></h2><p class="klp-text klp-text--body">${escapeHtml(contract.purpose)}</p><p class="klp-text klp-text--caption klp-text--muted">${escapeHtml(contract.semantics)}</p></header>
-<div class="catalog-snippets">${[...contract.examples, ...contract.states].map(snippet).join('')}</div>
-<div class="catalog-meta">
-<div><h3 class="klp-text klp-text--h4">何時使用</h3>${list(contract.whenToUse)}<h3 class="klp-text klp-text--h4">何時不用</h3>${list(contract.whenNotToUse)}</div>
-<div><h3 class="klp-text klp-text--h4">規則</h3>${list(contract.rules)}<h3 class="klp-text klp-text--h4">無障礙</h3>${list(contract.a11y)}</div>
-<div><h3 class="klp-text klp-text--h4">可調參數</h3>${params}</div>
+function renderSection(c) {
+	const rows = (items, cells) => items.map((item) => `<tr class="table-row">${cells(item).map((cell, i) => i === 0 ? `<th class="table-cell table-primary" scope="row">${cell}</th>` : `<td class="table-cell">${cell}</td>`).join('')}</tr>`).join('');
+	const table = (caption, heads, body) => `<div class="catalog-table"><table class="table table-compact"><caption class="table-title">${caption}</caption><thead><tr class="table-row">${heads.map((h) => `<th class="table-heading" scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+	const code = (text) => `<code class="code">${escapeHtml(text)}</code>`;
+	const parts = [];
+	parts.push(table('class', ['名稱', '類型', '說明'], rows(c.classes, (k) => [code(k.name), KIND_LABELS[k.kind] ?? k.kind, escapeHtml(k.description)])));
+	if (c.states?.length) parts.push(table('狀態', ['狀態', '觸發', '說明'], rows(c.states, (s) => [escapeHtml(s.name), code(s.mark), escapeHtml(s.description)])));
+	if (c.properties?.length) parts.push(table('可調變數', ['變數', '預設', '說明'], rows(c.properties, (p) => [code(p.name), code(p.default ?? '—'), escapeHtml(p.description)])));
+	if (c.keyboard?.length) parts.push(table('鍵盤', ['按鍵', '動作'], rows(c.keyboard, (k) => [escapeHtml(k.keys), escapeHtml(k.action)])));
+	const instead = c.instead?.length ? `<ul class="catalog-list">${c.instead.map((i) => `<li>${escapeHtml(i.when)} → 改用 <a class="link" href="#${i.use}">${escapeHtml(i.use)}</a></li>`).join('')}</ul>` : '';
+	return `<section class="card catalog-section" id="${c.name}" aria-labelledby="${c.name}-title">
+<header class="card-header">
+<h3 class="card-title" id="${c.name}-title">${escapeHtml(c.title)} <span class="badge badge-sm">${escapeHtml(SCRIPT_LABELS[c.script] ?? c.script)}</span></h3>
+<p class="card-description">${escapeHtml(c.description)}</p>
+</header>
+<div class="card-body catalog-body">
+<p>${escapeHtml(c.use)}</p>
+${instead}
+<div class="catalog-preview">${c.example}</div>
+<pre class="code-block" tabindex="0"><code>${escapeHtml(c.example)}</code></pre>
+${parts.join('\n')}
 </div>
 </section>`;
 }
 
-const CATALOG_CSS = `/* catalog 自身版面 */
-body.catalog { margin: 0; display: grid; grid-template-columns: 16rem 1fr; min-height: 100vh; }
-.catalog-nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: var(--klp-space-4); background: var(--klp-color-surface-inset); }
-.catalog-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--klp-space-1); }
-.catalog-nav > ul { gap: var(--klp-space-4); }
-.catalog-main { padding: var(--klp-space-6); display: flex; flex-direction: column; gap: var(--klp-space-8); min-width: 0; }
-.catalog-section { display: flex; flex-direction: column; gap: var(--klp-space-4); padding-block: var(--klp-space-6); border-top: var(--klp-border-hairline) dashed var(--klp-color-divider); }
-.catalog-header { display: flex; flex-direction: column; gap: var(--klp-space-2); }
-.catalog-snippets { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: var(--klp-space-4); }
-.catalog-snippet { margin: 0; display: flex; flex-direction: column; gap: var(--klp-space-2); }
-.catalog-preview { padding: var(--klp-space-4); border-radius: var(--klp-radius-panel); background: var(--klp-color-surface); min-width: 0; overflow: auto; }
-.catalog-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--klp-space-4); }
-.catalog-meta > div:last-child { grid-column: 1 / -1; }
-.catalog-meta ul { margin: var(--klp-space-1) 0 var(--klp-space-3); padding-inline-start: var(--klp-space-4); }
-@media (max-width: 48rem) { body.catalog { grid-template-columns: 1fr; } .catalog-nav { position: static; max-height: none; } }
-/* 列印：每個元件獨立成區塊，不被切斷 */
+const CATALOG_CSS = `/* catalog 自身排版（不改元件外觀） */
+body { margin: 0; background: var(--color-surface-base); color: var(--color-text-body); font-family: var(--font-family-sans, system-ui, sans-serif); }
+.catalog .shell-sidebar { padding: 1rem; }
+.catalog .shell-main { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.catalog-hero { display: flex; flex-direction: column; gap: .5rem; }
+.catalog-group { margin: 1.5rem 0 0; }
+.catalog-muted { color: var(--color-text-muted); font-size: var(--font-size-caption); margin: .25rem 0 1rem; }
+.catalog-section { scroll-margin-top: 1rem; }
+.catalog-body { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.catalog-body p { margin: 0; }
+.catalog-preview { padding: 1.5rem; border-radius: var(--radius-surface); background: var(--color-surface-tray); overflow: auto; }
+.catalog-table { overflow-x: auto; }
+.catalog-list { margin: 0; padding-inline-start: 1.25rem; color: var(--color-text-muted); }
+.catalog .code-block { max-height: 16rem; overflow: auto; }
 @media print {
-	body.catalog { display: block; background: var(--klp-color-app); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-	.catalog-nav { display: none; }
-	.catalog-main { padding: 0; gap: var(--klp-space-4); }
-	.catalog-section { break-inside: avoid; page-break-inside: avoid; break-before: page; }
-	.catalog-section:first-child { break-before: auto; }
-	.catalog-snippet, .catalog-meta > div { break-inside: avoid; page-break-inside: avoid; }
+	.catalog .shell-sidebar { display: none; }
+	.catalog .shell-main { padding: 0; }
+	.catalog-section { break-inside: avoid; page-break-inside: avoid; }
+	.catalog-preview, .catalog-table, .code-block { break-inside: avoid; page-break-inside: avoid; }
+	body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 `;

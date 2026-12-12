@@ -1,5 +1,0 @@
-/* 對話框 */
-.klp-dialog { max-width: min(var(--klp-dialog-max-width), calc(100vw - var(--klp-space-6))); max-height: calc(100dvh - var(--klp-space-6)); overflow: auto; padding: var(--klp-space-8) var(--klp-space-6); color: var(--klp-color-text); background: var(--klp-color-overlay); border: var(--klp-border-hairline) dashed var(--klp-color-divider); border-radius: var(--klp-radius-panel); box-shadow: var(--klp-shadow-relief); }
-.klp-dialog::backdrop { background: color-mix(in srgb, var(--klp-color-shadow) calc(var(--klp-opacity-overlay-shadow) * 100%), transparent); }
-.klp-dialog__title { margin: 0; }
-.klp-dialog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--klp-space-gap); }

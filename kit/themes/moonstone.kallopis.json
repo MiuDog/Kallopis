@@ -1,0 +1,12 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"format": "kallopis.design-package",
+	"version": 2,
+	"id": "moonstone",
+	"name": "Moonstone",
+	"description": "master-ui 預設材質：淺色為鋅色珍珠、深色為霧面黑曜石，光從上方照下，半像素輪廓與漸淡短陰影。依系統切換明暗。",
+	"author": "master-ui（MIT）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"tokens": {}
+}

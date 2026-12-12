@@ -1,0 +1,339 @@
+/*
+ * Toast: a brief message over the page about something that just happened.
+ * Each toast is a non-modal <dialog>, so it can be dismissed without script by a form with method="dialog" or
+ * a button with command="close", and it enters and leaves through @starting-style and discrete transitions.
+ * A timed toast leaves by itself and waits while any toast of its stack is hovered or focused. Toasts stack in
+ * a fixed region.
+ * A pending toast (aria-busy="true") holds a spinner for its icon and keeps no clock until its work settles;
+ * the same toast then says how it ended, in place, without a second entrance. One action button may sit
+ * before the dismiss button.
+ */
+@layer components.ui {
+  /*
+   * The stack. It takes no pointer events itself, so the page under its empty space stays usable.
+   * An open modal dialog makes everything outside it inert, the top layer included: a region shown over one with
+   * popover is drawn above it and cannot be pressed. A region that has to be used over a modal dialog is inside it;
+   * an open dialog has no transform, so the region still stands against the viewport's edges.
+   * It keeps --toast-inset from the viewport's edges, or more where the device lays something over the page: the
+   * home indicator below, the status bar above and, in landscape, the notch at either side, which the device
+   * reports on both, as a drawer does.
+   */
+  .toast-region {
+    --toast-gap: .5rem;
+    --toast-inset: 1rem;
+    --toast-edge-top: max(var(--toast-inset), env(safe-area-inset-top));
+    --toast-edge-bottom: max(var(--toast-inset), env(safe-area-inset-bottom));
+    --toast-edge-inline: max(var(--toast-inset), env(safe-area-inset-left), env(safe-area-inset-right));
+    position: fixed;
+    inset: auto;
+    inset-block-end: var(--toast-edge-bottom);
+    inset-inline-end: var(--toast-edge-inline);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--toast-gap);
+    width: min(22.5rem, calc(100vw - var(--toast-edge-inline) * 2));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    pointer-events: none;
+
+    &.toast-region-top {
+      inset: auto;
+      inset-block-start: var(--toast-edge-top);
+      inset-inline-end: var(--toast-edge-inline);
+      flex-direction: column-reverse;
+    }
+
+    &.toast-region-center {
+      inset-inline: 0;
+      margin-inline: auto;
+    }
+
+    /* On a narrow screen the stack spans the width, wherever the modifiers put it. */
+    @media (width < 30rem) {
+      inset-inline: var(--toast-edge-inline);
+      width: auto;
+
+      &:is(.toast-region-top, .toast-region-center) {
+        inset-inline: var(--toast-edge-inline);
+      }
+    }
+  }
+
+  .toast {
+    --toast-shift: .75rem;
+    --icon-size: 1rem;
+    --surface-color: var(--color-surface-floating);
+    position: relative;
+    inset: auto;
+    flex: none;
+    align-items: flex-start;
+    gap: .625rem .75rem;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: .75rem .875rem;
+    border: 0;
+    border-radius: calc(var(--radius-control-lg) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-floating);
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-floating);
+    font-size: var(--font-size-control);
+    line-height: 1.5;
+    pointer-events: auto;
+    /* Closed is where it leaves to: it fades and drops back half as far as it came, faster than it arrived. */
+    opacity: 0;
+    scale: .985;
+    translate: 0 calc(var(--toast-shift) / 2);
+    transition-property: opacity, scale, translate, display;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+    transition-behavior: allow-discrete;
+
+    &[open] {
+      display: flex;
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+      transition-duration: var(--duration-base);
+
+      @starting-style {
+        opacity: 0;
+        scale: .97;
+        translate: 0 var(--toast-shift);
+      }
+    }
+
+    /*
+     * Timed: after --toast-duration the toast leaves by itself. The clock stops while the pointer or the
+     * keyboard is on it, so a reader is never raced, and does not run at all while the toast is busy.
+     */
+    &.toast-timed[open]:not([aria-busy="true"]) {
+      animation: toast-expire var(--toast-duration, 6s) linear forwards;
+
+      /* A hairline along the foot runs out with the clock, and stops when the clock does. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: .875rem;
+        inset-block-end: 0;
+        height: 1.5px;
+        border-radius: 999px;
+        background: var(--color-line-mark);
+        transform-origin: 0 50%;
+        animation: toast-clock var(--toast-duration, 6s) linear forwards;
+      }
+
+      &:dir(rtl)::after {
+        transform-origin: 100% 50%;
+      }
+
+      &:focus-within, &:focus-within::after {
+        animation-play-state: paused;
+      }
+
+      /* Only a pointer that hovers holds the clock: a tap leaves :hover stuck on a touch screen, which would stop it for good. */
+      @media (hover: hover) {
+        &:hover, &:hover::after {
+          animation-play-state: paused;
+        }
+      }
+    }
+
+    /*
+     * A status colors the toast's own icon, and only that: the words, the action and the dismiss button stay
+     * in ink, so the hue is handed to toast-icon instead of to every icon inside.
+     */
+    &.toast-info { --toast-hue: var(--color-info); }
+    &.toast-success { --toast-hue: var(--color-success); }
+    &.toast-warning { --toast-hue: var(--color-warning); }
+    &.toast-danger { --toast-hue: var(--color-danger); }
+
+    /* Pending: the work it reports is under way. Its spinner stays quiet; how the work ended takes the hue. */
+    &[aria-busy="true"] { --toast-hue: var(--color-text-muted); }
+
+    /* Reduced motion keeps the fade: no drop on the way in or out, nor when a timed toast expires. */
+    @media (prefers-reduced-motion: reduce) {
+      --toast-shift: 0px;
+      scale: none;
+      translate: none;
+
+      &.toast-timed[open]::after {
+        display: none;
+      }
+
+      &[open] {
+        scale: none;
+        translate: none;
+
+        @starting-style {
+          scale: none;
+          translate: none;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      &.toast-timed[open]:not([aria-busy="true"])::after {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * A reader on one toast holds the clock of every toast in the stack: one that ran out beside it would close
+   * the gap it leaves and move the toast under the pointer, and the next would be gone before it was reached.
+   */
+  .toast-region:focus-within .toast.toast-timed[open],
+  .toast-region:focus-within .toast.toast-timed[open]::after {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .toast-region:hover .toast.toast-timed[open],
+    .toast-region:hover .toast.toast-timed[open]::after {
+      animation-play-state: paused;
+    }
+  }
+
+  /* From the top the toast arrives downward. */
+  .toast-region-top .toast {
+    --toast-shift: -.75rem;
+
+    @media (prefers-reduced-motion: reduce) {
+      --toast-shift: 0px;
+    }
+  }
+
+  /*
+   * The icon centers on the first line of text. A spinner takes the same place and the same ink. When the
+   * icon is replaced, as a pending toast settles, the new one grows into place; the toast itself stays put.
+   */
+  .toast-icon {
+    --icon-color: var(--toast-hue);
+    margin-block: calc((1lh - var(--icon-size)) / 2);
+    color: var(--toast-hue, inherit);
+    transition-property: opacity, scale;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--easing-glide);
+
+    @starting-style {
+      opacity: 0;
+      scale: .5;
+    }
+
+    /* With reduced motion the new icon fades in at its size. */
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: opacity;
+    }
+  }
+
+  /*
+   * A picture at the start, where the status icon would stand, centers on the first line as the icon does. The
+   * avatar sets its own type, so the toast's line is written out: its size times its line height.
+   */
+  .toast .avatar {
+    margin-block: calc((var(--font-size-control) * 1.5 - var(--avatar-size)) / 2);
+  }
+
+  .toast-body {
+    display: grid;
+    flex: 1 1 0;
+    gap: .125rem;
+    min-width: 0;
+  }
+
+  .toast-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .toast-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * The action: one button that does what the toast offers (Undo, View) and dismisses it. It sits after the
+   * words, on the first line, and the button that dismisses the toast sits at the end. Each is a part, or a
+   * form that is the part around its button.
+   */
+  .toast-action, .toast-close {
+    /* A form around its button lays it out as an item, not on a line of text, so its margins place it exactly. */
+    display: flex;
+    flex: none;
+  }
+
+  /*
+   * Both buttons center on the 20px first line, reaching as far above and below it as they are taller, so a
+   * toast of one line is no taller for them. An extra small button (btn-xs, 28px), the size a toast holds, then
+   * stands 8px from the top. The line is the toast's own, its control size at 1.5, which a button cannot read as 1lh.
+   */
+  :is(.toast-action, .toast-close):is(.btn), :is(.toast-action, .toast-close) .btn {
+    margin-block: calc((var(--font-size-control) * 1.5 - var(--btn-height)) / 2);
+  }
+
+  /*
+   * After the action, the button that dismisses stands 4px from it, not the toast's 12px. A quiet button draws
+   * only its glyph, 10px inside its box, so across the whole gap the action and the cross stood 22px apart, as
+   * far as two parts that have nothing to do with each other; at 4px the cross is as near the action as it is to
+   * the end, and its chip under the pointer still clears the action's face.
+   */
+  .toast-action:not([hidden]) + .toast-close {
+    margin-inline-start: -.5rem;
+  }
+
+  /*
+   * A toast that ends with one of them gives its end padding to the same 8px, so the last button stands as far
+   * from the end as from the top, whether it is the part or a form around it; and that button's corner is the
+   * toast's less the inset, so its chip, or the action's face, is concentric with the toast.
+   */
+  .toast:has(.toast-action, .toast-close) {
+    padding-inline-end: calc(.75rem + (var(--font-size-control) * 1.5 - 1.75rem) / 2);
+  }
+
+  :is(.toast-action, .toast-close):nth-last-child(1 of .toast-action, .toast-close) .btn,
+  :is(.toast-action, .toast-close):nth-last-child(1 of .toast-action, .toast-close):is(.btn) {
+    --btn-radius: calc(var(--radius-control-lg) - (.75rem + (var(--font-size-control) * 1.5 - var(--btn-height)) / 2) / var(--corner-scale));
+  }
+
+  :is(.toast-region, .toast, .toast-body, .toast-action, .toast-close)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+    transition-property: none;
+  }
+}
+
+@keyframes toast-clock {
+  to {
+    scale: 0 1;
+  }
+}
+
+/* The toast rests for most of its time, then leaves the way a closed one does and stops taking space. */
+@keyframes toast-expire {
+  0%, 96% {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+  }
+
+  100% {
+    display: none;
+    opacity: 0;
+    translate: 0 calc(var(--toast-shift) / 2);
+    visibility: hidden;
+  }
+}

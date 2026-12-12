@@ -1,7 +1,0 @@
-/* 資料清單：卡片列，hover 與選取同色 */
-.klp-list { display: flex; flex-direction: column; gap: var(--klp-space-2); margin: 0; padding: 0; list-style: none; }
-.klp-list__item { display: flex; flex-direction: column; gap: var(--klp-space-gap); width: 100%; padding: var(--klp-space-inset); border: 0; border-radius: var(--klp-card-radius); background: var(--klp-color-component); color: var(--klp-color-text); font: inherit; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
-.klp-list__item:is(:hover, .is-hover, [aria-pressed='true']):not(:disabled) { background: color-mix(in srgb, var(--klp-color-text) calc(var(--klp-opacity-selection-wash) * 100%), var(--klp-color-component)); }
-.klp-list__item:disabled { color: var(--klp-color-text-faint); cursor: default; }
-.klp-list__item:focus-visible { outline: var(--klp-border-stroke) solid var(--klp-color-interaction);
-	outline-offset: calc(-1 * var(--klp-border-stroke)); }

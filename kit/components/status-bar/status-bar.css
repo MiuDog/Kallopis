@@ -1,2 +1,0 @@
-/* 狀態列 */
-.klp-status-bar { display: flex; flex-wrap: wrap; gap: var(--klp-space-gap); padding: var(--klp-space-2); color: var(--klp-color-text-muted); background: var(--klp-color-surface-inset); }

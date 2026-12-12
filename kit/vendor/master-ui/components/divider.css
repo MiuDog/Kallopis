@@ -1,0 +1,59 @@
+/*
+ * Divider: one hairline between sections, on an <hr> or an element with role="separator".
+ * With a label, the line parts around the words.
+ */
+@layer components.ui {
+  .divider {
+    flex: none;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--color-line-divider);
+    color: var(--color-text-muted);
+
+    /* Between items in a row: it takes the row's height. */
+    &.divider-vertical {
+      align-self: stretch;
+      width: 1px;
+      height: auto;
+      min-height: 1em;
+    }
+
+    /* A caption in the line, such as "or". */
+    &.divider-label {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      height: auto;
+      background: none;
+      font-size: var(--font-size-caption);
+      line-height: 1.5;
+      /* A caption longer than its room wraps in the middle and leaves a line on each side, so it still parts. */
+      text-align: center;
+      text-wrap: balance;
+
+      &::before, &::after {
+        content: '';
+        flex: 1 0 1.5rem;
+        height: 1px;
+        background: var(--color-line-divider);
+      }
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+
+      &.divider-label {
+        background: none;
+
+        &::before, &::after {
+          background: CanvasText;
+        }
+      }
+    }
+  }
+
+  .divider-label[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

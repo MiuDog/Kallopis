@@ -1,0 +1,58 @@
+/*
+ * Tooltip: a short label in ink, shown when a control is hovered, focused or long-pressed.
+ * It is a hint popover: popover="hint" on the tooltip and interestfor on the control, so the browser handles
+ * the delay, the keys and touch, and it never closes a menu that is already open. Anchor positioning centers
+ * it above the control and flips it below when there is no room.
+ */
+@layer components.ui {
+  .tooltip {
+    @apply --on-ink;
+    /* What it holds and cuts a ring out of it (a citation's fill) reads the tip's own face, not the page's. */
+    --surface-color: var(--color-surface-tip);
+    --anchored-block: block-start;
+    --anchored-inline: span-all;
+    /*
+     * It appears often and under the pointer, so it arrives quicker than a popover and from nearer its size, and
+     * leaves quicker still.
+     */
+    --pop-scale: .985;
+    --pop-enter: calc(var(--duration-quick) * .75);
+    --pop-leave: calc(var(--duration-quick) / 2);
+    overflow-wrap: anywhere;
+    width: max-content;
+    max-width: min(16rem, calc(100vw - 1rem));
+    padding: .3125rem .5rem;
+    border: 0;
+    border-radius: calc((var(--radius-chip) + 1px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: visible;
+    background: var(--color-surface-tip);
+    color: light-dark(var(--color-text-inverse), var(--color-text-strong));
+    box-shadow: var(--shadow-tip);
+    font: 400 var(--font-size-caption)/1.35 var(--font-family-sans);
+    font-feature-settings: inherit;
+    text-align: center;
+    text-wrap: balance;
+    transform-origin: bottom;
+    @apply --anchored;
+    @apply --pop;
+
+    /* Prefer the space below the control. */
+    &.tooltip-bottom {
+      --anchored-block: block-end;
+      transform-origin: top;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* Kept half a rem clear of the viewport's sides where an edge pushes it along its control, as its width is. */
+  @supports (position-area: block-end) {
+    .tooltip {
+      margin-inline: .5rem;
+    }
+  }
+}

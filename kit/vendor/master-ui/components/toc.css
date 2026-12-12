@@ -1,0 +1,187 @@
+/*
+ * Table of contents: the headings of a page as a quiet column of links on a hairline rail.
+ * The link of the section in view is in ink, with a mark on the rail. Where the browser supports
+ * scroll-target-group the page marks it by itself: the list watches the scroll and the link whose target is
+ * in view matches :target-current. A script or a server can set aria-current instead; both draw the same.
+ * With anchor positioning the mark is one piece that glides along the rail.
+ */
+@layer components.ui {
+  .toc {
+    --toc-indent: .875rem;
+    position: relative;
+    display: grid;
+    min-width: 0;
+    font-size: var(--font-size-secondary);
+    line-height: 1.4;
+    scroll-target-group: auto;
+  }
+
+  /* A caption over the list. */
+  .toc-title {
+    margin: 0 0 .625rem;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* The list draws the rail; a list inside a list is a deeper level and shares the same rail. */
+  .toc-list {
+    display: grid;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: inset 1px 0 0 var(--color-line-divider);
+    list-style: none;
+
+    &:dir(rtl) {
+      box-shadow: inset -1px 0 0 var(--color-line-divider);
+    }
+
+    .toc-list {
+      box-shadow: none;
+    }
+
+    .toc-list .toc-link {
+      padding-inline-start: calc(var(--toc-indent) * 2);
+    }
+
+    /* Each deeper level is one more step in. */
+    .toc-list .toc-list .toc-link {
+      padding-inline-start: calc(var(--toc-indent) * 3);
+    }
+
+    /* Shadows are not drawn here, so the rail becomes a rule of its own. */
+    @media (forced-colors: active) {
+      border-inline-start: 1px solid CanvasText;
+
+      .toc-list {
+        border-inline-start: 0;
+      }
+    }
+  }
+
+  .toc-link {
+    position: relative;
+    display: block;
+    padding-block: .3125rem;
+    padding-inline: var(--toc-indent) .5rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    /* A row answers the pointer at once: no fade from link to link as the pointer runs down the column. */
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the strong ink, as under the pointer, so a tap is answered too. */
+    &:active {
+      color: var(--color-text-strong);
+    }
+
+    &:is(:target-current, [aria-current]:not([aria-current="false"])) {
+      color: var(--color-text-strong);
+    }
+
+    /* The mark: a short piece of ink on the rail, with round ends, a few pixels in from the row's edges. */
+    &:is(:target-current, [aria-current]:not([aria-current="false"]))::before {
+      content: '';
+      position: absolute;
+      inset-block: .3125rem;
+      inset-inline-start: 0;
+      width: 1.5px;
+      border-radius: 999px;
+      background: var(--color-text-strong);
+    }
+
+    /*
+     * On touch a link is a full row of 44px, as a nav's rows are: the same words with more room over and under
+     * them, and the mark keeps to the words.
+     */
+    @media (pointer: coarse) {
+      padding-block: .8125rem;
+
+      &:is(:target-current, [aria-current]:not([aria-current="false"]))::before {
+        inset-block: .8125rem;
+      }
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: -2px;
+      border-radius: calc(var(--radius-chip) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+    }
+
+    @media (forced-colors: active) {
+      &:is(:target-current, [aria-current]:not([aria-current="false"])) {
+        color: Highlight;
+      }
+
+      &:is(:target-current, [aria-current]:not([aria-current="false"]))::before {
+        background: Highlight;
+      }
+    }
+  }
+
+  @supports (anchor-scope: --toc-mark) {
+    .toc {
+      anchor-scope: --toc-mark;
+
+      &:has(.toc-link:is(:target-current, [aria-current]:not([aria-current="false"])))::before {
+        content: '';
+        position: absolute;
+        position-anchor: --toc-mark;
+        top: calc(anchor(top) + .3125rem);
+        bottom: calc(anchor(bottom) + .3125rem);
+        inset-inline-start: 0;
+        width: 1.5px;
+        border-radius: 999px;
+        background: var(--color-text-strong);
+        pointer-events: none;
+        transition-property: top, bottom;
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--easing-glide);
+
+        @media (pointer: coarse) {
+          top: calc(anchor(top) + .8125rem);
+          bottom: calc(anchor(bottom) + .8125rem);
+        }
+      }
+
+      /* As specific as the mark itself, or its glide would keep winning unseen. */
+      @media (prefers-reduced-motion: reduce) {
+        &:has(.toc-link:is(:target-current, [aria-current]:not([aria-current="false"])))::before {
+          transition: none;
+        }
+      }
+
+      /* As specific as the mark itself, or its ink would turn to Canvas and cut the rail instead of marking it. */
+      @media (forced-colors: active) {
+        &:has(.toc-link:is(:target-current, [aria-current]:not([aria-current="false"])))::before {
+          background: Highlight;
+        }
+      }
+    }
+
+    .toc-link:is(:target-current, [aria-current]:not([aria-current="false"])) {
+      anchor-name: --toc-mark;
+    }
+
+    .toc-link:is(:target-current, [aria-current]:not([aria-current="false"]))::before {
+      content: none;
+    }
+  }
+
+  :is(.toc, .toc-list, .toc-link)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

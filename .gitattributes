@@ -9,3 +9,6 @@
 *.otf binary
 *.svg text eol=lf
 *.zip binary
+
+# master-ui 原樣搬入，逐檔雜湊鎖定，不得做任何行尾轉換
+kit/vendor/master-ui/** -text

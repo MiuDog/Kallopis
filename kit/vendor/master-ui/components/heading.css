@@ -1,0 +1,121 @@
+/*
+ * Heading: a title, the short line over it and the paragraph under it.
+ * A heading is set in the ink of the page at a light medium weight: size and ink carry the hierarchy, not
+ * boldness. Its lines are balanced, so a title never leaves one word alone on the last line, and its Latin
+ * tracking tightens as it grows; Chinese, Japanese and Korean keep their own spacing. The three largest sizes follow the room they are given: they are sized in container
+ * units, which measure the nearest size container and, where there is none, the viewport.
+ */
+@layer components.ui {
+  /*
+   * A heading, an eyebrow and a lead are often set on another part (a legend, a card's title): they clear the
+   * margins a page gives h1 to h6 and p with no weight, so the room that part declares is kept, whatever loads
+   * first.
+   */
+  :where(.heading, .eyebrow, .lead) {
+    margin: 0;
+  }
+
+  .heading {
+    --heading-size: 1.25rem;
+    --heading-leading: 1.3;
+    --heading-tracking: -.012em;
+    color: var(--color-text-strong);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--heading-size)/var(--heading-leading) var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+
+    &.heading-xs {
+      --heading-size: var(--font-size-title);
+      --heading-leading: 1.4;
+      --heading-tracking: -.004em;
+    }
+
+    &.heading-sm {
+      --heading-size: 1.0625rem;
+      --heading-leading: 1.35;
+      --heading-tracking: -.008em;
+    }
+
+    &.heading-lg {
+      --heading-size: 1.5rem;
+      --heading-leading: 1.25;
+      --heading-tracking: -.018em;
+    }
+
+    &.heading-xl {
+      --heading-size: clamp(1.625rem, 1.3rem + 1.6cqi, 2rem);
+      --heading-leading: 1.18;
+      --heading-tracking: -.024em;
+    }
+
+    &.heading-2xl {
+      --heading-size: clamp(2rem, 1.4rem + 2.6cqi, 2.5rem);
+      --heading-leading: 1.12;
+      --heading-tracking: -.03em;
+    }
+
+    /* Display: the one title of a page, from 2.5rem in a phone's column to 4.25rem in a wide one. */
+    &.heading-display {
+      --heading-size: clamp(2.5rem, 1.5rem + 4.4cqi, 4.25rem);
+      --heading-leading: 1.04;
+      --heading-tracking: -.038em;
+    }
+
+    /*
+     * Han, kana and Hangul keep their own spacing at every size: tracking that tightens Latin as it grows would
+     * crowd square glyphs. It follows the content's language, so a CJK title in an English page is spaced too.
+     */
+    &:is(:lang(zh), :lang(ja), :lang(ko)) {
+      --heading-tracking: 0em;
+    }
+  }
+
+  /* Eyebrow: the few words over a heading that say what kind of thing follows. Its size is --eyebrow-size. */
+  .eyebrow {
+    --eyebrow-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    font: var(--font-weight-control) var(--eyebrow-size)/1.4 var(--font-family-sans);
+    font-feature-settings: inherit;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    /* A long word in capitals, spaced out, breaks rather than run out of a narrow card. */
+    overflow-wrap: break-word;
+
+    /* The spacing is for Latin capitals; scripts without case are set as they are. */
+    &:is(:lang(zh), :lang(ja), :lang(ko)) {
+      letter-spacing: 0;
+    }
+  }
+
+  /*
+   * Lead: the sentence or two under a heading, a step larger than body text. It is read with the heading as one
+   * group, often centered under it, so its lines are balanced as the heading's are: a centered lead that filled
+   * its first line would leave a short one under it. Its size is --lead-size, which each size sets; a page that
+   * wants a size between the steps, or one that follows the window, sets it on the lead.
+   */
+  .lead {
+    --lead-size: 1.125rem;
+    color: var(--color-text-body);
+    font-size: var(--lead-size);
+    line-height: 1.6;
+    text-wrap: balance;
+    /* A long address or name breaks rather than run out of the column. */
+    overflow-wrap: break-word;
+
+    &.lead-sm {
+      --lead-size: 1rem;
+    }
+
+    &.lead-lg {
+      --lead-size: 1.25rem;
+      line-height: 1.5;
+      letter-spacing: -.006em;
+
+      &:is(:lang(zh), :lang(ja), :lang(ko)) {
+        letter-spacing: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+/*
+ * Hotspot: points on a picture that say what is there.
+ * The hotspot is the frame around a picture; each pin is a button placed at --x and --y of it, in percent.
+ * A pin opens whatever its button opens: a popover with popovertarget, a tooltip with interestfor.
+ * A pin is a small disc of ink with a white rim and a dark shade outside the rim, so it reads on any
+ * picture in either theme. It may hold a number. A ring leaves it now and then, to say it can be pressed;
+ * with reduced motion the ring rests.
+ * Geometry: a 24px disc, and a 44px target on a touch screen.
+ */
+@layer components.ui {
+  .hotspot {
+    --hotspot-size: 1.5rem;
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* One pin: its middle stands on the point. */
+  .hotspot-pin {
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    display: grid;
+    place-items: center;
+    width: var(--hotspot-size);
+    height: var(--hotspot-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    corner-shape: round;
+    /* The dark of a picture's own field in both themes: the inverse ink turns light in the dark theme, and the rim with it. */
+    background: var(--color-surface-media);
+    color: var(--color-on-image);
+    box-shadow: 0 0 0 1.5px var(--color-on-image), 0 0 0 2px var(--color-on-image-shade), 0 2px 6px 1px var(--color-on-image-shade);
+    font: var(--font-weight-control) var(--font-size-micro)/1 var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+    /* A pin written as a link holds its number without the link's line. */
+    text-decoration: none;
+    translate: -50% -50%;
+    appearance: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--duration-quick) var(--easing-glide);
+
+    /* The ring that leaves the pin. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      corner-shape: inherit;
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-on-image) 70%, transparent);
+      pointer-events: none;
+      animation: hotspot-ring 2.4s var(--easing-glide) infinite;
+    }
+
+    /* The target a finger needs, around the disc. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+
+      @media (pointer: coarse) {
+        inset: calc((var(--hotspot-size) - 2.75rem) / 2);
+      }
+    }
+
+    /*
+     * Found: the ring that asks to be noticed rests while the pin is under the pointer or has focus. The pin in
+     * use stands above its neighbors, so its ring and its grown disc are never under another pin.
+     */
+    @media (hover: hover) {
+      &:hover {
+        z-index: 1;
+        scale: 1.12;
+      }
+
+      &:hover::before {
+        animation: none;
+      }
+    }
+
+    &:focus-visible::before {
+      animation: none;
+    }
+
+    /* While what it opens, right after it, is showing, the pin has been found: its ring rests and it stands above. */
+    &:has(+ :is(.popover, .tooltip):popover-open) {
+      z-index: 1;
+
+      &::before {
+        animation: none;
+      }
+    }
+
+    &:active {
+      scale: .94;
+      transition-duration: var(--duration-press);
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline: 2px solid var(--color-on-image);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 1.5px var(--color-on-image), 0 0 0 3px var(--color-focus), 0 0 0 7px var(--color-on-image-shade);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &::before {
+        animation: none;
+      }
+
+      &:hover, &:active {
+        scale: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 2px solid ButtonText;
+      outline-offset: -2px;
+      background: ButtonFace;
+      color: ButtonText;
+
+      &::before {
+        animation: none;
+      }
+
+      /* Keyboard focus is a ring of the highlight, as on a button. */
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+
+  :is(.hotspot, .hotspot-pin)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes hotspot-ring {
+  0%, 20% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-on-image) 70%, transparent);
+  }
+
+  70%, 100% {
+    box-shadow: 0 0 0 .75rem transparent;
+  }
+}

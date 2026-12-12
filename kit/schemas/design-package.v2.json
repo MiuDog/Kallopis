@@ -1,0 +1,33 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://miudog.github.io/Kallopis/schemas/design-package.v2.json",
+	"title": "Kallopis 設計包 v2",
+	"description": "建立在 master-ui（@master/ui）token 之上的主題：只寫和基準不同的值。token 以 master-ui 的 CSS 變數名稱為鍵；元件專屬變數以 master-ui 規格名稱分組。",
+	"type": "object",
+	"required": ["format", "version", "id", "name", "base", "tokens"],
+	"additionalProperties": false,
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "enum": ["kallopis.design-package"] },
+		"version": { "enum": [2] },
+		"id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+		"name": { "type": "string", "minLength": 1 },
+		"description": { "type": "string" },
+		"author": { "type": "string" },
+		"base": { "description": "master-ui 的基準主題：moonstone（立體）或 paper（平面）", "enum": ["moonstone", "paper"] },
+		"scheme": { "description": "色彩模式：auto 跟隨系統，light、dark 固定", "enum": ["auto", "light", "dark"] },
+		"tokens": {
+			"type": "object",
+			"propertyNames": { "pattern": "^--[a-z0-9]+(-[a-z0-9]+)*$" },
+			"additionalProperties": { "type": "string", "minLength": 1 }
+		},
+		"components": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"propertyNames": { "pattern": "^--[a-z0-9]+(-[a-z0-9]+)*$" },
+				"additionalProperties": { "type": "string", "minLength": 1 }
+			}
+		}
+	}
+}

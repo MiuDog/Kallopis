@@ -1,0 +1,27 @@
+{
+  "$schema": "../contract.schema.json",
+  "name": "busy",
+  "title": "Busy",
+  "tier": "component",
+  "category": "Feedback",
+  "description": "A region whose content is being fetched again, under a veil and a spinner.",
+  "use": "A card, a table or a panel that already shows content and is refreshing it: after a filter changes, while a form saves. The old content keeps its place under a veil, so nothing jumps when the new content arrives. Set aria-busy=\"true\" while the work runs and remove it after; add inert to keep the keyboard out, and say what is happening in a live region. It is also for content the server has rendered that waits for its script to attach: the content keeps its place, where a spinner or a skeleton written into the markup would be taken away and move the page, and a longer --busy-delay keeps a short wait from showing at all.",
+  "instead": [
+    { "when": "The content has never loaded and only its shape is known", "use": "skeleton" },
+    { "when": "The wait belongs to one button or one line", "use": "spinner" },
+    { "when": "The amount of work is known", "use": "progress" }
+  ],
+  "script": "none",
+  "classes": [
+    { "name": "busy", "kind": "root", "description": "On the region itself: while it carries aria-busy=\"true\", a veil in the color of its surface steps the content back and a spinner turns in the middle. The veil takes the region's corner and waits 160ms before it shows" },
+    { "name": "busy-media", "kind": "modifier", "of": "busy", "description": "A region whose content is a picture, a board or a canvas: the veil dims it, the same in both themes, with no disc of the surface's color, and the spinner turns in the ink drawn over a picture" }
+  ],
+  "states": [
+    { "on": "busy", "name": "busy", "mark": "aria-busy=\"true\"", "description": "The region is being refreshed. Without the attribute the class draws nothing" }
+  ],
+  "properties": [
+    { "name": "--busy-size", "default": "1.25rem", "description": "The spinner's diameter" },
+    { "name": "--busy-delay", "default": "160ms", "description": "How long the veil and the spinner wait before they show, so work that ends at once never flashes. Set it longer where a wait usually ends a little after that, such as a page that is rendered and waits for its script" }
+  ],
+  "example": "<section class=\"busy\" aria-busy=\"true\" aria-label=\"Revenue\">\n  <p>$48,200 this month</p>\n</section>"
+}

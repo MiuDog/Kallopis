@@ -1,0 +1,230 @@
+/*
+ * Code: literal text in the mono face. Inline, it is a small chip in the line; as a block, a well that
+ * scrolls on its own when a line is long.
+ * A block may mark its lines. Each line is then a code-line, and the block lays them out as a grid, so a
+ * line's band runs the whole scrolling width and the line breaks between the spans cost nothing. Lines can
+ * be numbered by a CSS counter, highlighted, or marked as added and removed in a diff.
+ * A panel puts a header over the block: the file's name and a control, in one well.
+ * Code is literal: the spacing a page may add between Han and Latin letters (text-autospace), the trimming of
+ * CJK punctuation (text-spacing-trim) and a hyphen at a line break would paint a form that is not the source,
+ * so the inline chip, the block and the title turn all three off.
+ * Code reads from left to right on every page. A block in a right-to-left page stays a left-to-right block, so its
+ * lines keep their signs and semicolons where they were typed and a long line scrolls the way it runs; the chip keeps
+ * the order it was written in inside a right-to-left sentence.
+ */
+@layer components.ui {
+  .code {
+    padding: .125em .375em;
+    border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--code-tone, var(--color-surface-chip));
+    color: var(--code-ink, var(--color-text-strong));
+    box-shadow: inset 0 0 0 var(--contour-width) var(--code-line, var(--color-line-contour));
+    font: 400 .875em/1.4 var(--font-family-mono);
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+    hyphens: none;
+    overflow-wrap: anywhere;
+    /* Set in a right-to-left sentence, a run of code keeps the order it was written in, signs and slashes included. */
+    unicode-bidi: plaintext;
+    /* Broken across lines, each piece keeps the chip's padding, corner and edge. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* On a <pre>. Lines keep their breaks and the block scrolls sideways. */
+  .code-block {
+    --code-radius: var(--radius-control);
+    --code-padding-x: 1rem;
+    --code-padding-y: .875rem;
+    margin: 0;
+    padding: var(--code-padding-y) var(--code-padding-x);
+    border-radius: calc(var(--code-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: auto;
+    background: var(--color-surface-inset);
+    color: var(--color-text-strong);
+    box-shadow: var(--shadow-pressed);
+    font: 400 var(--font-size-secondary)/1.65 var(--font-family-mono);
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+    tab-size: 2;
+    white-space: pre;
+    /* Left to right in a right-to-left page too: the bidi algorithm moved a line's leading -- and its ; to the far ends. */
+    direction: ltr;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+    overscroll-behavior-inline: contain;
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    /*
+     * Marked lines: the block becomes a grid of lines, each as wide as the longest. White space between the
+     * line elements is not rendered in a grid, so the markup may keep one line of source per line of code.
+     */
+    &:has(.code-line) {
+      display: grid;
+      align-content: start;
+      counter-reset: code-line;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* One line of a block. It bleeds to the block's edges, so a band on it meets the well's contour. */
+  .code-line {
+    display: block;
+    min-height: 1lh;
+    /* The 2px rule a marked line draws at its start, on the left: the block runs left to right on every page. */
+    --code-line-rule: 2px;
+    margin-inline: calc(-1 * var(--code-padding-x));
+    padding-inline: var(--code-padding-x);
+    counter-increment: code-line;
+
+    /* The line being talked about: a tint, and a 2px rule of ink at its start. */
+    &.code-line-highlight {
+      background: color-mix(in oklab, var(--color-text-strong) 6%, transparent);
+      box-shadow: inset var(--code-line-rule) 0 0 var(--color-text-strong);
+    }
+
+    /*
+     * A diff. The hue agrees with the sign the line already starts with, + or -, which is part of the text
+     * and is what a reader copies; a removed line also steps back in ink.
+     */
+    &.code-line-added {
+      background: color-mix(in oklab, var(--color-success) 11%, transparent);
+      box-shadow: inset var(--code-line-rule) 0 0 var(--color-success);
+    }
+
+    &.code-line-removed {
+      background: color-mix(in oklab, var(--color-danger) 10%, transparent);
+      color: var(--color-text-body);
+      box-shadow: inset var(--code-line-rule) 0 0 var(--color-danger);
+    }
+
+    @media (forced-colors: active) {
+      &:is(.code-line-highlight, .code-line-added, .code-line-removed) {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+    }
+  }
+
+  /*
+   * Numbered: each line counts itself in a quiet gutter that is not selected with the code. The gutter holds two
+   * digits; a listing of a hundred lines or more sets --code-gutter: 3ch, so every number ends on one edge.
+   */
+  .code-numbered {
+    --code-gutter: 2ch;
+
+    .code-line::before {
+      content: counter(code-line);
+      display: inline-block;
+      width: var(--code-gutter);
+      margin-inline-end: 1.25rem;
+      color: var(--color-text-disabled);
+      text-align: end;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .code-line:is(.code-line-highlight, .code-line-added, .code-line-removed)::before {
+      color: var(--color-text-muted);
+    }
+
+    /* The gutter stays quieter than the code in forced colors, as a snippet's prompt does. */
+    @media (forced-colors: active) {
+      .code-line::before {
+        color: GrayText;
+      }
+    }
+  }
+
+  /*
+   * Panel: one well around a header and a block. The block inside gives up its own well; the header is a
+   * 40px strip over a hairline, with the name at the start and a control 4px in from the end.
+   */
+  .code-panel {
+    --code-radius: var(--radius-control);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    border-radius: calc(var(--code-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: clip;
+    background: var(--color-surface-inset);
+    box-shadow: var(--shadow-pressed);
+
+    .code-block {
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+
+    .btn {
+      --btn-height: 2rem;
+      --btn-radius: calc(var(--code-radius) - 4px / var(--corner-scale));
+      --btn-font-size: var(--font-size-meta);
+      --btn-padding-x: .625rem;
+      --icon-size: .875rem;
+      --icon-offset: -.0625rem;
+      min-height: var(--btn-height);
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  .code-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 2.5rem;
+    padding-block: 0;
+    padding-inline: 1rem 4px;
+    border-block-end: 1px solid var(--color-line-hair);
+  }
+
+  /* The name of the file, or of the language. */
+  .code-title {
+    --icon-size: .875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font: 400 var(--font-size-caption)/1.4 var(--font-family-mono);
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :is(.code-block, .code-line, .code-panel, .code-header, .code-title)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

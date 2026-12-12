@@ -1,0 +1,258 @@
+/*
+ * Nav: a vertical list of destinations for a sidebar or a settings page.
+ * Rows are quiet until touched; the current one rises as a small sheet, the way the current option of a
+ * segmented control does. A group is a native <details>, so it folds without script.
+ */
+@layer components.ui {
+  .nav {
+    --nav-item-height: 2rem;
+    --nav-item-radius: var(--radius-control-sm);
+    --icon-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-control);
+    line-height: 1.2;
+    list-style: none;
+  }
+
+  /* A destination: a link with aria-current="page", a button, or the <summary> of a group. */
+  .nav-item {
+    --icon-offset: -.0625rem;
+    --icon-color: var(--color-text-muted);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+    min-height: var(--nav-item-height);
+    margin: 0;
+    /* One line is centred by the height; the block padding shows only when a label wraps, and keeps it off the edge. */
+    padding: .25rem .5rem;
+    border: 0;
+    border-radius: calc(var(--nav-item-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: var(--color-text-body);
+    font: inherit;
+    font-feature-settings: inherit;
+    text-align: start;
+    text-decoration: none;
+    list-style: none;
+    appearance: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* A row answers at once: no fade between rows as the pointer travels. */
+    @media (hover: hover) {
+      &:hover:not([aria-current="page"], [aria-selected="true"], :disabled, [aria-disabled="true"]) {
+        --icon-color: currentColor;
+        background: var(--color-surface-chip);
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone, so a tap is answered where there is no pointer. */
+    &:active:not([aria-current="page"], [aria-selected="true"], :disabled, [aria-disabled="true"]) {
+      background: var(--color-surface-inset-hover);
+      color: var(--color-text-strong);
+    }
+
+    &:is([aria-current="page"], [aria-selected="true"]) {
+      --icon-color: currentColor;
+      @apply --surface-sheet;
+      color: var(--color-text-strong);
+      box-shadow: var(--shadow-raised);
+    }
+
+    /* The keys leave an ink outline inside the row, as in a menu, so focus and hover stay different facts. */
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      --icon-color: currentColor;
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (pointer: coarse) {
+      min-height: max(var(--nav-item-height), 2.75rem);
+    }
+
+    @media (forced-colors: active) {
+      &:is([aria-current="page"], [aria-selected="true"]) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /* Written after the current row's outline, of equal weight, so the row the keys are on still says so. */
+      &:focus-visible {
+        outline-color: CanvasText;
+      }
+
+      &:is(:disabled, [aria-disabled="true"]) {
+        color: GrayText;
+      }
+    }
+  }
+
+  /* A count, a shortcut or a badge at the end of a row. */
+  .nav-end {
+    margin-inline-start: auto;
+    padding-inline-start: .75rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  /*
+   * A quiet caption over a set of rows. It belongs to the rows under it: the room above parts it from the set before,
+   * several times the 2px between rows, and the room below is small, so the caption reads with the set it leads.
+   * First in the list, it has nothing to part from and keeps only a little room.
+   */
+  .nav-label {
+    margin: 0;
+    padding: 1.25rem .5rem .25rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+
+    &:first-child {
+      padding-block-start: .25rem;
+    }
+  }
+
+  /* A <details> that folds a set of rows under its summary; the chevron turns over when it is open. */
+  .nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      opacity: 0;
+      transition-property: block-size, opacity, content-visibility;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--easing-glide);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    &[open] .nav-toggle .nav-chevron {
+      rotate: x 180deg;
+    }
+
+    /* A closed group nested in an open one keeps its own chevron. */
+    &[open] .nav-group:not([open]) .nav-toggle .nav-chevron {
+      rotate: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content {
+        transition-property: opacity, content-visibility;
+      }
+    }
+  }
+
+  /* The summary of a group: a row with a chevron at its end. */
+  .nav-toggle .nav-chevron {
+    flex: none;
+    width: .875rem;
+    height: .875rem;
+    /* At the end of the row, without the offset a row gives its leading icon. */
+    margin-inline: auto 0;
+    color: var(--color-text-muted);
+    transition: rotate var(--duration-base) var(--easing-glide);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    /* The chevron is a fill cut by a mask: kept out of forced colors, or the canvas would paint over it. */
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+
+  /*
+   * A folded group that holds the current page says so on its own row: strong ink and a dot before the chevron,
+   * so the way to the current page stays in sight, apart from a group that is merely open. Beside a nav-end the
+   * dot follows it instead of sharing the free space with it.
+   */
+  .nav-group:not([open]):has(.nav-item[aria-current="page"]) .nav-toggle {
+    --icon-color: currentColor;
+    color: var(--color-text-strong);
+
+    &::before {
+      content: '';
+      flex: none;
+      order: 1;
+      width: .3125rem;
+      height: .3125rem;
+      margin-inline-start: auto;
+      border-radius: 50%;
+      corner-shape: round;
+      background: currentColor;
+    }
+
+    &:has(.nav-end)::before {
+      margin-inline-start: .5rem;
+    }
+
+    /* The chevron follows the dot, a little apart, instead of sharing the free space before it. */
+    .nav-chevron {
+      order: 2;
+      margin-inline-start: .375rem;
+    }
+
+    /* The dot is a fill: kept out of forced colors, as the chevron is, or the canvas would paint over it. */
+    @media (forced-colors: active) {
+      &::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * Rows under a group, set in from the icon column on a hairline guide. A row starts where its group's words
+   * do: half the icon and the gap after it, less the guide's pixel and the 1px the icon is pulled in by on each
+   * side (--icon-offset), so the current row's sheet stands on the edge of the words above it.
+   */
+  .nav-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-block: 2px;
+    margin-inline: calc(.5rem + var(--icon-size) / 2) 0;
+    padding-block: 0;
+    padding-inline: calc(.625rem + var(--icon-size) / 2 - 1px - .125rem) 0;
+    border-inline-start: 1px solid var(--color-line-hair);
+    list-style: none;
+  }
+
+  :is(.nav, .nav-item, .nav-group, .nav-sub)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

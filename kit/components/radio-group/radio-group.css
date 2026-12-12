@@ -1,4 +1,0 @@
-/* 選項群組：無框 fieldset，相鄰群組以虛線分隔 */
-.klp-option-group { margin: 0; padding: var(--klp-space-1) 0; border: 0; min-width: 0; }
-.klp-option-group__legend { padding: 0; }
-.klp-option-group + .klp-option-group { border-top: var(--klp-border-hairline) dashed var(--klp-color-divider); }

@@ -1,0 +1,494 @@
+/*
+ * Table: rows of data on hairlines. Every part is reached by class, so the same styles serve a native <table>
+ * and a grid of roles. Headings are quiet captions; a sortable heading shows its direction from aria-sort;
+ * numbers line up on tabular figures. Put the table in a sheet for a surface and in a scroll area when it can
+ * be wider than its column.
+ */
+@layer components.ui {
+  .table {
+    --table-padding-x: 1rem;
+    --table-padding-y: .75rem;
+    /* The height of a row's line of words, which a button in a table-baseline row keeps to. */
+    --table-line: calc(var(--font-size-body) * 1.45);
+    display: table;
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    color: var(--color-text-body);
+    font-size: var(--font-size-body);
+    /* As --table-line counts it. */
+    line-height: 1.45;
+    text-align: start;
+
+    /* Denser rows, for long lists read by scanning. */
+    &.table-compact {
+      --table-padding-x: .75rem;
+      --table-padding-y: .4375rem;
+      --table-line: calc(var(--font-size-secondary) * 1.45);
+      font-size: var(--font-size-secondary);
+    }
+  }
+
+  /* A column heading: a quiet caption on a firmer rule than the rows below it. */
+  .table-heading {
+    /* The chevron of a sorted column, and how far it turns: none points down, ascending turns it up. */
+    --table-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5' transform='rotate(90 8 8)'/%3E%3C/svg%3E");
+    --table-chevron-turn: none;
+    display: table-cell;
+    padding: .625rem var(--table-padding-x);
+    border-block-end: 1px solid var(--color-line-divider);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-control);
+    text-align: start;
+    white-space: nowrap;
+    vertical-align: bottom;
+
+    /* An external sort control needs the same stable slot as a button in the heading. */
+    &.table-heading-sortable:not(:has(.table-sort)) {
+      &:not(.table-numeric)::after, &.table-numeric::before {
+        content: '';
+        display: inline-block;
+        width: .75rem;
+        height: .75rem;
+        vertical-align: -.125em;
+      }
+      &:not(.table-numeric)::after { margin-inline-start: .25rem; }
+      &.table-numeric::before { margin-inline-end: .25rem; }
+    }
+
+    /* Sorted: the heading takes strong ink and a chevron that points the way the values run. */
+    &:is([aria-sort="ascending"], [aria-sort="descending"]) {
+      color: var(--color-text-strong);
+    }
+
+    &[aria-sort="ascending"] {
+      --table-chevron-turn: x 180deg;
+    }
+
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+
+  /*
+   * The chevron follows the label, and leads it on a numeric column, so the label keeps the end edge its
+   * figures stand on. With a sort button in the heading the chevron is the button's, pressed with the label.
+   */
+  /*
+   * A heading that sorts keeps the chevron's room while it is not the sorted one, so sorting a column whose
+   * heading is its widest cell does not widen it and move the columns beside it.
+   */
+  .table-heading:not(.table-numeric) .table-sort::after, .table-heading.table-numeric .table-sort::before {
+    content: '';
+    display: inline-block;
+    flex: none;
+    /* Centered on the words, and out of the baseline, so the button lends its row the words' baseline. */
+    align-self: center;
+    width: .75rem;
+    height: .75rem;
+    visibility: hidden;
+  }
+
+  .table-heading:not(.table-numeric) .table-sort::after {
+    margin-inline-start: .25rem;
+  }
+
+  .table-heading.table-numeric .table-sort::before {
+    margin-inline-end: .25rem;
+  }
+
+  .table-heading:is([aria-sort="ascending"], [aria-sort="descending"]) {
+    &:not(.table-numeric, :has(.table-sort))::after,
+    &.table-numeric:not(:has(.table-sort))::before,
+    &:not(.table-numeric) .table-sort::after,
+    &.table-numeric .table-sort::before {
+      content: '';
+      display: inline-block;
+      flex: none;
+      width: .75rem;
+      height: .75rem;
+      background: currentColor;
+      mask: var(--table-chevron) center / contain no-repeat;
+      rotate: var(--table-chevron-turn);
+      vertical-align: -.125em;
+      visibility: visible;
+
+      /* As heavy as the chevron's own rule, so the system color wins over the forced current color. */
+      @media (forced-colors: active) {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+
+    &:not(.table-numeric, :has(.table-sort))::after, &:not(.table-numeric) .table-sort::after {
+      margin-inline-start: .25rem;
+    }
+
+    &.table-numeric:not(:has(.table-sort))::before, &.table-numeric .table-sort::before {
+      margin-inline-end: .25rem;
+    }
+  }
+
+  /*
+   * A button in a heading that changes the order: the heading's own words, which sit on a chip under the pointer.
+   * It reaches 4px and 6px past its words, so they stay where a heading without one has them. Its words stand
+   * on the baseline: a chevron that leads them, on a numeric column, has none, and would hand the heading's row
+   * its own foot and lift the words above the other headings'.
+   */
+  .table-sort {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    margin: -.25rem -.375rem;
+    padding: .25rem .375rem;
+    border: 0;
+    border-radius: calc(var(--radius-chip) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    white-space: inherit;
+    appearance: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-surface-chip);
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone, so a tap is answered where there is no pointer. */
+    &:active {
+      background: var(--color-surface-inset-hover);
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: 0;
+    }
+  }
+
+  /*
+   * Headings stand a column's padding apart, so on touch the button's target reaches 44px above and below only,
+   * on whichever of its pseudo-elements the chevron leaves free.
+   */
+  @media (pointer: coarse) {
+    .table-heading:not(.table-numeric) .table-sort::before {
+      @apply --touch-target-block;
+    }
+
+    .table-heading.table-numeric .table-sort::after {
+      @apply --touch-target-block;
+    }
+  }
+
+  /* The table's name, on a <caption>: a title at the start edge over the headings, not the browser's centered line. */
+  .table-title {
+    display: table-caption;
+    caption-side: top;
+    padding: .875rem var(--table-padding-x) .375rem;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    line-height: 1.4;
+    text-align: start;
+    text-wrap: balance;
+  }
+
+  .table-cell {
+    display: table-cell;
+    padding: var(--table-padding-y) var(--table-padding-x);
+    border-block-end: 1px solid var(--color-line-hair);
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    font-weight: inherit;
+    text-align: start;
+
+    /* Native row headers must not fall back to the browser's centered, bold <th>. */
+    &:is([scope="row"], [scope="rowgroup"], [role="rowheader"]) {
+      font-weight: var(--font-weight-control);
+    }
+
+    @media (forced-colors: active) {
+      border-block-end-color: GrayText;
+    }
+  }
+
+  /*
+   * Baseline: every cell stands on the baseline of its first line, for rows where a cell holds two lines, a name
+   * over its number, so a status, an amount and a row's button stand beside the name and not halfway down the row.
+   * A checkbox, a badge and a button center on the words of that line.
+   */
+  .table-baseline .table-cell {
+    vertical-align: baseline;
+
+    /* A row's button reaches into the cell's padding, so it stands on the line and leaves the row no taller. */
+    & .btn {
+      margin-block: calc((var(--table-line) - var(--btn-height)) / 2);
+    }
+
+    /* A button of an icon alone has no words to lend the line: it centers on the line's letters, as a checkbox does. */
+    & .btn.btn-square {
+      vertical-align: middle;
+    }
+  }
+
+  /*
+   * A line in a cell that ends in an ellipsis where its column ends, such as a document's number under its title.
+   * It counts for nothing when the table sizes its columns, so the cell's other words decide how wide the column
+   * is, and a long line never widens the table; a column that holds nothing else needs a width on its heading.
+   */
+  .table-truncate {
+    display: block;
+    width: 0;
+    min-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Numbers and amounts: on the end edge, in figures of one width, so digits stack in columns. */
+  .table-heading.table-numeric, .table-cell.table-numeric {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    text-align: end;
+  }
+
+  /* The identifying cell of a row, in strong ink. */
+  .table-cell.table-primary {
+    color: var(--color-text-strong);
+  }
+
+  /* The last row of a body that another body or a foot follows is not the table's last: its line stays. */
+  .table :not(:last-child) .table-row:last-child .table-cell {
+    border-block-end-color: var(--color-line-hair);
+  }
+
+  .table-row {
+    display: table-row;
+    /* The last row ends the table; the surface around it draws the edge. */
+    &:last-child .table-cell {
+      border-block-end-color: transparent;
+    }
+
+    /*
+     * Current: the row whose record is open beside the table. It keeps the pointer's tone for as long as the
+     * record is open, and a short mark of ink stands at its start, as one does under a navbar's current link.
+     * A selected row is a sheet in an ink hairline; the two are different facts, and a row may be both, so this
+     * is written first and the sheet of a selected row lies over the tone.
+     */
+    &:is([aria-current="true"], :has(.table-link[aria-current="true"])) {
+      background: var(--color-surface-chip);
+    }
+
+    /*
+     * A selected row is a sheet in an ink hairline, so it reads apart from the pointer's tone and from the sheet
+     * a table stands in, whose face is the same. The row paints the face, not its cells, so no seam shows where
+     * two cells meet. Say it with aria-selected as well as with its checkbox.
+     */
+    &[aria-selected="true"] {
+      @apply --surface-sheet;
+
+      /* Forced colors take the tone away; an outline inside the row keeps it chosen. */
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  /*
+   * A row paints no shadow, so its cells draw the hairline: a line along the top and the foot of each, and the
+   * end cells close it with a side and a corner. The rules above and under the row give way to it.
+   */
+  .table-row[aria-selected="true"] .table-cell {
+    border-block-end-color: transparent;
+    box-shadow: inset 0 var(--contour-width) 0 var(--color-text-strong), inset 0 calc(-1 * var(--contour-width)) 0 var(--color-text-strong);
+
+    &:nth-child(1 of :not([hidden])) {
+      border-start-start-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+      border-end-start-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      box-shadow: inset var(--contour-width) 0 0 var(--color-text-strong), inset 0 var(--contour-width) 0 var(--color-text-strong), inset 0 calc(-1 * var(--contour-width)) 0 var(--color-text-strong);
+    }
+
+    &:nth-last-child(1 of :not([hidden])) {
+      border-start-end-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+      border-end-end-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      box-shadow: inset calc(-1 * var(--contour-width)) 0 0 var(--color-text-strong), inset 0 var(--contour-width) 0 var(--color-text-strong), inset 0 calc(-1 * var(--contour-width)) 0 var(--color-text-strong);
+    }
+
+    /* Right to left the end cells trade sides: the start cell's line is on its right. */
+    &:dir(rtl):nth-child(1 of :not([hidden])) {
+      box-shadow: inset calc(-1 * var(--contour-width)) 0 0 var(--color-text-strong), inset 0 var(--contour-width) 0 var(--color-text-strong), inset 0 calc(-1 * var(--contour-width)) 0 var(--color-text-strong);
+    }
+
+    &:dir(rtl):nth-last-child(1 of :not([hidden])) {
+      box-shadow: inset var(--contour-width) 0 0 var(--color-text-strong), inset 0 var(--contour-width) 0 var(--color-text-strong), inset 0 calc(-1 * var(--contour-width)) 0 var(--color-text-strong);
+    }
+  }
+
+  .table-row:has(+ .table-row[aria-selected="true"]) .table-cell {
+    border-block-end-color: transparent;
+  }
+
+  /*
+   * The row is what places the mark of a current row and the target of a main link: both are drawn out of flow,
+   * against the row, which is the box that holds them in every engine that positions a table row.
+   */
+  .table-row:is([aria-current="true"], :has(.table-link)) {
+    position: relative;
+  }
+
+  /*
+   * The mark of the current row: 2px of ink at the start of its first cell, short of the row's top and foot, so
+   * it reads as a mark on the row and not as a rule between columns. It is drawn out of flow and takes no room.
+   * A row whose main link is the current one is the current row.
+   */
+  .table-row:is([aria-current="true"], :has(.table-link[aria-current="true"])) .table-cell:nth-child(1 of :not([hidden])) {
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: .375rem;
+      inset-inline-start: 0;
+      width: 2px;
+      border-radius: 999px;
+      corner-shape: round;
+      background: var(--color-text-strong);
+      pointer-events: none;
+
+      /* The tone is gone in forced colors; the mark keeps the row found, in the system's own color for a choice. */
+      @media (forced-colors: active) {
+        background: Highlight;
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  /* Rows that can be opened or selected answer the pointer at once, like rows in a menu. */
+  .table-interactive .table-row {
+    /* The pressed tone answers a tap, so the browser's own grey flash would only double it. */
+    -webkit-tap-highlight-color: transparent;
+
+    /* The pointer's tone leaves a selected row alone: hover is a tone, selected is a sheet. */
+    @media (hover: hover) {
+      &:hover:has(.table-cell):not([aria-selected="true"]) {
+        background: var(--color-surface-chip);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone. */
+    &:active:has(.table-cell):not([aria-selected="true"]) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    /* A row that is pressed is a touch target: a compact one grows to 44px on touch, as a list's rows do. */
+    @media (pointer: coarse) {
+      &:has(.table-cell) {
+        height: 2.75rem;
+      }
+    }
+  }
+
+  /*
+   * Headings stay in view while the rows scroll under them, on the color of the surface they sit on. They stand
+   * --table-sticky-top from the top of what scrolls: nothing by default, and the height of a bar that is stuck
+   * there too, such as a navbar over a table the page scrolls.
+   */
+  .table-sticky .table-heading {
+    position: sticky;
+    inset-block-start: var(--table-sticky-top, 0px);
+    z-index: 1;
+    background: var(--surface-color, var(--color-surface-base));
+  }
+
+  /* A row or a cell the keys bring into view stops below the headings that stand over the rows, not under them. */
+  .table-sticky :is(.table-row, .table-cell) {
+    scroll-margin-block-start: calc(2.5rem + var(--table-sticky-top, 0px));
+  }
+
+  /*
+   * The main link of a row, on the <a> in the cell that names the record, in an interactive table. Its target is
+   * stretched over the whole row, so a press anywhere on the row follows it, and the ring of its focus is the
+   * row's. A row's checkbox, and a button or a field in another cell, stand over the target and stay their own.
+   * The current row can be said on the link, where a list of records knows which one is open.
+   */
+  /*
+   * The main link of a row may be a <button>, for a row that opens something in place instead of going somewhere: the
+   * browser's border, face, padding and type give way, and it keeps the words' place in the title.
+   */
+  :where(.table-link) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    appearance: none;
+  }
+
+  .table-link {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--color-focus);
+        outline-offset: -2px;
+
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+    }
+  }
+
+  .table-row:has(.table-link) :is(.table-select, .btn, .checkbox, .switch, .input, .select) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /*
+   * The column of a row's checkbox, on its heading and its cells. It is as wide as the checkbox and the table's
+   * own padding at its start; it has none at its end, since the cell after it brings the same padding, so the
+   * checkbox stands as far from the name as the name stands from the next column.
+   */
+  .table-select {
+    width: 0;
+    padding-inline-end: 0;
+    white-space: nowrap;
+  }
+
+  :is(.table, .table-heading, .table-sort, .table-title, .table-cell, .table-row, .table-link, .table-truncate)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

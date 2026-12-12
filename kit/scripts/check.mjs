@@ -1,25 +1,49 @@
-// HK-02／HK-03 檢查器：元件 CSS 只能引用 token、規格必須合法、範例只用已登記的 class、公開 token 都要被使用。
+// Kit 檢查器：master-ui 檔案必須與鎖定的發行版逐檔相同（原樣搬入、不得修改）；內建設計包必須合法；入口文件必須存在。
 // 用法：node scripts/check.mjs [kit 根目錄]
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parsePackage, formatError } from '../lib/package.mjs';
-import { checkKit, formatCheckError } from '../lib/contract.mjs';
-import { readKit, KIT_ROOT } from './kit-files.mjs';
+import { formatError, parsePackage } from '../lib/package.mjs';
+import { KIT_ROOT, readKit, VENDOR } from './kit-files.mjs';
+
+export function checkVendor(root, lock) {
+	const errors = [];
+	const dir = path.join(root, VENDOR);
+	const actual = new Set();
+	(function walk(d) {
+		for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+			const p = path.join(d, entry.name);
+			if (entry.isDirectory()) walk(p);
+			else actual.add(path.relative(dir, p).split(path.sep).join('/'));
+		}
+	})(dir);
+	for (const [file, hash] of Object.entries(lock.files)) {
+		if (!actual.has(file)) {
+			errors.push(`[vendor-missing] ${VENDOR}/${file}：發行檔缺少這個檔案`);
+			continue;
+		}
+		const digest = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, file))).digest('hex');
+		if (digest !== hash) errors.push(`[vendor-modified] ${VENDOR}/${file}：內容與 @master/ui ${lock.version} 發行版不同；master-ui 必須原樣使用，客製請寫在設計包`);
+		actual.delete(file);
+	}
+	for (const file of actual) errors.push(`[vendor-extra] ${VENDOR}/${file}：發行版沒有這個檔案`);
+	return errors;
+}
 
 export function runCheck(root = KIT_ROOT) {
 	const kit = readKit(root);
-	const errors = [];
-	for (const component of kit.components) {
-		if (component.contract.parseError) errors.push(`[contract-json] ${component.id}：規格不是合法 JSON：${component.contract.parseError}`);
+	const errors = checkVendor(root, kit.lock);
+	if (kit.themeJson.version !== kit.lock.version) errors.push(`[vendor-version] theme.json 版本 ${kit.themeJson.version} 與鎖定版本 ${kit.lock.version} 不符`);
+	for (const { file, data } of kit.themes) {
+		const parsed = parsePackage(data, kit.context);
+		if (!parsed.ok) errors.push(...parsed.errors.map((e) => `[theme] ${file}：${formatError(e)}`));
+		else if (`${data.id}.kallopis.json` !== file) errors.push(`[theme] ${file}：檔名必須是 <id>.kallopis.json`);
 	}
-	const valid = kit.components.filter((c) => !c.contract.parseError);
-	const result = checkKit(valid, { base: kit.base, schema: kit.contractSchema });
-	errors.push(...result.errors.map(formatCheckError));
-	for (const theme of kit.themes) {
-		const parsed = parsePackage(theme, { schema: kit.packageSchema, base: kit.base });
-		if (!parsed.ok) errors.push(...parsed.errors.map((e) => `[theme] ${theme.id}：${formatError(e)}`));
+	for (const doc of ['AGENTS.md', 'llms.txt', 'README.md']) {
+		if (!fs.existsSync(path.join(root, doc))) errors.push(`[docs] 缺少 ${doc}`);
 	}
-	return { errors, kit, usage: result.usage };
+	return { errors, kit };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -30,5 +54,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
 		console.error(`\n檢查失敗：${errors.length} 個問題`);
 		process.exit(1);
 	}
-	console.log(`檢查通過：${kit.components.length} 個元件、${kit.base.size} 個公開 token、${kit.themes.length} 個內建主題`);
+	console.log(`檢查通過：master-ui ${kit.lock.version}（${Object.keys(kit.lock.files).length} 個檔案未修改）、${kit.contracts.length} 個元件規格、${kit.context.base.size} 個 token、${kit.themes.length} 個內建設計包`);
 }

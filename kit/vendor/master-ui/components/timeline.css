@@ -1,0 +1,150 @@
+/*
+ * Timeline: events in the order they happened, as a list on one line.
+ * Each event has a marker on a column and its words beside it; a hairline joins the markers. A bare marker
+ * is a small dot, and a marker that holds an icon becomes a small well around it.
+ */
+@layer components.ui {
+  .timeline {
+    --timeline-marker: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-body);
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    min-width: 0;
+    padding-block-end: 1.25rem;
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+
+    /*
+     * The line runs from under this marker to the next one, 2px clear of each. A marker sits centered on the
+     * first line, (1lh - --timeline-marker) / 2 from the item's top, so both ends are counted from there.
+     */
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      inset-block: calc((1lh + var(--timeline-marker)) / 2 + .125rem) calc(.125rem - (1lh - var(--timeline-marker)) / 2);
+      inset-inline-start: calc(var(--timeline-marker) / 2 - .5px);
+      width: 1px;
+      background: var(--color-line-divider);
+    }
+
+    /*
+     * A bare marker draws only its dot, 7px in the middle of the box: the line keeps 4px from the dot it leaves
+     * and the dot it reaches, and clears the halo of a current one, instead of stopping 10px short of it.
+     */
+    &:not(:last-child):has(.timeline-marker:empty)::before {
+      inset-block-start: calc((1lh + .4375rem) / 2 + .25rem);
+    }
+
+    &:not(:last-child):has(+ .timeline-item .timeline-marker:empty)::before {
+      inset-block-end: calc(.25rem - (1lh - .4375rem) / 2);
+    }
+
+    @media (forced-colors: active) {
+      &:not(:last-child)::before {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* The marker's column is as tall as the first line of text, so the dot sits on that line. */
+  .timeline-marker {
+    --icon-size: .875rem;
+    --icon-color: var(--color-text-muted);
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--timeline-marker);
+    height: var(--timeline-marker);
+    margin-block: calc((1lh - var(--timeline-marker)) / 2);
+    border-radius: 999px;
+
+    /* Bare: a dot. */
+    &:empty::before {
+      content: '';
+      width: .4375rem;
+      height: .4375rem;
+      border-radius: 999px;
+      background: var(--color-line-mark);
+    }
+
+    /* With an icon: a small well around it. */
+    &:has(.icon) {
+      background: var(--color-surface-inset);
+      box-shadow: var(--shadow-pressed);
+    }
+
+    @media (forced-colors: active) {
+      &:empty::before {
+        background: CanvasText;
+      }
+
+      &:has(.icon) {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+      }
+    }
+  }
+
+  /* The newest or current event: its dot takes ink. */
+  .timeline-item[aria-current]:not([aria-current="false"]) .timeline-marker:empty::before {
+    background: var(--color-text-strong);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-text-strong) 12%, transparent);
+
+    /* A color that is not a system color would turn to Canvas here and the dot would vanish. */
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
+  }
+
+  .timeline-body {
+    display: grid;
+    flex: 1 1 0;
+    gap: .125rem;
+    min-width: 0;
+  }
+
+  .timeline-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* When it happened: a quiet line in tabular figures. */
+  .timeline-time {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  :is(.timeline, .timeline-item, .timeline-marker, .timeline-body)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

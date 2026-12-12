@@ -1,0 +1,265 @@
+@property --tabs-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tabs-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/*
+ * Tabs: words on one hairline; the current one is underlined in ink.
+ * The current tab keeps its weight so the row never shifts between states.
+ * With anchor positioning the underline is one mark that glides to the current tab.
+ * Each tab reaches 6px past its words, so the focus ring drawn inside it stands clear of them, and the row
+ * hangs out by as much at both ends: the first word stays on the edge the content under it starts on, the
+ * hairline and the underline keep to the words, and the scroller does not cut the ring of a tab at an end.
+ */
+@layer components.ui {
+  .tabs {
+    --tabs-item-height: 2.75rem;
+    --tabs-gap: 1.5rem;
+    --tabs-font-size: var(--font-size-body);
+    --icon-size: 1rem;
+    display: flex;
+    gap: 0 max(0px, var(--tabs-gap) - .75rem);
+    margin-inline: -.375rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    background: linear-gradient(var(--color-line-divider), var(--color-line-divider)) 50% 100% / calc(100% - .75rem) 1px no-repeat;
+    scrollbar-width: none;
+    /* The script listens on the whole row: a tap in the space between tabs must not flash it grey on iOS. */
+    -webkit-tap-highlight-color: transparent;
+
+    &.tabs-sm {
+      --tabs-item-height: 2.25rem;
+      --tabs-gap: 1rem;
+      --tabs-font-size: var(--font-size-secondary);
+      --icon-size: .875rem;
+    }
+
+    /*
+     * A row longer than its room scrolls sideways with no scrollbar, so the edge where more tabs wait fades out,
+     * as a scroll area's does: a tab cut at the edge of a phone reads as one more to swipe to. Two animations on
+     * the row's own scroll timeline open the fade at the start once it has scrolled and close the one at the end
+     * at the end; while nothing overflows the timeline is inactive and no edge fades. Without scroll timelines
+     * the row scrolls the same, with clean edges.
+     */
+    @supports (animation-timeline: scroll()) {
+      --tabs-fade: 1.5rem;
+      --tabs-run: to right;
+      mask-image: linear-gradient(var(--tabs-run), transparent, black var(--tabs-start), black calc(100% - var(--tabs-end)), transparent);
+      /* Longhands: tools that fold the timeline into the shorthand write a value no browser reads. */
+      animation-name: tabs-start, tabs-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range: 0 var(--tabs-fade), calc(100% - var(--tabs-fade)) 100%;
+      /* A tab the keys bring into view stops clear of the fade, so its ring is never dimmed. */
+      scroll-padding-inline: var(--tabs-fade);
+
+      &:dir(rtl) {
+        --tabs-run: to left;
+      }
+    }
+
+    /* The drawn hairline gives way to a rule in the system's color, under the words as the hairline is. */
+    @media (forced-colors: active) {
+      background: none;
+      border-bottom: 1px solid CanvasText;
+      mask-image: none;
+    }
+  }
+
+  /* A tab: a link with aria-current="page", or a role="tab" button with aria-selected="true". */
+  .tabs-item {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .375rem;
+    min-height: var(--tabs-item-height);
+    margin: 0;
+    padding: 0 .375rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font: 400 var(--tabs-font-size)/1.4 var(--font-family-sans);
+    font-feature-settings: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition-property: color;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+    user-select: none;
+    -webkit-user-select: none;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled="true"]) {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the strong ink, as under the pointer, so a tap is answered too. */
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      color: var(--color-text-strong);
+    }
+
+    /* The underline keeps to the words, inside the reach on either side. */
+    &:is([aria-current="page"], [aria-selected="true"]) {
+      background: linear-gradient(var(--color-text-strong), var(--color-text-strong)) 50% 100% / calc(100% - .75rem) 2px no-repeat;
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: -2px;
+      border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+    }
+
+    /*
+     * Disabled: the disabled ink and no answer to the pointer. It still takes the pointer, so a tooltip that says
+     * why it is unavailable can be reached on it.
+     */
+    &:is(:disabled, [aria-disabled="true"]) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &:is([aria-current="page"], [aria-selected="true"]) {
+        background: none;
+        border-bottom: 2px solid Highlight;
+      }
+    }
+  }
+
+  /* A vertical tablist reads down one edge, including when the page reads from the right. */
+  .tabs[aria-orientation="vertical"] {
+    --tabs-edge: 1px;
+    flex-direction: column;
+    margin-inline: 0;
+    overflow: hidden auto;
+    overscroll-behavior: auto contain;
+    background: none;
+    box-shadow: inset var(--tabs-edge) 0 0 var(--color-line-divider);
+
+    &:dir(rtl) {
+      --tabs-edge: -1px;
+    }
+
+    .tabs-item {
+      padding-inline: .75rem;
+      text-align: start;
+    }
+
+    .tabs-item[aria-selected="true"] {
+      background: none;
+      box-shadow: inset calc(2 * var(--tabs-edge)) 0 0 var(--color-text-strong);
+    }
+
+    @media (forced-colors: active) {
+      border-bottom: 0;
+      border-inline-start: 1px solid CanvasText;
+
+      .tabs-item[aria-selected="true"] {
+        border-bottom: 0;
+        border-inline-start: 2px solid Highlight;
+      }
+    }
+  }
+
+  /*
+   * The gliding underline. The current tab names itself as an anchor; the row scopes that name and draws one
+   * mark between the anchor's edges, with a softened top so the ink does not end in a hard corner.
+   */
+  @supports (anchor-scope: --tabs-mark) {
+    .tabs {
+      position: relative;
+      anchor-scope: --tabs-mark;
+
+      &:has(.tabs-item:is([aria-current="page"], [aria-selected="true"]))::after {
+        content: '';
+        position: absolute;
+        position-anchor: --tabs-mark;
+        right: calc(anchor(right) + .375rem);
+        bottom: 0;
+        left: calc(anchor(left) + .375rem);
+        height: 2px;
+        border-radius: 2px 2px 0 0;
+        background: var(--color-text-strong);
+        pointer-events: none;
+        transition-property: right, left;
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--easing-glide);
+      }
+
+      &[aria-orientation="vertical"]:has(.tabs-item[aria-selected="true"])::after {
+        top: anchor(top);
+        right: auto;
+        bottom: anchor(bottom);
+        left: auto;
+        inset-inline: 0 auto;
+        width: 2px;
+        height: auto;
+        border-radius: 0;
+        transition-property: top, bottom;
+      }
+
+      &[aria-orientation="vertical"] .tabs-item[aria-selected="true"] {
+        background: none;
+        box-shadow: none;
+      }
+
+      /* As heavy as the rule that glides, or the glide outweighs it. */
+      @media (prefers-reduced-motion: reduce) {
+        &:has(.tabs-item:is([aria-current="page"], [aria-selected="true"]))::after {
+          transition: none;
+        }
+      }
+
+      @media (forced-colors: active) {
+        &::after {
+          display: none;
+        }
+      }
+    }
+
+    .tabs-item:is([aria-current="page"], [aria-selected="true"]) {
+      anchor-name: --tabs-mark;
+      background: none;
+    }
+  }
+
+  :is(.tabs, .tabs-item)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes tabs-start {
+  from {
+    --tabs-start: 0px;
+  }
+
+  to {
+    --tabs-start: var(--tabs-fade);
+  }
+}
+
+@keyframes tabs-end {
+  from {
+    --tabs-end: var(--tabs-fade);
+  }
+
+  to {
+    --tabs-end: 0px;
+  }
+}

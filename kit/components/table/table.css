@@ -1,5 +1,0 @@
-/* 表格 */
-.klp-table-scroll { max-width: 100%; overflow-x: auto; }
-.klp-table { border-collapse: collapse; width: 100%; text-align: start; }
-.klp-table th, .klp-table td { padding: var(--klp-space-inset); border-bottom: var(--klp-border-hairline) dashed var(--klp-color-divider); text-align: start; }
-.klp-table caption { text-align: start; padding-block: var(--klp-space-2); color: var(--klp-color-text-muted); }

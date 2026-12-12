@@ -1,0 +1,53 @@
+/*
+ * Pagination: the pages of a long list, as a row of links inside a <nav>.
+ * The links are quiet square buttons; the current page has aria-current="page" and stays sunk into a well,
+ * which the button stylesheet draws. This file supplies the row and the gap that stands for skipped pages.
+ */
+@layer components.ui {
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    list-style: none;
+
+    /* A button's font shorthand resets the figures, so the pages take the tabular ones on themselves. */
+    .btn {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-family-figures, var(--font-family-sans));
+    }
+
+    /*
+     * Pages stand 2px apart, so on touch a page's target grows only above and below, never over its neighbor;
+     * and pages that wrap onto a second row stand 12px apart there, the two reaches, for the same reason.
+     */
+    @media (pointer: coarse) {
+      row-gap: .75rem;
+
+      .btn::after {
+        @apply --touch-target-block;
+      }
+    }
+  }
+
+  /* An ellipsis where pages are left out. It is not a control, so hide it from assistive technology. */
+  .pagination-gap {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-meta);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  :is(.pagination, .pagination-gap)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

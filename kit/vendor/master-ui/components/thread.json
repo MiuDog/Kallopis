@@ -1,0 +1,37 @@
+{
+  "$schema": "../contract.schema.json",
+  "name": "thread",
+  "title": "Thread",
+  "tier": "component",
+  "category": "Content",
+  "description": "Comments and their replies, each joined by a line to the comment it answers.",
+  "use": "A discussion under something: comments on a document, a review, an issue. Replies nest in a list inside the comment they answer, and a hairline runs from its avatar into each of them. Use the default avatar for a comment and avatar-sm for a reply, and keep nesting to two or three levels. A note the team keeps from the others is a thread-note, and what happened between comments, such as a change of status, is a thread-event.",
+  "instead": [
+    { "when": "It is a conversation in turns between two sides, as in a chat", "use": "message" },
+    { "when": "The entries are events in time and nobody answers anybody", "use": "timeline" },
+    { "when": "The rows are things with no order and no replies", "use": "list" }
+  ],
+  "composes": ["avatar"],
+  "script": "none",
+  "classes": [
+    { "name": "thread", "kind": "root", "elements": ["ol", "ul"], "description": "The list of comments, 20px apart" },
+    { "name": "thread-item", "kind": "part", "of": "thread", "elements": ["li"], "description": "One comment: its avatar on a column, its words beside it and its replies under the words" },
+    { "name": "thread-avatar", "kind": "part", "of": "thread", "description": "The avatar's column, around an avatar; under the avatar the line begins when replies follow" },
+    { "name": "thread-body", "kind": "part", "of": "thread", "description": "The words: a thread-header and the thread-text under it. The first line is level with the middle of the avatar" },
+    { "name": "thread-header", "kind": "part", "of": "thread", "description": "The first line of the body: the author, and the time beside the name" },
+    { "name": "thread-text", "kind": "part", "of": "thread", "description": "What they wrote, in the body under the header; several paragraphs stand 8px apart" },
+    { "name": "thread-author", "kind": "part", "of": "thread", "description": "Who wrote it, in strong ink" },
+    { "name": "thread-meta", "kind": "part", "of": "thread", "description": "When, and anything else said quietly beside the name" },
+    { "name": "thread-replies", "kind": "part", "of": "thread", "elements": ["ol", "ul"], "description": "The list of replies inside a thread-item, after its body; each reply is a thread-item joined to the comment by an elbow of the line" },
+    { "name": "thread-note", "kind": "modifier", "of": "thread-item", "description": "A comment only the team sees, such as an internal note: its words stand in a well that reaches into the gap toward the avatar. Say who sees it in the thread-meta, in words; replies inside it take the well too" },
+    { "name": "thread-event", "kind": "part", "of": "thread", "elements": ["li"], "description": "A line between comments that says what happened to what is discussed, such as a status changed or someone assigned: a thread-event-marker in the avatar's column and the thread-event-text beside it. Events that follow one another stand 8px apart" },
+    { "name": "thread-event-marker", "kind": "part", "of": "thread", "description": "A small dot when empty, or a small well around an icon, in the middle of the avatar's column and on the first line of the words" },
+    { "name": "thread-event-text", "kind": "part", "of": "thread", "description": "What happened, in muted ink a step smaller than a comment's; a thread-author in it names who did it and a thread-meta says when" }
+  ],
+  "properties": [
+    { "name": "--thread-avatar", "default": "2rem", "description": "Size of a comment's avatar; replies use 1.5rem" },
+    { "name": "--thread-gap", "default": ".75rem", "description": "Space between an avatar and its words" },
+    { "name": "--thread-space", "default": "1.25rem", "description": "Space between comments; replies stand .875rem apart" }
+  ],
+  "example": "<ol class=\"thread\">\n  <li class=\"thread-item\">\n    <span class=\"thread-avatar\"><span class=\"avatar\">AL</span></span>\n    <div class=\"thread-body\">\n      <p class=\"thread-header\"><span class=\"thread-author\">Ada Lovelace</span> <time class=\"thread-meta\" datetime=\"2026-11-12T09:12Z\">2h</time></p>\n      <p class=\"thread-text\">Should the focus ring move to the group?</p>\n    </div>\n    <ol class=\"thread-replies\">\n      <li class=\"thread-item\">\n        <span class=\"thread-avatar\"><span class=\"avatar avatar-sm\">AT</span></span>\n        <div class=\"thread-body\">\n          <p class=\"thread-header\"><span class=\"thread-author\">Alan Turing</span> <time class=\"thread-meta\" datetime=\"2026-11-12T10:05Z\">1h</time></p>\n          <p class=\"thread-text\">Yes. The group already has the corner.</p>\n        </div>\n      </li>\n    </ol>\n  </li>\n</ol>"
+}

@@ -1,31 +1,27 @@
 # Kallopis Kit — 給 AI 的入口
 
-這個資料夾是 Kallopis 的唯一視覺標準。你的任務通常是：在某個框架（React、Vue、Flutter、純 HTML……）做出與這裡**外觀一模一樣**的元件。
+這個資料夾是 Kallopis 的唯一視覺標準。元件、token、行為腳本與規格**原樣**來自 [master-ui](https://ui.master.co)（`@master/ui` 2.4.0，MIT），放在 `vendor/master-ui/`；Kallopis 只在其上加一層「設計包」做主題。
+
+你的任務通常是：用這些元件做畫面，或在某個框架（React、Vue、Flutter……）做出與這裡**外觀一模一樣**的元件。
 
 ## 閱讀順序
 
-1. `tokens/base.tokens.json`：所有公開 token（DTCG 格式）。`$value` 是淺色預設，`$extensions["dev.kallopis"].dark` 是深色預設；值為 `{group.token}` 的是別名（推導規則）。
-2. `themes/*.kallopis.json`：內建設計包。只寫和基準不同的值；`base` 決定用淺色還是深色預設。
-3. `components/<id>/<id>.contract.json`：元件規格。先看 `purpose`、`semantics`、`rules`，再看 `classes`、`examples`、`states`。
-4. `components/<id>/<id>.css`：元件樣式。這就是標準答案。
-5. 需要整份時：`dist/kit.css`（全部元件）、`dist/tokens.css`（預設主題）、`dist/catalog.json`（全部規格）。`dist/` 由 `node scripts/build.mjs` 產生。
+1. `vendor/master-ui/dist/contracts.json`：140 個元件規格。每個有 `description`、`use`、`instead`（何時改用別的）、`classes`（root、part、modifier 與各自可放的元素）、`states`（由哪個原生或 ARIA 屬性觸發）、`keyboard`、`platform`（原生功能與降級）、`properties`（公開的元件變數）與最小正確範例 `example`。
+2. `vendor/master-ui/dist/theme.json`：212 個主題 token。色彩多為 `light-dark(淺, 深)` 的 oklch。
+3. `vendor/master-ui/dist/standalone.css`：整套元件與 Moonstone 主題的純 CSS；`dist/themes/paper.css` 是 Paper 主題版。這就是標準答案。
+4. `vendor/master-ui/behaviors/`：沒有原生元素的互動（combobox、menu、tabs、tree、toast……）的參考腳本，`attach()` 會找出頁面上所有樣式並掛上。
+5. `themes/*.kallopis.json`：內建設計包；`schemas/design-package.v2.json` 是格式。
 
 ## 規則
 
-- **只用 token**：色彩、尺寸、圓角、陰影、時間一律引用 `--klp-*` 變數或對應的 token 值，不寫死。
-- **CSS 變數命名**：token 路徑轉 kebab-case 加前綴。`color.surfaceMuted` → `--klp-color-surface-muted`；元件參數 `components.button.paddingX` → `--klp-button-padding-x`。
-- **class 命名**：`klp-<元件>`、`klp-<元件>__<部件>`、`klp-<元件>--<變體>`。狀態用原生屬性或 ARIA（`disabled`、`aria-pressed`、`aria-selected`、`aria-invalid`、`aria-expanded`）；`is-hover`、`is-focus` 只用於靜態展示。
-- **hover 與 selected 同色**：都是在底色上疊一層文字色（`opacity.selectionWash`）。
-- **框架差異由移植負責**：框架做不到的能力（例如 `appearance: base-select`），在你的實作中明確記錄差異，不要默默改變外觀或語意。
-- **行為不在 Kit 內**：Kit 只定義外觀與各狀態的 HTML。鍵盤操作、開關、定位依規格的 `behavior` 與 `a11y` 欄位由你的框架實作。
+- **不改 master-ui**：`vendor/master-ui/` 逐檔以 `vendor/master-ui.lock.json` 的雜湊鎖定，任何修改都會讓 `node scripts/check.mjs` 失敗。客製一律寫在設計包。
+- **設計包只寫差異**：`tokens` 以 master-ui 的 CSS 變數名稱為鍵、CSS 值為字串（例如 `"--color-brand": "oklch(60% .2 280)"`）；`components` 以規格名稱分組，只能設定該規格 `properties` 列出的變數；`base` 選 `moonstone` 或 `paper`；`scheme` 選 `auto`、`light`、`dark`。
+- **載入順序**：master-ui 的 CSS 在前，設計包輸出的 CSS 在後。輸出把 token 放進 `@layer theme`、固定明暗放進 `@layer base`、元件變數放進 `@layer components`，依 master-ui 的層規則生效。
+- **標記照規格寫**：class 只用規格列出的；狀態用規格 `states` 指定的屬性（`aria-pressed`、`aria-current`、`disabled`……），不要自創狀態 class。
+- **框架差異由移植負責**：框架做不到的原生能力（例如 `appearance: base-select`、invoker commands），依規格的 `platform` 欄位做降級並明確記錄。
 
 ## 驗證你的成果
 
-- 把你的元件與 `dist/catalog.html` 的同一個範例並排比對。
-- 若你修改了 Kit 本身，執行 `node scripts/check.mjs`：CSS 寫死色彩或尺寸、使用未登記的 class、引用不存在的 token、沒有被使用的公開 token，都會讓檢查失敗。
-
-## 不要做的事
-
-- 不要在元件 CSS 重新定義 `--klp-*` 變數；區域變數請用 `--_` 開頭。
-- 不要新增規格沒有列出的 class 或變體。
-- 不要把 `examples` 中的 inline style（只為展示版面）當成元件樣式。
+- 把你的元件與 `dist/catalog.html` 的同一個範例並排比對（`node scripts/build.mjs` 產生）。
+- 修改設計包或 kit 本身後執行 `npm test` 與 `node scripts/check.mjs`。
+- master-ui 自帶標記檢查器 `vendor/master-ui/check/`（CLI：`vendor/master-ui/bin/master-ui.js check`），可檢查你的標記是否符合規格。

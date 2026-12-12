@@ -1,0 +1,30 @@
+/*
+ * Auto grid: as many equal columns as fit, none narrower than --auto-grid-min. It needs no query: the
+ * grid counts its own columns from the room it is given, so the same markup is four tiles across a
+ * dashboard and one down a phone. A column is never wider than the grid itself, which is what keeps
+ * a narrow screen from overflowing.
+ * By default empty columns keep their place, so a lone tile stays a tile; `auto-grid-fit` lets the tiles
+ * that exist share the whole row.
+ * A collection is often a list, <ul class="auto-grid">, so the grid clears a list's indent and markers.
+ */
+@layer components.ui {
+  .auto-grid {
+    --auto-grid-min: 16rem;
+    --auto-grid-track: minmax(min(100%, var(--auto-grid-min)), 1fr);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--auto-grid-track));
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &.auto-grid-fit {
+      grid-template-columns: repeat(auto-fit, var(--auto-grid-track));
+    }
+  }
+
+  .auto-grid[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

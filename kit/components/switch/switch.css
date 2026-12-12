@@ -1,4 +1,0 @@
-/* 開關：小圓角軌道與把手 */
-.klp-switch input { appearance: none; flex: 0 0 auto; box-sizing: border-box; margin: 0; width: var(--klp-switch-width); height: var(--klp-switch-height); padding: var(--klp-border-hairline); border-radius: min(var(--klp-radius-control), calc(var(--klp-switch-height) / 4)); background: var(--klp-color-component); border: 0; position: relative; }
-.klp-switch input::after { content: ''; display: block; width: calc(var(--klp-switch-height) - var(--klp-border-stroke)); height: calc(var(--klp-switch-height) - var(--klp-border-stroke)); border-radius: min(var(--klp-radius-control), calc((var(--klp-switch-height) - var(--klp-border-stroke)) / 4)); background: var(--klp-color-text-muted); }
-.klp-switch input:checked::after { margin-left: auto; background: var(--klp-color-text); }

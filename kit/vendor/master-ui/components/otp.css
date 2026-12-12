@@ -1,0 +1,144 @@
+/*
+ * OTP: a short code typed one character to a slot.
+ * Each slot is a native input drawn as a small well, the same material as a text field, so a slot rises
+ * to the sheet with an ink contour while it has focus. Moving on after a character and pasting a whole code
+ * belong to a script; without one, every slot is still an input the keys can reach.
+ * Geometry: a scale of its own, each slot 40px wide and 44px tall with a control's corner, 8px apart.
+ */
+@layer components.ui {
+  .otp {
+    --otp-width: 2.5rem;
+    --otp-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    /* Six slots and a separator are wider than a phone's column: the slots give way before the row overflows. */
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .otp-slot {
+    flex: 0 1 var(--otp-width);
+    width: var(--otp-width);
+    min-width: 0;
+    height: var(--otp-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-control) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    color: var(--color-text-strong);
+    box-shadow: var(--shadow-pressed);
+    font: var(--font-weight-control) 1.125rem/1 var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    caret-color: var(--color-text-strong);
+    appearance: textfield;
+    transition-property: box-shadow, background-color;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    /* A slot holds one character: a number field's steppers have nothing to step. */
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
+      display: none;
+    }
+
+    &::placeholder {
+      color: var(--color-text-disabled);
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:focus, :disabled, [readonly]) {
+        background: var(--color-surface-inset-hover);
+      }
+    }
+
+    /* Read only: the character is shown, not typed, so the slot rests flat and the caret is gone, as a field's does. */
+    &:where([readonly]:not(:disabled)) {
+      background: transparent;
+      box-shadow: var(--shadow-flat);
+      caret-color: transparent;
+    }
+
+    &:focus {
+      outline: none;
+      background: var(--color-surface-raised);
+      box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo);
+    }
+
+    /*
+     * Filled in by the browser, as the first slot is when a code is offered from a message: the engine paints its
+     * own background, so the well is laid over it as an inset shadow with the faint tint a text field takes.
+     */
+    &:autofill {
+      box-shadow: var(--shadow-pressed), inset 0 0 0 100vmax color-mix(in oklab, var(--color-info) 7%, var(--color-surface-inset));
+
+      &:focus {
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo), inset 0 0 0 100vmax color-mix(in oklab, var(--color-info) 7%, var(--color-surface-raised));
+      }
+    }
+
+    /*
+     * After the browser's fill, as a text field's is, so a filled code that is wrong still shows that it is.
+     * :user-invalid reports the slot's own constraints (required, pattern) once the reader has tried, without script.
+     */
+    &:is([aria-invalid="true"], :user-invalid) {
+      box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) color-mix(in oklab, var(--color-danger) 45%, transparent);
+
+      &:focus {
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 3.5px color-mix(in oklab, var(--color-danger) 15%, transparent);
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      -webkit-text-fill-color: currentColor;
+      opacity: 1;
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid FieldText;
+      outline-offset: -1px;
+
+      &:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /* The danger edge is a shadow, which forced colors drop: a dashed outline says it instead, as a field's does. */
+      &:is([aria-invalid="true"], :user-invalid) {
+        outline-style: dashed;
+        outline-width: 2px;
+        outline-offset: -2px;
+      }
+
+      &:disabled {
+        outline-color: GrayText;
+      }
+    }
+  }
+
+  /* A short dash between groups of slots, such as three and three. */
+  .otp-separator {
+    flex: none;
+    width: .5rem;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--color-line-mark);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
+  .otp[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

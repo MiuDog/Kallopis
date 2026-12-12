@@ -1,0 +1,149 @@
+/*
+ * Combobox: a text field that opens a listbox of matches.
+ * The wrapper names itself as an anchor and scopes that name, so its listbox opens against the whole field
+ * and takes at least its width, with no measuring. Filtering, the active option and the popover's open state
+ * belong to the script; the stylesheet reads aria-expanded to turn the chevron.
+ */
+@layer components.ui {
+  .combobox {
+    display: block;
+    min-width: 0;
+    anchor-name: --combobox;
+    anchor-scope: --combobox;
+
+    /*
+     * The list. Without anchor positioning it stays where it is in the flow, directly under the field,
+     * which is why it is written after the field in the markup.
+     */
+    .listbox[popover] {
+      position-anchor: --combobox;
+      inset: auto;
+      margin: 6px 0;
+      min-inline-size: anchor-size(--combobox inline);
+    }
+
+    /* With several values, a chosen value grows out of the field it was chosen from, as in a tags field. */
+    .input-group-wrap .chip {
+      transform-origin: 100% 50%;
+      transition-property: opacity, scale;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      /* The field is at the line's end, so right to left it stands on the left. */
+      &:dir(rtl) {
+        transform-origin: 0 50%;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: opacity;
+      }
+    }
+
+    /*
+     * Only a value chosen now arrives: a chip first drawn while the field has focus. The values the page loads
+     * with, or sets from outside, are there at once, since a starting style also plays on the first render.
+     */
+    .input-group-wrap:has(.input-group-field:focus) .chip {
+      @starting-style {
+        opacity: 0;
+        scale: .8;
+      }
+
+      /* Reduced motion keeps the fade and drops the growth. */
+      @media (prefers-reduced-motion: reduce) {
+        @starting-style {
+          scale: 1;
+        }
+      }
+    }
+  }
+
+  /* The button that opens the list from the field's end: a chevron that turns over while the list is open. */
+  .combobox-toggle {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    /* Its chevron ends 2px inside the field's padding at every size, where a select's chevron ends. */
+    margin-block: 0;
+    margin-inline: 0 -.4375rem;
+    padding: 0;
+    border: 0;
+    border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+    color: var(--color-text-muted);
+    appearance: none;
+    cursor: pointer;
+
+    /* The glyph is the button's icon. It takes no pointer of its own, so a press is the button's. */
+    .icon {
+      pointer-events: none;
+      width: .875rem;
+      height: .875rem;
+      transition: rotate var(--duration-base) var(--easing-glide);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the strong ink, as under the pointer. */
+    &:active:not(:disabled) {
+      color: var(--color-text-strong);
+    }
+
+    /* Disabled with its field: the chevron takes the field's disabled ink and answers no pointer. */
+    &:disabled, .combobox:has(.input-group-field:disabled) & {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    /* A read-only field opens no list either: the chevron keeps its quiet ink under the pointer and offers no press. */
+    .combobox:has(.input-group-field[readonly]:not(:disabled)) &:not(:disabled) {
+      color: var(--color-text-muted);
+      cursor: default;
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .icon {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .icon {
+        color: ButtonText;
+      }
+
+      &:disabled .icon, .combobox:has(.input-group-field:disabled) & .icon {
+        color: GrayText;
+      }
+    }
+
+    /* On touch the target reaches 44px around the toggle, which keeps its size, and so does the field. */
+    @media (pointer: coarse) {
+      &::after {
+        @apply --touch-target;
+      }
+    }
+  }
+
+  .combobox:has([aria-expanded="true"]) .combobox-toggle .icon {
+    rotate: x 180deg;
+  }
+
+  :is(.combobox, .combobox-toggle)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

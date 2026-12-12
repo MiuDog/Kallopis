@@ -1,0 +1,199 @@
+/*
+ * Editable: a value read as text that becomes a field in place.
+ * The preview and the field stand in one grid cell with the same font, padding and corner, so the text does
+ * not move by a pixel when one replaces the other: the preview stays in the layout while it is hidden and
+ * holds the cell open. At rest the value is plain text, set out from the column by the padding it bleeds
+ * into; under the pointer a faint well appears around it with a pencil at its end, and while editing the
+ * well is a focused field. Its type is whatever it stands in: a heading, a cell, a line of a form.
+ * The editable behavior switches the two and saves; without it the preview is a button that does nothing.
+ */
+@layer components.ui {
+  .editable {
+    --editable-padding-x: .375em;
+    --editable-padding-y: .125em;
+    --editable-radius: var(--radius-control-sm);
+    position: relative;
+    display: inline-grid;
+    grid-template: auto / minmax(0, auto);
+    max-width: calc(100% + var(--editable-padding-x) * 2);
+    /* The text lines up with the column; the well reaches out around it. */
+    margin-inline: calc(-1 * var(--editable-padding-x));
+    vertical-align: baseline;
+
+    /*
+     * While the value is on its way, the preview waits: it reads as pending and takes no press. The pointer
+     * passes through it to the root, so the root is what shows the progress cursor.
+     */
+    &[aria-busy="true"] {
+      cursor: progress;
+    }
+
+    &[aria-busy="true"] .editable-preview {
+      color: var(--color-text-muted);
+      pointer-events: none;
+
+      .editable-pencil {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* What the preview and the field share, so that one sits exactly where the other was. */
+  .editable-preview,
+  .editable-field {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: var(--editable-padding-y) var(--editable-padding-x);
+    border: 0;
+    border-radius: calc(var(--editable-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    text-transform: inherit;
+    /* Both break their lines as typed text does, so the words stay on the lines they had when one replaces the other. */
+    text-wrap: stable;
+  }
+
+  .editable-preview {
+    position: relative;
+    display: block;
+    background: transparent;
+    color: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    appearance: none;
+    cursor: text;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, box-shadow;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    /* The pencil: it follows the last word, so it says what the press will do where the eye already is. */
+    .editable-pencil {
+      display: inline-block;
+      width: .8125em;
+      height: .8125em;
+      margin-inline-start: .375em;
+      color: var(--color-text-muted);
+      vertical-align: -.0625em;
+      opacity: 0;
+      transition: opacity var(--duration-quick) var(--easing-glide);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--color-surface-inset);
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-contour);
+
+        .editable-pencil {
+          opacity: 1;
+        }
+      }
+    }
+
+    /* Without a pointer that hovers, the pencil is always there: the only sign the text can be changed. */
+    @media (hover: none) {
+      &:not(:disabled) .editable-pencil {
+        opacity: .7;
+      }
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: 0;
+
+      .editable-pencil {
+        opacity: 1;
+      }
+    }
+
+    &:active:not(:disabled) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    /* Hidden, it still holds the cell open, so the field takes its place and nothing below moves. */
+    &[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+
+    /* A touch target reaches 44px tall without moving the text. */
+    @media (pointer: coarse) {
+      &::before {
+        @apply --touch-target-block;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .editable-pencil {
+        color: ButtonText;
+      }
+
+      /* Heavier than the focus ring, so it steps aside on a focused preview instead of thinning its ring. */
+      @media (hover: hover) {
+        &:hover:not(:disabled, :focus-visible) {
+          outline: 1px solid ButtonText;
+        }
+      }
+    }
+  }
+
+  /* The field: a well risen to the sheet with one ink contour and a halo, as a focused input is. */
+  .editable-field {
+    display: block;
+    width: 100%;
+    outline: none;
+    background: var(--color-surface-raised);
+    color: inherit;
+    box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo);
+    caret-color: var(--color-text-strong);
+    resize: none;
+    appearance: none;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    /* Where the field can size itself, it grows past the preview as the value does. */
+    @supports (field-sizing: content) {
+      field-sizing: content;
+      min-width: 100%;
+    }
+
+    &:is([aria-invalid="true"], :user-invalid) {
+      box-shadow: inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 3.5px color-mix(in oklab, var(--color-danger) 15%, transparent);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+
+      /* The danger edge is a shadow, which forced colors drop: the outline turns to dashes instead, as a field's does. */
+      &:is([aria-invalid="true"], :user-invalid) {
+        outline-style: dashed;
+      }
+    }
+  }
+
+  /* What the preview says while the value is empty: the field's placeholder, in the muted ink. */
+  .editable-placeholder {
+    color: var(--color-text-muted);
+  }
+
+  :is(.editable, .editable-pencil, .editable-field)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

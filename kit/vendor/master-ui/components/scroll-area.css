@@ -1,0 +1,178 @@
+/*
+ * Scroll area: a region that scrolls inside the page, with a thin quiet scrollbar.
+ * Where content continues past an edge, that edge fades out; where it ends, the edge is clean. The fade is
+ * read from the scroll position itself by a scroll-driven animation, with no script and no sentinel elements.
+ * Without scroll-driven animations the region scrolls the same and its edges stay clean.
+ * A region that follows what arrives (role="log", with the follow behavior) keeps its end in view. Its
+ * scroll-area-latest button is the way back to the end once the reader has scrolled away: a small raised pill
+ * that stands over the content at the foot of the region, above the faded edge, and takes no room of its own.
+ */
+@property --scroll-area-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-area-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components.ui {
+  .scroll-area {
+    --scroll-area-fade: 1.5rem;
+    /*
+     * The region is where a positioned element inside it is placed, so it is also what clips one: an sr-only
+     * caption of a table it holds was placed by an ancestor outside, was never clipped and widened a phone's page.
+     */
+    position: relative;
+    /* The latest button stands over the content inside the region, not over a sticky header outside it. */
+    isolation: isolate;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    /*
+     * Only the inline axis keeps its scrolling to itself, so a sideways swipe never turns into the browser's back
+     * gesture. Along the block axis the page goes on scrolling past the region: a contained axis stops the wheel
+     * even where nothing overflows, which would leave a short region as a dead patch in the page.
+     */
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+    /* Content inserted above what the reader is looking at moves the region with it, so the reader's place holds. */
+    overflow-anchor: auto;
+
+    /*
+     * The ring stands inside the region: a region often fills a sheet, a card or a panel that clips what overflows
+     * it, and a ring outside would be cut away with it. It takes its holder's corner while it shows, so it follows
+     * the curve a rounded holder clips it to.
+     */
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: -2px;
+      border-radius: inherit;
+      corner-shape: inherit;
+    }
+
+    /* Scrolls along the inline axis: a row of cards, a wide table. */
+    &.scroll-area-inline {
+      overflow: auto hidden;
+    }
+
+    /*
+     * Two animations on the region's own scroll timeline. The first runs over the first stretch of scrolling
+     * and opens the fade at the start edge; the second runs over the last stretch and closes the fade at the
+     * end edge. While nothing overflows the timeline is inactive and both lengths stay 0.
+     */
+    @supports (animation-timeline: scroll()) {
+      /* The way the mask runs, from the start edge to the end edge of the scrolling axis. */
+      --scroll-area-run: to bottom;
+      mask-image: linear-gradient(var(--scroll-area-run), transparent, black var(--scroll-area-start), black calc(100% - var(--scroll-area-end)), transparent);
+      /* Longhands: tools that fold the timeline into the shorthand write a value no browser reads. */
+      animation-name: scroll-area-start, scroll-area-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self block), scroll(self block);
+      animation-range: 0 var(--scroll-area-fade), calc(100% - var(--scroll-area-fade)) 100%;
+      /*
+       * What the keys or a link bring into view stops clear of the fade, so a focused control and its ring are
+       * never dimmed at the edge it was scrolled to.
+       */
+      scroll-padding-block: var(--scroll-area-fade);
+
+      /* Right to left, the start edge is on the right, so the mask runs the other way. */
+      &.scroll-area-inline {
+        --scroll-area-run: to right;
+        scroll-padding-block: 0;
+        scroll-padding-inline: var(--scroll-area-fade);
+        animation-timeline: scroll(self inline), scroll(self inline);
+
+        &:dir(rtl) {
+          --scroll-area-run: to left;
+        }
+      }
+
+      /* A mask fades the region's own focus ring with its edges: while the keys hold it, the fade steps aside. */
+      &:focus-visible {
+        mask-image: none;
+      }
+    }
+
+    /*
+     * While the way back to the end stands over the last rows, what the keys bring into view at the foot stops
+     * above it instead of under it: the room it stands in, a small button's 32px and a few pixels more.
+     */
+    &:has(.scroll-area-latest:not([hidden])) {
+      scroll-padding-block-end: calc(max(.75rem, var(--scroll-area-fade)) + 2.25rem);
+    }
+
+    @media (forced-colors: active) {
+      scrollbar-color: auto;
+      mask-image: none;
+    }
+
+    /*
+     * On a btn inside the region, after its content, and written inside the region so it outweighs the btn's
+     * own rules. Sticky at the foot, it stands above the fade, where nothing dims it; a negative margin of its
+     * own height lays it over the last row instead of after it, so showing it never makes the content taller.
+     * It is never the element scroll anchoring holds still.
+     */
+    .scroll-area-latest {
+      position: sticky;
+      inset-block-end: max(.75rem, var(--scroll-area-fade));
+      z-index: 1;
+      display: flex;
+      width: fit-content;
+      margin: calc(-1 * var(--btn-height, 2rem)) auto 0;
+      overflow-anchor: none;
+      transition-property: box-shadow, translate, color, opacity, display;
+      transition-behavior: allow-discrete;
+
+      &[hidden] {
+        display: none;
+        opacity: 0;
+        translate: 0 .375rem;
+      }
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 .375rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &[hidden] {
+          translate: none;
+        }
+
+        @starting-style {
+          translate: none;
+        }
+      }
+    }
+  }
+
+  .scroll-area-latest[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes scroll-area-start {
+  from {
+    --scroll-area-start: 0px;
+  }
+
+  to {
+    --scroll-area-start: var(--scroll-area-fade);
+  }
+}
+
+@keyframes scroll-area-end {
+  from {
+    --scroll-area-end: var(--scroll-area-fade);
+  }
+
+  to {
+    --scroll-area-end: 0px;
+  }
+}

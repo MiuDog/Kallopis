@@ -1,3 +1,0 @@
-/* 頭像 */
-.klp-avatar { display: inline-flex; align-items: center; justify-content: center; width: var(--klp-avatar-size); height: var(--klp-avatar-size); background: var(--klp-color-component); border-radius: var(--klp-radius-control); overflow: hidden; }
-.klp-avatar img { width: 100%; height: 100%; object-fit: cover; }

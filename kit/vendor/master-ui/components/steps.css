@@ -1,0 +1,275 @@
+/*
+ * Steps: where a reader is in a short sequence. An ordered list whose markers are numbered by a CSS counter.
+ * Only the current step is marked, with aria-current="step": the steps before it are complete and take ink
+ * and a check, and the steps after it wait in a well. A line joins each marker to the next. When the whole
+ * sequence is done, steps-complete on the list completes every step.
+ */
+@layer components.ui {
+  .steps {
+    --steps-marker: 1.5rem;
+    --steps-gap: .75rem;
+    display: flex;
+    gap: var(--steps-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    line-height: 1.4;
+    list-style: none;
+    counter-reset: steps;
+
+    /* Every step is done: none is current, and the list rests in body ink. */
+    &.steps-complete {
+      color: var(--color-text-body);
+    }
+
+    /* One step under another, for a narrow column or steps that carry a sentence each. */
+    &.steps-vertical {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  .steps-item {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    counter-increment: steps;
+
+    /* The marker: a number in a well while the step waits. */
+    &::before {
+      content: counter(steps);
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: var(--steps-marker);
+      height: var(--steps-marker);
+      border-radius: 999px;
+      background: var(--color-surface-inset);
+      color: var(--color-text-muted);
+      box-shadow: var(--shadow-pressed);
+      font: var(--font-weight-control) var(--font-size-label)/1 var(--font-family-figures, var(--font-family-sans));
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* The line to the next step. */
+    &:not(:last-child)::after {
+      content: '';
+      flex: 1 1 1rem;
+      min-width: 1rem;
+      height: 1px;
+      background: var(--color-line-divider);
+    }
+
+    /* Current: the marker rises as a small sheet with an ink contour, and the words take strong ink. */
+    &[aria-current="step"] {
+      color: var(--color-text-strong);
+
+      &::before {
+        @apply --surface-sheet;
+        color: var(--color-text-strong);
+        box-shadow: 0 0 0 var(--contour-width) var(--color-text-strong), 0 0 0 calc(var(--contour-width) * 2) color-mix(in oklab, var(--color-text-strong) 22%, transparent), 0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2);
+      }
+    }
+
+    /*
+     * Complete: every step that has the current one after it, or every step once the list is marked
+     * steps-complete. An ink disc with the check cut out of it, so the mark is the surface showing through
+     * and reads on moonstone and obsidian alike.
+     */
+    &:is(:has(~ .steps-item[aria-current="step"]), .steps-complete .steps-item) {
+      color: var(--color-text-body);
+
+      &::before {
+        content: '';
+        background: var(--color-surface-inverse);
+        box-shadow: none;
+        mask:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.4 2.6 2.6 5.4-6'/%3E%3C/svg%3E") center / .875rem no-repeat,
+          linear-gradient(black, black);
+        mask-composite: exclude;
+      }
+
+      &::after {
+        background: var(--color-text-strong);
+      }
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+      }
+
+      &[aria-current="step"]::before {
+        outline: 2px solid Highlight;
+      }
+
+      /* The ink disc would be forced to the canvas, and its check with it: it keeps the text color instead. */
+      &:is(:has(~ .steps-item[aria-current="step"]), .steps-complete .steps-item)::before {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+
+      /* As heavy as the line's own rules, the waiting one and the completed one, so neither keeps a theme color. */
+      &:not(:last-child)::after, &:is(:has(~ .steps-item[aria-current="step"]), .steps-complete .steps-item)::after {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* The words of a step: a title and an optional line under it. */
+  .steps-body {
+    display: grid;
+    gap: .0625rem;
+    min-width: 0;
+  }
+
+  /* One line, cut with an ellipsis where the step's room ends, so it never runs over the line to the next one. */
+  .steps-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .steps-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Put the marker, title and connector on the same row. A description uses its own row
+   * so its wrapped lines cannot change the height against which the three are centered. */
+  .steps:where(:not(.steps-vertical)) .steps-item {
+    display: grid;
+    grid-template-columns: var(--steps-marker) minmax(0, auto) minmax(1rem, 1fr);
+    align-content: start;
+    row-gap: 0;
+
+    &::before { grid-area: 1 / 1; }
+    &::after { grid-area: 1 / 3; }
+
+    .steps-body:not([hidden]) { display: contents; }
+    .steps-title { grid-area: 1 / 2; }
+    .steps-description {
+      grid-area: 2 / 2 / auto / -1;
+      margin-block-start: .0625rem;
+    }
+
+    &:last-child {
+      grid-template-columns: var(--steps-marker) minmax(0, auto);
+    }
+
+    /* Without a connector, a short last title can finish flush with the list.
+     * A long note shares the width equally with the other steps. */
+    &:last-child:where(:not(:only-child, :has(.steps-description))) {
+      flex: 0 1 auto;
+      max-inline-size: 50%;
+    }
+
+  }
+
+  /*
+   * Narrow: a row under 30rem has no room for every title (three short ones need about 19rem, four about 26rem),
+   * and squeezed equally they all ended in an ellipsis of a letter or two, a link's among them. There only the
+   * current step keeps its words. Every other step is its marker and its line, and its title stands on the
+   * marker with its words out of sight: still what assistive technology reads, and still the link a complete
+   * step's title is, its focus ring round the marker.
+   */
+  .steps:where(:not(.steps-vertical)) {
+    container: steps / inline-size;
+  }
+
+  @container steps (inline-size < 30rem) {
+    .steps:where(:not(.steps-vertical)) {
+      .steps-item:not([aria-current="step"]) {
+        /* All four lines: for a positioned item an auto end line is the item's edge, not the marker's. */
+        .steps-title {
+          position: absolute;
+          inset: 0;
+          grid-area: 1 / 1 / 2 / 2;
+          border-radius: 999px;
+          corner-shape: round;
+          color: transparent;
+        }
+
+        .steps-description {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
+        /* The line keeps the row's gap on both sides, from this marker and to the next. */
+        &:not(:last-child) {
+          grid-template-columns: var(--steps-marker) minmax(.5rem, 1fr);
+          column-gap: var(--steps-gap);
+
+          &::after {
+            grid-area: 1 / 2;
+            min-width: .5rem;
+          }
+        }
+      }
+
+      /* The current step takes the room its words need, and gives it up to an ellipsis only past the row. */
+      .steps-item[aria-current="step"] {
+        flex: 0 1 auto;
+
+        &:not(:last-child)::after {
+          min-width: .5rem;
+        }
+      }
+    }
+  }
+
+  /* Vertical: the marker stands on a column and the line runs down from it to the next marker. */
+  .steps-vertical .steps-item {
+    flex: none;
+    align-items: flex-start;
+    gap: .75rem;
+    padding-block-end: 1.25rem;
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+
+    /* On the marker's middle, a half pixel back so the 1px line is centered as a timeline's and a trace's are. */
+    &:not(:last-child)::after {
+      position: absolute;
+      inset-block: calc(var(--steps-marker) + .25rem) .25rem;
+      inset-inline-start: calc(var(--steps-marker) / 2 - .5px);
+      flex: none;
+      width: 1px;
+      min-width: 0;
+      height: auto;
+    }
+  }
+
+  /* The first line stands on the middle of the marker, whether the title is alone or in a steps-body. */
+  .steps-vertical :is(.steps-body, .steps-item:not(:has(.steps-body)) .steps-title) {
+    padding-block-start: calc((var(--steps-marker) - 1lh) / 2);
+  }
+
+  .steps-vertical .steps-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  :is(.steps, .steps-item, .steps-body)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

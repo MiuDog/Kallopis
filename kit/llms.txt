@@ -1,29 +1,22 @@
 # Kallopis Kit
 
-> Kallopis 的 HTML/CSS 風格元件庫：唯一視覺標準。AI 拿到這些參數與規格後，可以在任何框架做出外觀相同的元件；框架差異由移植端負責。
+> HTML/CSS 元件庫。元件、主題 token、行為腳本與規格原樣取自 master-ui（@master/ui 2.4.0，MIT）；Kallopis 以「設計包」（JSON，只寫和基準不同的值）做主題，並提供線上編輯的 Style Studio。
 
 ## 入口
 
-- [AGENTS.md](AGENTS.md)：閱讀順序、命名與 token 規則
-- [README.md](README.md)：給人看的使用說明
-
-## Token 與主題
-
-- [tokens/base.tokens.json](tokens/base.tokens.json)：公開 token（DTCG 2025.10），含淺色與深色預設及推導別名
-- [themes/](themes/)：內建設計包（kallopis-light、kallopis-dark、kallopis-ultra-dark、kallopis-transparent）
-- [schemas/design-package.v1.json](schemas/design-package.v1.json)：設計包格式
-- [MAPPING.md](MAPPING.md)：舊 token 的刪除與合併對照
+- [AGENTS.md](AGENTS.md)：給 AI 的閱讀順序與規則
+- [README.md](README.md)：使用方式與指令
 
 ## 元件
 
-- [components/](components/)：每個元件一組 `<id>.css` 與 `<id>.contract.json`
-- [schemas/component-contract.v1.json](schemas/component-contract.v1.json)：元件規格格式
-- [dist/catalog.json](dist/catalog.json)：全部規格與 token 引用處（建置產物）
-- [dist/catalog.html](dist/catalog.html)：離線 catalog（建置產物）
+- [vendor/master-ui/dist/contracts.json](vendor/master-ui/dist/contracts.json)：140 個元件規格（class、狀態、鍵盤、平台降級、公開變數、正確標記）
+- [vendor/master-ui/dist/standalone.css](vendor/master-ui/dist/standalone.css)：整套元件＋Moonstone 主題
+- [vendor/master-ui/dist/themes/paper.css](vendor/master-ui/dist/themes/paper.css)：整套元件＋Paper 主題
+- [vendor/master-ui/behaviors/index.js](vendor/master-ui/behaviors/index.js)：互動元件的參考腳本
 
-## 工具
+## 主題
 
-- [lib/package.mjs](lib/package.mjs)：設計包解析、驗證與 CSS 輸出（零相依）
-- [lib/contract.mjs](lib/contract.mjs)：元件規格驗證與檢查規則
-- [scripts/check.mjs](scripts/check.mjs)：檢查器
-- [scripts/build.mjs](scripts/build.mjs)：建置 dist
+- [vendor/master-ui/dist/theme.json](vendor/master-ui/dist/theme.json)：212 個 token
+- [schemas/design-package.v2.json](schemas/design-package.v2.json)：設計包格式
+- [themes/](themes/)：內建設計包（Moonstone、Paper，各有跟隨系統、淺色、深色）
+- [lib/package.mjs](lib/package.mjs)：設計包驗證與 CSS 輸出（零相依，Node 與瀏覽器共用）

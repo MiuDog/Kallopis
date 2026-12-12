@@ -1,0 +1,292 @@
+/*
+ * Breakdown: a whole as its parts along one bar, each as wide as its share.
+ * The stylesheet draws it from a list. Each item carries its number as --value and its name in
+ * breakdown-label; the item itself has no box, so its segment joins the bar and its name joins the legend
+ * under it, and the list still reads as data to anyone who is not looking at it. The parts need not add up
+ * to anything: each takes its share of their sum.
+ * Segments are steps of one ink, darkest first, 2px apart, and the bar's two ends are round; breakdown-ascending
+ * turns the steps around for parts in an order that grows worse. The part that is not used (free space, what is
+ * left of a budget) is breakdown-rest: a well instead of ink.
+ * Under the pointer the other parts step back, at once, as a chart's bars do. A label may be a button with
+ * aria-pressed, for a part that filters what is under the bar: the pressed part keeps its ink and the others stay
+ * back until it is let go. The page's script moves aria-pressed and does the filtering.
+ */
+@layer components.ui {
+  .breakdown {
+    --breakdown-height: .5rem;
+    --breakdown-gap: 2px;
+    --breakdown-color: var(--color-surface-inverse);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    /* A pressable name's touch target stands behind the names, within the list. */
+    isolation: isolate;
+    color: var(--color-text-body);
+    font: 400 var(--font-size-secondary)/1.25rem var(--font-family-sans);
+    font-feature-settings: inherit;
+    list-style: none;
+
+    /* The end of the bar's line: everything after it is the legend. */
+    &::before {
+      content: '';
+      order: 1;
+      flex: none;
+      width: 100%;
+      height: 0;
+    }
+
+    /* Rows: one line to a part, its figure at the end, for a legend that is read like a table. */
+    &.breakdown-rows {
+      .breakdown-label {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        padding-block: .4375rem;
+      }
+
+      .breakdown-item:not(:last-child) .breakdown-label {
+        border-block-end: 1px solid var(--color-line-hair);
+      }
+
+      .breakdown-item:first-child .breakdown-label {
+        margin-block-start: .5rem;
+      }
+
+      .breakdown-value {
+        margin-inline-start: auto;
+      }
+    }
+
+    /*
+     * Ascending: the steps run the other way, the last part drawn the darkest, for parts in an order that grows
+     * worse (an age, a severity), so the part that matters most is not the faintest. What is left takes no step.
+     */
+    &.breakdown-ascending .breakdown-item {
+      &:nth-last-child(1 of .breakdown-item:not(.breakdown-none, .breakdown-rest)) { --breakdown-tone: 100%; }
+      &:nth-last-child(2 of .breakdown-item:not(.breakdown-none, .breakdown-rest)) { --breakdown-tone: 60%; }
+      &:nth-last-child(3 of .breakdown-item:not(.breakdown-none, .breakdown-rest)) { --breakdown-tone: 36%; }
+      &:nth-last-child(4 of .breakdown-item:not(.breakdown-none, .breakdown-rest)) { --breakdown-tone: 21%; }
+      &:nth-last-child(n + 5 of .breakdown-item:not(.breakdown-none, .breakdown-rest)) { --breakdown-tone: 12%; }
+    }
+
+    /*
+     * A part under the pointer, with the keyboard's focus or pressed keeps its ink and the others step back. A
+     * pressed part stays beside the one under the pointer, so both are seen. Where nothing hovers, a part a finger
+     * left keeps no hover, so the pointer is left out of it.
+     * The tint is the bar's ink stepped back, so a part that has its own color steps back with the others. It is a
+     * property of its own, which a --breakdown-fill set in a part's style cannot outrank. The part that keeps its
+     * ink is lifted to 60% at least, since the faintest step, 12%, stood beside the others' 9% as one of them.
+     */
+    @media (hover: hover) {
+      &:has(.breakdown-item:hover, .breakdown-label:is(:focus-visible, [aria-pressed='true'])) .breakdown-item:not(:hover, :has(.breakdown-label:is(:focus-visible, [aria-pressed='true'])), .breakdown-rest) {
+        --breakdown-back: color-mix(in oklab, var(--breakdown-color) 9%, transparent);
+      }
+
+      .breakdown-item:hover {
+        --breakdown-lift: 60%;
+      }
+
+      .breakdown-item:hover .breakdown-label, .breakdown-item:hover .breakdown-value {
+        color: var(--color-text-strong);
+      }
+    }
+
+    @media (hover: none) {
+      &:has(.breakdown-label:is(:focus-visible, [aria-pressed='true'])) .breakdown-item:not(:has(.breakdown-label:is(:focus-visible, [aria-pressed='true'])), .breakdown-rest) {
+        --breakdown-back: color-mix(in oklab, var(--breakdown-color) 9%, transparent);
+      }
+    }
+
+    @media (forced-colors: active) {
+      --breakdown-color: CanvasText;
+    }
+  }
+
+  /* One part. It has no box of its own: its segment and its name are laid out by the list. */
+  .breakdown-item {
+    --breakdown-tone: 100%;
+    --breakdown-fill: color-mix(in oklab, var(--breakdown-color) max(var(--breakdown-tone), var(--breakdown-lift, 0%)), transparent);
+
+    &:has(.breakdown-label:is(:focus-visible, [aria-pressed='true'])) {
+      --breakdown-lift: 60%;
+    }
+    display: contents;
+
+    /* The steps are counted among the parts that have a segment, so the first one drawn is the darkest. */
+    &:nth-child(2 of .breakdown-item:not(.breakdown-none)) { --breakdown-tone: 60%; }
+    &:nth-child(3 of .breakdown-item:not(.breakdown-none)) { --breakdown-tone: 36%; }
+    &:nth-child(4 of .breakdown-item:not(.breakdown-none)) { --breakdown-tone: 21%; }
+    &:nth-child(n + 5 of .breakdown-item:not(.breakdown-none)) { --breakdown-tone: 12%; }
+    /* A part of nothing has no ink in the bar: the dot beside its name is the faintest step. */
+    &.breakdown-none { --breakdown-tone: 12%; }
+
+    /* The segment: its share of the bar. A share too small to see keeps a 2px tick; a part of nothing is breakdown-none. */
+    &::before {
+      content: '';
+      flex-grow: var(--value, 0);
+      flex-shrink: 0;
+      flex-basis: 0;
+      min-width: 2px;
+      height: var(--breakdown-height);
+      margin-inline-end: var(--breakdown-gap);
+      border-radius: 1.5px;
+      background: var(--breakdown-back, var(--breakdown-fill));
+      transition: flex-grow var(--duration-base) var(--easing-glide);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+
+    /*
+     * None: a part of nothing. Its segment is not drawn, where a 2px tick would say there is a little of it, and
+     * its name stays in the legend with its figure. The bar's round ends belong to the first and the last segment
+     * drawn, so they are counted among the parts that have one.
+     */
+    &.breakdown-none::before {
+      content: none;
+    }
+
+    &:nth-child(1 of .breakdown-item:not(.breakdown-none, [hidden]))::before {
+      border-start-start-radius: 999px;
+      border-end-start-radius: 999px;
+    }
+
+    &:nth-last-child(1 of .breakdown-item:not(.breakdown-none, [hidden]))::before {
+      margin-inline-end: 0;
+      border-start-end-radius: 999px;
+      border-end-end-radius: 999px;
+    }
+
+    /* What is left: a well, not ink, and a ring instead of a dot beside its name. */
+    &.breakdown-rest {
+      &::before {
+        background: var(--color-surface-inset);
+        box-shadow: var(--shadow-pressed);
+      }
+
+      .breakdown-label::before {
+        background: var(--color-surface-inset);
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark);
+      }
+
+      /* Its segment and the ring beside its name both become the canvas with a line of the text's color. */
+      @media (forced-colors: active) {
+        &::before {
+          outline: 1px solid CanvasText;
+          outline-offset: -1px;
+          background: Canvas;
+        }
+
+        .breakdown-label::before {
+          background: Canvas;
+          box-shadow: inset 0 0 0 1px CanvasText;
+        }
+      }
+    }
+  }
+
+  /* A label that is a button keeps the legend's words: the browser's face, padding and font are cleared, with no weight. */
+  :where(.breakdown-label) {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+  }
+
+  /*
+   * The part's name in the legend, after a dot of its segment's color. A short name stays on one line; one longer
+   * than the legend wraps inside it rather than running out of the card, with the dot on its first line.
+   */
+  .breakdown-label {
+    display: inline-flex;
+    order: 2;
+    align-items: flex-start;
+    gap: .4375rem;
+    min-width: 0;
+    max-width: 100%;
+    margin-block: .625rem 0;
+    margin-inline: 0 1.125rem;
+    overflow-wrap: anywhere;
+    /* It answers the pointer, and it is not a line to select: the arrow stays an arrow over it. */
+    cursor: default;
+
+    /*
+     * Pressable: a button with aria-pressed, for a part that filters what is under the bar. It answers the pointer as
+     * a chart's legend entry does, and pressed, its words are strong while the other parts stay back.
+     */
+    &[aria-pressed] {
+      position: relative;
+      border-radius: calc(var(--radius-chip) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      &:focus-visible {
+        @apply --focus-ring;
+      }
+
+      /*
+       * A finger's target reaches above and below the name, behind every name, so where it overlaps the line of
+       * names above or under it, the name that is seen is the one that is touched.
+       */
+      @media (pointer: coarse) {
+        &::after {
+          @apply --touch-target-block;
+          z-index: -1;
+        }
+      }
+    }
+
+    &[aria-pressed='true'], &[aria-pressed='true'] .breakdown-value {
+      color: var(--color-text-strong);
+    }
+
+    /* In forced colors the pressed part's name is the system's highlight, as a chart's chosen point is. */
+    @media (forced-colors: active) {
+      &[aria-pressed='true'], &[aria-pressed='true'] .breakdown-value {
+        color: Highlight;
+      }
+    }
+
+    &::before {
+      content: '';
+      flex: none;
+      width: .5rem;
+      height: .5rem;
+      margin-block: calc((1lh - .5rem) / 2);
+      border-radius: calc(.125rem * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      background: var(--breakdown-back, var(--breakdown-fill));
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  /* The part's figure, inside its name. */
+  .breakdown-value {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    /* A figure and its unit are read as one: a long name wraps, never the figure. */
+    white-space: nowrap;
+  }
+
+  :is(.breakdown, .breakdown-item, .breakdown-label)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

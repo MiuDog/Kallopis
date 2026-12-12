@@ -1,0 +1,111 @@
+/*
+ * Link: text that goes somewhere, in the ink of its sentence.
+ * The underline is a quiet line at rest and takes the full ink under the pointer, so links read without a hue.
+ */
+@layer components.ui {
+  /*
+   * A button written as a link, for an action inside a sentence, drops the button's box, with no weight: a part
+   * that is also a link (a step's title) keeps its own margins, padding and type, whatever loads first.
+   */
+  :where(.link) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    appearance: none;
+  }
+
+  .link {
+    /* A small corner for the focus ring, from the chip's role and drawn as every other corner is. */
+    border-radius: calc((var(--radius-chip) - 4px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    font-feature-settings: inherit;
+    color: var(--color-text-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-mark);
+    text-decoration-thickness: max(1px, .0625em);
+    text-underline-offset: .2em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: text-decoration-color var(--duration-quick) var(--easing-glide), color var(--duration-quick) var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    /* Pressed: the full line, as under the pointer, so a tap is answered too. */
+    &:active {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    /*
+     * A link that opens a new tab points out of the line it is in. Say "opens in a new tab" in its name too.
+     * The arrow is a plain inline whose padding is its room, never an inline-block: a line may break before an
+     * atomic inline, and the arrow went down to the next line alone, away from the word it belongs to.
+     */
+    &[target="_blank"]::after {
+      content: '';
+      padding-inline-start: calc(.1875em + .6875em);
+      background: currentColor;
+      opacity: .6;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5 7.5 2.5M3.5 2.5h4v4'/%3E%3C/svg%3E") right center / .6875em .6875em no-repeat;
+    }
+
+    /* From right to left the line runs the other way, and so does the arrow out of it, at the left of its room. */
+    &[target="_blank"]:dir(rtl)::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 7.5 2.5 2.5M6.5 2.5h-4v4'/%3E%3C/svg%3E");
+      mask-position: left center;
+    }
+
+    /* No line until touched, where a row of links would otherwise rule the page: footers, metadata, navigation. */
+    &.link-quiet {
+      color: inherit;
+      text-decoration-color: transparent;
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+          color: var(--color-text-strong);
+          text-decoration-color: var(--color-line-mark);
+        }
+      }
+
+      /* Pressed: the line shows here too, so a tap on a touch screen is answered. */
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        color: var(--color-text-strong);
+        text-decoration-color: currentColor;
+      }
+    }
+
+    @media (forced-colors: active) {
+      color: LinkText;
+      text-decoration-color: currentColor;
+
+      /*
+       * The arrow is a fill under a mask, and forced colors would turn its fill to the canvas behind it: it keeps the
+       * link's own system color, at full strength.
+       */
+      &[target="_blank"]::after {
+        forced-color-adjust: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  /* A link that cannot be followed now: no destination is promised, so it loses its ink and its line. */
+  .link:is(:disabled, [aria-disabled="true"]) {
+    color: var(--color-text-disabled);
+    text-decoration-color: transparent;
+    cursor: not-allowed;
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+/*
+ * Dropzone: a wide target for choosing or dropping files.
+ * It is a <label> around a native file input that covers it invisibly, so a click opens the picker, a dropped
+ * file lands in the input, and the form submits it, all without script. A dashed contour says "put it here".
+ */
+@layer components.ui {
+  .dropzone {
+    --icon-size: 1.25rem;
+    --icon-color: var(--color-text-muted);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    min-width: 0;
+    padding: 2rem 1.5rem;
+    border: 1px dashed var(--dropzone-contour, var(--color-line-strong));
+    border-radius: calc(var(--radius-control-lg) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--dropzone-background, var(--color-surface-inset));
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-quick) var(--easing-glide), border-color var(--duration-quick) var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover:not(:has(.dropzone-input:disabled)) {
+        border-color: var(--dropzone-contour, var(--color-text-muted));
+        background: var(--dropzone-background, var(--color-surface-inset-hover));
+      }
+    }
+
+    /* Pressed: the edge takes the strong ink, so a tap is answered where there is no pointer. */
+    &:active:not(:has(.dropzone-input:disabled)) {
+      border-color: var(--dropzone-contour, var(--color-text-strong));
+      background: var(--dropzone-background, var(--color-surface-inset-hover));
+    }
+
+    &:has(.dropzone-input:focus-visible) {
+      @apply --focus-ring;
+    }
+
+    /*
+     * A file input that is wrong (aria-invalid, or a required one left empty once the reader has tried): the dashed
+     * edge takes the danger color and keeps it under the pointer and the press.
+     */
+    &:has(.dropzone-input:is([aria-invalid="true"], :user-invalid)):not(:has(.dropzone-input:disabled)) {
+      border-color: var(--color-danger);
+    }
+
+    &:has(.dropzone-input:disabled) {
+      --icon-color: var(--color-text-disabled);
+      border-color: var(--color-line-strong);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+
+      /* Invalid: the dashes join into a firm edge, the border and an outline inside it, since no system color says danger. */
+      &:has(.dropzone-input:is([aria-invalid="true"], :user-invalid)):not(:has(.dropzone-input:disabled)) {
+        border-style: solid;
+        outline: 1px solid CanvasText;
+        outline-offset: -2px;
+      }
+
+      &:has(.dropzone-input:disabled) {
+        border-color: GrayText;
+        color: GrayText;
+      }
+    }
+  }
+
+  /* The file input: it fills the zone, so files dropped anywhere on it are taken. */
+  .dropzone-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .dropzone-title {
+    margin: .375rem 0 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .dropzone:has(.dropzone-input:disabled) .dropzone-title {
+    color: inherit;
+  }
+
+  .dropzone-description {
+    margin: 0;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .dropzone[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

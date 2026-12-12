@@ -66,3 +66,6 @@ devtools_options.yaml
 /design/
 /third_party/
 /*.log
+
+# 原樣搬入的 master-ui 發行檔含 dist/，必須納入版控
+!/kit/vendor/master-ui/dist/

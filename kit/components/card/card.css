@@ -1,4 +1,0 @@
-/* 卡片 */
-.klp-card { border-radius: var(--klp-card-radius); overflow: hidden; }
-.klp-card__header, .klp-card__content { padding: var(--klp-card-padding); }
-.klp-card__footer { padding: var(--klp-space-inset); }

@@ -1,0 +1,65 @@
+/*
+ * Caret: the mark at the end of text that is still being written.
+ * A fine upright bar in the ink of the words it follows, as tall as their line of letters, that fades out
+ * and back about once a second. It says "more is coming" where the words themselves cannot: at the end of an
+ * answer as it streams, or after a prompt that waits. caret-block is the wide caret of a terminal.
+ * With reduced motion it does not blink. It is decoration: hide it from assistive technology, and mark the
+ * region that is being written with aria-busy.
+ */
+@layer components.ui {
+  .caret {
+    display: inline-block;
+    width: max(2px, .1em);
+    height: 1.1em;
+    margin-inline-start: .125em;
+    /*
+     * It takes no room on the line: its end margin gives back its width and the space before it. A box of its
+     * own may start a line apart from the word before it, so a caret with room would drop to a line alone
+     * whenever the last word filled its line, and jump back with the next word. Without room it always fits
+     * after that word, and where the word ends the line it stands just past the end, as an editor's caret does.
+     */
+    margin-inline-end: calc(-1 * (max(2px, .1em) + .125em));
+    border-radius: 999px;
+    corner-shape: round;
+    background: currentColor;
+    vertical-align: -.18em;
+    animation: caret-blink 1.1s var(--easing-glide) infinite;
+
+    /*
+     * A terminal's caret: half an em wide, with a square corner, a little lighter than the words. The blink
+     * animates opacity, so the lighter ink is mixed into the fill, not set as an opacity the blink would overrule.
+     */
+    &.caret-block {
+      width: .55em;
+      margin-inline-end: calc(-1 * (.55em + .125em));
+      border-radius: 1px;
+      background: color-mix(in oklab, currentColor 80%, transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+
+      &.caret-block {
+        background: CanvasText;
+      }
+    }
+  }
+
+  .caret[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes caret-blink {
+  0%, 45% {
+    opacity: 1;
+  }
+
+  60%, 90% {
+    opacity: 0;
+  }
+}

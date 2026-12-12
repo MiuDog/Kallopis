@@ -1,0 +1,159 @@
+/*
+ * Expand: a long text that shows its first lines and opens on request.
+ * It is a <details>: the toggle is its <summary>, so the keyboard, find-in-page and assistive technology
+ * already know how it works. Where the browser exposes ::details-content, the closed state is a preview,
+ * --expand-lines tall, that fades out at its foot and opens to its full height. Elsewhere the text is
+ * hidden while closed, as any details is. On paper there is no toggle to press: where the preview is drawn, a
+ * closed text prints whole and the toggle is left out.
+ */
+@property --expand-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components.ui {
+  .expand {
+    --expand-lines: 4;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    interpolate-size: allow-keywords;
+
+    @supports selector(::details-content) {
+      /* The fade covers the last two lines, and never the first: a preview of two lines fades its second only. */
+      &::details-content {
+        --expand-fade: min(2lh, calc((var(--expand-lines) - 1) * 1lh));
+        display: block;
+        block-size: calc(var(--expand-lines) * 1lh);
+        overflow: clip;
+        content-visibility: visible;
+        mask-image: linear-gradient(black calc(100% - var(--expand-fade)), transparent);
+        transition-property: block-size, --expand-fade;
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--easing-glide);
+      }
+
+      /*
+       * Open, the text is as tall as its lines. max-content, not auto: the width is set, so the two are one height,
+       * but Chromium does not interpolate auto on ::details-content, and opening jumped while closing held the open
+       * height for the whole duration and then dropped.
+       */
+      &[open]::details-content {
+        --expand-fade: 0px;
+        block-size: max-content;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &::details-content {
+          transition: none;
+        }
+      }
+
+      /* A page cannot be opened on paper: the whole text prints, without the fade. */
+      @media print {
+        &::details-content {
+          --expand-fade: 0px;
+          block-size: auto;
+        }
+      }
+    }
+  }
+
+  /* The toggle sits under the text it opens: a quiet word with a chevron that turns over. */
+  .expand-toggle {
+    order: 1;
+    display: inline-flex;
+    align-self: start;
+    align-items: center;
+    gap: .25rem;
+    margin-block-start: .5rem;
+    border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    color: var(--color-text-strong);
+    -webkit-tap-highlight-color: transparent;
+    font-size: var(--font-size-secondary);
+    font-weight: var(--font-weight-control);
+    line-height: 1.4;
+    list-style: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .expand-chevron {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      color: var(--color-text-muted);
+      transition: rotate var(--duration-base) var(--easing-glide);
+    }
+
+    /* Under the pointer and the press the chevron takes the strong ink, as an accordion's and a trace's do. */
+    @media (hover: hover) {
+      &:hover .expand-chevron {
+        color: var(--color-text-strong);
+      }
+    }
+
+    &:active .expand-chevron {
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .expand-chevron {
+        transition: none;
+      }
+    }
+
+    /* As heavy as the pointer's and the press's rules, so none of them keeps a theme color. */
+    @media (forced-colors: active) {
+      .expand-chevron, &:is(:hover, :active) .expand-chevron {
+        color: CanvasText;
+      }
+    }
+
+    /* On touch the target reaches 44px around the toggle; the line of text keeps its height. */
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::before {
+        @apply --touch-target;
+      }
+    }
+  }
+
+  /* Printed whole, the text needs no Show more or Show less under it. */
+  @supports selector(::details-content) {
+    @media print {
+      .expand-toggle {
+        display: none;
+      }
+    }
+  }
+
+  .expand[open] .expand-toggle .expand-chevron {
+    rotate: x 180deg;
+  }
+
+  /* The toggle's two wordings: one shows while closed, the other while open. */
+  .expand[open] .expand-more {
+    display: none;
+  }
+
+  .expand:not([open]) .expand-less {
+    display: none;
+  }
+
+  :is(.expand, .expand-toggle)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,111 @@
+/*
+ * Quote: someone else's words, set apart from yours.
+ * A quotation in running text hangs from a soft rail at its start. A large one is a pull quote: the words
+ * carry it, balanced over their lines, under an opening mark. The source follows, quiet, with a name in ink.
+ * A source is not part of the quotation, so a quote with one is a <figure>: the words in a <blockquote> with
+ * quote-body, the source after it in a <figcaption>. A quote with no source is the <blockquote> itself.
+ */
+@layer components.ui {
+  .quote {
+    position: relative;
+    display: grid;
+    gap: .75rem;
+    min-width: 0;
+    margin: 0;
+    padding-block: .125rem;
+    padding-inline: 1.125rem 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-title);
+    line-height: 1.6;
+
+    /* The rail: two pixels of line with round ends. It is drawn, not a border, so it never ends in a corner. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 2px;
+      border-radius: 999px;
+      background: var(--color-line-strong);
+    }
+
+    /* Large: a pull quote. The rail gives way to an opening mark, and the words are balanced. */
+    &.quote-lg {
+      gap: 1.25rem;
+      padding: 0;
+      font-size: 1.375rem;
+      line-height: 1.4;
+      letter-spacing: -.015em;
+
+      &::before {
+        position: static;
+        width: 1.75rem;
+        height: 1.25rem;
+        border-radius: 0;
+        background: var(--color-line-mark);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M0 20v-7.2C0 5.9 3.5 1.4 10.4 0l1.3 2.8C8.2 4 6.4 6.3 6.2 9.6H12V20zm16 0v-7.2C16 5.9 19.5 1.4 26.4 0l1.3 2.8C24.2 4 22.4 6.3 22.2 9.6H28V20z'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+
+      &:dir(rtl)::before {
+        scale: -1 1;
+      }
+
+      /* Han, kana and Hangul are not drawn tighter: tracking set for Latin capitals would crowd them. */
+      &:is(:lang(zh), :lang(ja), :lang(ko)) {
+        letter-spacing: 0;
+      }
+
+      .quote-text {
+        text-wrap: balance;
+      }
+    }
+
+    /* The rail and the opening mark keep the text's system color; the mark's rule is heavier, so it is named too. */
+    @media (forced-colors: active) {
+      &::before, &.quote-lg::before {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* The <blockquote> inside a quote that is a <figure>: it holds the paragraphs, spaced as the quote spaces them. */
+  .quote-body {
+    display: grid;
+    gap: inherit;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* A paragraph of the quotation. */
+  .quote-text {
+    margin: 0;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    hanging-punctuation: first;
+  }
+
+  /* Who said it, and where: an avatar, a name in ink and a quiet line, in the <figcaption>. Put the title of a work in <cite>. */
+  .quote-source {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: 0;
+    /* A source may be a long address: it breaks inside the row rather than pushing out of the quote. */
+    overflow-wrap: anywhere;
+  }
+
+  .quote-name {
+    display: block;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-control);
+  }
+
+  :is(.quote, .quote-body, .quote-source, .quote-name)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

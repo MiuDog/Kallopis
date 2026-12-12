@@ -1,0 +1,93 @@
+/*
+ * Skip: the first link of a page, which jumps past the navigation to the content.
+ * It is in the document for everyone and on the screen only while it has focus: a reader who starts with the
+ * Tab key meets it first, and nobody else sees it. Focused, it drops in at the top corner of the viewport as a
+ * small control of ink, over everything else on the page.
+ * It stands there because standing there is its job: fixed, 8px from the corner, clear of a notch.
+ * Geometry: 38px tall with a control's corner, as a button is.
+ */
+@layer components.ui {
+  .skip {
+    --skip-layer: 1000;
+    position: fixed;
+    z-index: var(--skip-layer);
+    inset-block-start: max(.5rem, env(safe-area-inset-top));
+    inset-inline-start: max(.5rem, env(safe-area-inset-left));
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 2.375rem;
+    padding: 0 1rem;
+    border-radius: calc(var(--radius-control) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    @apply --control-ink;
+    color: var(--color-text-inverse);
+    font: var(--font-weight-control) var(--font-size-control)/1.2 var(--font-family-sans);
+    font-feature-settings: inherit;
+    text-decoration: none;
+    /*
+     * A long label wraps inside the viewport instead of leaving it: the width of the viewport less its scrollbar
+     * (a percentage of a fixed box's viewport, where 100vw would count the scrollbar too) and both insets.
+     */
+    max-width: calc(100% - max(.5rem, env(safe-area-inset-left)) - max(.5rem, env(safe-area-inset-right)));
+    padding-block: .5rem;
+    /*
+     * Its lines are balanced and centered, as a button's are: balancing does not narrow a box sized by its words,
+     * and lines kept to the start would leave the room they gave up inside the ink at the end.
+     */
+    text-align: center;
+    text-wrap: balance;
+    /* At rest it is above the viewport and cannot be pressed; it keeps its place in the tab order. */
+    opacity: 0;
+    translate: 0 calc(-100% - 1rem);
+    pointer-events: none;
+    transition: translate var(--duration-quick) var(--easing-glide), opacity var(--duration-quick) var(--easing-glide);
+
+    &:focus {
+      opacity: 1;
+      translate: 0 0;
+      pointer-events: auto;
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    /* Shown, it answers as the primary button does: a lighter face under the pointer, the well under a press. */
+    @media (hover: hover) {
+      &:focus:hover {
+        @apply --control-ink-hover;
+      }
+    }
+
+    &:focus:active {
+      @apply --control-ink-pressed;
+    }
+
+    /* Where words run from the right, the start corner is the right one, clear of the notch on that side. */
+    &:dir(rtl) {
+      inset-inline-start: max(.5rem, env(safe-area-inset-right));
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        @apply --touch-target;
+      }
+    }
+
+    /* With reduced motion it appears where it stands, without the drop, and still fades in and out. */
+    @media (prefers-reduced-motion: reduce) {
+      translate: none;
+      transition-property: opacity;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid ButtonText;
+      outline-offset: -1px;
+    }
+  }
+
+  .skip[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

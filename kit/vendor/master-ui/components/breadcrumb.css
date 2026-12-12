@@ -1,0 +1,107 @@
+/*
+ * Breadcrumb: the path to the current page, as an ordered list of links inside a <nav>.
+ * Quiet ink for the way back, strong ink for where you are, and a small chevron between steps.
+ */
+@layer components.ui {
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    line-height: 1.4;
+    list-style: none;
+  }
+
+  .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-width: 0;
+
+    &:not(:first-child)::before {
+      content: '';
+      flex: none;
+      width: .875rem;
+      height: .875rem;
+      background: var(--color-text-disabled);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &:dir(rtl)::before {
+      scale: -1 1;
+    }
+
+    /* As heavy as the separator's own rule, or its ink would turn to Canvas and the chevron vanish. */
+    @media (forced-colors: active) {
+      &:not(:first-child)::before {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * A step: a link, or the current page with aria-current="page". Long names end in an ellipsis. The clip lets a
+   * margin of the link's own through, where its touch target reaches; the ellipsis is still cut at its edge.
+   */
+  .breadcrumb-link {
+    position: relative;
+    max-width: 16rem;
+    border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: .875rem;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* The link answers a press with its own ink, as a contents link does; the browser's grey flash would double it. */
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--duration-quick) var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the strong ink, as under the pointer, so a tap is answered too. */
+    &:active {
+      color: var(--color-text-strong);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    /* On touch a step is 44px tall where a finger lands; its words keep their line. */
+    @media (pointer: coarse) {
+      &::after {
+        @apply --touch-target-block;
+      }
+    }
+  }
+
+  /*
+   * A button that stands for folded steps (an ellipsis that opens a menu) draws only its glyph at rest, so it
+   * keeps the line's height and stands as near its separators as a word does: it reaches above and below the
+   * line, and into the gaps beside it, by its own padding, short of the separators.
+   */
+  .breadcrumb-item .btn {
+    margin-block: calc((var(--font-size-secondary) * 1.4 - var(--btn-height)) / 2);
+    margin-inline: calc((var(--icon-size) - var(--btn-height)) / 2 + .25rem);
+  }
+
+  :is(.breadcrumb, .breadcrumb-item)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,8 +1,0 @@
-/* 進度條 */
-.klp-progress { display: flex; flex-wrap: wrap; gap: var(--klp-space-gap); align-items: center; }
-.klp-progress progress { flex: 1; min-width: 0; appearance: none; border: 0; height: var(--klp-space-2); border-radius: var(--klp-space-0_5); background: var(--klp-color-surface-inset); overflow: hidden; accent-color: var(--klp-color-interaction); }
-.klp-progress progress::-webkit-progress-bar { background: var(--klp-color-surface-inset); border-radius: var(--klp-space-0_5); }
-.klp-progress progress::-webkit-progress-value { background: var(--klp-color-text-muted); border-radius: var(--klp-space-0_5); }
-.klp-progress progress::-moz-progress-bar { background: var(--klp-color-text-muted); border-radius: var(--klp-space-0_5); }
-.klp-progress progress:indeterminate { background: repeating-linear-gradient(90deg, var(--klp-color-text-muted) 0 25%, var(--klp-color-surface-inset) 25% 50%); }
-.klp-progress progress:indeterminate::-webkit-progress-bar { background: transparent; }

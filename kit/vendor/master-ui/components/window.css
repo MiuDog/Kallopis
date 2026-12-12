@@ -1,0 +1,152 @@
+/*
+ * Window: the frame of an application around a screenshot, a demo or a few lines of a terminal.
+ * A lifted sheet with a 12px corner. Its bar is a quieter tone over a hairline and carries three marks at
+ * the start, drawn from one element in the ink of a line, with no hue: the frame says "this is a window"
+ * and leaves the color to what it shows. A title stands in the middle of the bar, or an address in a small
+ * well. The body is cut by the window's own corner, so a picture runs to the edge.
+ */
+@layer components.ui {
+  .window {
+    --window-radius: var(--radius-control-lg);
+    --window-bar-height: 2.5rem;
+    --surface-color: var(--color-surface-raised);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    border-radius: calc(var(--window-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    /* The bar's tone and a picture in the body are finished by the window's corner. */
+    overflow: clip;
+    background: var(--color-surface-raised);
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-lifted);
+
+    /* One contour and no lift, for a window on a tray or in a dense page. */
+    &.window-flat {
+      box-shadow: var(--shadow-flat);
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* The bar: the marks at the start, the title or the address in the middle, and room for a control at the end. */
+  .window-bar {
+    display: grid;
+    flex: none;
+    /* The sides never shrink below what they hold, so a long title is cut instead of running under the marks. */
+    grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    align-items: center;
+    gap: .75rem;
+    min-height: var(--window-bar-height);
+    padding: 0 .875rem;
+    border-block-end: 1px solid var(--color-line-hair);
+    @apply --surface-sheet;
+    box-shadow: inset 0 1px 0 var(--color-highlight);
+  }
+
+  /* Three marks, 11px each, 8px apart: discs of the line ink with a faint edge of their own. */
+  .window-controls {
+    --window-mark: var(--color-line-strong);
+    display: block;
+    width: 3.0625rem;
+    height: .6875rem;
+    background:
+      radial-gradient(circle at 5.5px 50%, var(--window-mark) 5px, transparent 5.5px),
+      radial-gradient(circle at 24.5px 50%, var(--window-mark) 5px, transparent 5.5px),
+      radial-gradient(circle at 43.5px 50%, var(--window-mark) 5px, transparent 5.5px);
+
+    @media (forced-colors: active) {
+      --window-mark: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  .window-title {
+    grid-column: 2;
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--font-size-secondary)/1.2 var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /*
+   * An address instead of a title: a small well in the middle of the bar, as a browser has. The icon and the
+   * address are one centered line of text, so an address longer than the well keeps its start in view and ends
+   * in an ellipsis: a line too long for its box starts at its start edge. The icon's margin is the gap.
+   */
+  .window-address {
+    --icon-size: .75rem;
+    --icon-offset: 0 .375rem;
+    display: block;
+    grid-column: 2;
+    width: min(100%, 16rem);
+    min-width: 0;
+    height: 1.625rem;
+    padding: 0 .75rem;
+    border-radius: calc((var(--window-radius) - .25rem) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: hidden;
+    background: var(--color-surface-inset);
+    color: var(--color-text-muted);
+    box-shadow: var(--shadow-pressed);
+    font: 400 var(--font-size-caption)/1.625rem var(--font-family-sans);
+    font-feature-settings: inherit;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    /* Shadows are not drawn here, so the well keeps its edge as a rule. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* What stands at the end of the bar. */
+  .window-end {
+    display: inline-flex;
+    grid-column: 3;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .25rem;
+    min-width: 0;
+    color: var(--color-text-muted);
+
+    /*
+     * A button at the end keeps one even inset to the window's contour, as far from its edge as from the top and
+     * the foot of the bar, and a corner that much smaller than the window's, so its face is concentric with the
+     * window's corner when it shows. The end is the last part the bar draws: a popover, a hidden part or a copy
+     * button's unseen status may follow the button and takes no room. :is() forgives a browser that cannot count
+     * only what is drawn, which keeps the last child.
+     */
+    .btn:is(:last-child, :nth-last-child(1 of :not([popover], [hidden], .copy-status))) {
+      --window-end-inset: calc((var(--window-bar-height) - var(--btn-height)) / 2);
+      /* The button multiplies its radius by the corner scale itself, so the inset is divided by it here. */
+      --btn-radius: calc(var(--window-radius) - var(--window-end-inset) / var(--corner-scale));
+      margin-inline-end: calc(var(--window-end-inset) - .875rem);
+    }
+  }
+
+  /* What the window shows. It has no padding: a picture or a video meets the frame. */
+  .window-body {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  :is(.window, .window-bar, .window-controls, .window-address, .window-end, .window-body)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

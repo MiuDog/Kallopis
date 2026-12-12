@@ -1,24 +1,16 @@
-// Kallopis 設計包核心：解析、驗證、別名解析、推導與輸出 CSS。
-// 零相依 ESM，Node 與瀏覽器共用；不讀檔案系統，schema 與基準 token 由呼叫端傳入。
+// Kallopis 設計包核心（格式 v2）：在原樣搬入的 master-ui token 之上，解析、驗證設計包並輸出覆寫用的 CSS。
+// 零相依 ESM，Node 與瀏覽器共用；不讀檔案系統，schema、token 清單與元件規格由呼叫端傳入。
 //
-// 驗證順序固定：format／version → JSON Schema 與 token 樹結構 → 路徑與型別 → 值 → 別名。
+// 設計包只寫「和基準不同的值」：token 以 master-ui 的 CSS 變數名稱為鍵、CSS 值為字串；
+// 元件專屬變數以 master-ui 規格名稱分組。輸出的 CSS 不分層（unlayered），因此一定蓋過 master-ui 在 @layer 中的預設值。
+//
+// 驗證順序固定：JSON → format／version → JSON Schema → 未知 token、元件或變數 → 值的語法 → 變數參照。
 // 任一階段失敗即回傳錯誤清單，不丟例外、不回傳部分結果。
 
 export const PACKAGE_FORMAT = 'kallopis.design-package';
-export const PACKAGE_VERSION = 1;
-export const CSS_PREFIX = '--klp-';
-const EXT_KEY = 'dev.kallopis';
-const COMPONENTS = 'components';
-const ALIAS = /^\{([^{}]+)\}$/;
-const TOKEN_KEYS = new Set(['$type', '$value', '$description', '$extensions']);
-const TYPES = new Set(['color', 'dimension', 'number', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'shadow']);
-const FONT_WEIGHTS = {
-	thin: 100, hairline: 100, 'extra-light': 200, 'ultra-light': 200, light: 300,
-	normal: 400, regular: 400, book: 400, medium: 500, 'semi-bold': 600, 'demi-bold': 600,
-	bold: 700, 'extra-bold': 800, 'ultra-bold': 800, black: 900, heavy: 900,
-	'extra-black': 950, 'ultra-black': 950,
-};
-const GENERIC_FONTS = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'fangsong']);
+export const PACKAGE_VERSION = 2;
+export const BASES = ['moonstone', 'paper'];
+export const SCHEMES = ['auto', 'light', 'dark'];
 
 // ---------- 小型 JSON Schema 驗證器（只支援本庫 schema 用到的關鍵字） ----------
 
@@ -40,9 +32,6 @@ export function validateSchema(value, schema, root = schema, at = '') {
 		if (schema.minLength !== undefined && value.length < schema.minLength) errors.push({ path: at, code: 'schema', message: `長度至少 ${schema.minLength}` });
 		if (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)) errors.push({ path: at, code: 'schema', message: `格式不符：${schema.pattern}` });
 	}
-	if (Array.isArray(value) && schema.items) {
-		value.forEach((item, index) => errors.push(...validateSchema(item, schema.items, root, `${at}[${index}]`)));
-	}
 	if (isPlainObject(value)) {
 		for (const key of schema.required ?? []) {
 			if (!(key in value)) errors.push({ path: join(at, key), code: 'schema', message: '缺少必要欄位' });
@@ -50,6 +39,7 @@ export function validateSchema(value, schema, root = schema, at = '') {
 		for (const [key, child] of Object.entries(value)) {
 			const childSchema = schema.properties?.[key];
 			if (childSchema) errors.push(...validateSchema(child, childSchema, root, join(at, key)));
+			else if (schema.propertyNames?.pattern && !new RegExp(schema.propertyNames.pattern, 'u').test(key)) errors.push({ path: join(at, key), code: 'schema', message: `名稱格式不符：${schema.propertyNames.pattern}` });
 			else if (schema.additionalProperties === false) errors.push({ path: join(at, key), code: 'schema', message: '不允許的欄位' });
 			else if (isPlainObject(schema.additionalProperties)) errors.push(...validateSchema(child, schema.additionalProperties, root, join(at, key)));
 		}
@@ -60,69 +50,83 @@ export function validateSchema(value, schema, root = schema, at = '') {
 function matchesType(value, type) {
 	switch (type) {
 		case 'object': return isPlainObject(value);
-		case 'array': return Array.isArray(value);
 		case 'string': return typeof value === 'string';
-		case 'number': return typeof value === 'number' && Number.isFinite(value);
 		case 'integer': return Number.isInteger(value);
-		case 'boolean': return typeof value === 'boolean';
 		default: return false;
 	}
 }
 
-// ---------- token 樹 ----------
+// ---------- 基準 token ----------
 
-// 走訪 DTCG token 樹，回傳 { tokens: Map<path, node>, errors }。
-// prefix 為路徑前綴（components 樹使用 "components"）。
-export function flattenTree(tree, prefix = '', inheritedType) {
-	const tokens = new Map();
-	const errors = [];
-	walk(tree, prefix, inheritedType);
-	return { tokens, errors };
-
-	function walk(node, path, groupType) {
-		if (!isPlainObject(node)) {
-			errors.push({ path, code: 'schema', message: 'token 樹的節點必須是物件' });
-			return;
-		}
-		const type = node.$type ?? groupType;
-		if ('$value' in node) {
-			for (const key of Object.keys(node)) {
-				if (!TOKEN_KEYS.has(key)) errors.push({ path: join(path, key), code: 'schema', message: 'token 不可同時是群組，或含有未知的 $ 欄位' });
-			}
-			tokens.set(path, { ...node, $type: type });
-			return;
-		}
-		for (const [key, child] of Object.entries(node)) {
-			if (key.startsWith('$')) {
-				if (key !== '$type' && key !== '$description' && key !== '$extensions') errors.push({ path: join(path, key), code: 'schema', message: '群組不允許此 $ 欄位' });
-				continue;
-			}
-			if (/[.{}]/.test(key) || key === '') {
-				errors.push({ path: join(path, key), code: 'schema', message: 'token 名稱不可為空，也不可包含 . { }' });
-				continue;
-			}
-			walk(child, join(path, key), type);
-		}
-	}
+// token 型別由名稱前綴決定，與 master-ui theme.css 的分組一致
+export function tokenType(name) {
+	if (name.startsWith('--color-')) return 'color';
+	if (name.startsWith('--shadow-')) return 'shadow';
+	if (name.startsWith('--font-family-')) return 'fontFamily';
+	if (name.startsWith('--font-weight-')) return 'fontWeight';
+	if (name.startsWith('--duration-')) return 'duration';
+	if (name.startsWith('--easing-')) return 'easing';
+	return 'dimension';
 }
 
-// 載入基準 token：檢查結構、型別與 CSS 變數名稱不衝突。基準有誤時直接丟例外（屬於本庫的錯）。
-export function loadBase(baseTree) {
-	const { tokens, errors } = flattenTree(baseTree);
-	const names = new Map();
-	for (const [path, node] of tokens) {
-		if (!TYPES.has(node.$type)) errors.push({ path, code: 'type', message: `基準 token 缺少或使用不支援的 $type：${node.$type}` });
-		const name = cssVarName(path);
-		if (names.has(name)) errors.push({ path, code: 'schema', message: `CSS 變數名稱與 ${names.get(name)} 衝突：${name}` });
-		names.set(name, path);
-	}
-	if (errors.length) throw new Error(`基準 token 不合法：\n${errors.map(formatError).join('\n')}`);
-	return tokens;
+export const TYPE_LABELS = { color: '色彩', shadow: '陰影', fontFamily: '字型', fontWeight: '字重', dimension: '尺寸', duration: '時間', easing: '曲線' };
+
+// 由 master-ui 的 dist/theme.json 建立基準：Map<name, { name, type, value }>；value 為 null 表示主題可選擇性設定的掛勾
+export function loadBase(themeJson) {
+	const base = new Map();
+	for (const { name, value } of themeJson.tokens) base.set(name, { name, type: tokenType(name), value: value ?? null });
+	if (base.size === 0) throw new Error('master-ui theme.json 沒有任何 token');
+	return base;
 }
 
-// ---------- 解析設計包 ----------
+// 從 master-ui 發行的整份 CSS（standalone.css、themes/paper.css）讀出主題 token 的實際值：
+// 只取 :root 規則中、不在 @media／@supports／@container 內的宣告，後出現的覆蓋先出現的（與瀏覽器 cascade 相同）
+export function readThemeValues(css) {
+	const values = new Map();
+	const stack = [];
+	let buf = '';
+	let paren = 0;
+	for (let i = 0; i < css.length; i++) {
+		const ch = css[i];
+		if (ch === '/' && css[i + 1] === '*') {
+			i = css.indexOf('*/', i + 2) + 1;
+			if (i === 0) break;
+			continue;
+		}
+		if (ch === '(') paren++;
+		else if (ch === ')') paren--;
+		if (paren > 0) {
+			buf += ch;
+			continue;
+		}
+		if (ch === '{') {
+			stack.push(buf.trim());
+			buf = '';
+		} else if (ch === '}' || ch === ';') {
+			const m = /^(--[\w-]+)\s*:\s*([\s\S]+)$/.exec(buf.trim());
+			buf = '';
+			const rule = stack[stack.length - 1] ?? '';
+			if (m && /(^|,)\s*:root\b/.test(rule) && !stack.some((s) => /^@(media|supports|container)/.test(s))) values.set(m[1], m[2].trim());
+			if (ch === '}') stack.pop();
+		} else buf += ch;
+	}
+	return values;
+}
 
-// context：{ schema, base }，base 為 loadBase() 的結果或原始基準 token 樹。
+// 元件專屬變數：Map<元件名稱, Map<變數, { default, description, selector }>>，selector 為該元件的 root class
+export function loadComponentProperties(contracts) {
+	const out = new Map();
+	for (const contract of contracts) {
+		if (!contract.properties?.length) continue;
+		const root = contract.classes.find((c) => c.kind === 'root')?.name ?? contract.name;
+		out.set(contract.name, new Map(contract.properties.map((p) => [p.name, { default: p.default ?? null, description: p.description ?? '', selector: `.${root}` }])));
+	}
+	return out;
+}
+
+// ---------- 解析 ----------
+
+// context：{ schema, base: loadBase(...), components: loadComponentProperties(...) }
 export function parsePackage(input, context) {
 	let data = input;
 	if (typeof input === 'string') {
@@ -136,202 +140,147 @@ export function parsePackage(input, context) {
 
 	// 1. format 與 version
 	if (data.format !== PACKAGE_FORMAT) return fail([{ path: 'format', code: 'format', message: `不是 Kallopis 設計包（format 必須是 "${PACKAGE_FORMAT}"）` }]);
+	if (data.version === 1) return fail([{ path: 'version', code: 'version', message: '這是舊版（v1，klp token）的設計包；Kit 改用 master-ui 後只接受 version 2' }]);
 	if (data.version !== PACKAGE_VERSION) return fail([{ path: 'version', code: 'version', message: `不支援的版本 ${JSON.stringify(data.version)}，目前只接受 ${PACKAGE_VERSION}` }]);
 
-	// 2. JSON Schema 與 token 樹結構
+	// 2. JSON Schema
 	const schemaErrors = validateSchema(data, context.schema);
-	const tokenTree = isPlainObject(data.tokens) ? flattenTree(data.tokens) : { tokens: new Map(), errors: [] };
-	const componentTree = isPlainObject(data.components) ? flattenTree(data.components, COMPONENTS) : { tokens: new Map(), errors: [] };
-	const structureErrors = [...schemaErrors, ...prefixPaths(tokenTree.errors, 'tokens'), ...prefixPaths(componentTree.errors, '')];
-	if (structureErrors.length) return fail(structureErrors);
+	if (schemaErrors.length) return fail(schemaErrors);
 
-	// 3–5. 路徑、型別、值與別名
-	const base = context.base instanceof Map ? context.base : loadBase(context.base);
-	const overrides = new Map([...tokenTree.tokens, ...componentTree.tokens]);
-	const result = resolveInternal(base, overrides, data.base);
-	if (result.errors.length) return fail(result.errors);
-	return { ok: true, package: data, tokens: result.tokens };
-}
-
-// 解析已通過驗證的設計包，回傳 Map<path, entry>。輸入不合法時丟例外。
-export function resolveTokens(pkg, context) {
-	const parsed = parsePackage(pkg, context);
-	if (!parsed.ok) throw new Error(`設計包不合法：\n${parsed.errors.map(formatError).join('\n')}`);
-	return parsed.tokens;
-}
-
-function resolveInternal(base, overrides, mode) {
+	// 3–5. 名稱、值、參照
 	const errors = [];
-	const effective = new Map();
-	for (const [path, node] of base) {
-		const modeValue = mode === 'dark' ? node.$extensions?.[EXT_KEY]?.dark : undefined;
-		effective.set(path, { type: node.$type, value: modeValue ?? node.$value, description: node.$description ?? '', overridden: false });
-	}
-	for (const [path, node] of overrides) {
-		const target = effective.get(path);
-		if (!target) {
-			errors.push({ path, code: 'unknown-token', message: '基準中沒有這個 token' });
-			continue;
-		}
-		if (node.$type !== undefined && node.$type !== target.type) {
-			errors.push({ path, code: 'type-mismatch', message: `$type 必須是 ${target.type}，收到 ${node.$type}` });
-			continue;
-		}
-		effective.set(path, { ...target, value: node.$value, overridden: true });
-	}
-	for (const [path, entry] of effective) {
-		if (aliasTarget(entry.value) !== null) continue;
-		const message = checkValue(entry.type, entry.value);
-		if (message) errors.push({ path, code: 'value', message });
-	}
-	if (errors.length) return { errors, tokens: new Map() };
-
+	const known = new Set(context.base.keys());
+	for (const props of context.components.values()) for (const name of props.keys()) known.add(name);
 	const tokens = new Map();
-	for (const [path, entry] of effective) {
-		const chain = [path];
-		let current = entry;
-		let failed = false;
-		while (aliasTarget(current.value) !== null) {
-			const next = aliasTarget(current.value);
-			if (chain.includes(next)) {
-				errors.push({ path, code: 'alias-cycle', message: `別名形成循環：${[...chain, next].join(' → ')}` });
-				failed = true;
-				break;
-			}
-			const target = effective.get(next);
-			if (!target) {
-				errors.push({ path, code: 'alias-missing', message: `別名指向不存在的 token：{${next}}` });
-				failed = true;
-				break;
-			}
-			if (target.type !== entry.type) {
-				errors.push({ path, code: 'alias-type', message: `別名型別不符：${entry.type} 不能指向 ${target.type} 的 {${next}}` });
-				failed = true;
-				break;
-			}
-			chain.push(next);
-			current = target;
+	for (const [name, value] of Object.entries(data.tokens ?? {})) {
+		const entry = context.base.get(name);
+		const path = `tokens.${name}`;
+		if (!entry) {
+			errors.push({ path, code: 'unknown-token', message: 'master-ui 沒有這個 token' });
+			continue;
 		}
-		if (failed) continue;
-		const alias = aliasTarget(entry.value);
-		tokens.set(path, {
-			path,
-			type: entry.type,
-			cssVar: cssVarName(path),
-			value: entry.value,
-			aliasOf: alias,
-			resolved: current.value,
-			css: alias !== null ? `var(${cssVarName(alias)})` : valueToCss(entry.type, entry.value),
-			description: entry.description,
-			overridden: entry.overridden,
-		});
+		const problem = checkValue(entry.type, value) ?? checkReferences(value, known, name);
+		if (problem) errors.push({ path, code: problem.code, message: problem.message });
+		else tokens.set(name, value.trim());
 	}
-	return { errors, tokens: errors.length ? new Map() : tokens };
+	const components = new Map();
+	for (const [component, props] of Object.entries(data.components ?? {})) {
+		const allowed = context.components.get(component);
+		if (!allowed) {
+			errors.push({ path: `components.${component}`, code: 'unknown-component', message: 'master-ui 沒有這個元件，或它沒有公開變數' });
+			continue;
+		}
+		const values = new Map();
+		for (const [name, value] of Object.entries(props)) {
+			const path = `components.${component}.${name}`;
+			if (!allowed.has(name)) {
+				errors.push({ path, code: 'unknown-property', message: `${component} 沒有公開這個變數` });
+				continue;
+			}
+			const problem = checkValue('any', value) ?? checkReferences(value, known, name);
+			if (problem) errors.push({ path, code: problem.code, message: problem.message });
+			else values.set(name, value.trim());
+		}
+		if (values.size) components.set(component, values);
+	}
+	if (errors.length) return fail(errors);
+	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', tokens, components };
+}
+
+// 值的語法檢查：不執行瀏覽器，只擋明顯錯誤與會跳出宣告的字元
+function checkValue(type, value) {
+	if (typeof value !== 'string' || value.trim() === '') return { code: 'value', message: '值必須是非空字串' };
+	const v = value.trim();
+	if (/[;{}<>]/.test(v) || /!important/i.test(v)) return { code: 'value', message: '值不可包含 ; { } < > 或 !important' };
+	let depth = 0;
+	for (const ch of v) {
+		if (ch === '(') depth++;
+		else if (ch === ')' && --depth < 0) break;
+	}
+	if (depth !== 0) return { code: 'value', message: '括號不成對' };
+	const usesVar = /^(var|calc|min|max|clamp|light-dark)\(/.test(v);
+	switch (type) {
+		case 'color':
+			if (!usesVar && !/^(#[0-9a-f]{3,8}|(oklch|oklab|lch|lab|rgb|rgba|hsl|hsla|hwb|color|color-mix)\(|transparent$|currentcolor$|[a-z]+$)/i.test(v)) return { code: 'value', message: '不是色彩值（例如 oklch(60% .1 250)、#3366ff、light-dark(…, …)）' };
+			if (/^#/.test(v) && !/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) return { code: 'value', message: 'hex 色彩長度必須是 3、4、6 或 8' };
+			break;
+		case 'dimension':
+			if (!usesVar && !/^-?(\d+|\d*\.\d+)(px|rem|em|%)?$/.test(v)) return { code: 'value', message: '不是尺寸（例如 .625rem、10px）' };
+			break;
+		case 'duration':
+			if (!usesVar && !/^(\d+|\d*\.\d+)(ms|s)$/.test(v)) return { code: 'value', message: '不是時間（例如 160ms、.28s）' };
+			break;
+		case 'fontWeight':
+			if (!usesVar && !/^(\d{1,3}|normal|bold)$/.test(v)) return { code: 'value', message: '不是字重（例如 460）' };
+			break;
+		case 'easing':
+			if (!usesVar && !/^(cubic-bezier\(|steps\(|linear|ease)/.test(v)) return { code: 'value', message: '不是時間曲線（例如 cubic-bezier(.22, 1, .36, 1)）' };
+			break;
+		default:
+			break;
+	}
+	return null;
+}
+
+// var(--x) 只能指向 master-ui 的 token 或元件變數，且不可指向自己
+function checkReferences(value, known, self) {
+	for (const m of value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+		if (m[1] === self) return { code: 'reference', message: '不可參照自己' };
+		if (!known.has(m[1])) return { code: 'reference', message: `參照了不存在的變數 ${m[1]}` };
+	}
+	return null;
 }
 
 // ---------- 輸出 ----------
 
-export function toCss(tokens, selector = ':root') {
-	const lines = [...tokens.values()].map((entry) => `\t${entry.cssVar}: ${entry.css};`);
-	return `${selector} {\n${lines.join('\n')}\n}\n`;
-}
+// 輸出覆寫用 CSS，依 master-ui 的 cascade layer 規則放置：
+// token 放進 @layer theme（與 master-ui 主題同層、後載入者勝出）；固定明暗放進 @layer base；元件變數放進 @layer components，
+// 依 master-ui README，components 層的規則一定蓋過 components.ui，包含尺寸 modifier 與 :hover 等狀態。
+// 開頭重複 master-ui 的層順序宣告，因此本檔即使先於 standalone.css 載入，層的順序也不會亂。
+export const LAYER_ORDER = '@layer theme, base, defaults, components, utilities;';
 
-// 路徑轉 CSS 變數：color.surfaceMuted → --klp-color-surface-muted；components.button.paddingX → --klp-button-padding-x
-export function cssVarName(path) {
-	const segments = path.split('.');
-	if (segments[0] === COMPONENTS) segments.shift();
-	return CSS_PREFIX + segments.map(kebab).join('-');
-}
-
-function kebab(segment) {
-	return segment.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-}
-
-export function valueToCss(type, value) {
-	switch (type) {
-		case 'color': return colorToHex(value);
-		case 'dimension':
-		case 'duration': return `${value.value}${value.unit}`;
-		case 'number': return String(value);
-		case 'fontWeight': return String(typeof value === 'string' ? FONT_WEIGHTS[value] : value);
-		case 'fontFamily': return (Array.isArray(value) ? value : [value]).map(quoteFont).join(', ');
-		case 'cubicBezier': return `cubic-bezier(${value.join(', ')})`;
-		case 'shadow': return (Array.isArray(value) ? value : [value]).map(shadowToCss).join(', ');
-		default: throw new Error(`不支援的型別：${type}`);
+export function toCss(parsed, context, selector = ':root') {
+	const lines = [];
+	for (const [name, value] of parsed.tokens) lines.push(`\t\t${name}: ${value};`);
+	let css = `${LAYER_ORDER}\n`;
+	// master-ui 在 @layer base 宣告 :root { color-scheme: light dark }，固定明暗必須寫在同一層、後載入才會生效
+	if (parsed.scheme !== 'auto') css += `@layer base {\n\t${selector} {\n\t\tcolor-scheme: ${parsed.scheme};\n\t}\n}\n`;
+	if (lines.length) css += `@layer theme {\n\t${selector} {\n${lines.join('\n')}\n\t}\n}\n`;
+	const rules = [];
+	for (const [component, values] of parsed.components) {
+		const rootSelector = context.components.get(component).values().next().value.selector;
+		const scoped = selector === ':root' ? rootSelector : `${selector} ${rootSelector}`;
+		rules.push(`\t${scoped} {\n${[...values].map(([n, v]) => `\t\t${n}: ${v};`).join('\n')}\n\t}`);
 	}
+	if (rules.length) css += `@layer components {\n${rules.join('\n')}\n}\n`;
+	return css;
 }
 
-function shadowToCss(layer) {
-	const parts = [layer.offsetX, layer.offsetY, layer.blur, layer.spread].map((d) => `${d.value}${d.unit}`);
-	return `${layer.inset ? 'inset ' : ''}${parts.join(' ')} ${colorToHex(layer.color)}`;
-}
-
-function quoteFont(name) {
-	return GENERIC_FONTS.has(name) ? name : `"${name.replace(/"/g, '\\"')}"`;
-}
-
-function colorToHex(value) {
-	if (typeof value === 'string') {
-		const hex = value.toLowerCase();
-		return hex.length === 9 && hex.endsWith('ff') ? hex.slice(0, 7) : hex;
+// 某個 token 在指定基準下的值（設計包沒有覆寫時顯示用）
+export function baseValue(context, name, base = 'moonstone') {
+	if (base !== 'moonstone') {
+		const variant = context.variants?.[base];
+		if (variant?.has(name)) return variant.get(name);
 	}
-	const channels = value.components.map((c) => Math.round(c * 255));
-	const alpha = value.alpha ?? 1;
-	const parts = alpha < 1 ? [...channels, Math.round(alpha * 255)] : channels;
-	return `#${parts.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
+	return context.base.get(name)?.value ?? null;
 }
 
-// ---------- 值檢查 ----------
-
-function checkValue(type, value) {
-	switch (type) {
-		case 'color':
-			if (typeof value === 'string') return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(value) ? null : '色彩字串必須是 #rrggbb 或 #rrggbbaa';
-			if (!isPlainObject(value)) return '色彩必須是 DTCG 色彩物件或 #rrggbb 字串';
-			if (value.colorSpace !== 'srgb') return 'v1 只支援 colorSpace "srgb"';
-			if (!Array.isArray(value.components) || value.components.length !== 3 || !value.components.every((c) => typeof c === 'number' && c >= 0 && c <= 1)) return 'components 必須是三個 0–1 的數字';
-			if (value.alpha !== undefined && !(typeof value.alpha === 'number' && value.alpha >= 0 && value.alpha <= 1)) return 'alpha 必須是 0–1 的數字';
-			return null;
-		case 'dimension':
-			return isPlainObject(value) && typeof value.value === 'number' && Number.isFinite(value.value) && (value.unit === 'px' || value.unit === 'rem') ? null : '尺寸必須是 { value: 數字, unit: "px" | "rem" }';
-		case 'duration':
-			return isPlainObject(value) && typeof value.value === 'number' && value.value >= 0 && (value.unit === 'ms' || value.unit === 's') ? null : '時間必須是 { value: 非負數字, unit: "ms" | "s" }';
-		case 'number':
-			return typeof value === 'number' && Number.isFinite(value) ? null : '必須是數字';
-		case 'fontWeight':
-			if (typeof value === 'number') return value >= 1 && value <= 1000 ? null : '字重必須介於 1–1000';
-			return typeof value === 'string' && value in FONT_WEIGHTS ? null : '字重必須是 1–1000 的數字或 DTCG 字重關鍵字';
-		case 'fontFamily':
-			if (typeof value === 'string') return value.trim() ? null : '字型名稱不可為空';
-			return Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string' && v.trim()) ? null : '字型必須是字串或非空字串陣列';
-		case 'cubicBezier':
-			return Array.isArray(value) && value.length === 4 && value.every((v) => typeof v === 'number' && Number.isFinite(v)) && value[0] >= 0 && value[0] <= 1 && value[2] >= 0 && value[2] <= 1 ? null : '貝茲曲線必須是 [x1, y1, x2, y2]，x 介於 0–1';
-		case 'shadow': {
-			const layers = Array.isArray(value) ? value : [value];
-			if (!layers.length) return '陰影至少要有一層';
-			for (const layer of layers) {
-				if (!isPlainObject(layer)) return '陰影每一層必須是物件';
-				const colorError = checkValue('color', layer.color);
-				if (colorError) return `陰影色彩：${colorError}（v1 不支援在陰影內使用別名）`;
-				for (const key of ['offsetX', 'offsetY', 'blur', 'spread']) {
-					if (checkValue('dimension', layer[key])) return `陰影的 ${key} 必須是 { value, unit: "px" | "rem" }`;
-				}
-				if (layer.blur.value < 0) return '陰影的 blur 不可為負';
-				if (layer.inset !== undefined && typeof layer.inset !== 'boolean') return '陰影的 inset 必須是布林值';
-			}
-			return null;
-		}
-		default:
-			return `不支援的型別：${type}`;
+// 把 light-dark(A, B) 拆成 [A, B]；不是 light-dark 時回傳 null
+export function splitLightDark(value) {
+	const v = value?.trim();
+	if (!v?.startsWith('light-dark(') || !v.endsWith(')')) return null;
+	const inner = v.slice('light-dark('.length, -1);
+	let depth = 0;
+	for (let i = 0; i < inner.length; i++) {
+		if (inner[i] === '(') depth++;
+		else if (inner[i] === ')') depth--;
+		else if (inner[i] === ',' && depth === 0) return [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
 	}
+	return null;
 }
 
-// ---------- 工具 ----------
-
-function aliasTarget(value) {
-	if (typeof value !== 'string') return null;
-	const match = ALIAS.exec(value);
-	return match ? match[1] : null;
+export function formatError(error) {
+	return error.path ? `[${error.code}] ${error.path}：${error.message}` : `[${error.code}] ${error.message}`;
 }
 
 function isPlainObject(value) {
@@ -342,14 +291,6 @@ function join(base, key) {
 	return base ? `${base}.${key}` : key;
 }
 
-function prefixPaths(errors, prefix) {
-	return prefix ? errors.map((e) => ({ ...e, path: join(prefix, e.path) })) : errors;
-}
-
 function fail(errors) {
 	return { ok: false, errors };
-}
-
-export function formatError(error) {
-	return `${error.path || '(根)'}：${error.message}`;
 }

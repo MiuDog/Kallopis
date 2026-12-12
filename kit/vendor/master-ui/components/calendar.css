@@ -1,0 +1,390 @@
+/*
+ * Calendar: a month of days to pick from, as an ARIA grid of buttons.
+ * The stylesheet draws every state and leaves the dates and the keys to the script that fills it: today is
+ * aria-current="date" and carries a dot, a chosen day is aria-selected and fills with ink the way a checkbox
+ * does, and a range is a chip-toned band between two ink days. Weeks are rows on a subgrid, so the seven
+ * columns are declared once. It has no surface of its own: put it in a popover for a date picker, or a card.
+ *
+ * The title may hold a button that jumps to the months of the year and the years of a decade: they are cells of
+ * the same grid, three to a row, in the day's material, and the grid keeps the height of a six-week month so the
+ * calendar does not jump with it. Several months side by side are a calendar-month each, wrapping to a column
+ * where the row has no room; there the days outside a month are left blank, since the month beside it shows them.
+ */
+@layer components.ui {
+  .calendar {
+    --calendar-cell: 2.25rem;
+    --calendar-day-radius: var(--radius-control-sm);
+    /* The width of a month button, which a title with a button on one side only keeps free on the other. */
+    --calendar-turn: 2rem;
+    display: inline-grid;
+    gap: .5rem;
+    min-width: 0;
+    color: var(--color-text-strong);
+    font: 400 var(--font-size-secondary)/1 var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Several months side by side: a column of them where the row has no room. */
+  .calendar:has(.calendar-month) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem 1.5rem;
+  }
+
+  /* One month of several: its header and its grid. */
+  .calendar-month {
+    display: grid;
+    gap: .5rem;
+    min-width: 0;
+
+    /* A day of the month before or after is shown by that month, so here it only keeps its column. */
+    & .calendar-day-outside {
+      visibility: hidden;
+    }
+
+    /*
+     * So a range's band stops where the month does, not at a blank cell: it is rounded at the month's last day and
+     * at its first, as where a week ends, and an ink end there keeps its half of the band to itself.
+     */
+    & .calendar-day-range:not(.calendar-day-outside):has(+ .calendar-day-outside) {
+      border-start-end-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+      border-end-end-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+    }
+
+    & .calendar-day-outside + .calendar-day-range:not(.calendar-day-outside) {
+      border-start-start-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+      border-end-start-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+    }
+
+    & .calendar-day-range-start:not(.calendar-day-outside):has(+ .calendar-day-outside) {
+      background-image: none;
+    }
+
+    & .calendar-day-outside + .calendar-day-range-end:not(.calendar-day-outside) {
+      background-image: none;
+    }
+  }
+
+  /* Previous, the month, next. */
+  .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .calendar-title {
+    flex: 1 1 0;
+    margin: 0;
+    color: var(--color-text-strong);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--font-size-body)/1.4 var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    text-align: center;
+
+    /* In a month of several the title may have a month button on one side only; it stays over the middle. */
+    &:first-child {
+      margin-inline-start: calc(var(--calendar-turn) + .5rem);
+    }
+
+    &:last-child {
+      margin-inline-end: calc(var(--calendar-turn) + .5rem);
+    }
+  }
+
+  /* The title as a button: it shows the months of the year, then the years of the decade. */
+  .calendar-title-button {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0 .5rem;
+    border: 0;
+    border-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-feature-settings: inherit;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Like a day, it answers at once. */
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--color-surface-chip);
+      }
+    }
+
+    &:active:not(:disabled) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    /*
+     * At the decade there is nowhere further to go: it reads as the title it is. Forced colors would grey it as a
+     * disabled control; it keeps the title's ink there too.
+     */
+    &:disabled {
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: CanvasText;
+      }
+    }
+
+    /* On touch the target reaches 44px around the title, which keeps its height. */
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::after {
+        @apply --touch-target;
+      }
+    }
+  }
+
+  /* Seven columns; rows keep 2px apart so a range reads as one band per week. */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, var(--calendar-cell));
+    row-gap: 2px;
+
+    /* The months or the years: three columns over the same width. */
+    &:has(.calendar-period) {
+      grid-template-columns: repeat(3, 1fr);
+      width: calc(var(--calendar-cell) * 7);
+      gap: 4px;
+    }
+  }
+
+  /* A row of the grid: the weekday names, or a week of days, on the grid's own columns. */
+  .calendar-week {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .calendar-weekday {
+    display: grid;
+    place-items: center;
+    height: 1.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    font-weight: 400;
+  }
+
+  /* A day, or a month or a year: a button in a grid cell. */
+  .calendar-day, .calendar-period {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--calendar-cell);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-feature-settings: inherit;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+
+    /* A day answers at once, like a row in a menu. */
+    @media (hover: hover) {
+      &:hover:not(:disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"]) {
+        background: var(--color-surface-chip);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone. */
+    &:active:not(:disabled, [aria-disabled="true"], [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    /*
+     * Today keeps its place in the month with a dot under the number. It keeps the weight of every other day, so
+     * the number is as wide as it is on any other date.
+     */
+    &[aria-current="date"] {
+      &::after {
+        content: '';
+        position: absolute;
+        inset-block-end: .3125rem;
+        inset-inline-start: calc(50% - 1.5px);
+        width: 3px;
+        height: 3px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+    }
+
+    /* A day of the month before or after, shown to complete a week; a year of the decade before or after. */
+    &.calendar-day-outside, &.calendar-period-outside {
+      color: var(--color-text-muted);
+    }
+
+    /* Chosen: ink, with the line of light a checked checkbox has. */
+    &:is([aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--color-surface-inverse);
+      color: var(--color-text-inverse);
+      box-shadow: var(--shadow-ink-mark);
+    }
+
+    /* Inside a range: a chip-toned band that runs from cell to cell, rounded where a week ends. */
+    &.calendar-day-range {
+      border-radius: 0;
+      background: var(--color-surface-chip);
+      color: var(--color-text-strong);
+      box-shadow: none;
+
+      &:first-child {
+        border-start-start-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+        border-end-start-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+      }
+
+      &:last-child {
+        border-start-end-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+        border-end-end-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+      }
+    }
+
+    /*
+     * The ends of a range: the band covers the half of the cell that faces the range, and the ink day sits
+     * on it as a layer of its own, so the band meets the day's middle and not its rounded edge.
+     */
+    &:is(.calendar-day-range-start, .calendar-day-range-end) {
+      --calendar-band: to right;
+      border-radius: 0;
+      background: linear-gradient(var(--calendar-band), transparent 50%, var(--color-surface-chip) 0);
+      color: var(--color-text-inverse);
+      box-shadow: none;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: calc(var(--calendar-day-radius) * var(--corner-scale));
+        corner-shape: var(--corner-shape);
+        background: var(--color-surface-inverse);
+        box-shadow: var(--shadow-ink-mark);
+      }
+
+      &:dir(rtl) {
+        --calendar-band: to left;
+      }
+    }
+
+    &.calendar-day-range-end {
+      --calendar-band: to left;
+
+      &:dir(rtl) {
+        --calendar-band: to right;
+      }
+    }
+
+    /*
+     * A range of one day has no band, and a range that ends a week does not run past it. Only the band's image goes:
+     * in forced colors the day's fill is Highlight, which a background reset outweighed, leaving its number unseen.
+     */
+    &.calendar-day-range-start:is(.calendar-day-range-end, :last-child), &.calendar-day-range-end:first-child {
+      background-image: none;
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      z-index: 1;
+    }
+
+    /* The end of a range is a square cell under its ink day: the ring goes on the day, and follows its corner. */
+    &:is(.calendar-day-range-start, .calendar-day-range-end):focus-visible {
+      outline: none;
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      /*
+       * A button marked aria-disabled is not one the platform knows to grey: it is given the system's disabled ink.
+       * A chosen day keeps its highlighted text, which the rule after this one gives it.
+       */
+      &:is(:disabled, [aria-disabled="true"]) {
+        color: GrayText;
+      }
+
+      &:is([aria-selected="true"], [aria-pressed="true"], .calendar-day-range-start, .calendar-day-range-end) {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+
+      &.calendar-day-range {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+
+      /*
+       * Focus keeps its ring in the system's color. It follows the band's outline, which would otherwise take its
+       * place on a day inside a range, and it is given a color because the chosen days opt out of forced colors.
+       */
+      &:focus-visible, &:is(.calendar-day-range-start, .calendar-day-range-end):focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+
+      &::before {
+        display: none;
+      }
+
+      /* Today's dot is drawn in the current color, which forced colors would turn to the canvas: it keeps the text's. */
+      &[aria-current="date"]::after {
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  /* The ring of a range's end, on its ink day: written for the day alone, as only a day ends a range. */
+  .calendar-day:is(.calendar-day-range-start, .calendar-day-range-end):focus-visible::before {
+    @apply --focus-ring;
+  }
+
+  /*
+   * A month or a year: four rows as tall as the weekday names and six weeks, so the grid keeps the height of a
+   * six-week month.
+   */
+  .calendar-period {
+    height: calc((var(--calendar-cell) * 6 + 1.75rem) / 4);
+
+    /* The dot of today's month or year keeps the distance it has under a day's number. */
+    &[aria-current="date"]::after {
+      inset-block-end: calc(50% - .8125rem);
+    }
+  }
+
+  :is(
+    .calendar, .calendar-month, .calendar-header, .calendar-title-button, .calendar-grid,
+    .calendar-week, .calendar-weekday, .calendar-day, .calendar-period
+  )[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

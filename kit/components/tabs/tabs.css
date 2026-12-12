@@ -1,5 +1,0 @@
-/* 分頁：選中外觀與按鈕 selected 相同 */
-.klp-tabs { display: flex; flex-direction: column; gap: var(--klp-space-gap); min-width: 0; }
-.klp-tabs__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--klp-space-gap); }
-.klp-tabs__tab[aria-selected='true']:not(:disabled) { background: color-mix(in srgb, var(--klp-color-interaction) calc(var(--klp-opacity-focus-wash) * 100%), transparent); }
-.klp-tabs__panel { min-width: 0; }

@@ -1,0 +1,407 @@
+/*
+ * Chip: a small pill that is a choice or a value.
+ * As a label around a checkbox or a radio it is a filter: raised at rest, filled with ink when chosen,
+ * the way a checkbox fills. As a plain element it is a value that can carry a remove button.
+ * A chip is 28px tall (24px small, 32px large); its ends are true half circles, which tells it apart from a badge.
+ *
+ * Inside, a chip may hold a picture at its start (chip-media), a category dot (chip-dot), its words (chip-label,
+ * which shrinks and ends in an ellipsis), a count (a badge with chip-count) and a remove button. The words give
+ * way first; the picture, the count and the button keep their size. With chip-category a value takes its
+ * category's surface, text and line, and a filter keeps its raised face and shows the category in its dot.
+ */
+@layer components.ui {
+  .chip {
+    --chip-height: 1.75rem;
+    --chip-padding-x: .625rem;
+    --chip-font-size: var(--font-size-meta);
+    --chip-inset: .25rem;
+    --chip-remove-size: 1.25rem;
+    --icon-size: .875rem;
+    --icon-offset: -.0625rem;
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: .375rem;
+    min-height: var(--chip-height);
+    margin: 0;
+    padding: 0 var(--chip-padding-x);
+    border: 0;
+    border-radius: 999px;
+    corner-shape: round;
+    background: var(--color-surface-chip);
+    color: var(--color-text-strong);
+    box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-contour);
+    font: var(--font-weight-control) var(--chip-font-size)/1 var(--font-family-sans);
+    font-feature-settings: inherit;
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
+
+    &.chip-sm {
+      --chip-height: 1.5rem;
+      --chip-padding-x: .5rem;
+      --chip-font-size: var(--font-size-label);
+      --chip-inset: .1875rem;
+      --chip-remove-size: 1rem;
+      --icon-size: .75rem;
+      gap: .3125rem;
+    }
+
+    &.chip-lg {
+      --chip-height: 2rem;
+      --chip-padding-x: .75rem;
+      --chip-font-size: var(--font-size-control);
+      --chip-remove-size: 1.5rem;
+      --icon-size: 1rem;
+      gap: .4375rem;
+    }
+
+    /* A value of a category: its tinted surface, its text and its line. */
+    &.chip-category {
+      --chip-dot: var(--category-mark, var(--color-text-muted));
+
+      &:not(:has(.chip-input)) {
+        background: var(--category-surface, var(--color-surface-chip));
+        color: var(--category-text, var(--color-text-strong));
+        box-shadow: inset 0 0 0 var(--contour-width) var(--category-line, var(--color-line-contour));
+      }
+    }
+
+    /* Long words stop at the container's edge and end in an ellipsis. */
+    &:has(.chip-label) {
+      max-width: 100%;
+    }
+
+    /* A picture at the start stands as far from the end as from the top and bottom, so the curves are concentric. */
+    &:has(.chip-media:first-child) {
+      padding-inline-start: var(--chip-inset);
+    }
+
+    /* A count at the end, likewise: it is 2px shorter than two insets leave, so it stands 1px further in. */
+    &:has(.chip-count:last-child) {
+      padding-inline-end: calc(var(--chip-inset) + .0625rem);
+    }
+
+    /* A chip that holds a .chip-input is a control: a small raised sheet that lifts under the pointer. */
+    &:has(.chip-input) {
+      --chip-lift: var(--lift);
+      @apply --surface-sheet;
+      box-shadow: var(--shadow-raised);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition-property: box-shadow, translate, color;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      /*
+       * A chosen filter is kept out of forced colors; the depth of hover and press, more specific than the
+       * system colors below, would show through there, so it is drawn only where colors are the theme's.
+       */
+      @media (hover: hover) and (forced-colors: none) {
+        &:hover:not(:has(.chip-input:disabled)) {
+          translate: 0 calc(-1 * var(--chip-lift));
+          box-shadow: var(--shadow-raised-hover);
+        }
+      }
+
+      /* Pressed: a filter sinks into the well, as a button does; a chosen one into the ink's own pressed face. */
+      &:active:not(:has(.chip-input:disabled)) {
+        translate: 0 var(--chip-lift);
+        transition-duration: var(--duration-press);
+
+        @media (forced-colors: none) {
+          background: var(--color-surface-inset);
+          box-shadow: var(--shadow-pressed);
+
+          &:has(.chip-input:checked) {
+            @apply --control-ink-pressed;
+          }
+        }
+      }
+    }
+
+    /* Chosen: ink, with the same line of light a checked checkbox has. */
+    &:has(.chip-input:checked) {
+      background: var(--color-surface-inverse);
+      color: var(--color-text-inverse);
+      box-shadow:
+        inset 0 .5px 0 var(--color-ink-highlight),
+        0 0 0 var(--contour-width) var(--color-ink-edge),
+        0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2);
+
+      @media (hover: hover) and (forced-colors: none) {
+        &:hover:not(:has(.chip-input:disabled)) {
+          box-shadow:
+            inset 0 .5px 0 var(--color-ink-highlight),
+            0 0 0 var(--contour-width) var(--color-ink-edge),
+            0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3);
+        }
+      }
+    }
+
+    &:has(.chip-input:focus-visible) {
+      @apply --focus-ring;
+    }
+
+    /*
+     * The keys are on a value's remove button: the whole value wears the ring, since Backspace or Delete there
+     * removes all of it, and the cross takes the pressed tone that says what the key will do.
+     */
+    &:has(.chip-remove:focus-visible) {
+      @apply --focus-ring;
+    }
+
+    &:has(.chip-input:disabled) {
+      background: var(--color-surface-inset);
+      color: var(--color-text-disabled);
+      box-shadow: var(--shadow-flat);
+      cursor: not-allowed;
+    }
+
+    /*
+     * Chosen and disabled: the fill stays, in the disabled ink, so a choice that cannot be changed still reads as
+     * made, as a scale's chosen cell and a checked checkbox do.
+     */
+    &:has(.chip-input:checked:disabled) {
+      background: var(--color-text-disabled);
+      color: var(--color-surface-raised);
+      box-shadow: none;
+    }
+
+    /* A remove button stands as far from the pill's end as from its top and bottom, so the two circles are concentric. */
+    &:has(.chip-remove) {
+      padding-inline-end: calc((var(--chip-height) - var(--chip-remove-size)) / 2);
+    }
+
+    /*
+     * On touch a filter's target reaches past the pill, but only halfway to the next one in a row of filters, .5rem
+     * apart: a target that reached the full 44px lay over its neighbor's, beside it and across a wrapped line, and a
+     * tap meant for one chip answered for the other. The pill keeps its height and its half circles; at 28px it is a
+     * target in its own right.
+     */
+    @media (pointer: coarse) {
+      &:has(.chip-input)::after {
+        content: '';
+        position: absolute;
+        inset: -.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:has(.chip-input) {
+        --chip-lift: 0px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      &:has(.chip-input:checked) {
+        background: Highlight;
+        color: HighlightText;
+        box-shadow: none;
+        forced-color-adjust: none;
+      }
+
+      &:has(.chip-input:disabled) {
+        outline-color: GrayText;
+        color: GrayText;
+      }
+
+      /* Chosen and disabled: the fill takes the disabled system color, as a checkbox's does. */
+      &:has(.chip-input:checked:disabled) {
+        background: GrayText;
+        color: Canvas;
+      }
+
+      /* A chosen filter is kept out of forced colors, so its ring is given the system's color here. */
+      &:has(.chip-input:focus-visible, .chip-remove:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  /* The checkbox or radio inside a chip covers it invisibly: the label is the target, the input keeps the state. */
+  .chip-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    opacity: 0;
+    appearance: none;
+    cursor: inherit;
+  }
+
+  /* The words of a chip: they shrink first and end in an ellipsis. */
+  .chip-label {
+    min-width: 0;
+    overflow: hidden;
+    /* A line as tall as the letters would clip their descenders; the chip centers the taller line, so nothing moves. */
+    line-height: 1.25;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * A picture at the start of a chip: an avatar, a flag or a logo, the chip's height less two insets, round.
+   * Put an avatar or an icon inside; this part sizes them.
+   */
+  .chip-media {
+    --chip-media-size: calc(var(--chip-height) - 2 * var(--chip-inset));
+    --icon-size: calc(var(--chip-media-size) - .25rem);
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--chip-media-size);
+    height: var(--chip-media-size);
+    border-radius: 999px;
+    corner-shape: round;
+    overflow: hidden;
+
+    .avatar {
+      --avatar-size: var(--chip-media-size);
+    }
+  }
+
+  /*
+   * A dot that marks the chip's category, in its mark color, or muted ink without one. A hairline of the chip's own
+   * text keeps it found on any face, an ink one included.
+   */
+  .chip-dot {
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 999px;
+    corner-shape: round;
+    background: var(--chip-dot, var(--color-text-muted));
+    box-shadow: inset 0 0 0 var(--contour-width) color-mix(in oklab, currentColor 30%, transparent);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  /*
+   * A count inside a chip: put it on a badge, which keeps its material, and this part fits it to the chip, as a
+   * pill concentric with the chip's end. On a chosen filter it takes a tone of the ink.
+   */
+  .chip .chip-count {
+    --badge-height: calc(var(--chip-height) - 2 * var(--chip-inset) - .125rem);
+    --badge-padding-x: .375rem;
+    --badge-font-size: var(--font-size-micro);
+    --badge-radius: 999px;
+    corner-shape: round;
+  }
+
+  .chip:has(.chip-input:checked) .chip-count {
+    background: color-mix(in oklab, currentColor 16%, transparent);
+    color: inherit;
+    box-shadow: none;
+  }
+
+  /* Removes the value; give it an accessible name that includes the value. */
+  .chip-remove {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--chip-remove-size);
+    height: var(--chip-remove-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    corner-shape: round;
+    background: transparent;
+    color: var(--color-text-muted);
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /*
+     * The glyph is the button's icon, sized through --icon-size as every component sizes its icons. A small chip's
+     * glyph keeps the stroke the others are drawn at: at 10px the drawing's own width falls to six tenths of a pixel.
+     */
+    --icon-size: calc(var(--chip-remove-size) * .6);
+    --icon-offset: 0;
+
+    .chip-sm & {
+      --icon-stroke: 1.25;
+    }
+
+    /* It takes no pointer of its own, so a press is the button's. */
+    .icon {
+      pointer-events: none;
+    }
+
+    /*
+     * The target reaches past the glyph without moving it: 28px, and on touch 44px tall, reaching back over the
+     * words but no further than the pill's own end, so it never lands on the next chip.
+     */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -.25rem;
+
+      @media (pointer: coarse) {
+        inset-block: calc((2.75rem - var(--chip-remove-size)) / -2);
+        inset-inline: calc((2.75rem - var(--chip-remove-size)) / -2) calc((var(--chip-height) - var(--chip-remove-size)) / -2);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--color-line-contour);
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: a firmer tone than the pointer's, so a tap is answered where there is no pointer. */
+    &:active:not(:disabled) {
+      background: var(--color-line-strong);
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      outline: none;
+      background: var(--color-line-strong);
+      color: var(--color-text-strong);
+    }
+
+    /* A value that cannot be removed: the cross in disabled ink, answering neither pointer nor press. */
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      .icon {
+        color: ButtonText;
+      }
+
+      &:disabled .icon {
+        color: GrayText;
+      }
+
+      &:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 0;
+      }
+    }
+  }
+
+  :is(.chip, .chip-media, .chip-remove)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,228 @@
+/*
+ * Banner: one line across the top of a page or a panel, for something everyone on it should know.
+ * It is a band of the tray tone with a hairline under it, quieter than an alert, which belongs to one task.
+ * As a <dialog open> it can be dismissed without script: its close button submits a dialog form, and the band
+ * folds away to nothing where the browser can interpolate to an automatic height.
+ */
+@layer components.ui {
+  .banner {
+    --banner-tone: var(--color-text-strong);
+    --banner-color: var(--color-surface-tray);
+    /* The band is the surface what it holds stands on, in every tone, so a ring cut out of it shows the band. */
+    --surface-color: var(--banner-color);
+    --icon-size: 1rem;
+    --icon-color: var(--banner-tone);
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+    align-items: center;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: .5rem .75rem;
+    border: 0;
+    background: var(--banner-color);
+    color: var(--color-text-body);
+    box-shadow: inset 0 calc(-1 * var(--contour-width)) 0 var(--color-line-contour);
+    font-size: var(--font-size-secondary);
+    line-height: 1.5;
+
+    /*
+     * A close button at the end keeps its room at both ends, so the message stays centered and never runs under
+     * it: half a rem before the 32px button, less the quarter it reaches into the padding. On touch the button
+     * keeps its size and its target reaches 44px around it.
+     */
+    &:has(.banner-close) {
+      --banner-end: 2.25rem;
+      grid-template-columns: minmax(var(--banner-end), 1fr) minmax(0, auto) minmax(var(--banner-end), 1fr);
+    }
+
+    /* Status tones tint the band and color its icon; the words stay in ink and say what the hue means. */
+    &.banner-info { --banner-tone: var(--color-info); }
+    &.banner-success { --banner-tone: var(--color-success); }
+    &.banner-warning { --banner-tone: var(--color-warning); }
+    &.banner-danger { --banner-tone: var(--color-danger); }
+
+    &:is(.banner-info, .banner-success, .banner-warning, .banner-danger) {
+      --banner-color: color-mix(in oklab, var(--banner-tone) 8%, var(--color-surface-base));
+      box-shadow: inset 0 calc(-1 * var(--contour-width)) 0 color-mix(in oklab, var(--banner-tone) 28%, transparent);
+    }
+
+    /* Inverse: a band of ink, for the one announcement of a release. */
+    &.banner-inverse {
+      @apply --on-ink;
+      --banner-tone: var(--color-text-inverse);
+      --banner-color: var(--color-surface-inverse);
+      color: var(--color-text-inverse);
+      box-shadow: none;
+    }
+
+    /* Brand: the brand's face, kept for the moment the brand speaks. */
+    &.banner-brand {
+      @apply --on-ink;
+      --banner-tone: var(--color-brand-ink);
+      --banner-color: var(--color-brand);
+      @apply --surface-brand;
+      color: var(--color-brand-ink);
+    }
+
+    /*
+     * A dismissible banner is a <dialog open>. Closing it folds the band: height and padding run to zero while
+     * display waits for them. Without interpolate-size it leaves at once. Only the folding band clips what it
+     * holds: an open one leaves the focus ring of its link and its button, and the button's touch target,
+     * whole past its edge.
+     */
+    &.banner-dismissible {
+      interpolate-size: allow-keywords;
+      transition-property: height, min-height, padding-block, opacity, display;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--easing-glide);
+      transition-behavior: allow-discrete;
+
+      &:not([open]) {
+        display: none;
+        overflow: clip;
+        height: 0;
+        min-height: 0;
+        padding-block: 0;
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: opacity, display;
+        transition-duration: var(--duration-quick);
+      }
+    }
+
+    /* The hairline is a shadow, gone here: an outline inside the band draws its edge and takes no room. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /*
+   * The message, centered in the band: an icon, the words and one action, as one line of text. The title and the
+   * words after it are one sentence, so they wrap as a sentence does, with no gap opened between them; the
+   * icon's own margin is the room after it.
+   */
+  .banner-content {
+    --icon-offset: 0 .5rem;
+    grid-row: 1;
+    grid-column: 2;
+    display: block;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* The few words that carry the news. */
+  .banner-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-wrap: balance;
+  }
+
+  .banner-inverse .banner-title {
+    color: var(--color-text-inverse);
+  }
+
+  .banner-brand .banner-title {
+    color: var(--color-brand-ink);
+  }
+
+  /*
+   * The icon sits on the middle of the capitals beside it, as it did on the line's middle. It stays in the line
+   * of words where a reset makes every svg a block, as the preset's base does.
+   */
+  .banner-content .icon {
+    display: inline-block;
+    vertical-align: -.1875em;
+  }
+
+  /* One link out. It takes the band's text color and keeps a fine underline, so it reads on every tone. */
+  .banner-action {
+    display: inline-block;
+    max-width: 100%;
+    /* The small corner of a link's focus ring, as link draws it. */
+    border-radius: calc((var(--radius-chip) - 4px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    color: inherit;
+    font-weight: var(--font-weight-control);
+    /*
+     * The message wraps it to a line of its own before it breaks; only a link longer than the band is wide, at a
+     * large text size or in a long translation, breaks inside instead of running past the band's edge.
+     */
+    text-decoration: underline;
+    text-decoration-thickness: .5px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: .22em;
+    /* The underline answers a tap; the platform's grey box would answer it twice. */
+    -webkit-tap-highlight-color: transparent;
+    transition: text-decoration-color var(--duration-quick) var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    /* Pressed: the full line, as under the pointer, so a tap is answered too. */
+    &:active {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .banner:not(.banner-inverse, .banner-brand) .banner-action {
+    color: var(--color-text-strong);
+  }
+
+  /* The dismiss form or button, at the far end of the band. Its button takes the band's ink. */
+  .banner-close {
+    --icon-color: currentColor;
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    /* 4px from the band's top, its foot and its end alike: the inline padding is 4px deeper, so it reaches 4px farther. */
+    margin-block: -.25rem;
+    margin-inline: .5rem -.5rem;
+    color: inherit;
+  }
+
+  /*
+   * On ink or brand the quiet button takes the band's ink, a tint of it under the pointer and a firmer one pressed,
+   * never a pearl sheet or well: the band sets them with @apply --on-ink, as every surface of ink does. Its ring
+   * is drawn in the band's ink too.
+   */
+  .banner:is(.banner-inverse, .banner-brand) .banner-close .btn {
+    &:focus-visible {
+      outline-color: currentColor;
+    }
+
+    /* Keyboard focus in forced colors is the system highlight, as on every other button. */
+    @media (forced-colors: active) {
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+
+  :is(.banner, .banner-content, .banner-action, .banner-close)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+    transition-property: none;
+  }
+}

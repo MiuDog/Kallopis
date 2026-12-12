@@ -1,2 +1,0 @@
-/* 側邊抽屜：貼齊右側全高 */
-.klp-drawer { margin: 0 0 0 auto; inset-block: 0; height: 100dvh; max-height: 100dvh; width: min(var(--klp-drawer-width), 90vw); border-radius: var(--klp-radius-panel) 0 0 var(--klp-radius-panel); }

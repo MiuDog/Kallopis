@@ -1,3 +1,0 @@
-/* 分割按鈕：主要動作與展開鈕並排 */
-.klp-split-button { display: inline-flex; align-items: center; gap: var(--klp-space-gap); }
-.klp-split-button__menu { flex-direction: column; align-items: stretch; gap: var(--klp-space-1); }

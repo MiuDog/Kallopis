@@ -1,0 +1,141 @@
+/*
+ * Pager: the page before and the page after, at the foot of an article.
+ * Two links side by side, each a flat face with a quiet word over the title of the page it leads to. The
+ * links say which is which with rel="prev" and rel="next", and the stylesheet reads that: the next page
+ * stands at the end with its words set to the end, and an arrow points the way each one goes. The arrow is an
+ * icon in the markup, beside the word: the stylesheet sizes it, moves it and turns it in a right-to-left page.
+ * A pager with only a next page keeps it at the end.
+ * Under the pointer a link rises a step and its arrow moves 2px the way it points. In a narrow container the
+ * two stack.
+ * Geometry: a large control's corner, 14px by 16px of padding, 12px between the two.
+ */
+@layer components.ui {
+  .pager {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @container (width < 26rem) {
+      .pager-link, .pager-link[rel~="next"] {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .pager-link {
+    --pager-travel: 0px;
+    display: grid;
+    gap: .125rem;
+    min-width: 0;
+    padding: .875rem 1rem;
+    border-radius: calc(var(--radius-control-lg) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-raised);
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-flat);
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow var(--duration-quick) var(--easing-glide);
+
+    /* The page after: at the end, with its words set to the end. */
+    &[rel~="next"] {
+      grid-column: 2;
+      justify-items: end;
+      text-align: end;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --pager-travel: 2px;
+        box-shadow: var(--shadow-raised);
+      }
+    }
+
+    &:active {
+      background: var(--color-surface-inset);
+      box-shadow: var(--shadow-pressed);
+      transition-duration: var(--duration-press);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --pager-travel: 0px;
+
+      @media (hover: hover) {
+        &:hover {
+          --pager-travel: 0px;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid LinkText;
+      outline-offset: -1px;
+    }
+  }
+
+  /*
+   * The quiet word: Previous, Next. The icon beside it is its arrow, 14px, which the label holds before the word
+   * of the page before and after the word of the next.
+   */
+  .pager-label {
+    --icon-size: .875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-meta);
+    line-height: 1.25rem;
+
+    .icon {
+      transition: translate var(--duration-quick) var(--easing-glide);
+    }
+  }
+
+  /* Under the pointer an arrow moves the way it points: back for the page before, on for the next. */
+  .pager-link:not([rel~="next"]) .pager-label .icon {
+    translate: calc(-1 * var(--pager-travel)) 0;
+  }
+
+  .pager-link[rel~="next"] .pager-label .icon {
+    translate: var(--pager-travel) 0;
+  }
+
+  /* In a right-to-left page the same two drawings are turned round, and so is the way each moves. */
+  .pager-link:not([rel~="next"]) .pager-label:dir(rtl) .icon {
+    scale: -1 1;
+    translate: var(--pager-travel) 0;
+  }
+
+  .pager-link[rel~="next"] .pager-label:dir(rtl) .icon {
+    scale: -1 1;
+    translate: calc(-1 * var(--pager-travel)) 0;
+  }
+
+  /* The title of the page it leads to. */
+  .pager-title {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    font-size: var(--font-size-title);
+    line-height: 1.35;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.pager, .pager-link, .pager-label)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "$comment": "The framework components: what each renders, and its file in each framework. A component exists only where a framework owns something: a value, rows rendered from data, ids between parts, or a lifetime. Every other contract is markup in any framework.",
+  "frameworks": {
+    "react": {
+      "title": "React",
+      "package": "react"
+    },
+    "svelte": {
+      "title": "Svelte",
+      "package": "svelte"
+    },
+    "vue": {
+      "title": "Vue",
+      "package": "vue"
+    }
+  },
+  "components": {
+    "avatar": {
+      "contract": "avatar",
+      "react": "avatar.tsx",
+      "svelte": "Avatar.svelte",
+      "vue": "Avatar.vue"
+    },
+    "calendar": {
+      "contract": "calendar",
+      "react": "calendar.tsx",
+      "svelte": "Calendar.svelte",
+      "vue": "Calendar.vue"
+    },
+    "carousel": {
+      "contract": "carousel",
+      "react": "carousel.tsx",
+      "svelte": "Carousel.svelte",
+      "vue": "Carousel.vue"
+    },
+    "chart": {
+      "contract": "chart",
+      "react": "chart.tsx",
+      "svelte": "Chart.svelte",
+      "vue": "Chart.vue"
+    },
+    "color-picker": {
+      "contract": "color-picker",
+      "react": "color-picker.tsx",
+      "svelte": "ColorPicker.svelte",
+      "vue": "ColorPicker.vue"
+    },
+    "combobox": {
+      "contract": "combobox",
+      "react": "combobox.tsx",
+      "svelte": "Combobox.svelte",
+      "vue": "Combobox.vue"
+    },
+    "command": {
+      "contract": "command",
+      "react": "command.tsx",
+      "svelte": "Command.svelte",
+      "vue": "Command.vue"
+    },
+    "compare": {
+      "contract": "compare",
+      "react": "compare.tsx",
+      "svelte": "Compare.svelte",
+      "vue": "Compare.vue"
+    },
+    "copy": {
+      "contract": "copy",
+      "react": "copy.tsx",
+      "svelte": "Copy.svelte",
+      "vue": "Copy.vue"
+    },
+    "cropper": {
+      "contract": "cropper",
+      "react": "cropper.tsx",
+      "svelte": "Cropper.svelte",
+      "vue": "Cropper.vue"
+    },
+    "dial": {
+      "contract": "dial",
+      "react": "dial.tsx",
+      "svelte": "Dial.svelte",
+      "vue": "Dial.vue"
+    },
+    "dialog": {
+      "contract": "dialog",
+      "react": "dialog.tsx",
+      "svelte": "Dialog.svelte",
+      "vue": "Dialog.vue"
+    },
+    "editable": {
+      "contract": "editable",
+      "react": "editable.tsx",
+      "svelte": "Editable.svelte",
+      "vue": "Editable.vue"
+    },
+    "field": {
+      "contract": "input",
+      "react": "field.tsx",
+      "svelte": "Field.svelte",
+      "vue": "Field.vue"
+    },
+    "gantt": {
+      "contract": "gantt",
+      "react": "gantt.tsx",
+      "svelte": "Gantt.svelte",
+      "vue": "Gantt.vue"
+    },
+    "gradient": {
+      "contract": "gradient",
+      "react": "gradient.tsx",
+      "svelte": "Gradient.svelte",
+      "vue": "Gradient.vue"
+    },
+    "kanban": {
+      "contract": "kanban",
+      "react": "kanban.tsx",
+      "svelte": "Kanban.svelte",
+      "vue": "Kanban.vue"
+    },
+    "listbox": {
+      "contract": "listbox",
+      "react": "listbox.tsx",
+      "svelte": "Listbox.svelte",
+      "vue": "Listbox.vue"
+    },
+    "log": {
+      "contract": "scroll-area",
+      "react": "log.tsx",
+      "svelte": "Log.svelte",
+      "vue": "Log.vue"
+    },
+    "menu": {
+      "contract": "menu",
+      "react": "menu.tsx",
+      "svelte": "Menu.svelte",
+      "vue": "Menu.vue"
+    },
+    "otp": {
+      "contract": "otp",
+      "react": "otp.tsx",
+      "svelte": "Otp.svelte",
+      "vue": "Otp.vue"
+    },
+    "panel": {
+      "contract": "panel",
+      "react": "panel.tsx",
+      "svelte": "Panel.svelte",
+      "vue": "Panel.vue"
+    },
+    "player": {
+      "contract": "player",
+      "react": "player.tsx",
+      "svelte": "Player.svelte",
+      "vue": "Player.vue"
+    },
+    "popover": {
+      "contract": "popover",
+      "react": "popover.tsx",
+      "svelte": "Popover.svelte",
+      "vue": "Popover.vue"
+    },
+    "schedule": {
+      "contract": "schedule",
+      "react": "schedule.tsx",
+      "svelte": "Schedule.svelte",
+      "vue": "Schedule.vue"
+    },
+    "signature": {
+      "contract": "signature",
+      "react": "signature.tsx",
+      "svelte": "Signature.svelte",
+      "vue": "Signature.vue"
+    },
+    "sortable": {
+      "contract": "sortable",
+      "react": "sortable.tsx",
+      "svelte": "Sortable.svelte",
+      "vue": "Sortable.vue"
+    },
+    "splitter": {
+      "contract": "splitter",
+      "react": "splitter.tsx",
+      "svelte": "Splitter.svelte",
+      "vue": "Splitter.vue"
+    },
+    "stepper": {
+      "contract": "stepper",
+      "react": "stepper.tsx",
+      "svelte": "Stepper.svelte",
+      "vue": "Stepper.vue"
+    },
+    "tabs": {
+      "contract": "tabs",
+      "react": "tabs.tsx",
+      "svelte": "Tabs.svelte",
+      "vue": "Tabs.vue"
+    },
+    "tags": {
+      "contract": "tags",
+      "react": "tags.tsx",
+      "svelte": "Tags.svelte",
+      "vue": "Tags.vue"
+    },
+    "toast": {
+      "contract": "toast",
+      "react": "toast.tsx",
+      "svelte": "Toaster.svelte",
+      "vue": "Toaster.vue"
+    },
+    "toolbar": {
+      "contract": "toolbar",
+      "react": "toolbar.tsx",
+      "svelte": "Toolbar.svelte",
+      "vue": "Toolbar.vue"
+    },
+    "tooltip": {
+      "contract": "tooltip",
+      "react": "tooltip.tsx",
+      "svelte": "Tooltip.svelte",
+      "vue": "Tooltip.vue"
+    },
+    "tour": {
+      "contract": "coachmark",
+      "react": "tour.tsx",
+      "svelte": "Tour.svelte",
+      "vue": "Tour.vue"
+    },
+    "transcript": {
+      "contract": "transcript",
+      "react": "transcript.tsx",
+      "svelte": "Transcript.svelte",
+      "vue": "Transcript.vue"
+    },
+    "tree": {
+      "contract": "tree",
+      "react": "tree.tsx",
+      "svelte": "Tree.svelte",
+      "vue": "Tree.vue"
+    },
+    "wheel": {
+      "contract": "wheel",
+      "react": "wheel.tsx",
+      "svelte": "Wheel.svelte",
+      "vue": "Wheel.vue"
+    }
+  }
+}

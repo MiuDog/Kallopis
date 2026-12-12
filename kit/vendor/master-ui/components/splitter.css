@@ -1,0 +1,212 @@
+/*
+ * Splitter: two panes and the handle between them that sets how they share the space.
+ * The stylesheet draws it and lays it out; a script moves it. The script writes the first pane's size to
+ * --splitter-size and the same number to the handle's aria-valuenow, on pointer drag and on the arrow keys.
+ * The handle is a role="separator" that can take focus. Its aria-orientation says which way the line runs:
+ * vertical (the default) between panes side by side, horizontal between panes stacked.
+ * The line is a hairline until it is touched; then a grip appears on it and the line takes ink.
+ */
+@layer components.ui {
+  .splitter {
+    --splitter-size: 50%;
+    --splitter-min: 4rem;
+    /* The first pane's track: the size asked for, kept --splitter-min away from both ends. */
+    --splitter-track: clamp(var(--splitter-min), var(--splitter-size), calc(100% - var(--splitter-min) - 1px));
+    /* The handle stands over the panes inside the splitter, not over a sticky header that scrolls past it. */
+    isolation: isolate;
+    /*
+     * Both axes carry the same three tracks, and the panes and the handle say which one they stand along, by the
+     * orientation of the handle between them. The splitter does not ask whether it holds a horizontal handle: a
+     * splitter in one of its panes holds one too, and a side-by-side splitter that asked stacked its own panes.
+     * Along the other axis everything spans the three tracks, and the first one may give way to nothing.
+     */
+    display: grid;
+    grid-template-columns: minmax(0, var(--splitter-track)) auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--splitter-track)) auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+
+    /* While the handle is held, nothing in the panes is selected by the drag. */
+    &:has(.splitter-handle:active) {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  }
+
+  /* A pane scrolls by itself, so a long one never moves its neighbor. Side by side, it runs the whole height. */
+  .splitter-pane {
+    grid-row: 1 / -1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  /* Stacked: the pane before a horizontal handle is the first row, the one after it the last, each the whole width. */
+  .splitter-pane:has(+ .splitter-handle[aria-orientation="horizontal"]) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .splitter-handle[aria-orientation="horizontal"] + .splitter-pane {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  /*
+   * The handle is one pixel of line in the layout, with a target of 9px across it, so the panes meet at
+   * a hairline and the hand still finds it.
+   */
+  .splitter-handle {
+    position: relative;
+    z-index: 1;
+    grid-row: 1 / -1;
+    width: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: var(--color-line-divider);
+    cursor: col-resize;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-quick) var(--easing-glide);
+
+    /* The target, wider than the line. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 -4px;
+    }
+
+    /* The grip: a small pill of sheet on the line, shown when the handle is touched or focused. */
+    &::after {
+      content: '';
+      position: absolute;
+      top: calc(50% - .75rem);
+      left: -2.5px;
+      width: 6px;
+      height: 1.5rem;
+      border-radius: 999px;
+      @apply --surface-sheet;
+      box-shadow: var(--shadow-raised);
+      opacity: 0;
+      scale: .6 .8;
+      transition-property: opacity, scale;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-line-mark);
+      }
+
+      &:hover::after {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+
+    &:is(:focus-visible, :active) {
+      background: var(--color-focus);
+    }
+
+    &:is(:focus-visible, :active)::after {
+      opacity: 1;
+      scale: 1;
+    }
+
+    &:focus-visible::after {
+      @apply --focus-ring;
+    }
+
+    &[aria-orientation="horizontal"] {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      width: auto;
+      height: 1px;
+      cursor: row-resize;
+
+      &::before {
+        inset: -4px 0;
+      }
+
+      &::after {
+        top: -2.5px;
+        left: calc(50% - .75rem);
+        width: 1.5rem;
+        height: 6px;
+        scale: .8 .6;
+      }
+
+      &:is(:focus-visible, :active)::after {
+        scale: 1;
+      }
+
+      @media (hover: hover) {
+        &:hover::after {
+          scale: 1;
+        }
+      }
+    }
+
+    &[aria-disabled="true"] {
+      background: var(--color-line-divider);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    @media (pointer: coarse) {
+      &::before {
+        inset: 0 -12px;
+      }
+
+      &[aria-orientation="horizontal"]::before {
+        inset: -12px 0;
+      }
+
+      /* Without a pointer to hover, the grip is always there to be found, at its full size either way. */
+      &::after, &[aria-orientation="horizontal"]::after {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+
+    /* The grip fades in without growing, whichever way the line runs. */
+    @media (prefers-reduced-motion: reduce) {
+      &::after, &[aria-orientation="horizontal"]::after {
+        scale: none;
+      }
+    }
+
+    /* Each state's line is written again in a system color, at the weight of its own rule above. */
+    @media (forced-colors: active) {
+      background: CanvasText;
+
+      &:hover {
+        background: CanvasText;
+      }
+
+      &:is(:focus-visible, :active) {
+        background: Highlight;
+      }
+
+      &[aria-disabled="true"] {
+        background: GrayText;
+      }
+
+      /* An outline, not a border, so the grip keeps its size and stays centered on the line. */
+      &::after {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+        background: Canvas;
+      }
+    }
+  }
+
+  .splitter[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
