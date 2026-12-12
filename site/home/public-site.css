@@ -2631,4 +2631,13 @@
 .klp-pub-u133 { height:28px;padding:0 10px;font-size:12px; }
 .klp-pub-u134 { color:#ffffff;cursor:default; }
 .klp-pub-u135 { color:#ffffff; }
+
+/* 頁面捲軸：Kallopis 樣式（首頁與 Studio 共用）——細、圓角膠囊、暖灰，滑過加深 */
+html { scrollbar-width: thin; scrollbar-color: var(--klp-colors-borderStrong) var(--klp-colors-app); }
+html::-webkit-scrollbar { width: 12px; height: 12px; }
+html::-webkit-scrollbar-track { background: var(--klp-colors-app); }
+html::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: var(--klp-colors-borderStrong) padding-box; }
+html::-webkit-scrollbar-thumb:hover { background: var(--klp-colors-textMuted) padding-box; }
+html::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+html::-webkit-scrollbar-corner { background: transparent; }
 }
