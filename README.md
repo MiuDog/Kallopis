@@ -3,7 +3,9 @@
 **拿了就能用的 HTML/CSS 元件庫，以及線上編輯主題的 Style Studio。**
 
 - **Kit**（[`kit/`](kit/)）：唯一的視覺標準。140 個元件、212 個主題 token、互動行為腳本與機器可讀規格，原樣採用 [master-ui](https://ui.master.co)（`@master/ui` 2.4.0，MIT）；Kallopis 以「設計包」在其上做主題。
-- **Studio**（[`site/`](site/)）：GitHub Pages 上的靜態網站。瀏覽元件、切換 modifier 與寬度、匯入設計包、線上調整 token 與元件變數，匯出設計包、主題 CSS、zip、離線 HTML 或列印成 PDF。
+- **網站**（[`site/`](site/)）：GitHub Pages 上的靜態網站，分兩頁。
+  - 首頁：多種設計風格的元件素材庫。每一套風格都用同一組 master-ui 元件呈現，可依類別瀏覽全部元件並複製 HTML。預設風格是 Kallopis 暖紙。
+  - Studio（`studio/`）：瀏覽元件、切換 modifier 與寬度、匯入設計包、線上調整 token 與元件變數，匯出設計包、主題 CSS、zip、離線 HTML 或列印成 PDF。
 
 ## 快速開始
 
@@ -20,7 +22,7 @@
 node kit/scripts/build.mjs
 ```
 
-本機開啟 Studio：
+本機開啟網站（首頁在 `http://localhost:5173/`，Studio 在 `http://localhost:5173/studio/`）：
 
 ```powershell
 npm --prefix site run dev

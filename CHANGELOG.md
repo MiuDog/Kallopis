@@ -2,6 +2,10 @@
 
 ## 未發布
 
+- 公開站台（Pages 根目錄）恢復舊版 github.io 的外框：玻璃頂列與 Mega 選單、中英切換、日夜切換、Hero 光暈、風格網格。內部的元件預覽全部改用 master-ui 元件，並依各風格的設計包局部換膚。
+- 舊站 13 套風格轉成 v2 設計包（`kit/themes/`），預設風格回到 Kallopis 暖紙（parchment）；master-ui 原生外觀（Moonstone／Paper）成為其中一種風格。
+- 新的站內路由：`#/styles/<id>` 風格頁（畫面預覽、元件類別、其他風格）、`#/styles/<id>/<類別>` 元件素材庫；色票設計與排版改由 Studio 承接。
+- Studio 移到 `studio/`；`studio/?style=<id>` 直接開啟指定的內建風格。
 - 元件、token、行為腳本與規格改為原樣採用 master-ui（`@master/ui` 2.4.0，MIT）：140 個元件、212 個 token，逐檔雜湊鎖定。
 - 設計包升為 v2：以 master-ui 的 CSS 變數名稱為鍵、CSS 字串為值；基準可選 Moonstone 或 Paper，明暗可選跟隨系統、淺色、深色。v1 不再接受。
 - Studio 重新設計：外框本身以 master-ui 建成；首頁即時樣本板、元件頁 modifier 與寬度切換、主題頁淺深色分開編輯、匯出主題 CSS。
