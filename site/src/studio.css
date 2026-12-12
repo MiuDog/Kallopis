@@ -220,7 +220,7 @@
 	/* 頂列的匯入／匯出 */
 	.studio-file-actions { display: flex; gap: 6px; }
 
-	/* 右側舞台：依群組列出全部元件 */
+	/* 右側舞台：群組分頁（圖示）；一次只呈現目前分頁的群組 */
 	.studio-groups {
 		position: sticky;
 		top: 84px;
@@ -234,7 +234,10 @@
 		backdrop-filter: blur(12px);
 		box-shadow: var(--elev-card);
 	}
-	.studio-count { font-size: 11px; color: var(--klp-colors-textMuted); font-variant-numeric: tabular-nums; }
+	.studio-group-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+	.studio-group-tab { display: inline-grid; place-items: center; inline-size: 38px; block-size: 34px; padding: 0; border-radius: 10px; }
+	.studio-group-tab:focus-visible { outline: 2px solid var(--klp-colors-accent); outline-offset: 2px; }
+	.studio-group-icon { display: block; flex: none; }
 	.studio-group { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 150px; }
 	.studio-group-title { margin: 12px 4px 0; font-size: 19px; letter-spacing: -0.01em; color: var(--klp-colors-text); }
 	/* 畫面預覽：標題旁是裝置切換；畫面以裝置寬度排版，比舞台寬時整體縮小（ScreenPreview 設 zoom） */

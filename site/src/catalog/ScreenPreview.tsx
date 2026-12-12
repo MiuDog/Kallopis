@@ -1,4 +1,4 @@
-// 畫面預覽：Studio 舞台的第一個群組。每套風格有自己的大型畫面（shared/screens，例如金融終端是交易畫面），
+// 畫面預覽：Studio 舞台的第一個分頁（外層的分頁面板由 Gallery 提供）。每套風格有自己的大型畫面（shared/screens，例如金融終端是交易畫面），
 // 即時套用編輯中的風格；可切換桌面、平板、手機三種寬度，版面跟著畫面寬度改變。畫面比舞台寬時整體等比縮小，完整呈現不裁切。
 // 改了設計包識別碼時沿用原本範本的畫面；匯入的設計包沒有對應畫面時不顯示這個群組，不借用其他風格的畫面。
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -40,9 +40,9 @@ export function ScreenPreview() {
 	if (!screenId) return null;
 
 	return (
-		<section id={SCREEN_GROUP} className="studio-group" aria-labelledby={`${SCREEN_GROUP}-title`}>
+		<>
 			<div className="studio-group-head">
-				<h2 className="studio-group-title" id={`${SCREEN_GROUP}-title`}>
+				<h2 className="studio-group-title">
 					畫面預覽
 				</h2>
 				<div className="studio-devices" role="group" aria-label="裝置">
@@ -58,6 +58,6 @@ export function ScreenPreview() {
 					<Stage html={html} label={`畫面預覽（${current.label}）`} className="studio-screen-stage" />
 				</div>
 			</div>
-		</section>
+		</>
 	);
 }

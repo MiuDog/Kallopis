@@ -11,3 +11,8 @@ Apache License, Version 2.0. Modified: routes for the Kallopis Studio pages.
 kit/library collects design values and component structures from open-source UI
 libraries; their copyright notices and licenses are listed in
 kit/library/NOTICE.md.
+
+site/src/catalog/GroupIcon.tsx contains icon shapes from Lucide (lucide-static
+1.90.0), licensed under the ISC License; some of them (monitor, compass,
+table-2, type) derive from Feather, licensed under the MIT License. See
+site/src/catalog/LICENSE-lucide.
