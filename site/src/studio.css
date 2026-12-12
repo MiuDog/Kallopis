@@ -40,19 +40,9 @@
 	.studio-workbench { max-width: 1440px; }
 	.studio-main { outline: none; }
 	.studio-themebar { display: flex; align-items: center; gap: 8px; }
-	.studio-style-select select {
-		height: 36px;
-		max-width: 16rem;
-		padding: 0 12px;
-		border: 0;
-		border-radius: 999px;
-		background: var(--glass-inner);
-		color: var(--klp-colors-text);
-		font: inherit;
-		font-size: 13px;
-		font-weight: 600;
-		cursor: pointer;
-	}
+	/* 頂列沒有展開面板，放開裁切讓風格選單能浮出頂列 */
+	.topbar { overflow: visible; }
+	.studio-style-dd { width: 16rem; }
 	.studio-changed { text-decoration: none; }
 	.studio-nav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
 	.studio-nav-head strong { font-size: 14px; }
@@ -183,7 +173,7 @@
 		.studio-token-used, .studio-token-reset { grid-column: 1; }
 		.studio-token-pair { grid-template-columns: minmax(0, 1fr); }
 		.studio-export-row { flex-direction: column; align-items: flex-start; }
-		.studio-style-select select { max-width: 8.5rem; }
+		.studio-style-dd { width: 9.5rem; }
 	}
 	@media (max-width: 520px) {
 		.topbar-row { padding-left: 14px; gap: 8px; }

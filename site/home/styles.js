@@ -1,11 +1,64 @@
 // 公開站台列出的風格：名稱與描述沿用舊站，色彩與元件值來自 kit/themes/<id>.kallopis.json。
 // family 相同的風格在風格頁以「變體」切換（立體浮層：微立體／立體；Master UI：Moonstone／Paper）。
 // 預設風格是 Kallopis 原本的暖紙（parchment）。
+// tags 用於設計頁（所有風格的瀏覽頁）的搜尋與篩選，標籤定義在 TAG_GROUPS。
 export const DEFAULT_STYLE = 'parchment';
+
+// 標籤依面向分組；篩選時各組標籤一起參與聯集或交集
+export const TAG_GROUPS = [
+	{
+		id: 'use',
+		name: { en: 'Use', 'zh-Hant': '用途' },
+		tags: {
+			general: { en: 'General', 'zh-Hant': '通用' },
+			workbench: { en: 'Workbench', 'zh-Hant': '工作台' },
+			'dev-tools': { en: 'Dev tools', 'zh-Hant': '開發工具' },
+			data: { en: 'Data', 'zh-Hant': '資料分析' },
+			finance: { en: 'Finance', 'zh-Hant': '金融' },
+			admin: { en: 'Admin', 'zh-Hant': '後台管理' },
+			health: { en: 'Health', 'zh-Hant': '醫療' },
+			creative: { en: 'Creative', 'zh-Hant': '創作' },
+			media: { en: 'Media', 'zh-Hant': '影音娛樂' },
+			editorial: { en: 'Editorial', 'zh-Hant': '內容編輯' },
+		},
+	},
+	{
+		id: 'tone',
+		name: { en: 'Tone', 'zh-Hant': '色調' },
+		tags: {
+			warm: { en: 'Warm', 'zh-Hant': '暖色' },
+			cool: { en: 'Cool', 'zh-Hant': '冷色' },
+			neutral: { en: 'Neutral', 'zh-Hant': '中性' },
+			vivid: { en: 'Vivid', 'zh-Hant': '鮮豔' },
+		},
+	},
+	{
+		id: 'feel',
+		name: { en: 'Feel', 'zh-Hant': '質感' },
+		tags: {
+			soft: { en: 'Soft', 'zh-Hant': '柔和' },
+			sharp: { en: 'Sharp', 'zh-Hant': '銳利' },
+			lines: { en: 'Hairlines', 'zh-Hant': '細線' },
+			depth: { en: 'Depth', 'zh-Hant': '立體' },
+			glass: { en: 'Glass', 'zh-Hant': '玻璃' },
+			dense: { en: 'Dense', 'zh-Hant': '高密度' },
+			airy: { en: 'Airy', 'zh-Hant': '寬鬆' },
+			bold: { en: 'High contrast', 'zh-Hant': '高對比' },
+		},
+	},
+	{
+		id: 'source',
+		name: { en: 'Source', 'zh-Hant': '來源' },
+		tags: {
+			'master-ui': { en: 'Master UI', 'zh-Hant': 'Master UI' },
+		},
+	},
+];
 
 export const STYLES = [
 	{
 		id: "parchment",
+		tags: ['general', 'editorial', 'warm', 'soft'],
 		family: "parchment",
 		name: {
 			en: "Parchment",
@@ -18,6 +71,7 @@ export const STYLES = [
 	},
 	{
 		id: "elevation",
+		tags: ['general', 'workbench', 'vivid', 'depth', 'glass'],
 		family: "elevation",
 		name: {
 			en: "Elevation",
@@ -30,6 +84,7 @@ export const STYLES = [
 	},
 	{
 		id: "micro-elevation",
+		tags: ['workbench', 'warm', 'depth'],
 		family: "elevation",
 		name: {
 			en: "Micro Elevation",
@@ -42,6 +97,7 @@ export const STYLES = [
 	},
 	{
 		id: "modern-minimal",
+		tags: ['editorial', 'neutral', 'lines', 'airy'],
 		family: "modern-minimal",
 		name: {
 			en: "Editorial Minimal",
@@ -54,6 +110,7 @@ export const STYLES = [
 	},
 	{
 		id: "dev-precision",
+		tags: ['dev-tools', 'cool', 'lines', 'dense'],
 		family: "dev-precision",
 		name: {
 			en: "Dev Precision",
@@ -66,6 +123,7 @@ export const STYLES = [
 	},
 	{
 		id: "quant-terminal",
+		tags: ['finance', 'data', 'dense', 'bold'],
 		family: "quant-terminal",
 		name: {
 			en: "Quant Terminal",
@@ -78,6 +136,7 @@ export const STYLES = [
 	},
 	{
 		id: "data-notebook",
+		tags: ['data', 'dev-tools', 'cool', 'lines'],
 		family: "data-notebook",
 		name: {
 			en: "Data Notebook",
@@ -90,6 +149,7 @@ export const STYLES = [
 	},
 	{
 		id: "studio-canvas",
+		tags: ['creative', 'workbench', 'neutral', 'dense'],
 		family: "studio-canvas",
 		name: {
 			en: "Studio Canvas",
@@ -102,6 +162,7 @@ export const STYLES = [
 	},
 	{
 		id: "swiss-brutal",
+		tags: ['editorial', 'creative', 'sharp', 'bold'],
 		family: "swiss-brutal",
 		name: {
 			en: "Swiss Brutal",
@@ -114,6 +175,7 @@ export const STYLES = [
 	},
 	{
 		id: "enterprise-clarity",
+		tags: ['admin', 'data', 'cool'],
 		family: "enterprise-clarity",
 		name: {
 			en: "Enterprise Clarity",
@@ -126,6 +188,7 @@ export const STYLES = [
 	},
 	{
 		id: "clinical-calm",
+		tags: ['health', 'admin', 'cool', 'soft', 'airy'],
 		family: "clinical-calm",
 		name: {
 			en: "Clinical Calm",
@@ -138,6 +201,7 @@ export const STYLES = [
 	},
 	{
 		id: "cyber-neon",
+		tags: ['media', 'creative', 'vivid', 'bold'],
 		family: "cyber-neon",
 		name: {
 			en: "Cyber Neon",
@@ -150,6 +214,7 @@ export const STYLES = [
 	},
 	{
 		id: "spatial-glass",
+		tags: ['media', 'general', 'glass', 'depth', 'airy'],
 		family: "spatial-glass",
 		name: {
 			en: "Spatial Glass",
@@ -162,6 +227,7 @@ export const STYLES = [
 	},
 	{
 		id: "moonstone",
+		tags: ['general', 'cool', 'master-ui'],
 		family: "master-ui",
 		name: {
 			en: "Master UI · Moonstone",
@@ -174,6 +240,7 @@ export const STYLES = [
 	},
 	{
 		id: "paper",
+		tags: ['general', 'warm', 'master-ui'],
 		family: "master-ui",
 		name: {
 			en: "Master UI · Paper",

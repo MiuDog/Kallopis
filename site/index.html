@@ -624,22 +624,33 @@
 	</main>
 
 	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
-	<main id="view-design" class="style-page-shell view-pane" hidden>
+	<main id="view-design" class="style-page-shell view-pane kp-browse" hidden>
 		<div class="style-page-topbar">
 			<div class="klp-pub-u77">
 				<a class="klp-btn" href="#/" data-i18n="backHomeBtn">← Back to Home</a>
 				<div>
-					<span class="pub-eyebrow" data-i18n="pickMeta">DESIGN · STEP 1 OF 2</span>
-					<h1 class="klp-pub-u78" data-i18n="pickTitle">Pick a style to start from</h1>
+					<span class="pub-eyebrow" id="browse-meta"></span>
+					<h1 class="klp-pub-u78" data-i18n="browseTitle">All styles</h1>
 				</div>
 			</div>
 		</div>
-		<section class="style-block" aria-labelledby="design-pick-title">
-			<div class="style-block-head">
-				<p class="klp-pub-u80" id="design-pick-title" data-i18n="pickBody">The Studio edits a copy of the style you pick.</p>
+		<section class="kp-browse-filters" aria-label="Search and filter">
+			<div class="kp-browse-search-row">
+				<input class="nav-search kp-browse-search" id="browse-search" type="search" data-i18n-placeholder="browseSearch" placeholder="Search styles">
+				<div class="lang-tabs kp-browse-mode" role="radiogroup" id="browse-mode">
+					<button type="button" class="mini-tab" role="radio" data-mode="any" data-i18n="browseAny">Match any</button>
+					<button type="button" class="mini-tab" role="radio" data-mode="all" data-i18n="browseAll">Match all</button>
+				</div>
+				<button type="button" class="klp-btn kp-browse-clear" id="browse-clear" data-i18n="browseClear" hidden>Clear filters</button>
 			</div>
-			<div class="style-grid-4" id="design-pick-grid"></div>
+			<div class="kp-browse-tags" id="browse-tags"></div>
 		</section>
+		<p class="kp-browse-count" id="browse-count" role="status"></p>
+		<div class="kp-masonry" id="browse-grid"></div>
+		<div class="kp-browse-empty" id="browse-empty" hidden>
+			<strong data-i18n="browseEmptyTitle">No style matches</strong>
+			<p data-i18n="browseEmptyBody">Remove a tag, switch to “Match any”, or try another word.</p>
+		</div>
 	</main>
 
 	<!-- ==================== 素材庫：某風格下某類別的全部元件（#/styles/<id>/<category>） ==================== -->
@@ -653,10 +664,10 @@
 				</div>
 			</div>
 			<div class="klp-pub-u79">
-				<label class="kp-style-select">
+				<div class="kp-style-select">
 					<span class="pub-eyebrow" data-i18n="styleLabel">STYLE</span>
-					<select id="library-style-select"></select>
-				</label>
+					<div id="library-style-select" class="kp-style-dd"></div>
+				</div>
 			</div>
 		</div>
 		<nav class="kp-cat-tabs" id="library-cat-tabs" aria-label="Component categories"></nav>

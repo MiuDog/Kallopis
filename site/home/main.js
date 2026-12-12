@@ -8,12 +8,14 @@ import './kallopis-v1.css';
 import './theme-surfaces.css';
 import './public-site.css';
 import './previews.css';
+import '../shared/dropdown.css';
 import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import { scopedThemeCss } from '../shared/scoped-theme.js';
+import { createDropdown } from '../shared/dropdown.js';
 import { i18n as legacyI18n } from './i18n.js';
-import { STYLES, DEFAULT_STYLE } from './styles.js';
+import { DEFAULT_STYLE, STYLES, TAG_GROUPS } from './styles.js';
 
 const packages = Object.fromEntries(
 	Object.values(import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' })).map((p) => [p.id, p]),
@@ -40,7 +42,9 @@ const i18n = {
 		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
-		pickMeta: 'DESIGN · STEP 1 OF 2', pickTitle: 'Pick a style to start from', pickBody: 'The Studio edits a copy of the style you pick. Choose the one closest to what you want; you can switch later inside the Studio.',
+		browseMeta: (n) => `DESIGN · ${n} STYLES`, browseTitle: 'All styles', browseSearch: 'Search by name, use or feel', browseAny: 'Match any tag', browseAll: 'Match all tags', browseClear: 'Clear filters',
+		browseCount: (n, total) => n === total ? `Showing all ${total} styles` : `${n} of ${total} styles`, browseEmptyTitle: 'No style matches', browseEmptyBody: 'Remove a tag, switch to “Match any tag”, or try another word.',
+		browseUse: 'Start in Studio', browsePreview: 'Preview components',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -62,7 +66,9 @@ const i18n = {
 		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
-		pickMeta: '設計 · 第 1 步，共 2 步', pickTitle: '先選一個風格作為範本', pickBody: 'Studio 會以你選的風格為起點編輯。挑最接近目標的一套，進入 Studio 後仍可切換。',
+		browseMeta: (n) => `設計 · 共 ${n} 套風格`, browseTitle: '所有風格', browseSearch: '搜尋名稱、用途或質感', browseAny: '符合任一標籤', browseAll: '符合全部標籤', browseClear: '清除篩選',
+		browseCount: (n, total) => n === total ? `顯示全部 ${total} 套風格` : `${n} / ${total} 套風格`, browseEmptyTitle: '沒有符合的風格', browseEmptyBody: '移除一個標籤、改成「符合任一標籤」，或換個關鍵字。',
+		browseUse: '以此進入 Studio', browsePreview: '預覽元件',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -301,15 +307,129 @@ function renderOtherStyles(currentId) {
 	styleCards(document.getElementById('other-styles-grid'), STYLES.filter((s) => s.id !== currentId), (s) => href.style(s.id));
 }
 
-// ---------- 設計入口：先選範本再進 Studio ----------
-// next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
+// ---------- 設計頁：所有風格的瀏覽頁（瀑布流＋搜尋＋標籤篩選） ----------
+// 卡片的「以此進入 Studio」帶 ?style=<id>；next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
 const STUDIO_PAGES = ['theme', 'export'];
-function renderDesignPicker(next) {
-	const path = STUDIO_PAGES.includes(next) ? `#/${next}` : '#/';
-	styleCards(document.getElementById('design-pick-grid'), STYLES, (s) => href.studio(s.id, path));
+const TAG_LABELS = Object.assign({}, ...TAG_GROUPS.map((g) => g.tags));
+const browse = { query: '', tags: new Set(), mode: 'any', next: undefined };
+
+// 每張卡的縮圖輪流用不同高度的樣本，讓瀑布流有高低錯落
+const BROWSE_SAMPLES = [
+	() => `<div class="kp-row"><button type="button" class="btn btn-sm btn-primary">Primary</button><button type="button" class="btn btn-sm">Secondary</button></div>`,
+	() => `<article class="card card-flat"><div class="card-body"><div class="stat"><p class="stat-label">Revenue</p><div class="stat-row"><p class="stat-value">$48.2k</p><p class="stat-delta stat-delta-up">${upIcon}12%</p></div></div></div></article><label class="field">Usage<progress class="progress" value="3" max="5">60%</progress></label>`,
+	() => `<label class="field">Project<input class="input input-sm" value="Kallopis"></label><label class="check"><input type="checkbox" role="switch" class="switch" checked> Notifications</label><div class="kp-row"><button type="button" class="btn btn-sm btn-primary">Save</button><button type="button" class="btn btn-sm btn-quiet">Cancel</button></div>`,
+	() => `<table class="table table-compact"><tbody>${[['Atlas', 'badge-success', 'Live'], ['Beacon', 'badge-warning', 'Review'], ['Cinder', 'badge-danger', 'Failed']].map(([n, b, l]) => `<tr class="table-row"><th class="table-cell table-primary" scope="row">${n}</th><td class="table-cell"><span class="badge badge-sm badge-dot ${b}">${l}</span></td></tr>`).join('')}</tbody></table>`,
+	() => `<div class="alert alert-info" role="status"><div class="alert-body"><p class="alert-title">Deploy ready</p><p class="alert-description">Build #128 passed every check.</p></div></div>`,
+	() => `<ul class="list">${[['AL', 'Ada Lovelace', 'Owner'], ['AT', 'Alan Turing', 'Editor'], ['GH', 'Grace Hopper', 'Viewer']].map(([i, n, r]) => `<li class="list-row"><span class="avatar avatar-sm" role="img" aria-label="${n}">${i}</span><div class="list-body"><p class="list-title">${n}</p></div><span class="list-end">${r}</span></li>`).join('')}</ul><div class="kp-row"><label class="chip"><input type="checkbox" class="chip-input" checked>Design</label><label class="chip"><input type="checkbox" class="chip-input">Ops</label></div>`,
+];
+
+function styleMatches(s, tags = browse.tags) {
+	const q = browse.query.trim().toLowerCase();
+	if (q) {
+		const text = [s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...s.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
+		if (!q.split(/\s+/).every((w) => text.includes(w))) return false;
+	}
+	if (tags.size === 0) return true;
+	const has = (tag) => s.tags.includes(tag);
+	return browse.mode === 'all' ? [...tags].every(has) : [...tags].some(has);
 }
 
+function renderDesignPicker(next) {
+	browse.next = next;
+	document.getElementById('browse-meta').textContent = t('browseMeta', STYLES.length);
+	const search = document.getElementById('browse-search');
+	search.placeholder = t('browseSearch');
+	if (search.value !== browse.query) search.value = browse.query;
+	for (const b of document.querySelectorAll('#browse-mode [data-mode]')) {
+		const on = b.dataset.mode === browse.mode;
+		b.setAttribute('aria-checked', String(on));
+		b.setAttribute('aria-selected', String(on));
+	}
+	// 每個未選的標籤旁標出「加上它之後」會有幾套風格；交集模式下為 0 的標籤停用
+	const countWith = (tag) => STYLES.filter((s) => styleMatches(s, new Set([...browse.tags, tag]))).length;
+	document.getElementById('browse-tags').innerHTML = TAG_GROUPS.map((g) => `
+		<div class="kp-tag-group" role="group" aria-label="${esc(local(g.name))}">
+			<span class="kp-tag-group-name">${esc(local(g.name))}</span>
+			${Object.entries(g.tags).map(([tag, label]) => {
+				const on = browse.tags.has(tag);
+				const n = on ? null : countWith(tag);
+				return `<button type="button" class="kp-tag" data-tag="${esc(tag)}" aria-pressed="${on}" ${!on && n === 0 ? 'disabled' : ''}>${esc(local(label))}${n === null ? '' : `<small>${n}</small>`}</button>`;
+			}).join('')}
+		</div>`).join('');
+	document.getElementById('browse-clear').hidden = browse.tags.size === 0 && !browse.query;
+
+	const list = STYLES.filter((s) => styleMatches(s));
+	document.getElementById('browse-count').textContent = t('browseCount', list.length, STYLES.length);
+	document.getElementById('browse-empty').hidden = list.length > 0;
+	const path = STUDIO_PAGES.includes(next) ? `#/${next}` : '#/';
+	const cards = list.map((s) => {
+		const card = document.createElement('article');
+		card.className = 'kp-browse-card';
+		card.innerHTML = `
+			<a class="kp-browse-visual" href="${href.studio(s.id, path)}" aria-label="${esc(local(s.name))} · ${esc(t('browseUse'))}"><div class="kp-browse-stage" data-browse="${s.id}"></div></a>
+			<div class="kp-browse-body">
+				<h2>${esc(local(s.name))}</h2>
+				<p>${esc(local(s.desc))}</p>
+				<div class="kp-browse-card-tags">${s.tags.map((tag) => `<button type="button" class="kp-tag kp-tag-sm" data-tag="${esc(tag)}" aria-pressed="${browse.tags.has(tag)}">${esc(local(TAG_LABELS[tag]))}</button>`).join('')}</div>
+				<div class="kp-browse-actions">
+					<a class="klp-btn primary pill" href="${href.studio(s.id, path)}">${esc(t('browseUse'))}</a>
+					<a class="klp-btn pill" href="${href.style(s.id)}">${esc(t('browsePreview'))}</a>
+				</div>
+			</div>`;
+		const i = STYLES.indexOf(s);
+		stage(card.querySelector('[data-browse]'), s.id, `<div class="kp-browse-sample" inert><span class="badge badge-dot badge-success">${esc(s.id)}</span>${BROWSE_SAMPLES[i % BROWSE_SAMPLES.length]()}<div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div></div>`);
+		return card;
+	});
+	masonry.set(cards);
+}
+
+// 瀑布流：依容器寬度決定欄數，卡片依序放進目前最矮的一欄，保留由左到右的閱讀順序
+const masonry = {
+	cards: [],
+	cols: 0,
+	set(cards) {
+		this.cards = cards;
+		this.cols = 0;
+		this.layout();
+	},
+	layout() {
+		const grid = document.getElementById('browse-grid');
+		if (!grid || grid.closest('[hidden]')) return;
+		const cols = Math.max(1, Math.min(4, Math.floor((grid.clientWidth + 20) / 300)));
+		if (cols === this.cols) return;
+		this.cols = cols;
+		const columns = Array.from({ length: cols }, () => Object.assign(document.createElement('div'), { className: 'kp-masonry-col' }));
+		grid.replaceChildren(...columns);
+		for (const card of this.cards) columns.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).append(card);
+	},
+};
+new ResizeObserver(() => masonry.layout()).observe(document.getElementById('browse-grid'));
+
+document.getElementById('browse-search').addEventListener('input', (e) => {
+	browse.query = e.target.value;
+	renderDesignPicker(browse.next);
+});
+document.getElementById('browse-mode').addEventListener('click', (e) => {
+	const b = e.target.closest('[data-mode]');
+	if (!b) return;
+	browse.mode = b.dataset.mode;
+	renderDesignPicker(browse.next);
+});
+document.getElementById('browse-clear').addEventListener('click', () => {
+	browse.tags.clear();
+	browse.query = '';
+	renderDesignPicker(browse.next);
+});
+document.getElementById('view-design').addEventListener('click', (e) => {
+	const b = e.target.closest('[data-tag]');
+	if (!b) return;
+	if (browse.tags.has(b.dataset.tag)) browse.tags.delete(b.dataset.tag);
+	else browse.tags.add(b.dataset.tag);
+	renderDesignPicker(browse.next);
+});
+
 // ---------- 素材庫 ----------
+let libraryDropdown = null;
 function renderLibrary(id, category) {
 	const style = STYLES.find((s) => s.id === id) ?? STYLES.find((s) => s.id === DEFAULT_STYLE);
 	const cat = CATEGORIES.includes(category) ? category : CATEGORIES[0];
@@ -317,9 +437,17 @@ function renderLibrary(id, category) {
 	document.getElementById('library-meta').textContent = `${local(style.name)} · ${t('componentsCount', items.length)}`;
 	document.getElementById('library-title').textContent = local(CATEGORY_NAMES[cat]);
 	document.getElementById('library-back').href = href.style(style.id);
-	const select = document.getElementById('library-style-select');
-	select.innerHTML = STYLES.map((s) => `<option value="${s.id}" ${s.id === style.id ? 'selected' : ''}>${esc(local(s.name))}</option>`).join('');
-	select.onchange = () => { location.hash = href.library(select.value, cat); };
+	const ddConfig = {
+		label: t('styleLabel'),
+		value: style.id,
+		groups: [
+			{ label: 'Kallopis', options: STYLES.filter((s) => s.family !== 'master-ui').map((s) => ({ value: s.id, label: local(s.name) })) },
+			{ label: 'Master UI', options: STYLES.filter((s) => s.family === 'master-ui').map((s) => ({ value: s.id, label: local(s.name) })) },
+		],
+		onChange: (id) => { location.hash = href.library(id, cat); },
+	};
+	if (libraryDropdown) libraryDropdown.update(ddConfig);
+	else libraryDropdown = createDropdown(document.getElementById('library-style-select'), ddConfig);
 	document.getElementById('library-cat-tabs').innerHTML = CATEGORIES.map((c) => `<a class="mini-tab" href="${href.library(style.id, c)}" aria-selected="${c === cat}">${esc(local(CATEGORY_NAMES[c]))}</a>`).join('');
 
 	const grid = document.getElementById('library-grid');

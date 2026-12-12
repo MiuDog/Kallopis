@@ -6,6 +6,7 @@ import '../home/layers.css';
 import '../../kit/vendor/master-ui/dist/standalone.css';
 import '../home/kallopis-v1.css';
 import '../home/public-site.css';
+import '../shared/dropdown.css';
 import './studio.css';
 import { setMode } from './chrome/mode';
 import { apply } from './theme/store';
