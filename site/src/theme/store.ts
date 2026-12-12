@@ -1,14 +1,13 @@
 // 編輯狀態的唯一擁有者：目前的設計包（v2，只記和基準不同的值）。
 // 每次修改都先交給 kit 的 parsePackage 驗證，合法才採用；不合法時保留上一個合法狀態並回傳錯誤。
-// 套用：<link> 載入 master-ui 的基準 CSS（Moonstone 或 Paper），<style> 寫入 toCss 輸出，外框與預覽一起換膚。
+// 套用：只換舞台（[data-kp-style="studio"]），網頁外框維持 Kallopis 設計（Studio v2 規格 SV-09）。
 import { useSyncExternalStore } from 'react';
 import { parsePackage, toCss, formatError } from '../../../kit/lib/package.mjs';
 import { context, themes, DEFAULT_THEME_ID, type Base, type DesignPackage, type Scheme } from '../kit';
-import moonstoneUrl from '../../../kit/vendor/master-ui/dist/standalone.css?url';
-import paperUrl from '../../../kit/vendor/master-ui/dist/themes/paper.css?url';
+import { scopedThemeCss } from '../../shared/scoped-theme.js';
 
 export const STORAGE_KEY = 'kallopis.studio.v2';
-export const BASE_URLS: Record<Base, string> = { moonstone: moonstoneUrl, paper: paperUrl };
+export const STAGE_SELECTOR = '[data-kp-style="studio"]';
 
 export type Result = { ok: true } | { ok: false; errors: string[] };
 type Parsed = { ok: true; base: Base; scheme: Scheme; tokens: Map<string, string>; components: Map<string, Map<string, string>> } | { ok: false; errors: string[] };
@@ -148,22 +147,13 @@ export function modifiedCount(target: DesignPackage = pkg) {
 
 export function apply() {
 	if (typeof document === 'undefined') return;
-	let link = document.getElementById('master-ui') as HTMLLinkElement | null;
-	if (!link) {
-		link = document.createElement('link');
-		link.id = 'master-ui';
-		link.rel = 'stylesheet';
-		document.head.prepend(link);
-	}
-	const href = BASE_URLS[pkg.base];
-	if (link.getAttribute('href') !== href) link.setAttribute('href', href);
 	let style = document.getElementById('studio-theme') as HTMLStyleElement | null;
 	if (!style) {
 		style = document.createElement('style');
 		style.id = 'studio-theme';
 		document.head.append(style);
 	}
-	style.textContent = themeCss();
+	style.textContent = scopedThemeCss(pkg, STAGE_SELECTOR);
 }
 
 const subscribe = (listener: () => void) => {

@@ -1,9 +1,7 @@
-// 側欄：Studio 頁面與 master-ui 元件目錄，元件可依名稱或用途搜尋。全部使用 master-ui 的 nav、input class。
+// 左側導覽：與首頁參考文件頁同一套樣式（搜尋框＋可摺疊的分類樹）。列出 master-ui 的全部元件，可依名稱或用途搜尋。
 import { useMemo, useState } from 'react';
-import { categories, masterUiVersion } from '../kit';
+import { categories, contracts, masterUiVersion } from '../kit';
 import { routeHref, type Route } from '../route';
-
-type Props = { route: Route; onNavigate?: () => void };
 
 const PAGES: { route: Route; label: string }[] = [
 	{ route: { page: 'home' }, label: '總覽' },
@@ -11,7 +9,7 @@ const PAGES: { route: Route; label: string }[] = [
 	{ route: { page: 'export' }, label: '匯出' },
 ];
 
-export function Sidebar({ route, onNavigate }: Props) {
+export function Sidebar({ route }: { route: Route }) {
 	const [query, setQuery] = useState('');
 	const q = query.trim().toLowerCase();
 	const groups = useMemo(
@@ -21,47 +19,41 @@ export function Sidebar({ route, onNavigate }: Props) {
 				.filter((g) => g.items.length),
 		[q],
 	);
-	const current = (r: Route) => (JSON.stringify(r) === JSON.stringify(route) ? 'page' : undefined);
 	return (
-		<div className="studio-sidebar">
-			<a className="studio-brand" href="#/" onClick={onNavigate}>
-				<span className="heading heading-sm">Kallopis Studio</span>
-				<span className="studio-muted">master-ui {masterUiVersion}</span>
-			</a>
-			<nav className="nav" aria-label="Studio">
+		<aside className="ref-navigator studio-navigator" aria-label="元件導覽">
+			{/* Studio 自己的頁面 */}
+			<nav className="lang-tabs studio-nav-pages" aria-label="Studio 頁面">
 				{PAGES.map((p) => (
-					<a key={p.label} className="nav-item" href={routeHref(p.route)} aria-current={current(p.route)} onClick={onNavigate}>
+					<a key={p.label} className="mini-tab" href={routeHref(p.route)} aria-selected={route.page === p.route.page}>
 						{p.label}
 					</a>
 				))}
-				{/* Studio 部署在公開站台的 studio/ 底下，上一層就是風格素材首頁 */}
-				<a className="nav-item" href="../">回到 Kallopis 首頁</a>
 			</nav>
-			<label className="field studio-search">
-				<span className="studio-visually-hidden">搜尋元件</span>
-				<input className="input input-sm" type="search" placeholder="搜尋元件，例如 dialog、表格" value={query} onChange={(e) => setQuery(e.target.value)} />
-			</label>
-			<nav className="nav studio-component-nav" aria-label="元件">
+			<div className="studio-nav-head">
+				<strong>元件</strong>
+				<span className="domain-pill">
+					{contracts.length} · master-ui {masterUiVersion}
+				</span>
+			</div>
+			<input className="nav-search" type="search" aria-label="搜尋元件" placeholder="搜尋元件，例如 dialog、表格" value={query} onChange={(e) => setQuery(e.target.value)} />
+			<nav className="ref-nav-tree" aria-label="元件分類">
 				{groups.map((g) => (
-					<details className="nav-group" key={g.id} open={q !== '' || g.items.some((c) => route.page === 'component' && route.id === c.name)}>
-						<summary className="nav-item nav-toggle">
-							{g.label}
-							<span className="nav-end">{g.items.length}</span>
+					<details className="ref-cat-details" key={g.id} open={q !== '' || g.items.some((c) => route.page === 'component' && route.id === c.name)}>
+						<summary>
+							<span>{g.label}</span>
+							<span className="pub-eyebrow">{g.items.length}</span>
 						</summary>
-						<div className="nav-sub">
-							{g.items.map((c) => {
-								const r: Route = { page: 'component', id: c.name };
-								return (
-									<a key={c.name} className="nav-item" href={routeHref(r)} aria-current={current(r)} onClick={onNavigate}>
-										{c.title}
-									</a>
-								);
-							})}
+						<div className="ref-cat-items">
+							{g.items.map((c) => (
+								<a key={c.name} className="ref-comp-btn" href={routeHref({ page: 'component', id: c.name })} aria-current={route.page === 'component' && route.id === c.name ? 'page' : undefined}>
+									{c.title}
+								</a>
+							))}
 						</div>
 					</details>
 				))}
 				{groups.length === 0 && <p className="studio-muted">沒有符合「{query}」的元件。</p>}
 			</nav>
-		</div>
+		</aside>
 	);
 }

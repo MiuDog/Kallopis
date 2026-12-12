@@ -11,7 +11,7 @@ import './previews.css';
 import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
-import tokenList from '../../kit/dist/tokens.json';
+import { scopedThemeCss } from '../shared/scoped-theme.js';
 import { i18n as legacyI18n } from './i18n.js';
 import { STYLES, DEFAULT_STYLE } from './styles.js';
 
@@ -89,25 +89,9 @@ const local = (obj) => obj?.[lang] ?? obj?.en ?? '';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // ---------- 風格 → 局部 CSS ----------
-// master-ui 的衍生 token（如 --color-brand-text）在 :root 就已經算好，只覆寫單一 token 不會連動；
-// 所以每個預覽容器都重新宣告全部 212 個 token（基準值＋設計包覆寫），換膚才會完整。
 const baseTokens = themeJson.tokens;
-const paperValues = new Map(tokenList.tokens.filter((x) => x.paper !== null).map((x) => [x.name, x.paper]));
 const rootClassOf = (name) => contracts.find((c) => c.name === name)?.classes.find((k) => k.kind === 'root')?.name ?? name;
-
-function styleCss(pkg) {
-	const sel = `[data-kp-style="${pkg.id}"]`;
-	const tokens = baseTokens.map(({ name, value }) => {
-		const base = pkg.base === 'paper' && paperValues.has(name) ? paperValues.get(name) : value;
-		return `${name}:${pkg.tokens?.[name] ?? base}`;
-	});
-	let css = `@layer theme{${sel}{${tokens.join(';')}}}\n`;
-	const rules = Object.entries(pkg.components ?? {}).map(
-		([name, props]) => `${sel} .${rootClassOf(name)}{${Object.entries(props).map(([k, v]) => `${k}:${v}`).join(';')}}`,
-	);
-	if (rules.length) css += `@layer components{${rules.join('\n')}}\n`;
-	return css;
-}
+const styleCss = (pkg) => scopedThemeCss(pkg, `[data-kp-style="${pkg.id}"]`);
 
 const styleSheet = document.createElement('style');
 styleSheet.id = 'kp-styles';
@@ -360,7 +344,7 @@ function render() {
 	const r = parseRoute();
 	for (const pane of document.querySelectorAll('.view-pane')) pane.hidden = pane.id !== `view-${r.view}`;
 	navMenuBtns.forEach((btn) => {
-		const current = btn.dataset.menu === 'design' ? r.view !== 'home' : btn.dataset.menu === 'home' && r.view === 'home';
+		const current = btn.dataset.menu === 'home';
 		btn.setAttribute('aria-current', current ? 'page' : 'false');
 	});
 	if (r.view === 'style') renderStylePage(r.id);
@@ -431,8 +415,10 @@ function closeMegaMenu() {
 	closeTimer = setTimeout(() => { if (!openMenuKey) megaPanels.forEach((p) => { p.hidden = true; }); }, 290);
 }
 navMenuBtns.forEach((btn) => {
-	btn.addEventListener('mouseenter', () => openMegaMenu(btn.dataset.menu));
-	btn.addEventListener('focus', () => openMegaMenu(btn.dataset.menu));
+	// 「設計」就是 Studio：不展開選單，點了直接進入
+	const open = () => (btn.hasAttribute('data-direct') ? closeMegaMenu() : openMegaMenu(btn.dataset.menu));
+	btn.addEventListener('mouseenter', open);
+	btn.addEventListener('focus', open);
 	btn.addEventListener('click', () => {
 		if (btn.dataset.menu === 'home') location.hash = '#/';
 		// 「設計」直接進 Studio；元件預覽要從主頁的風格卡片進入

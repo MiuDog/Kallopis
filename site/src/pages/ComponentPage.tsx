@@ -54,90 +54,78 @@ export function ComponentPage({ contract: c }: { contract: Contract }) {
 	}
 
 	return (
-		<article className="studio-component">
-			<header className="studio-component-head">
-				<nav aria-label="位置">
-					<ol className="breadcrumb">
-						<li className="breadcrumb-item">
-							<a className="breadcrumb-link" href="#/">
-								元件
-							</a>
-						</li>
-						<li className="breadcrumb-item">
-							<span className="breadcrumb-link" aria-current="page">
-								{categoryLabels[c.category] ?? c.category}
-							</span>
-						</li>
-					</ol>
-				</nav>
-				<h1 className="heading heading-xl">{c.title}</h1>
-				<p className="lead">{c.description}</p>
+		<>
+			<header className="ref-stage-header">
+				<div>
+					<span className="pub-eyebrow">{categoryLabels[c.category] ?? c.category}</span>
+					<h1>{c.title}</h1>
+					<p>{c.description}</p>
+				</div>
 				<div className="studio-badges">
-					<span className="badge">
+					<span className="domain-pill">
 						<code>.{rootClass(c)}</code>
 					</span>
-					<span className={`badge ${c.script === 'required' ? 'badge-warning' : c.script === 'optional' ? 'badge-info' : ''}`}>{scriptLabels[c.script]}</span>
-					{c.tier === 'layout' && <span className="badge">版面</span>}
+					<span className={`domain-pill${c.script === 'required' ? ' studio-pill-warn' : ''}`}>{scriptLabels[c.script]}</span>
+					{c.tier === 'layout' && <span className="domain-pill">版面</span>}
 				</div>
 			</header>
 
-			<section className="studio-section" aria-labelledby="preview-title">
-				<div className="studio-section-head">
-					<h2 className="heading heading-md" id="preview-title">
-						預覽
-					</h2>
-					<div className="segmented segmented-sm" role="radiogroup" aria-label="預覽寬度">
+			<section className="ref-interactive-card" aria-labelledby="preview-title">
+				<div className="pane-topbar">
+					<strong id="preview-title">預覽</strong>
+					<div className="lang-tabs" role="radiogroup" aria-label="預覽寬度">
 						{WIDTHS.map((w) => (
-							<label className="segmented-item" key={w.id}>
-								<input type="radio" className="segmented-input" name="studio-width" checked={width === w.id} onChange={() => setWidth(w.id)} />
+							<button key={w.id} type="button" className="mini-tab" role="radio" aria-checked={width === w.id} aria-selected={width === w.id} onClick={() => setWidth(w.id)}>
 								{w.label}
-							</label>
+							</button>
 						))}
 					</div>
 				</div>
 				{groups.size > 0 && (
 					<div className="studio-modifiers">
 						{[...groups].map(([key, items]) => (
-							<div className="toolbar" role="toolbar" aria-label={`modifier：${key}`} key={key}>
+							<div className="studio-modifier-row" role="group" aria-label={`modifier：${key}`} key={key}>
 								<span className="studio-muted studio-modifier-label">{key}</span>
 								{items.map((m) => (
-									<button key={m.name} type="button" className="btn btn-quiet btn-xs" aria-pressed={isOn(m)} title={m.description} onClick={() => toggle(m)}>
+									<button key={m.name} type="button" className="mini-tab" aria-pressed={isOn(m)} aria-selected={isOn(m)} title={m.description} onClick={() => toggle(m)}>
 										{m.name}
 									</button>
 								))}
 							</div>
 						))}
 						{Object.keys(touched).length > 0 && (
-							<button type="button" className="btn btn-xs" onClick={() => setTouched({})}>
+							<button type="button" className="klp-btn studio-btn-sm" onClick={() => setTouched({})}>
 								還原範例
 							</button>
 						)}
 					</div>
 				)}
 				<Stage html={html} width={WIDTHS.find((w) => w.id === width)?.px ?? null} label={`${c.title} 預覽`} />
-				<div className="studio-code">
-					<pre className="code-block" tabIndex={0}>
-						<code>{html.trim()}</code>
-					</pre>
-					<button type="button" className="btn btn-sm studio-copy" onClick={copy}>
+			</section>
+
+			<section className="ref-code-card" aria-label="標記">
+				<div className="pane-topbar">
+					<strong>HTML</strong>
+					<button type="button" className="klp-btn studio-btn-sm" onClick={copy}>
 						{copied ? '已複製' : '複製標記'}
 					</button>
 				</div>
+				<pre tabIndex={0}>
+					<code>{html.trim()}</code>
+				</pre>
 			</section>
 
-			<section className="studio-section" aria-labelledby="use-title">
-				<h2 className="heading heading-md" id="use-title">
+			<section className="studio-card" aria-labelledby="use-title">
+				<h2 className="studio-h2" id="use-title">
 					何時使用
 				</h2>
-				<p>{c.use}</p>
+				<p className="studio-text">{c.use}</p>
 				{c.instead && c.instead.length > 0 && (
-					<ul className="list">
+					<ul className="studio-list">
 						{c.instead.map((i) => (
-							<li className="list-row" key={i.use + i.when}>
-								<div className="list-body">
-									<p className="list-title">{i.when}</p>
-								</div>
-								<a className="list-end link" href={routeHref({ page: 'component', id: i.use })}>
+							<li key={i.use + i.when}>
+								<span>{i.when}</span>
+								<a className="studio-link" href={routeHref({ page: 'component', id: i.use })}>
 									改用 {i.use}
 								</a>
 							</li>
@@ -145,11 +133,9 @@ export function ComponentPage({ contract: c }: { contract: Contract }) {
 					</ul>
 				)}
 				{c.behavior && (
-					<div className="alert alert-info" role="note">
-						<div className="alert-body">
-							<p className="alert-title">行為</p>
-							<p className="alert-description">{c.behavior}</p>
-						</div>
+					<div className="studio-note" role="note">
+						<strong>行為</strong>
+						<p>{c.behavior}</p>
 					</div>
 				)}
 			</section>
@@ -159,20 +145,20 @@ export function ComponentPage({ contract: c }: { contract: Contract }) {
 			{c.keyboard && c.keyboard.length > 0 && <SpecTable title="鍵盤" heads={['按鍵', '動作']} rows={c.keyboard.map((k) => [k.keys, k.action])} />}
 			{c.platform && c.platform.length > 0 && <SpecTable title="平台功能與降級" heads={['功能', '不支援時']} rows={c.platform.map((p) => [p.feature, p.fallback])} />}
 			{c.properties && c.properties.length > 0 && <Properties contract={c} />}
-		</article>
+		</>
 	);
 }
 
 function SpecTable({ title, heads, rows }: { title: string; heads: string[]; rows: React.ReactNode[][] }) {
 	return (
-		<section className="studio-section" aria-label={title}>
-			<h2 className="heading heading-md">{title}</h2>
+		<section className="studio-card" aria-label={title}>
+			<h2 className="studio-h2">{title}</h2>
 			<div className="studio-table-wrap">
-				<table className="table table-compact">
+				<table className="studio-table">
 					<thead>
-						<tr className="table-row">
+						<tr>
 							{heads.map((h) => (
-								<th className="table-heading" scope="col" key={h}>
+								<th scope="col" key={h}>
 									{h}
 								</th>
 							))}
@@ -180,14 +166,14 @@ function SpecTable({ title, heads, rows }: { title: string; heads: string[]; row
 					</thead>
 					<tbody>
 						{rows.map((row, i) => (
-							<tr className="table-row" key={i}>
+							<tr key={i}>
 								{row.map((cell, j) =>
 									j === 0 ? (
-										<th className="table-cell table-primary" scope="row" key={j}>
+										<th scope="row" key={j}>
 											{cell}
 										</th>
 									) : (
-										<td className="table-cell" key={j}>
+										<td key={j}>
 											{cell}
 										</td>
 									),
@@ -201,17 +187,17 @@ function SpecTable({ title, heads, rows }: { title: string; heads: string[]; row
 	);
 }
 
-// 可調變數：寫入設計包的 components，套用到整站（包含 Studio 自己的同名元件）
+// 可調變數：寫入設計包的 components，套用到舞台內的同名元件
 function Properties({ contract: c }: { contract: Contract }) {
 	const pkg = usePackage();
 	const values = pkg.components?.[c.name] ?? {};
 	return (
-		<section className="studio-section" aria-labelledby="props-title">
+		<section className="studio-card" aria-labelledby="props-title">
 			<div className="studio-section-head">
-				<h2 className="heading heading-md" id="props-title">
+				<h2 className="studio-h2" id="props-title">
 					可調變數
 				</h2>
-				<span className="studio-muted">寫進「{pkg.name}」，整站同名元件一起套用</span>
+				<span className="studio-muted">寫進「{pkg.name}」，舞台上的同名元件一起套用</span>
 			</div>
 			<div className="studio-props">
 				{/* 少數規格在不同部件重複列同一個變數；設計包只存一個值，因此依名稱去重 */}
@@ -247,17 +233,17 @@ export function ValueField({ label, hint, placeholder, value, onCommit }: FieldP
 		} else setError(result.errors.map((e) => e.replace(/^\[[^\]]+\] [^：]+：/, '')).join('；'));
 	};
 	return (
-		<label className="field studio-value-field">
+		<label className="studio-field studio-value-field">
 			<span className="studio-field-label">
 				<code>{label}</code>
 				{value !== null && (
-					<button type="button" className="btn btn-quiet btn-xs" onClick={(e) => (e.preventDefault(), setDraft(null), setError(null), onCommit(null))}>
+					<button type="button" className="studio-text-btn" onClick={(e) => (e.preventDefault(), setDraft(null), setError(null), onCommit(null))}>
 						還原
 					</button>
 				)}
 			</span>
-			<input className="input input-sm" value={shown} placeholder={placeholder} aria-invalid={error ? true : undefined} onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} />
-			{error ? <span className="field-error">{error}</span> : hint ? <span className="field-hint">{hint}</span> : null}
+			<input className="studio-input" value={shown} placeholder={placeholder} aria-invalid={error ? true : undefined} onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} />
+			{error ? <span className="studio-error">{error}</span> : hint ? <span className="studio-hint">{hint}</span> : null}
 		</label>
 	);
 }

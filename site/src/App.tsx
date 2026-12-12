@@ -1,7 +1,8 @@
-// Studio 外框：master-ui 的 shell 版面（側欄＋主區），窄螢幕時側欄改放進 dialog-drawer。外框本身就是 master-ui 的示範。
+// Studio 外框：與首頁相同的 Kallopis 設計（懸浮玻璃頂列＋參考文件式工作台：左側導覽、右側內容）。
+// 只有內容裡的舞台套用編輯中的風格；外框不隨風格改變（Studio v2 規格 SV-09）。
 import { useEffect, useRef } from 'react';
 import { Sidebar } from './chrome/Sidebar';
-import { ThemeBar } from './chrome/ThemeBar';
+import { Topbar } from './chrome/Topbar';
 import { getContract } from './kit';
 import { ComponentPage } from './pages/ComponentPage';
 import { ExportPage } from './pages/ExportPage';
@@ -11,7 +12,6 @@ import { useRoute } from './route';
 
 export function App() {
 	const route = useRoute();
-	const drawer = useRef<HTMLDialogElement>(null);
 	const main = useRef<HTMLElement>(null);
 	const key = JSON.stringify(route);
 
@@ -40,43 +40,32 @@ export function App() {
 	}, [title]);
 
 	return (
-		<div className="shell studio-shell">
-			<a className="skip" href="#main">
+		<>
+			<a className="studio-skip" href="#main">
 				跳到主要內容
 			</a>
-			<div className="shell-sidebar">
+			<Topbar route={route} />
+			<div className="ref-workbench studio-workbench">
 				<Sidebar route={route} />
-			</div>
-			<main className="shell-main studio-main" id="main" tabIndex={-1} ref={main}>
-				<header className="studio-topbar">
-					<button type="button" className="btn btn-quiet btn-sm shell-toggle" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
-						選單
-					</button>
-					<ThemeBar />
-				</header>
-				<div className="studio-page" key={key}>
+				<main className="ref-stage studio-main" id="main" tabIndex={-1} ref={main} key={key}>
 					{body}
-				</div>
-			</main>
-			<dialog className="dialog dialog-drawer dialog-drawer-start" ref={drawer} aria-label="導覽" onClick={(e) => e.target === drawer.current && drawer.current?.close()}>
-				<div className="dialog-body">
-					<Sidebar route={route} onNavigate={() => drawer.current?.close()} />
-				</div>
-			</dialog>
-		</div>
+				</main>
+			</div>
+		</>
 	);
 }
 
 function NotFound({ id }: { id: string }) {
 	return (
-		<div className="empty">
-			<h1 className="empty-title">找不到「{id}」</h1>
-			<p className="empty-description">master-ui 沒有這個元件，可能是名稱改了。從左側目錄選一個元件，或回到總覽。</p>
-			<div className="empty-actions">
-				<a className="btn" href="#/">
-					回到總覽
-				</a>
+		<header className="ref-stage-header">
+			<div>
+				<span className="pub-eyebrow">404</span>
+				<h1>找不到「{id}」</h1>
+				<p>master-ui 沒有這個元件，可能是名稱改了。從左側目錄選一個元件，或回到總覽。</p>
 			</div>
-		</div>
+			<a className="klp-btn" href="#/">
+				回到總覽
+			</a>
+		</header>
 	);
 }

@@ -58,31 +58,34 @@ export function ExportPage() {
 		}
 	};
 	return (
-		<div className="studio-export">
-			<header className="studio-component-head">
-				<h1 className="heading heading-xl">匯出「{pkg.name}」</h1>
-				<p className="lead">
-					基準為 {pkg.base === 'paper' ? 'Paper' : 'Moonstone'}，修改了 {modifiedCount(pkg)} 個值。
-				</p>
+		<>
+			<header className="ref-stage-header">
+				<div>
+					<span className="pub-eyebrow">EXPORT</span>
+					<h1>匯出「{pkg.name}」</h1>
+					<p>
+						基準為 {pkg.base === 'paper' ? 'Paper' : 'Moonstone'}，修改了 {modifiedCount(pkg)} 個值。
+					</p>
+				</div>
 			</header>
-			<ul className="list">
+			<ul className="studio-export-list">
 				{items.map((item) => (
-					<li className="list-row studio-export-row" key={item.id}>
-						<div className="list-body">
-							<p className="list-title">{item.title}</p>
-							<p className="list-description">{item.detail}</p>
+					<li className="studio-card studio-export-row" key={item.id}>
+						<div>
+							<h2 className="studio-h2">{item.title}</h2>
+							<p className="studio-text">{item.detail}</p>
 							{status[item.id] && (
-								<p className="field-error" role="alert">
+								<p className="studio-error" role="alert">
 									{status[item.id]}
 								</p>
 							)}
 						</div>
-						<button type="button" className={`btn btn-sm list-end${item.id === 'zip' ? ' btn-primary' : ''}`} aria-busy={busy === item.id || undefined} disabled={busy !== null} onClick={() => run(item)}>
+						<button type="button" className={`klp-btn${item.id === 'zip' ? ' primary' : ''}`} aria-busy={busy === item.id || undefined} disabled={busy !== null} onClick={() => run(item)}>
 							{busy === item.id ? '準備中…' : item.action}
 						</button>
 					</li>
 				))}
 			</ul>
-		</div>
+		</>
 	);
 }
