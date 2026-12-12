@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "signal-blue",
+	"name": "Signal Blue（訊號藍）",
+	"description": "靈感來自 Twilio Paste 21.5.0 的預設值：主色 #0263e0、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 Twilio Paste（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 259.1,
+			"chroma": 0.2059,
+			"lightness": 0.5316
+		},
+		"status": {
+			"success": 0,
+			"warning": -5,
+			"danger": 0
+		},
+		"neutral": {
+			"chroma": 6.1,
+			"hue": -179
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

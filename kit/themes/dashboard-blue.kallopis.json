@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "dashboard-blue",
+	"name": "Dashboard Blue（儀表板藍）",
+	"description": "靈感來自 Tremor 3.18.7 的預設值：主色 #3b82f6、圓角 8px、內文 14px。",
+	"author": "Kallopis，靈感來自 Tremor（Apache-2.0）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 259.8,
+			"chroma": 0.188,
+			"lightness": 0.6231
+		},
+		"status": {
+			"success": 12,
+			"warning": 8,
+			"danger": 0
+		},
+		"neutral": {
+			"chroma": 5.1,
+			"hue": 180
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

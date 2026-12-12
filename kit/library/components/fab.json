@@ -1,0 +1,110 @@
+{
+	"$schema": "../schemas/component.v1.json",
+	"format": "kallopis.library-component",
+	"version": 1,
+	"name": "fab",
+	"title": "Floating action button",
+	"category": "Actions",
+	"description": "A round button that floats in a corner of the page for the one main action.",
+	"use": "The single most common action on a screen that scrolls, such as composing or adding an item.",
+	"instead": [
+		{
+			"when": "The action sits in a toolbar or form",
+			"use": "button"
+		},
+		{
+			"when": "Several actions share the corner",
+			"use": "menu"
+		}
+	],
+	"classes": [
+		{
+			"name": "fab",
+			"kind": "root",
+			"element": "button | a",
+			"description": "A brand-filled round button fixed to the end corner with the floating shadow"
+		},
+		{
+			"name": "fab-extended",
+			"kind": "modifier",
+			"of": "fab",
+			"exclusive": "shape",
+			"description": "A pill that holds an icon and a short label"
+		},
+		{
+			"name": "fab-sm",
+			"kind": "modifier",
+			"of": "fab",
+			"exclusive": "size",
+			"description": "A 40px button for dense screens"
+		},
+		{
+			"name": "fab-start",
+			"kind": "modifier",
+			"of": "fab",
+			"exclusive": "position",
+			"description": "Fixed to the start corner"
+		},
+		{
+			"name": "fab-static",
+			"kind": "modifier",
+			"of": "fab",
+			"exclusive": "position",
+			"description": "Stays in the flow of the page, for previews and docs"
+		}
+	],
+	"states": [
+		{
+			"name": "disabled",
+			"attribute": "disabled",
+			"description": "Grey, flat and not pressable"
+		},
+		{
+			"name": "focus",
+			"attribute": ":focus-visible",
+			"description": "Focus ring"
+		}
+	],
+	"properties": [
+		{
+			"name": "--fab-size",
+			"on": "fab",
+			"default": "3.5rem",
+			"description": "Height and minimum width"
+		},
+		{
+			"name": "--fab-offset",
+			"on": "fab",
+			"default": "1.5rem",
+			"description": "Distance from the corner"
+		}
+	],
+	"keyboard": [
+		{
+			"keys": "Enter / Space",
+			"action": "Runs the action (native button)"
+		}
+	],
+	"example": "<button class=\"fab fab-static\" type=\"button\" aria-label=\"New message\"><svg class=\"icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\"/></svg></button>",
+	"script": "none",
+	"stylesheet": "kit/library/components/fab.css",
+	"source": {
+		"method": "rewritten",
+		"license": "MIT",
+		"note": "依下列來源的結構與行為，以 master-ui token 重新撰寫；未複製來源程式碼。",
+		"basedOn": [
+			{
+				"library": "mui",
+				"name": "Floating Action Button"
+			},
+			{
+				"library": "ant-design",
+				"name": "FloatButton"
+			},
+			{
+				"library": "daisyui",
+				"name": "fab"
+			}
+		]
+	}
+}

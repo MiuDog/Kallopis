@@ -1,0 +1,37 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "business",
+	"name": "Business（商務）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(41.703% 0.099 251.473)、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 251.5,
+			"chroma": 0.099,
+			"lightness": 0.417
+		},
+		"status": {
+			"info": -18,
+			"success": 7,
+			"warning": 2,
+			"danger": 8
+		},
+		"neutral": {
+			"chroma": 0,
+			"dark": 0.059
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(88.34% 0.019 251.473)"
+	}
+}

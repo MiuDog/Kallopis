@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "soft-violet",
+	"name": "Soft Violet（柔紫）",
+	"description": "靈感來自 Spectre.css 0.5.9 的預設值：主色 #5755d9、圓角 2px、內文 16px。",
+	"author": "Kallopis，靈感來自 Spectre.css（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 278,
+			"chroma": 0.1964,
+			"lightness": 0.5294
+		},
+		"status": {
+			"success": -5,
+			"warning": 18,
+			"danger": 17
+		},
+		"neutral": {
+			"chroma": 4.4,
+			"hue": -178
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

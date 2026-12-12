@@ -11,6 +11,7 @@
 3. `vendor/master-ui/dist/standalone.css`：整套元件與 Moonstone 主題的純 CSS；`dist/themes/paper.css` 是 Paper 主題版。這就是標準答案。
 4. `vendor/master-ui/behaviors/`：沒有原生元素的互動（combobox、menu、tabs、tree、toast……）的參考腳本，`attach()` 會找出頁面上所有樣式並掛上。
 5. `themes/*.kallopis.json`：內建設計包；`schemas/design-package.v3.json` 是格式。
+6. `library/`：從開源 UI 庫復刻的風格配方、元件對照、自補元件與整頁畫面，以及各庫的授權；格式見 `library/README.md`。
 
 ## 規則
 

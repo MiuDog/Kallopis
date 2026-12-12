@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "abyss",
+	"name": "Abyss（深淵）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(92% 0.2653 125)、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 125,
+			"chroma": 0.2653,
+			"lightness": 0.85
+		},
+		"status": {
+			"info": -25,
+			"success": 2,
+			"warning": 5,
+			"danger": 2
+		},
+		"neutral": {
+			"chroma": 20,
+			"hue": 166,
+			"dark": 0.006
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(50% 0.2653 125)"
+	}
+}

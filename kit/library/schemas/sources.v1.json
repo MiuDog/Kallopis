@@ -1,0 +1,40 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "kallopis.library-sources.v1",
+	"title": "Kallopis 開源 UI 庫來源清單",
+	"type": "object",
+	"required": ["format", "version", "policy", "libraries"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "const": "kallopis.library-sources" },
+		"version": { "const": 1 },
+		"note": { "type": "string" },
+		"policy": {
+			"type": "object",
+			"required": ["allowed"],
+			"properties": { "allowed": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } }
+		},
+		"libraries": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["id", "name", "license", "verdict", "status"],
+				"properties": {
+					"id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+					"name": { "type": "string" },
+					"homepage": { "type": "string" },
+					"repository": { "type": "string" },
+					"package": { "type": ["string", "null"] },
+					"version": { "type": ["string", "null"] },
+					"license": { "type": "string" },
+					"copyright": { "type": ["string", "null"] },
+					"kind": { "type": "string" },
+					"verdict": { "enum": ["allowed", "excluded"] },
+					"status": { "enum": ["replicated", "queued", "reference", "excluded"] },
+					"notes": { "type": "string" },
+					"styles": { "type": "array", "items": { "type": "string" } }
+				}
+			}
+		}
+	}
+}

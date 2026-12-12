@@ -1,0 +1,82 @@
+{
+	"$schema": "../schemas/component.v1.json",
+	"format": "kallopis.library-component",
+	"version": 1,
+	"name": "swap",
+	"title": "Swap",
+	"category": "Actions",
+	"description": "A control that flips between two icons or words when pressed, such as menu and close.",
+	"use": "A two-state toggle whose two states are shown by different icons.",
+	"instead": [
+		{
+			"when": "The state is on or off with a visible track",
+			"use": "switch"
+		},
+		{
+			"when": "The button keeps its label and only shows pressed",
+			"use": "button"
+		}
+	],
+	"classes": [
+		{
+			"name": "swap",
+			"kind": "root",
+			"element": "label",
+			"description": "Holds a hidden checkbox and the two faces"
+		},
+		{
+			"name": "swap-on",
+			"kind": "part",
+			"of": "swap",
+			"element": "*",
+			"description": "Shown when checked"
+		},
+		{
+			"name": "swap-off",
+			"kind": "part",
+			"of": "swap",
+			"element": "*",
+			"description": "Shown when not checked"
+		},
+		{
+			"name": "swap-rotate",
+			"kind": "modifier",
+			"of": "swap",
+			"exclusive": "motion",
+			"description": "The faces turn as they change"
+		}
+	],
+	"states": [
+		{
+			"name": "checked",
+			"attribute": "input:checked",
+			"description": "Shows swap-on"
+		},
+		{
+			"name": "focus",
+			"attribute": "input:focus-visible",
+			"description": "Focus ring on the label"
+		}
+	],
+	"properties": [],
+	"keyboard": [
+		{
+			"keys": "Space",
+			"action": "Flips the state (native checkbox)"
+		}
+	],
+	"example": "<label class=\"swap swap-rotate\">\n  <input type=\"checkbox\" aria-label=\"Menu\">\n  <span class=\"swap-off\">☰</span>\n  <span class=\"swap-on\">✕</span>\n</label>",
+	"script": "none",
+	"stylesheet": "kit/library/components/swap.css",
+	"source": {
+		"method": "rewritten",
+		"license": "MIT",
+		"note": "依下列來源的結構與行為，以 master-ui token 重新撰寫；未複製來源程式碼。",
+		"basedOn": [
+			{
+				"library": "daisyui",
+				"name": "swap"
+			}
+		]
+	}
+}

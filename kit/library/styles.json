@@ -1,0 +1,2637 @@
+{
+	"$schema": "./schemas/styles.v1.json",
+	"format": "kallopis.library-styles",
+	"version": 1,
+	"styles": [
+		{
+			"id": "classic-blue",
+			"source": {
+				"library": "bootstrap",
+				"version": "5.3.9",
+				"method": "extracted",
+				"files": [
+					"dist/css/bootstrap.css"
+				]
+			},
+			"name": {
+				"en": "Classic Blue",
+				"zh-Hant": "經典藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0d6efd",
+				"text": "#212529",
+				"info": "#0dcaf0",
+				"success": "#198754",
+				"warning": "#ffc107",
+				"danger": "#dc3545",
+				"radiusPx": 6,
+				"bodyPx": 16
+			},
+			"use": [
+				"general",
+				"admin"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "mono-ink",
+			"source": {
+				"library": "shadcn-ui",
+				"version": "4.24.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Mono Ink",
+				"zh-Hant": "墨黑單色"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "oklch(0.205 0 0)",
+				"text": "oklch(0.145 0 0)",
+				"danger": "oklch(0.577 0.245 27.325)",
+				"radiusPx": 8,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"dev-tools"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "indigo-utility",
+			"source": {
+				"library": "tailwindcss",
+				"version": "4.3.5",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Indigo Utility",
+				"zh-Hant": "靛藍工具"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "oklch(51.1% 0.262 276.966)",
+				"text": "oklch(21% 0.034 264.665)",
+				"info": "oklch(62.3% 0.214 259.815)",
+				"success": "oklch(62.7% 0.194 149.214)",
+				"warning": "oklch(76.9% 0.188 70.08)",
+				"danger": "oklch(57.7% 0.245 27.325)",
+				"radiusPx": 6,
+				"bodyPx": 14
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "cobalt-paper",
+			"source": {
+				"library": "mui",
+				"version": "9.6.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Cobalt Paper",
+				"zh-Hant": "鈷藍紙面"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1976d2",
+				"text": "#212121",
+				"info": "#0288d1",
+				"success": "#2e7d32",
+				"warning": "#ed6c02",
+				"danger": "#d32f2f",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"general"
+			],
+			"tokens": {
+				"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
+			},
+			"screen": "admin"
+		},
+		{
+			"id": "tonal-lavender",
+			"source": {
+				"library": "material-web",
+				"version": "2.5.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Tonal Lavender",
+				"zh-Hant": "薰衣草色調"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#6750a4",
+				"text": "#1d1b20",
+				"danger": "#b3261e",
+				"surface": "#fef7ff",
+				"radiusPx": 20,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"media"
+			],
+			"tokens": {
+				"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
+			},
+			"screen": "general"
+		},
+		{
+			"id": "enterprise-azure",
+			"source": {
+				"library": "ant-design",
+				"version": "6.7.3",
+				"method": "extracted",
+				"files": [
+					"@ant-design/colors presets"
+				]
+			},
+			"name": {
+				"en": "Enterprise Azure",
+				"zh-Hant": "企業天藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1677ff",
+				"text": "#1f1f1f",
+				"info": "#1677ff",
+				"success": "#52c41a",
+				"warning": "#faad14",
+				"danger": "#ff4d4f",
+				"radiusPx": 6,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"data"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "friendly-sky",
+			"source": {
+				"library": "chakra-ui",
+				"version": "3.38.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Friendly Sky",
+				"zh-Hant": "親和天空"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#3182ce",
+				"text": "#1a202c",
+				"info": "#3182ce",
+				"success": "#38a169",
+				"warning": "#dd6b20",
+				"danger": "#e53e3e",
+				"radiusPx": 6,
+				"bodyPx": 16
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "cornflower",
+			"source": {
+				"library": "mantine",
+				"version": "9.9.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Cornflower",
+				"zh-Hant": "矢車菊藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#228be6",
+				"text": "#212529",
+				"info": "#228be6",
+				"success": "#40c057",
+				"warning": "#fd7e14",
+				"danger": "#fa5252",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"general",
+				"admin"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "mint-turquoise",
+			"source": {
+				"library": "bulma",
+				"version": "1.0.4",
+				"method": "extracted",
+				"files": [
+					"css/bulma.css"
+				]
+			},
+			"name": {
+				"en": "Mint Turquoise",
+				"zh-Hant": "薄荷綠松"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#00d1b2",
+				"text": "#2e333d",
+				"info": "#66d1ff",
+				"success": "#48c78e",
+				"warning": "#ffb70f",
+				"danger": "#ff6685",
+				"ink": "oklch(20% 0.04 180)",
+				"radiusPx": 6,
+				"bodyPx": 16
+			},
+			"use": [
+				"general",
+				"editorial"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "office-blue",
+			"source": {
+				"library": "fluent-ui",
+				"version": "9.75.3",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Office Blue",
+				"zh-Hant": "辦公藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0f6cbd",
+				"text": "#242424",
+				"success": "#107c10",
+				"warning": "#bc4b09",
+				"danger": "#c50f1f",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"workbench",
+				"admin"
+			],
+			"tokens": {
+				"--font-family-title": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
+			},
+			"screen": "workbench"
+		},
+		{
+			"id": "square-cobalt",
+			"source": {
+				"library": "carbon",
+				"version": "1.121.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Square Cobalt",
+				"zh-Hant": "方角鈷藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0f62fe",
+				"text": "#161616",
+				"info": "#0043ce",
+				"success": "#24a148",
+				"warning": "#f1c21b",
+				"danger": "#da1e28",
+				"radiusPx": 0,
+				"bodyPx": 14
+			},
+			"use": [
+				"data",
+				"admin"
+			],
+			"tokens": {
+				"--font-family-title": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif"
+			},
+			"screen": "analytics"
+		},
+		{
+			"id": "code-review",
+			"source": {
+				"library": "primer",
+				"version": "22.3.4",
+				"method": "extracted",
+				"files": [
+					"@primer/primitives dist/css/functional/themes/light.css"
+				]
+			},
+			"name": {
+				"en": "Code Review",
+				"zh-Hant": "程式審查"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0969da",
+				"text": "#1f2328",
+				"success": "#1f883d",
+				"warning": "#9a6700",
+				"danger": "#cf222e",
+				"radiusPx": 6,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "royal-iris",
+			"source": {
+				"library": "radix-themes",
+				"version": "3.3.0",
+				"method": "extracted",
+				"files": [
+					"tokens/colors/*.css",
+					"tokens/base.css"
+				]
+			},
+			"name": {
+				"en": "Royal Iris",
+				"zh-Hant": "皇家鳶尾"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#3e63dd",
+				"text": "#202020",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"dev-tools"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "semantic-sea",
+			"source": {
+				"library": "pico",
+				"version": "2.1.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Semantic Sea",
+				"zh-Hant": "語意海藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0172ad",
+				"text": "#373c44",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "flat-ocean",
+			"source": {
+				"library": "foundation",
+				"version": "6.9.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Flat Ocean",
+				"zh-Hant": "平直海洋"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1779ba",
+				"text": "#0a0a0a",
+				"success": "#3adb76",
+				"warning": "#ffae00",
+				"danger": "#cc4b37",
+				"radiusPx": 0,
+				"bodyPx": 16
+			},
+			"use": [
+				"general",
+				"editorial"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "square-azure",
+			"source": {
+				"library": "uikit",
+				"version": "3.25.33",
+				"method": "extracted",
+				"files": [
+					"dist/css/uikit.css"
+				]
+			},
+			"name": {
+				"en": "Square Azure",
+				"zh-Hant": "方角晴藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1e87f0",
+				"text": "#333333",
+				"success": "#32d296",
+				"warning": "#faa05a",
+				"danger": "#f0506e",
+				"radiusPx": 0,
+				"bodyPx": 16
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "light-azure",
+			"source": {
+				"library": "element-plus",
+				"version": "2.14.9",
+				"method": "extracted",
+				"files": [
+					"theme-chalk/index.css"
+				]
+			},
+			"name": {
+				"en": "Light Azure",
+				"zh-Hant": "淺晴藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#409eff",
+				"text": "#303133",
+				"success": "#67c23a",
+				"warning": "#e6a23c",
+				"danger": "#f56c6c",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "deep-denim",
+			"source": {
+				"library": "vuetify",
+				"version": "4.4.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Deep Denim",
+				"zh-Hant": "深丹寧"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1867c0",
+				"text": "#212121",
+				"info": "#2196f3",
+				"success": "#4caf50",
+				"warning": "#fb8c00",
+				"danger": "#b00020",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"admin",
+				"general"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "jade-console",
+			"source": {
+				"library": "naive-ui",
+				"version": "2.45.3",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Jade Console",
+				"zh-Hant": "翠玉主控台"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#18a058",
+				"text": "#1f2225",
+				"info": "#2080f0",
+				"warning": "#f0a020",
+				"danger": "#d03050",
+				"radiusPx": 3,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"dev-tools"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "electric-blue",
+			"source": {
+				"library": "arco-design",
+				"version": "2.66.19",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Electric Blue",
+				"zh-Hant": "電光藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#165dff",
+				"text": "#1d2129",
+				"success": "#00b42a",
+				"warning": "#ff7d00",
+				"danger": "#f53f3f",
+				"radiusPx": 2,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"data"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "deep-sapphire",
+			"source": {
+				"library": "tdesign",
+				"version": "1.21.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Deep Sapphire",
+				"zh-Hant": "深藍寶石"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0052d9",
+				"text": "#1a1a1a",
+				"success": "#2ba471",
+				"warning": "#e37318",
+				"danger": "#d54941",
+				"radiusPx": 3,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "vivid-ultramarine",
+			"source": {
+				"library": "semi-design",
+				"version": "2.105.2",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Vivid Ultramarine",
+				"zh-Hant": "鮮群青"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0064fa",
+				"text": "#1c1f23",
+				"success": "#3bb346",
+				"warning": "#fc8800",
+				"danger": "#f93920",
+				"radiusPx": 3,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"creative"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "analyst-desk",
+			"source": {
+				"library": "blueprint",
+				"version": "6.24.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Analyst Desk",
+				"zh-Hant": "分析師桌面"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#2d72d2",
+				"text": "#1c2127",
+				"success": "#238551",
+				"warning": "#c87619",
+				"danger": "#cd4246",
+				"radiusPx": 2,
+				"bodyPx": 14
+			},
+			"use": [
+				"data",
+				"workbench"
+			],
+			"screen": "analytics"
+		},
+		{
+			"id": "cloud-console",
+			"source": {
+				"library": "slds",
+				"version": "2.264.3",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Cloud Console",
+				"zh-Hant": "雲端主控台"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0176d3",
+				"text": "#181818",
+				"success": "#2e844a",
+				"warning": "#dd7a01",
+				"danger": "#ba0517",
+				"radiusPx": 4,
+				"bodyPx": 13
+			},
+			"use": [
+				"admin"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "civic-navy",
+			"source": {
+				"library": "uswds",
+				"version": "3.14.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Civic Navy",
+				"zh-Hant": "公共海軍藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#005ea2",
+				"text": "#1b1b1b",
+				"info": "#00bde3",
+				"success": "#00a91c",
+				"warning": "#ffbe2e",
+				"danger": "#d54309",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"editorial",
+				"general"
+			],
+			"tokens": {
+				"--font-family-title": "\"Public Sans\", \"Source Sans Pro\", system-ui, sans-serif"
+			},
+			"screen": "editorial"
+		},
+		{
+			"id": "rounded-ops",
+			"source": {
+				"library": "patternfly",
+				"version": "6.7.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Rounded Ops",
+				"zh-Hant": "圓角維運"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0066cc",
+				"text": "#151515",
+				"info": "#2b9af3",
+				"success": "#3e8635",
+				"warning": "#f0ab00",
+				"danger": "#c9190b",
+				"radiusPx": 16,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"dev-tools"
+			],
+			"tokens": {
+				"--font-family-title": "\"Red Hat Text\", \"Red Hat Display\", Helvetica, Arial, sans-serif"
+			},
+			"screen": "admin"
+		},
+		{
+			"id": "mobile-cobalt",
+			"source": {
+				"library": "ionic",
+				"version": "9.1.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Mobile Cobalt",
+				"zh-Hant": "行動鈷藍"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0054e9",
+				"text": "#000000",
+				"success": "#2dd55b",
+				"warning": "#ffc409",
+				"danger": "#c5000f",
+				"radiusPx": 8,
+				"bodyPx": 16
+			},
+			"use": [
+				"media",
+				"general"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "sky-components",
+			"source": {
+				"library": "shoelace",
+				"version": "2.20.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Sky Components",
+				"zh-Hant": "天藍元件"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0284c7",
+				"text": "#27272a",
+				"success": "#16a34a",
+				"warning": "#d97706",
+				"danger": "#dc2626",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "soft-violet",
+			"source": {
+				"library": "spectre",
+				"version": "0.5.9",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Soft Violet",
+				"zh-Hant": "柔紫"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#5755d9",
+				"text": "#3b4351",
+				"success": "#32b643",
+				"warning": "#ffb700",
+				"danger": "#e85600",
+				"radiusPx": 2,
+				"bodyPx": 16
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "minimal-purple",
+			"source": {
+				"library": "milligram",
+				"version": "1.4.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Minimal Purple",
+				"zh-Hant": "極簡紫"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#9b4dca",
+				"text": "#606c76",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"editorial",
+				"creative"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "natural-blue",
+			"source": {
+				"library": "semantic-ui",
+				"version": "2.5.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Natural Blue",
+				"zh-Hant": "自然藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#2185d0",
+				"text": "#212121",
+				"success": "#21ba45",
+				"warning": "#fbbd08",
+				"danger": "#db2828",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"admin"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "retro-desktop",
+			"source": {
+				"library": "css-98",
+				"version": "0.1.21",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Retro Desktop",
+				"zh-Hant": "復古桌面"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#000080",
+				"text": "#000000",
+				"surface": "#c0c0c0",
+				"radiusPx": 0,
+				"bodyPx": 11
+			},
+			"use": [
+				"creative",
+				"media"
+			],
+			"screen": "creative"
+		},
+		{
+			"id": "pixel-console",
+			"source": {
+				"library": "nes-css",
+				"version": "2.3.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Pixel Console",
+				"zh-Hant": "像素遊戲機"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#209cee",
+				"text": "#212529",
+				"success": "#92cc41",
+				"warning": "#f7d51d",
+				"danger": "#e76e55",
+				"radiusPx": 0,
+				"bodyPx": 16
+			},
+			"use": [
+				"creative",
+				"media"
+			],
+			"tokens": {
+				"--font-family-title": "\"Press Start 2P\", system-ui, monospace"
+			},
+			"screen": "creative"
+		},
+		{
+			"id": "round-bright",
+			"source": {
+				"library": "heroui",
+				"version": "3.2.9",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Round Bright",
+				"zh-Hant": "圓潤明亮"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#006fee",
+				"text": "#11181c",
+				"success": "#17c964",
+				"warning": "#f5a524",
+				"danger": "#f31260",
+				"radiusPx": 12,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"media"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "team-planner",
+			"source": {
+				"library": "atlassian",
+				"version": "20.15.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Team Planner",
+				"zh-Hant": "團隊規劃"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0c66e4",
+				"text": "#172b4d",
+				"success": "#22a06b",
+				"warning": "#e2b203",
+				"danger": "#c9372c",
+				"radiusPx": 3,
+				"bodyPx": 14
+			},
+			"use": [
+				"workbench",
+				"admin"
+			],
+			"screen": "workbench"
+		},
+		{
+			"id": "signal-blue",
+			"source": {
+				"library": "twilio-paste",
+				"version": "21.5.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Signal Blue",
+				"zh-Hant": "訊號藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0263e0",
+				"text": "#121c2d",
+				"success": "#14b053",
+				"warning": "#f47c22",
+				"danger": "#d61f1f",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"dev-tools"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "app-blue",
+			"source": {
+				"library": "vaadin-lumo",
+				"version": "25.3.9",
+				"method": "documented"
+			},
+			"name": {
+				"en": "App Blue",
+				"zh-Hant": "應用藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#006af5",
+				"text": "#192c47",
+				"success": "#158443",
+				"danger": "#e3241c",
+				"radiusPx": 4,
+				"bodyPx": 16
+			},
+			"use": [
+				"admin",
+				"workbench"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "coral-grid",
+			"source": {
+				"library": "kendo-default",
+				"version": "14.11.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Coral Grid",
+				"zh-Hant": "珊瑚網格"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#ff6358",
+				"text": "#424242",
+				"info": "#0058e9",
+				"success": "#37b400",
+				"warning": "#ffc000",
+				"danger": "#f31700",
+				"ink": "#ffffff",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"data"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "steel-ops",
+			"source": {
+				"library": "clarity",
+				"version": "18.5.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Steel Ops",
+				"zh-Hant": "鋼藍維運"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0072a3",
+				"text": "#21333b",
+				"success": "#318700",
+				"warning": "#ffdc0b",
+				"danger": "#db2100",
+				"radiusPx": 3,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"dev-tools"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "round-purple",
+			"source": {
+				"library": "grommet",
+				"version": "2.59.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Round Purple",
+				"zh-Hant": "圓潤紫"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#7d4cdb",
+				"text": "#444444",
+				"success": "#00c781",
+				"warning": "#ffaa15",
+				"danger": "#ff4040",
+				"radiusPx": 18,
+				"bodyPx": 18
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "teal-card",
+			"source": {
+				"library": "materialize",
+				"version": "1.0.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Teal Card",
+				"zh-Hant": "青綠卡片"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#26a69a",
+				"text": "#212121",
+				"success": "#4caf50",
+				"danger": "#f44336",
+				"radiusPx": 2,
+				"bodyPx": 15
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "periwinkle-desk",
+			"source": {
+				"library": "evergreen",
+				"version": "7.1.9",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Periwinkle Desk",
+				"zh-Hant": "長春花桌面"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#3366ff",
+				"text": "#101840",
+				"success": "#52bd94",
+				"warning": "#ffb020",
+				"danger": "#d14343",
+				"radiusPx": 4,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"data"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "black-white",
+			"source": {
+				"library": "base-web",
+				"version": "18.2.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Black and White",
+				"zh-Hant": "黑白"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#000000",
+				"text": "#000000",
+				"radiusPx": 8,
+				"bodyPx": 14
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "utility-cobalt",
+			"source": {
+				"library": "flowbite",
+				"version": "5.0.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Utility Cobalt",
+				"zh-Hant": "實用鈷藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1a56db",
+				"text": "#111928",
+				"success": "#0e9f6e",
+				"warning": "#c27803",
+				"danger": "#e02424",
+				"radiusPx": 8,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"admin"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "green-stack",
+			"source": {
+				"library": "nuxt-ui",
+				"version": "4.13.2",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Green Stack",
+				"zh-Hant": "翠綠開發"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#00c16a",
+				"text": "#0f172a",
+				"ink": "oklch(22% 0.05 160)",
+				"radiusPx": 6,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools",
+				"general"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "dashboard-blue",
+			"source": {
+				"library": "tremor",
+				"version": "3.18.7",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Dashboard Blue",
+				"zh-Hant": "儀表板藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#3b82f6",
+				"text": "#374151",
+				"success": "#10b981",
+				"warning": "#f59e0b",
+				"danger": "#ef4444",
+				"radiusPx": 8,
+				"bodyPx": 14
+			},
+			"use": [
+				"data",
+				"finance"
+			],
+			"screen": "analytics"
+		},
+		{
+			"id": "plain-water",
+			"source": {
+				"library": "water-css",
+				"version": "2.1.1",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Plain Water",
+				"zh-Hant": "素水"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#0076d1",
+				"text": "#363636",
+				"radiusPx": 6,
+				"bodyPx": 16
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "bold-red",
+			"source": {
+				"library": "gestalt",
+				"version": "177.0.12",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Bold Red",
+				"zh-Hant": "醒目紅"
+			},
+			"base": "moonstone",
+			"scheme": "auto",
+			"from": {
+				"primary": "#e60023",
+				"text": "#111111",
+				"radiusPx": 16,
+				"bodyPx": 16
+			},
+			"use": [
+				"media",
+				"creative"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "travel-teal",
+			"source": {
+				"library": "orbit",
+				"version": "27.7.1-alpha.0",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Travel Teal",
+				"zh-Hant": "旅程青"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#00a991",
+				"text": "#252a31",
+				"danger": "#d21c1c",
+				"ink": "#ffffff",
+				"radiusPx": 6,
+				"bodyPx": 14
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "studio-blue",
+			"source": {
+				"library": "spectrum",
+				"version": "16.0.2",
+				"method": "documented"
+			},
+			"name": {
+				"en": "Studio Blue",
+				"zh-Hant": "工作室藍"
+			},
+			"base": "paper",
+			"scheme": "auto",
+			"from": {
+				"primary": "#1473e6",
+				"text": "#222222",
+				"success": "#12805c",
+				"warning": "#e68619",
+				"danger": "#d7373f",
+				"radiusPx": 16,
+				"bodyPx": 14
+			},
+			"use": [
+				"creative",
+				"workbench"
+			],
+			"screen": "creative"
+		},
+		{
+			"id": "abyss",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/abyss.css"
+				]
+			},
+			"name": {
+				"en": "Abyss",
+				"zh-Hant": "深淵"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(92% 0.2653 125)",
+				"text": "oklch(90% 0.076 70.697)",
+				"surface": "oklch(20% 0.08 209)",
+				"info": "oklch(74% 0.16 232.661)",
+				"success": "oklch(79% 0.209 151.711)",
+				"warning": "oklch(84.8% 0.1962 84.62)",
+				"danger": "oklch(65% 0.1985 24.22)",
+				"ink": "oklch(50% 0.2653 125)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools",
+				"media"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "acid",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/acid.css"
+				]
+			},
+			"name": {
+				"en": "Acid",
+				"zh-Hant": "酸性"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(71.9% 0.357 330.759)",
+				"text": "oklch(0% 0 0)",
+				"surface": "oklch(98% 0 0)",
+				"info": "oklch(60.72% 0.227 252.05)",
+				"success": "oklch(85.72% 0.266 158.53)",
+				"warning": "oklch(91.01% 0.212 100.5)",
+				"danger": "oklch(64.84% 0.293 29.349)",
+				"ink": "oklch(14.38% 0.071 330.759)",
+				"radiusPx": 16.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "aqua",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/aqua.css"
+				]
+			},
+			"name": {
+				"en": "Aqua",
+				"zh-Hant": "水色"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(85.661% 0.144 198.645)",
+				"text": "oklch(90% 0.058 230.902)",
+				"surface": "oklch(37% 0.146 265.522)",
+				"info": "oklch(54.615% 0.215 262.88)",
+				"success": "oklch(62.705% 0.169 149.213)",
+				"warning": "oklch(66.584% 0.157 58.318)",
+				"danger": "oklch(73.95% 0.19 27.33)",
+				"ink": "oklch(40.124% 0.068 197.603)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "autumn",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/autumn.css"
+				]
+			},
+			"name": {
+				"en": "Autumn",
+				"zh-Hant": "秋日"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(40.723% 0.161 17.53)",
+				"text": "oklch(19.162% 0 0)",
+				"surface": "oklch(95.814% 0 0)",
+				"info": "oklch(69.224% 0.097 207.284)",
+				"success": "oklch(60.995% 0.08 174.616)",
+				"warning": "oklch(70.081% 0.164 56.844)",
+				"danger": "oklch(53.07% 0.241 24.16)",
+				"ink": "oklch(88.144% 0.032 17.53)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "pure-black",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/black.css"
+				]
+			},
+			"name": {
+				"en": "Pure Black",
+				"zh-Hant": "純黑"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(35% 0 0)",
+				"text": "oklch(87.609% 0 0)",
+				"surface": "oklch(0% 0 0)",
+				"info": "oklch(45.201% 0.313 264.052)",
+				"success": "oklch(51.975% 0.176 142.495)",
+				"warning": "oklch(96.798% 0.211 109.769)",
+				"danger": "oklch(62.795% 0.257 29.233)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 0.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools",
+				"media"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "bumblebee",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/bumblebee.css"
+				]
+			},
+			"name": {
+				"en": "Bumblebee",
+				"zh-Hant": "熊蜂"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(85% 0.199 91.936)",
+				"text": "oklch(20% 0 0)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(74% 0.16 232.661)",
+				"success": "oklch(76% 0.177 163.223)",
+				"warning": "oklch(82% 0.189 84.429)",
+				"danger": "oklch(70% 0.191 22.216)",
+				"ink": "oklch(42% 0.095 57.708)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "business",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/business.css"
+				]
+			},
+			"name": {
+				"en": "Business",
+				"zh-Hant": "商務"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(41.703% 0.099 251.473)",
+				"text": "oklch(84.87% 0 0)",
+				"surface": "oklch(24.353% 0 0)",
+				"info": "oklch(62.616% 0.143 240.033)",
+				"success": "oklch(70.226% 0.094 156.596)",
+				"warning": "oklch(77.482% 0.115 81.519)",
+				"danger": "oklch(51.61% 0.146 29.674)",
+				"ink": "oklch(88.34% 0.019 251.473)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"finance"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "caramel-latte",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/caramellatte.css"
+				]
+			},
+			"name": {
+				"en": "Caramel Latte",
+				"zh-Hant": "焦糖拿鐵"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(0% 0 0)",
+				"text": "oklch(40% 0.123 38.172)",
+				"surface": "oklch(98% 0.016 73.684)",
+				"info": "oklch(42% 0.199 265.638)",
+				"success": "oklch(43% 0.095 166.913)",
+				"warning": "oklch(82% 0.189 84.429)",
+				"danger": "oklch(70% 0.191 22.216)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "print-cmyk",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/cmyk.css"
+				]
+			},
+			"name": {
+				"en": "Print CMYK",
+				"zh-Hant": "印刷四色"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(71.772% 0.133 239.443)",
+				"text": "oklch(20% 0 0)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(68.475% 0.094 217.284)",
+				"success": "oklch(46.949% 0.162 321.406)",
+				"warning": "oklch(71.236% 0.159 52.023)",
+				"danger": "oklch(62.013% 0.208 28.717)",
+				"ink": "oklch(14.354% 0.026 239.443)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"creative"
+			],
+			"screen": "creative"
+		},
+		{
+			"id": "coffee",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/coffee.css"
+				]
+			},
+			"name": {
+				"en": "Coffee",
+				"zh-Hant": "咖啡"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(71.996% 0.123 62.756)",
+				"text": "oklch(72.354% 0.092 79.129)",
+				"surface": "oklch(24% 0.023 329.708)",
+				"info": "oklch(79.49% 0.063 184.558)",
+				"success": "oklch(74.722% 0.072 131.116)",
+				"warning": "oklch(88.15% 0.14 87.722)",
+				"danger": "oklch(77.318% 0.128 31.871)",
+				"ink": "oklch(14.399% 0.024 62.756)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "corporate",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/corporate.css"
+				]
+			},
+			"name": {
+				"en": "Corporate",
+				"zh-Hant": "企業"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(58% 0.158 241.966)",
+				"text": "oklch(22.389% 0.031 278.072)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(60% 0.126 221.723)",
+				"success": "oklch(62% 0.194 149.214)",
+				"warning": "oklch(85% 0.199 91.936)",
+				"danger": "oklch(70% 0.191 22.216)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"admin",
+				"general"
+			],
+			"screen": "admin"
+		},
+		{
+			"id": "cupcake",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/cupcake.css"
+				]
+			},
+			"name": {
+				"en": "Cupcake",
+				"zh-Hant": "杯子蛋糕"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(85% 0.138 181.071)",
+				"text": "oklch(23.574% 0.066 313.189)",
+				"surface": "oklch(97.788% 0.004 56.375)",
+				"info": "oklch(68% 0.169 237.323)",
+				"success": "oklch(69% 0.17 162.48)",
+				"warning": "oklch(79% 0.184 86.047)",
+				"danger": "oklch(64% 0.246 16.439)",
+				"ink": "oklch(43% 0.078 188.216)",
+				"radiusPx": 32.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "neon-punk",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/cyberpunk.css"
+				]
+			},
+			"name": {
+				"en": "Neon Punk",
+				"zh-Hant": "霓虹龐克"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(74.22% 0.209 6.35)",
+				"text": "oklch(0% 0 0)",
+				"surface": "oklch(94.51% 0.179 104.32)",
+				"info": "oklch(72.06% 0.191 231.6)",
+				"success": "oklch(64.8% 0.15 160)",
+				"warning": "oklch(84.71% 0.199 83.87)",
+				"danger": "oklch(71.76% 0.221 22.18)",
+				"ink": "oklch(14.844% 0.041 6.35)",
+				"radiusPx": 0.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"media",
+				"creative"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "plain-dark",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/dark.css"
+				]
+			},
+			"name": {
+				"en": "Plain Dark",
+				"zh-Hant": "素暗"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(58% 0.233 277.117)",
+				"text": "oklch(97.807% 0.029 256.847)",
+				"surface": "oklch(25.33% 0.016 252.42)",
+				"info": "oklch(74% 0.16 232.661)",
+				"success": "oklch(76% 0.177 163.223)",
+				"warning": "oklch(82% 0.189 84.429)",
+				"danger": "oklch(71% 0.194 13.428)",
+				"ink": "oklch(96% 0.018 272.314)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"dev-tools"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "dim",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/dim.css"
+				]
+			},
+			"name": {
+				"en": "Dim",
+				"zh-Hant": "微暗"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(86.133% 0.141 139.549)",
+				"text": "oklch(82.901% 0.031 222.959)",
+				"surface": "oklch(30.857% 0.023 264.149)",
+				"info": "oklch(86.078% 0.142 206.182)",
+				"success": "oklch(86.171% 0.142 166.534)",
+				"warning": "oklch(86.163% 0.142 94.818)",
+				"danger": "oklch(82.418% 0.099 33.756)",
+				"ink": "oklch(17.226% 0.028 139.549)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "vampire-night",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/dracula.css"
+				]
+			},
+			"name": {
+				"en": "Vampire Night",
+				"zh-Hant": "吸血鬼之夜"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(75.461% 0.183 346.812)",
+				"text": "oklch(97.747% 0.007 106.545)",
+				"surface": "oklch(28.822% 0.022 277.508)",
+				"info": "oklch(88.263% 0.093 212.846)",
+				"success": "oklch(87.099% 0.219 148.024)",
+				"warning": "oklch(95.533% 0.134 112.757)",
+				"danger": "oklch(68.22% 0.206 24.43)",
+				"ink": "oklch(15.092% 0.036 346.812)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "emerald",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/emerald.css"
+				]
+			},
+			"name": {
+				"en": "Emerald",
+				"zh-Hant": "翡翠"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(76.662% 0.135 153.45)",
+				"text": "oklch(35.519% 0.032 262.988)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(72.06% 0.191 231.6)",
+				"success": "oklch(64.8% 0.15 160)",
+				"warning": "oklch(84.71% 0.199 83.87)",
+				"danger": "oklch(71.76% 0.221 22.18)",
+				"ink": "oklch(33.387% 0.04 162.24)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "fantasy",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/fantasy.css"
+				]
+			},
+			"name": {
+				"en": "Fantasy",
+				"zh-Hant": "奇幻"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(37.45% 0.189 325.02)",
+				"text": "oklch(27.807% 0.029 256.847)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(72.06% 0.191 231.6)",
+				"success": "oklch(64.8% 0.15 160)",
+				"warning": "oklch(84.71% 0.199 83.87)",
+				"danger": "oklch(71.76% 0.221 22.18)",
+				"ink": "oklch(87.49% 0.037 325.02)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "forest",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/forest.css"
+				]
+			},
+			"name": {
+				"en": "Forest",
+				"zh-Hant": "森林"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(68.628% 0.185 148.958)",
+				"text": "oklch(83.768% 0.001 17.911)",
+				"surface": "oklch(20.84% 0.008 17.911)",
+				"info": "oklch(72.06% 0.191 231.6)",
+				"success": "oklch(64.8% 0.15 160)",
+				"warning": "oklch(84.71% 0.199 83.87)",
+				"danger": "oklch(71.76% 0.221 22.18)",
+				"ink": "oklch(0% 0 0)",
+				"radiusPx": 32.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "garden",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/garden.css"
+				]
+			},
+			"name": {
+				"en": "Garden",
+				"zh-Hant": "花園"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(62.45% 0.278 3.836)",
+				"text": "oklch(16.961% 0.001 17.32)",
+				"surface": "oklch(92.951% 0.002 17.197)",
+				"info": "oklch(72.06% 0.191 231.6)",
+				"success": "oklch(64.8% 0.15 160)",
+				"warning": "oklch(84.71% 0.199 83.87)",
+				"danger": "oklch(71.76% 0.221 22.18)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "halloween",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/halloween.css"
+				]
+			},
+			"name": {
+				"en": "Halloween",
+				"zh-Hant": "萬聖節"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(77.48% 0.204 60.62)",
+				"text": "oklch(84.955% 0 0)",
+				"surface": "oklch(21% 0.006 56.043)",
+				"info": "oklch(54.615% 0.215 262.88)",
+				"success": "oklch(62.705% 0.169 149.213)",
+				"warning": "oklch(66.584% 0.157 58.318)",
+				"danger": "oklch(65.72% 0.199 27.33)",
+				"ink": "oklch(19.693% 0.004 196.779)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"media",
+				"creative"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "lemonade",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/lemonade.css"
+				]
+			},
+			"name": {
+				"en": "Lemonade",
+				"zh-Hant": "檸檬水"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(58.92% 0.199 134.6)",
+				"text": "oklch(19.742% 0.004 123.72)",
+				"surface": "oklch(98.71% 0.02 123.72)",
+				"info": "oklch(86.19% 0.047 224.14)",
+				"success": "oklch(86.19% 0.047 157.85)",
+				"warning": "oklch(86.19% 0.047 102.15)",
+				"danger": "oklch(86.19% 0.047 25.85)",
+				"ink": "oklch(11.784% 0.039 134.6)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "plain-light",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/light.css"
+				]
+			},
+			"name": {
+				"en": "Plain Light",
+				"zh-Hant": "素亮"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(45% 0.24 277.023)",
+				"text": "oklch(21% 0.006 285.885)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(74% 0.16 232.661)",
+				"success": "oklch(76% 0.177 163.223)",
+				"warning": "oklch(82% 0.189 84.429)",
+				"danger": "oklch(71% 0.194 13.428)",
+				"ink": "oklch(93% 0.034 272.788)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "lo-fi",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/lofi.css"
+				]
+			},
+			"name": {
+				"en": "Lo-fi",
+				"zh-Hant": "低保真"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(15.906% 0 0)",
+				"text": "oklch(0% 0 0)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(79.54% 0.103 205.9)",
+				"success": "oklch(90.13% 0.153 164.14)",
+				"warning": "oklch(88.37% 0.135 79.94)",
+				"danger": "oklch(78.66% 0.15 28.47)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"editorial"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "luxury",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/luxury.css"
+				]
+			},
+			"name": {
+				"en": "Luxury",
+				"zh-Hant": "奢華"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(100% 0 0)",
+				"text": "oklch(75.687% 0.123 76.89)",
+				"surface": "oklch(14.076% 0.004 285.822)",
+				"info": "oklch(79.061% 0.121 237.133)",
+				"success": "oklch(78.119% 0.192 132.154)",
+				"warning": "oklch(86.127% 0.136 102.891)",
+				"danger": "oklch(71.753% 0.176 22.568)",
+				"ink": "oklch(20% 0 0)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"media"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "night",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/night.css"
+				]
+			},
+			"name": {
+				"en": "Night",
+				"zh-Hant": "夜晚"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(75.351% 0.138 232.661)",
+				"text": "oklch(84.153% 0.007 265.754)",
+				"surface": "oklch(20.768% 0.039 265.754)",
+				"info": "oklch(68.455% 0.148 237.251)",
+				"success": "oklch(78.452% 0.132 181.911)",
+				"warning": "oklch(83.242% 0.139 82.95)",
+				"danger": "oklch(71.785% 0.17 13.118)",
+				"ink": "oklch(15.07% 0.027 232.661)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools",
+				"data"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "arctic",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/nord.css"
+				]
+			},
+			"name": {
+				"en": "Arctic",
+				"zh-Hant": "北極"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(59.435% 0.077 254.027)",
+				"text": "oklch(32.437% 0.022 264.182)",
+				"surface": "oklch(95.127% 0.007 260.731)",
+				"info": "oklch(69.207% 0.062 332.664)",
+				"success": "oklch(76.827% 0.074 131.063)",
+				"warning": "oklch(85.486% 0.089 84.093)",
+				"danger": "oklch(60.61% 0.12 15.341)",
+				"ink": "oklch(11.887% 0.015 254.027)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"dev-tools",
+				"general"
+			],
+			"screen": "dev-tools"
+		},
+		{
+			"id": "pastel",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/pastel.css"
+				]
+			},
+			"name": {
+				"en": "Pastel",
+				"zh-Hant": "粉彩"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(90% 0.063 306.703)",
+				"text": "oklch(20% 0 0)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(86% 0.127 207.078)",
+				"success": "oklch(87% 0.15 154.449)",
+				"warning": "oklch(83% 0.128 66.29)",
+				"danger": "oklch(80% 0.114 19.571)",
+				"ink": "oklch(49% 0.265 301.924)",
+				"radiusPx": 32.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "retro",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/retro.css"
+				]
+			},
+			"name": {
+				"en": "Retro",
+				"zh-Hant": "復古"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(80% 0.114 19.571)",
+				"text": "oklch(41% 0.112 45.904)",
+				"surface": "oklch(91.637% 0.034 90.515)",
+				"info": "oklch(58% 0.158 241.966)",
+				"success": "oklch(51% 0.096 186.391)",
+				"warning": "oklch(64% 0.222 41.116)",
+				"danger": "oklch(70% 0.191 22.216)",
+				"ink": "oklch(39% 0.141 25.723)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"editorial",
+				"creative"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "silk",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/silk.css"
+				]
+			},
+			"name": {
+				"en": "Silk",
+				"zh-Hant": "絲綢"
+			},
+			"family": "daisyui",
+			"base": "moonstone",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(23.27% 0.0249 284.3)",
+				"text": "oklch(40% 0.0081 61.42)",
+				"surface": "oklch(97% 0.0035 67.78)",
+				"info": "oklch(80.39% 0.1148 241.68)",
+				"success": "oklch(83.92% 0.0901 136.87)",
+				"warning": "oklch(83.92% 0.1085 80)",
+				"danger": "oklch(75.1% 0.1814 22.37)",
+				"ink": "oklch(94.22% 0.2505 117.44)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"editorial",
+				"general"
+			],
+			"screen": "editorial"
+		},
+		{
+			"id": "sunset",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/sunset.css"
+				]
+			},
+			"name": {
+				"en": "Sunset",
+				"zh-Hant": "日落"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(74.703% 0.158 39.947)",
+				"text": "oklch(77.383% 0.043 245.096)",
+				"surface": "oklch(22% 0.019 237.69)",
+				"info": "oklch(85.559% 0.085 206.015)",
+				"success": "oklch(85.56% 0.085 144.778)",
+				"warning": "oklch(85.569% 0.084 74.427)",
+				"danger": "oklch(85.511% 0.078 16.886)",
+				"ink": "oklch(14.94% 0.031 39.947)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "synthwave",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/synthwave.css"
+				]
+			},
+			"name": {
+				"en": "Synthwave",
+				"zh-Hant": "合成波"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "dark",
+			"from": {
+				"primary": "oklch(71% 0.202 349.761)",
+				"text": "oklch(78% 0.115 274.713)",
+				"surface": "oklch(15% 0.09 281.288)",
+				"info": "oklch(74% 0.16 232.661)",
+				"success": "oklch(77% 0.152 181.912)",
+				"warning": "oklch(90% 0.182 98.111)",
+				"danger": "oklch(73.7% 0.121 32.639)",
+				"ink": "oklch(28% 0.109 3.907)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"media",
+				"creative"
+			],
+			"screen": "media"
+		},
+		{
+			"id": "valentine",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/valentine.css"
+				]
+			},
+			"name": {
+				"en": "Valentine",
+				"zh-Hant": "情人節"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(65% 0.241 354.308)",
+				"text": "oklch(52% 0.223 3.958)",
+				"surface": "oklch(97% 0.014 343.198)",
+				"info": "oklch(86% 0.127 207.078)",
+				"success": "oklch(84% 0.143 164.978)",
+				"warning": "oklch(75% 0.183 55.934)",
+				"danger": "oklch(63% 0.237 25.331)",
+				"ink": "oklch(100% 0 0)",
+				"radiusPx": 32.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "winter",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/winter.css"
+				]
+			},
+			"name": {
+				"en": "Winter",
+				"zh-Hant": "冬日"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(56.86% 0.255 257.57)",
+				"text": "oklch(41.886% 0.053 255.824)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(88.127% 0.085 214.515)",
+				"success": "oklch(80.494% 0.077 197.823)",
+				"warning": "oklch(89.172% 0.045 71.47)",
+				"danger": "oklch(73.092% 0.11 20.076)",
+				"ink": "oklch(91.372% 0.051 257.57)",
+				"radiusPx": 8.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"general",
+				"creative"
+			],
+			"screen": "general"
+		},
+		{
+			"id": "wireframe",
+			"source": {
+				"library": "daisyui",
+				"version": "5.8.3",
+				"method": "extracted",
+				"files": [
+					"theme/wireframe.css"
+				]
+			},
+			"name": {
+				"en": "Wireframe",
+				"zh-Hant": "線框"
+			},
+			"family": "daisyui",
+			"base": "paper",
+			"scheme": "light",
+			"from": {
+				"primary": "oklch(87% 0 0)",
+				"text": "oklch(20% 0 0)",
+				"surface": "oklch(100% 0 0)",
+				"info": "oklch(44% 0.11 240.79)",
+				"success": "oklch(43% 0.095 166.913)",
+				"warning": "oklch(47% 0.137 46.201)",
+				"danger": "oklch(44% 0.177 26.899)",
+				"ink": "oklch(26% 0 0)",
+				"radiusPx": 4.0,
+				"bodyPx": 14
+			},
+			"use": [
+				"workbench"
+			],
+			"screen": "workbench"
+		}
+	]
+}

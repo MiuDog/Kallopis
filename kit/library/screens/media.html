@@ -1,0 +1,103 @@
+<!-- Kallopis 整頁畫面：media（影音娛樂）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：card, carousel, navbar, page, player, waveform -->
+<div class="page">
+	<main>
+		<header class="navbar">
+		  <a class="navbar-brand" href="/">Atlas</a>
+		  <nav class="navbar-nav" aria-label="Main">
+		    <a class="navbar-link" href="/overview" aria-current="page">Overview</a>
+		    <a class="navbar-link" href="/projects">Projects</a>
+		    <a class="navbar-link" href="/docs">Docs</a>
+		  </nav>
+		  <div class="navbar-end">
+		    <a class="btn btn-primary btn-sm" href="/start">Get started</a>
+		    <button type="button" class="btn btn-quiet btn-square btn-sm navbar-toggle" popovertarget="main-menu" aria-label="Open the menu"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5L13 5.5"/><path d="M3 10.5L13 10.5"/></svg></button>
+		    <div class="menu menu-end" id="main-menu" popover>
+		      <a class="menu-item" href="/overview">Overview</a>
+		      <a class="menu-item" href="/projects">Projects</a>
+		      <a class="menu-item" href="/docs">Docs</a>
+		    </div>
+		  </div>
+		</header>
+		<div class="player" role="group" aria-label="Episode 12: Field recordings">
+		  <audio class="player-media" src="episode-12.m4a" controls preload="metadata"></audio>
+		  <div class="player-controls">
+		    <button type="button" class="player-button player-play" aria-label="Play" aria-pressed="false">
+		      <svg class="icon player-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.633 4.7883L14.865 8.9606A1.2 1.2 0 0 1 14.865 11.0394L7.633 15.2117A1.2 1.2 0 0 1 5.8333 14.1723L5.8333 5.8277A1.2 1.2 0 0 1 7.633 4.7883Z"/></svg>
+		      <svg class="icon player-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.75" width="3.3333" height="12.5" rx="0.8"/><rect x="11.6667" y="3.75" width="3.3333" height="12.5" rx="0.8"/></svg>
+		    </button>
+		    <span class="player-elapsed">0:00</span>
+		    <input type="range" class="slider player-seek" min="0" max="0" step="any" value="0" aria-label="Seek">
+		    <span class="player-duration">0:00</span>
+		    <button type="button" class="player-button player-mute" aria-label="Mute" aria-pressed="false">
+		      <svg class="icon player-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6L4.4365 6A0.6 0.6 0 0 0 4.8378 5.846L6.9986 3.9013A0.6 0.6 0 0 1 8 4.3472L8 11.6528A0.6 0.6 0 0 1 6.9986 12.0987L4.8378 10.154A0.6 0.6 0 0 0 4.4365 10L2.6 10A0.6 0.6 0 0 1 2 9.4L2 6.6A0.6 0.6 0 0 1 2.6 6Z"/><path d="M10.3333 6C11.3333 7 11.3333 9 10.3333 10"/><path d="M12.3333 3.6667C14.6667 6 14.6667 10 12.3333 12.3333"/></svg>
+		      <svg class="icon player-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 6L4.4365 6A0.6 0.6 0 0 0 4.8378 5.846L6.9986 3.9013A0.6 0.6 0 0 1 8 4.3472L8 11.6528A0.6 0.6 0 0 1 6.9986 12.0987L4.8378 10.154A0.6 0.6 0 0 0 4.4365 10L2.6 10A0.6 0.6 0 0 1 2 9.4L2 6.6A0.6 0.6 0 0 1 2.6 6Z"/><path d="M11 6.3333L14.3333 9.6667"/><path d="M14.3333 6.3333L11 9.6667"/></svg>
+		    </button>
+		  </div>
+		</div>
+		<div class="waveform" style="--waveform-progress: .4">
+		  <span class="waveform-bar" style="--level: .3"></span>
+		  <span class="waveform-bar" style="--level: .6"></span>
+		  <span class="waveform-bar" style="--level: .9"></span>
+		  <span class="waveform-bar" style="--level: .5"></span>
+		  <span class="waveform-bar" style="--level: .7"></span>
+		  <span class="waveform-bar" style="--level: .4"></span>
+		  <span class="waveform-bar" style="--level: .2"></span>
+		  <span class="waveform-bar" style="--level: .1"></span>
+		  <input class="waveform-seek" type="range" min="0" max="14" step="0.1" value="5.6" aria-label="Seek" aria-valuetext="0:05 of 0:14">
+		</div>
+		<span class="waveform-time">0:14</span>
+		<div class="carousel" role="region" aria-label="Featured projects" tabindex="0">
+		  <article class="carousel-slide">
+		    <h3>Atlas</h3>
+		    <p>A map of every deployment, live.</p>
+		  </article>
+		  <article class="carousel-slide">
+		    <h3>Borealis</h3>
+		    <p>Edge functions close to the reader.</p>
+		  </article>
+		  <article class="carousel-slide">
+		    <h3>Cirrus</h3>
+		    <p>Storage that follows the project.</p>
+		  </article>
+		</div>
+		<div class="auto-grid">
+			<div>
+				<article class="card">
+				  <header class="card-header">
+				    <h3 class="card-title">Atlas</h3>
+				    <p class="card-description">atlas.dev · Deployed 2 hours ago</p>
+				  </header>
+				  <footer class="card-footer">
+				    <button type="button" class="btn btn-sm">Logs</button>
+				    <button type="button" class="btn btn-sm btn-primary">Visit</button>
+				  </footer>
+				</article>
+			</div>
+			<div>
+				<article class="card">
+				  <header class="card-header">
+				    <h3 class="card-title">Atlas</h3>
+				    <p class="card-description">atlas.dev · Deployed 2 hours ago</p>
+				  </header>
+				  <footer class="card-footer">
+				    <button type="button" class="btn btn-sm">Logs</button>
+				    <button type="button" class="btn btn-sm btn-primary">Visit</button>
+				  </footer>
+				</article>
+			</div>
+			<div>
+				<article class="card">
+				  <header class="card-header">
+				    <h3 class="card-title">Atlas</h3>
+				    <p class="card-description">atlas.dev · Deployed 2 hours ago</p>
+				  </header>
+				  <footer class="card-footer">
+				    <button type="button" class="btn btn-sm">Logs</button>
+				    <button type="button" class="btn btn-sm btn-primary">Visit</button>
+				  </footer>
+				</article>
+			</div>
+		</div>
+	</main>
+</div>

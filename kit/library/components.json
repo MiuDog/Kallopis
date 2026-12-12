@@ -1,0 +1,1772 @@
+{
+	"$schema": "./schemas/components.v1.json",
+	"format": "kallopis.library-components",
+	"version": 1,
+	"note": "各開源庫的元件對應到 master-ui 元件。exact：同一用途與結構；partial：用途相同但結構或功能較少；none：master-ui 沒有，排入之後的復刻批次。",
+	"mappings": [
+		{
+			"library": "bootstrap",
+			"name": "Accordion",
+			"masterUi": "accordion",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Alerts",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Badge",
+			"masterUi": "badge",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Breadcrumb",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Buttons",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Button group",
+			"masterUi": "button",
+			"match": "exact",
+			"note": "btn-group"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Carousel",
+			"masterUi": "carousel",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Close button",
+			"masterUi": "button",
+			"match": "partial",
+			"note": "btn-square + 圖示"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Collapse",
+			"masterUi": "expand",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Dropdowns",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "List group",
+			"masterUi": "list",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Modal",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Navbar",
+			"masterUi": "navbar",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Navs & tabs",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Offcanvas",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Placeholders",
+			"masterUi": "skeleton",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Popovers",
+			"masterUi": "popover",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Progress",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Scrollspy",
+			"masterUi": "toc",
+			"match": "partial"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Spinners",
+			"masterUi": "spinner",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Toasts",
+			"masterUi": "toast",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Tooltips",
+			"masterUi": "tooltip",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Form control",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Checks",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Radios",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Switches",
+			"masterUi": "switch",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Range",
+			"masterUi": "slider",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Input group",
+			"masterUi": "input",
+			"match": "partial",
+			"note": "需要前後綴插槽"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Floating labels",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Validation",
+			"masterUi": "input",
+			"match": "partial",
+			"note": "以 aria-invalid 狀態呈現"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Tables",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Figures",
+			"masterUi": "figure",
+			"match": "exact"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Images",
+			"masterUi": "figure",
+			"match": "partial"
+		},
+		{
+			"library": "bootstrap",
+			"name": "Grid / Containers",
+			"masterUi": "auto-grid",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Autocomplete",
+			"masterUi": "combobox",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Button",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Button Group",
+			"masterUi": "button",
+			"match": "exact",
+			"note": "btn-group"
+		},
+		{
+			"library": "mui",
+			"name": "Checkbox",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Floating Action Button",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "mui",
+			"name": "Radio Group",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Rating",
+			"masterUi": "rating",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Slider",
+			"masterUi": "slider",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Switch",
+			"masterUi": "switch",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Text Field",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Transfer List",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "mui",
+			"name": "Toggle Button",
+			"masterUi": "segmented",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Avatar",
+			"masterUi": "avatar",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Badge",
+			"masterUi": "badge",
+			"match": "partial",
+			"note": "MUI 的 Badge 是角標"
+		},
+		{
+			"library": "mui",
+			"name": "Chip",
+			"masterUi": "chip",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Divider",
+			"masterUi": "divider",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Icons",
+			"masterUi": "icon",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "List",
+			"masterUi": "list",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Tooltip",
+			"masterUi": "tooltip",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Typography",
+			"masterUi": "heading",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Alert",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Backdrop",
+			"masterUi": "dialog",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Dialog",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Progress",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Skeleton",
+			"masterUi": "skeleton",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Snackbar",
+			"masterUi": "toast",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Accordion",
+			"masterUi": "accordion",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "App Bar",
+			"masterUi": "navbar",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Paper",
+			"masterUi": "surface",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Bottom Navigation",
+			"masterUi": "tabbar",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Breadcrumbs",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Drawer",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "mui",
+			"name": "Link",
+			"masterUi": "link",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Menu",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Speed Dial",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "mui",
+			"name": "Stepper",
+			"masterUi": "steps",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Tabs",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Box / Container / Grid / Stack",
+			"masterUi": "auto-grid",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Image List",
+			"masterUi": "masonry",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Popover",
+			"masterUi": "popover",
+			"match": "exact"
+		},
+		{
+			"library": "mui",
+			"name": "Popper",
+			"masterUi": "popover",
+			"match": "partial"
+		},
+		{
+			"library": "mui",
+			"name": "Date Picker（MUI X，Pro 以外）",
+			"masterUi": "calendar",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Button",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "FloatButton",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "ant-design",
+			"name": "Icon",
+			"masterUi": "icon",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Typography",
+			"masterUi": "heading",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Divider",
+			"masterUi": "divider",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Flex / Grid / Space",
+			"masterUi": "auto-grid",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Layout",
+			"masterUi": "shell",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Splitter",
+			"masterUi": "splitter",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Anchor",
+			"masterUi": "toc",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Breadcrumb",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Dropdown",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Menu",
+			"masterUi": "nav",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Steps",
+			"masterUi": "steps",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Tabs",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "AutoComplete",
+			"masterUi": "combobox",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Cascader",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "ant-design",
+			"name": "Checkbox",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "ColorPicker",
+			"masterUi": "color-picker",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "DatePicker",
+			"masterUi": "calendar",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Form",
+			"masterUi": "form",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Input",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "InputNumber",
+			"masterUi": "stepper",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Mentions",
+			"masterUi": "mention",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Radio",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Rate",
+			"masterUi": "rating",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Slider",
+			"masterUi": "slider",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Switch",
+			"masterUi": "switch",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "TimePicker",
+			"masterUi": "wheel",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Transfer",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "ant-design",
+			"name": "TreeSelect",
+			"masterUi": "tree",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Upload",
+			"masterUi": "dropzone",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Avatar",
+			"masterUi": "avatar",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Badge",
+			"masterUi": "badge",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Calendar",
+			"masterUi": "calendar",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Carousel",
+			"masterUi": "carousel",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Collapse",
+			"masterUi": "accordion",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Descriptions",
+			"masterUi": "data-list",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Empty",
+			"masterUi": "empty",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Image",
+			"masterUi": "lightbox",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "List",
+			"masterUi": "list",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Popover",
+			"masterUi": "popover",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "QRCode",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "ant-design",
+			"name": "Segmented",
+			"masterUi": "segmented",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Statistic",
+			"masterUi": "stat",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Tag",
+			"masterUi": "chip",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Timeline",
+			"masterUi": "timeline",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Tooltip",
+			"masterUi": "tooltip",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Tour",
+			"masterUi": "coachmark",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Tree",
+			"masterUi": "tree",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Alert",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Drawer",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "ant-design",
+			"name": "Message",
+			"masterUi": "toast",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Modal",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Notification",
+			"masterUi": "toast",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Popconfirm",
+			"masterUi": "popover",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Progress",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Result",
+			"masterUi": "empty",
+			"match": "partial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Skeleton",
+			"masterUi": "skeleton",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Spin",
+			"masterUi": "spinner",
+			"match": "exact"
+		},
+		{
+			"library": "ant-design",
+			"name": "Watermark",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "ant-design",
+			"name": "Affix",
+			"masterUi": "sticky-stack",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "accordion",
+			"masterUi": "accordion",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "alert",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "avatar",
+			"masterUi": "avatar",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "badge",
+			"masterUi": "badge",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "breadcrumbs",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "button",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "calendar",
+			"masterUi": "calendar",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "carousel",
+			"masterUi": "carousel",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "chat",
+			"masterUi": "message",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "checkbox",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "collapse",
+			"masterUi": "expand",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "countdown",
+			"masterUi": "countdown",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "diff",
+			"masterUi": "compare",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "divider",
+			"masterUi": "divider",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "dock",
+			"masterUi": "dock",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "drawer",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "daisyui",
+			"name": "dropdown",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "fab",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "fieldset",
+			"masterUi": "form",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "file-input",
+			"masterUi": "file",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "filter",
+			"masterUi": "segmented",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "footer",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "hero",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "hover-3d",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "hover-gallery",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "indicator",
+			"masterUi": "badge",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "input",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "join",
+			"masterUi": "button",
+			"match": "partial",
+			"note": "btn-group"
+		},
+		{
+			"library": "daisyui",
+			"name": "kbd",
+			"masterUi": "kbd",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "label",
+			"masterUi": "input",
+			"match": "partial",
+			"note": "field"
+		},
+		{
+			"library": "daisyui",
+			"name": "link",
+			"masterUi": "link",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "list",
+			"masterUi": "list",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "loading",
+			"masterUi": "spinner",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "mask",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "menu",
+			"masterUi": "nav",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "mockup-browser",
+			"masterUi": "window",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "mockup-code",
+			"masterUi": "snippet",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "mockup-phone",
+			"masterUi": "device",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "mockup-window",
+			"masterUi": "window",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "modal",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "navbar",
+			"masterUi": "navbar",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "progress",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "radial-progress",
+			"masterUi": "gauge",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "radio",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "range",
+			"masterUi": "slider",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "rating",
+			"masterUi": "rating",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "skeleton",
+			"masterUi": "skeleton",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "stack",
+			"masterUi": "pile",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "stat",
+			"masterUi": "stat",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "status",
+			"masterUi": "presence",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "steps",
+			"masterUi": "steps",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "swap",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "tab",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "text-rotate",
+			"masterUi": "marquee",
+			"match": "partial"
+		},
+		{
+			"library": "daisyui",
+			"name": "textarea",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "theme-controller",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "daisyui",
+			"name": "timeline",
+			"masterUi": "timeline",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "toast",
+			"masterUi": "toast",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "toggle",
+			"masterUi": "switch",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "tooltip",
+			"masterUi": "tooltip",
+			"match": "exact"
+		},
+		{
+			"library": "daisyui",
+			"name": "validator",
+			"masterUi": "input",
+			"match": "partial",
+			"note": "aria-invalid"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Accordion",
+			"masterUi": "accordion",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Alert",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Alert Dialog",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Aspect Ratio",
+			"masterUi": "figure",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Avatar",
+			"masterUi": "avatar",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Badge",
+			"masterUi": "badge",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Breadcrumb",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Button",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Calendar",
+			"masterUi": "calendar",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Carousel",
+			"masterUi": "carousel",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Chart",
+			"masterUi": "chart",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Checkbox",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Collapsible",
+			"masterUi": "expand",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Combobox",
+			"masterUi": "combobox",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Command",
+			"masterUi": "command",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Context Menu",
+			"masterUi": "menu",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Data Table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Date Picker",
+			"masterUi": "calendar",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Dialog",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Drawer",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Dropdown Menu",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Hover Card",
+			"masterUi": "popover",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Input",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Input OTP",
+			"masterUi": "otp",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Label",
+			"masterUi": "input",
+			"match": "partial",
+			"note": "field"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Menubar",
+			"masterUi": "toolbar",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Navigation Menu",
+			"masterUi": "navbar",
+			"match": "partial"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Popover",
+			"masterUi": "popover",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Progress",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Radio Group",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Resizable",
+			"masterUi": "splitter",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Scroll Area",
+			"masterUi": "scroll-area",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Separator",
+			"masterUi": "divider",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Sheet",
+			"masterUi": "dialog",
+			"match": "partial",
+			"note": "dialog-drawer"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Sidebar",
+			"masterUi": "shell",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Skeleton",
+			"masterUi": "skeleton",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Slider",
+			"masterUi": "slider",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Sonner",
+			"masterUi": "toast",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Switch",
+			"masterUi": "switch",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Tabs",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Textarea",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Toggle",
+			"masterUi": "button",
+			"match": "partial",
+			"note": "aria-pressed"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Toggle Group",
+			"masterUi": "segmented",
+			"match": "exact"
+		},
+		{
+			"library": "shadcn-ui",
+			"name": "Tooltip",
+			"masterUi": "tooltip",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Breadcrumb",
+			"masterUi": "breadcrumb",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Card",
+			"masterUi": "card",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Dropdown",
+			"masterUi": "menu",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Menu",
+			"masterUi": "nav",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Message",
+			"masterUi": "alert",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Modal",
+			"masterUi": "dialog",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Navbar",
+			"masterUi": "navbar",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Pagination",
+			"masterUi": "pagination",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Panel",
+			"masterUi": "list",
+			"match": "partial"
+		},
+		{
+			"library": "bulma",
+			"name": "Tabs",
+			"masterUi": "tabs",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Box",
+			"masterUi": "surface",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Button",
+			"masterUi": "button",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Content",
+			"masterUi": "heading",
+			"match": "partial"
+		},
+		{
+			"library": "bulma",
+			"name": "Delete",
+			"masterUi": "button",
+			"match": "partial",
+			"note": "btn-square"
+		},
+		{
+			"library": "bulma",
+			"name": "Icon",
+			"masterUi": "icon",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Image",
+			"masterUi": "figure",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Notification",
+			"masterUi": "banner",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Progress bar",
+			"masterUi": "progress",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Table",
+			"masterUi": "table",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Tags",
+			"masterUi": "chip",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Title",
+			"masterUi": "heading",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Input",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Textarea",
+			"masterUi": "input",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Select",
+			"masterUi": "select",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Checkbox",
+			"masterUi": "checkbox",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "Radio",
+			"masterUi": "radio",
+			"match": "exact"
+		},
+		{
+			"library": "bulma",
+			"name": "File",
+			"masterUi": "dropzone",
+			"match": "partial"
+		},
+		{
+			"library": "bulma",
+			"name": "Hero",
+			"masterUi": null,
+			"match": "none"
+		},
+		{
+			"library": "bulma",
+			"name": "Section / Footer / Level / Media object",
+			"masterUi": "page",
+			"match": "partial"
+		},
+		{
+			"library": "bulma",
+			"name": "Columns / Grid",
+			"masterUi": "auto-grid",
+			"match": "exact"
+		}
+	]
+}

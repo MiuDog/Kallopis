@@ -1,0 +1,29 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "royal-iris",
+	"name": "Royal Iris（皇家鳶尾）",
+	"description": "靈感來自 Radix Themes 3.3.0 的預設值：主色 #3e63dd、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 Radix Themes（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 267,
+			"chroma": 0.191,
+			"lightness": 0.5438
+		},
+		"status": {},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

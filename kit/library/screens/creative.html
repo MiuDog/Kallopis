@@ -1,0 +1,72 @@
+<!-- Kallopis 整頁畫面：creative（創作工具）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：gradient, segmented, shell, slider, swatch, toolbar, tree, window -->
+<div class="shell">
+	<div class="shell-sidebar">
+		<ul class="tree">
+		  <li>
+		    <details class="tree-group" open>
+		      <summary class="tree-item tree-toggle"><svg class="icon tree-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5"/></svg>components</summary>
+		      <ul class="tree-sub">
+		        <li><a class="tree-item" href="#button" aria-current="page">button.css</a></li>
+		        <li><a class="tree-item" href="#input">input.css</a></li>
+		      </ul>
+		    </details>
+		  </li>
+		  <li><a class="tree-item" href="#readme">README.md</a></li>
+		</ul>
+	</div>
+	<main class="shell-main">
+		<div class="toolbar" role="toolbar" aria-label="Formatting" focusgroup="toolbar wrap">
+		  <button type="button" class="btn btn-quiet btn-sm" aria-pressed="true">Bold</button>
+		  <button type="button" class="btn btn-quiet btn-sm" aria-pressed="false">Italic</button>
+		  <span class="toolbar-separator" role="separator" aria-orientation="vertical"></span>
+		  <button type="button" class="btn btn-quiet btn-sm">Link</button>
+		</div>
+		<figure class="window">
+		  <div class="window-bar">
+		    <span class="window-controls" aria-hidden="true"></span>
+		    <span class="window-title">Atlas · Deployments</span>
+		  </div>
+		  <img class="window-body" src="deployments.png" alt="The deployments view of Atlas">
+		</figure>
+		<div class="auto-grid">
+			<div>
+				<div role="radiogroup" aria-label="Color">
+				  <label class="swatch" style="--swatch: oklch(24% .004 265)"><input class="swatch-input" type="radio" name="color" aria-label="Graphite" checked></label>
+				  <label class="swatch" style="--swatch: oklch(58% .2 280)"><input class="swatch-input" type="radio" name="color" aria-label="Indigo"></label>
+				  <label class="swatch" style="--swatch: oklch(66% .14 150)"><input class="swatch-input" type="radio" name="color" aria-label="Moss"></label>
+				</div>
+			</div>
+			<div>
+				<div class="gradient">
+				  <div class="gradient-preview" aria-hidden="true"></div>
+				  <div class="gradient-bar"></div>
+				  <div class="gradient-fields">
+				    <div class="gradient-offset">
+				      <input type="range" class="slider" min="0" max="100" aria-label="Position">
+				      <input type="number" class="input input-sm" min="0" max="100" aria-label="Position in percent">
+				    </div>
+				    <button type="button" class="btn btn-sm gradient-add">Add a stop</button>
+				    <button type="button" class="btn btn-sm gradient-remove">Remove the stop</button>
+				  </div>
+				  <pre class="gradient-css"></pre>
+				</div>
+			</div>
+		</div>
+		<div class="auto-grid">
+			<div>
+				<label class="field">
+				  Volume
+				  <input type="range" class="slider" value="60">
+				</label>
+			</div>
+			<div>
+				<div class="segmented" role="radiogroup" aria-label="View">
+				  <label class="segmented-item"><input type="radio" class="segmented-input" name="view" value="list" checked>List</label>
+				  <label class="segmented-item"><input type="radio" class="segmented-input" name="view" value="board">Board</label>
+				  <label class="segmented-item"><input type="radio" class="segmented-input" name="view" value="timeline">Timeline</label>
+				</div>
+			</div>
+		</div>
+	</main>
+</div>

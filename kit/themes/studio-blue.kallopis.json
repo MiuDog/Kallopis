@@ -1,0 +1,33 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "studio-blue",
+	"name": "Studio Blue（工作室藍）",
+	"description": "靈感來自 Spectrum CSS 16.0.2 的預設值：主色 #1473e6、圓角 16px、內文 14px。",
+	"author": "Kallopis，靈感來自 Spectrum CSS（Apache-2.0）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 257.1,
+			"chroma": 0.1929,
+			"lightness": 0.5713
+		},
+		"status": {
+			"success": 14,
+			"warning": -1,
+			"danger": -2
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 2.5
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

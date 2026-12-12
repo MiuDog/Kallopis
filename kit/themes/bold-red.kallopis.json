@@ -1,0 +1,31 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "bold-red",
+	"name": "Bold Red（醒目紅）",
+	"description": "靈感來自 Gestalt 177.0.12 的預設值：主色 #e60023、圓角 16px、內文 16px。",
+	"author": "Kallopis，靈感來自 Gestalt（Apache-2.0）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 25.5,
+			"chroma": 0.2364,
+			"lightness": 0.5824
+		},
+		"status": {
+			"danger": -30
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

@@ -1,0 +1,85 @@
+<!-- Kallopis 整頁畫面：admin（後台管理）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：alert, breadcrumb, heading, input, nav, pagination, shell, table, toolbar -->
+<div class="shell">
+	<div class="shell-sidebar">
+		<nav class="nav" aria-label="Project">
+		  <a class="nav-item" href="/overview" aria-current="page">Overview</a>
+		  <a class="nav-item" href="/domains">Domains <span class="nav-end">3</span></a>
+		  <details class="nav-group" open>
+		    <summary class="nav-item nav-toggle">Deployments<svg class="icon nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5" transform="rotate(90 8 8)"/></svg></summary>
+		    <div class="nav-sub">
+		      <a class="nav-item" href="/production">Production</a>
+		      <a class="nav-item" href="/preview">Preview</a>
+		    </div>
+		  </details>
+		</nav>
+	</div>
+	<main class="shell-main">
+		<nav aria-label="Breadcrumb">
+		  <ol class="breadcrumb">
+		    <li class="breadcrumb-item"><a class="breadcrumb-link" href="/projects">Projects</a></li>
+		    <li class="breadcrumb-item"><a class="breadcrumb-link" href="/projects/atlas">Atlas</a></li>
+		    <li class="breadcrumb-item"><a class="breadcrumb-link" href="/projects/atlas/deployments" aria-current="page">Deployments</a></li>
+		  </ol>
+		</nav>
+		<header>
+		  <p class="eyebrow">Changelog</p>
+		  <h1 class="heading heading-2xl">Faster cold builds, and comments on previews</h1>
+		  <p class="lead">Dependency caches are restored before the install step.</p>
+		</header>
+		<div class="auto-grid">
+			<div>
+				<div class="toolbar" role="toolbar" aria-label="Formatting" focusgroup="toolbar wrap">
+				  <button type="button" class="btn btn-quiet btn-sm" aria-pressed="true">Bold</button>
+				  <button type="button" class="btn btn-quiet btn-sm" aria-pressed="false">Italic</button>
+				  <span class="toolbar-separator" role="separator" aria-orientation="vertical"></span>
+				  <button type="button" class="btn btn-quiet btn-sm">Link</button>
+				</div>
+			</div>
+			<div>
+				<label class="field">
+				  Email
+				  <input class="input" type="email" autocomplete="email" placeholder="you@example.com">
+				</label>
+			</div>
+		</div>
+		<table class="table">
+		  <thead>
+		    <tr class="table-row">
+		      <th class="table-heading" scope="col">Project</th>
+		      <th class="table-heading" scope="col">Region</th>
+		      <th class="table-heading table-numeric" scope="col">Requests</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+		    <tr class="table-row">
+		      <th class="table-cell table-primary" scope="row">Atlas</th>
+		      <td class="table-cell">Tokyo</td>
+		      <td class="table-cell table-numeric">1,284,019</td>
+		    </tr>
+		    <tr class="table-row">
+		      <th class="table-cell table-primary" scope="row">Borealis</th>
+		      <td class="table-cell">Frankfurt</td>
+		      <td class="table-cell table-numeric">94,201</td>
+		    </tr>
+		  </tbody>
+		</table>
+		<nav aria-label="Pagination">
+		  <ol class="pagination">
+		    <li><a class="btn btn-quiet btn-square btn-sm" href="?page=1" aria-label="Page 1">1</a></li>
+		    <li><a class="btn btn-quiet btn-square btn-sm" href="?page=2" aria-label="Page 2" aria-current="page">2</a></li>
+		    <li><a class="btn btn-quiet btn-square btn-sm" href="?page=3" aria-label="Page 3">3</a></li>
+		    <li class="pagination-gap" aria-hidden="true">…</li>
+		    <li><a class="btn btn-quiet btn-square btn-sm" href="?page=24" aria-label="Page 24">24</a></li>
+		  </ol>
+		</nav>
+		<div class="alert alert-warning" role="status">
+		  <svg class="icon alert-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8742 3.8235L13.4246 12.0144A1 1 0 0 1 12.5505 13.5L3.4495 13.5A1 1 0 0 1 2.5754 12.0144L7.1258 3.8235A1 1 0 0 1 8.8742 3.8235Z"/><path d="M8 6.5L8 9"/><circle cx="8" cy="11.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+		  <div class="alert-body">
+		    <p class="alert-title">Your card expires this month</p>
+		    <p class="alert-description">Update the payment method to keep deployments running.</p>
+		  </div>
+		  <button type="button" class="btn btn-xs">Update</button>
+		</div>
+	</main>
+</div>

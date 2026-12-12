@@ -1,0 +1,25 @@
+/* Floating label：標籤先放在輸入框裡當提示，輸入或聚焦時縮到框的上緣。依 Bootstrap floating labels 的行為重新以 master-ui token 撰寫；輸入框本身沿用 master-ui 的 .input。 */
+@layer components.library {
+	.float-label {
+		position: relative;
+		display: block;
+	}
+	.float-label > .input { width: 100%; min-height: 3.25rem; padding-top: 1.25rem; }
+	.float-label > .float-label-text {
+		position: absolute;
+		inset-inline-start: .75rem;
+		inset-block-start: 50%;
+		translate: 0 -50%;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-control);
+		pointer-events: none;
+		transform-origin: left top;
+		transition: inset-block-start var(--duration-quick) var(--easing-glide), translate var(--duration-quick) var(--easing-glide), font-size var(--duration-quick) var(--easing-glide);
+	}
+	.float-label > .input:focus + .float-label-text,
+	.float-label > .input:not(:placeholder-shown) + .float-label-text {
+		inset-block-start: .4rem;
+		translate: 0 0;
+		font-size: var(--font-size-label);
+	}
+}

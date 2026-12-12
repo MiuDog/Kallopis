@@ -1,0 +1,33 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "square-azure",
+	"name": "Square Azure（方角晴藍）",
+	"description": "靈感來自 UIkit 3.25.33 的預設值：主色 #1e87f0、圓角 0px、內文 16px。",
+	"author": "Kallopis，靈感來自 UIkit（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 253.5,
+			"chroma": 0.1814,
+			"lightness": 0.6227
+		},
+		"status": {
+			"success": 12,
+			"warning": -5,
+			"danger": -12
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}
