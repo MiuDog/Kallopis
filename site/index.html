@@ -625,6 +625,11 @@
 
 	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
 	<main id="view-design" class="style-page-shell view-pane kp-browse" hidden>
+		<div class="ambient-lights kp-browse-lights" aria-hidden="true">
+			<span class="ambient-orb blue"></span>
+			<span class="ambient-orb pink"></span>
+			<span class="ambient-orb yellow"></span>
+		</div>
 		<h1 class="studio-visually-hidden kp-visually-hidden" data-i18n="browseTitle">All styles</h1>
 		<section class="kp-browse-filters" id="browse-filters" aria-label="Search styles">
 			<form class="kp-search" id="browse-form" role="search">
@@ -638,11 +643,11 @@
 			</form>
 			<div class="kp-browse-tags" id="browse-tags" hidden></div>
 		</section>
-		<p class="kp-browse-count" id="browse-count" role="status"></p>
+		<p class="kp-visually-hidden" id="browse-count" role="status"></p>
 		<div class="kp-masonry" id="browse-grid"></div>
+		<div class="kp-browse-tip" id="browse-tip" role="tooltip" hidden></div>
 		<div class="kp-browse-empty" id="browse-empty" hidden>
 			<strong data-i18n="browseEmptyTitle">No style matches</strong>
-			<p data-i18n="browseEmptyBody">Remove a tag, switch to “Match any”, or try another word.</p>
 		</div>
 	</main>
 

@@ -1,4 +1,4 @@
-// 左側風格面板：Studio 唯一的輸入區。看規則狀態、調設計參數；其餘 token 由產生器推導。範本在設計頁挑選。
+// 左側風格面板：Studio 唯一的輸入區，直接從設計參數開始（不放風格標題與規則狀態列）；其餘 token 由產生器推導。範本在設計頁挑選。
 // 任何修改違反規則 R1～R7 都會被拒絕：滑桿停在最後一個合法值，上方列出規則編號與差距（Studio v2 規格 SV-04）。
 // 設計包的匯入與匯出在頂列；使用（下載元件、套到頁面）不在 Studio，兩者解耦。
 import { useMemo, useState } from 'react';
@@ -7,9 +7,7 @@ import { tokens } from '../kit';
 import {
 	clearRejection,
 	currentParams,
-	modifiedCount,
 	PARAM_SPECS,
-	resetAll,
 	setMeta,
 	setParam,
 	setToken,
@@ -47,21 +45,9 @@ export function StylePanel() {
 	const pkg = usePackage();
 	const rejection = useRejection();
 	const params = currentParams(pkg) as unknown as Record<string, Record<string, number>>;
-	const changed = modifiedCount(pkg);
 
 	return (
 		<aside className="studio-panel" aria-label="風格">
-			<section className="studio-panel-block">
-				<div className="studio-panel-head">
-					<strong className="studio-panel-title">{pkg.name}</strong>
-					{changed > 0 && (
-						<button type="button" className="studio-text-btn" onClick={() => resetAll()}>
-							還原 {changed} 項
-						</button>
-					)}
-				</div>
-			</section>
-
 			<RuleStatus rejection={rejection} />
 
 			{SECTIONS.map((section) => (
@@ -96,12 +82,8 @@ export function StylePanel() {
 }
 
 function RuleStatus({ rejection }: { rejection: ReturnType<typeof useRejection> }) {
-	if (!rejection)
-		return (
-			<p className="studio-rule-ok" role="status">
-				<span aria-hidden="true">✓</span> 規則 R1～R7 全部通過
-			</p>
-		);
+	// 沒有被拒絕的修改時不顯示任何狀態；面板直接從參數開始
+	if (!rejection) return null;
 	const rules = rejection.rules.length ? rejection.rules : null;
 	return (
 		<div className="studio-rule-bad" role="alert">

@@ -117,7 +117,6 @@
 	.studio-panel-block { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--klp-colors-stageSurface); }
 	.studio-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 	.studio-panel-head strong { font-size: 13.5px; color: var(--klp-colors-text); }
-	.studio-panel-title { font-size: 15px !important; }
 	.studio-panel-tabs { display: flex; }
 	.studio-panel-tabs .mini-tab { flex: 1; text-align: center; }
 	.studio-panel-more > summary { cursor: pointer; list-style: none; }
@@ -127,8 +126,6 @@
 	.studio-advanced { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
 
 	/* 規則狀態 */
-	.studio-rule-ok { margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 12.5px; color: var(--klp-colors-textMuted); background: var(--klp-colors-stageSurface); }
-	.studio-rule-ok span { color: var(--klp-colors-success, #2f8a5b); font-weight: 700; }
 	.studio-rule-bad { padding: 12px 14px; border-radius: 12px; background: var(--klp-colors-stageSurface); box-shadow: inset 3px 0 0 var(--klp-colors-danger); font-size: 12.5px; }
 	.studio-rule-bad ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--klp-colors-text); line-height: 1.45; }
 	.studio-rule-bad b { display: inline-block; min-width: 2em; color: var(--klp-colors-danger); }
