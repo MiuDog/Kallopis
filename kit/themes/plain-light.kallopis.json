@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "plain-light",
+	"name": "Plain Light（素亮）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(45% 0.24 277.023)、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 277,
+			"chroma": 0.24,
+			"lightness": 0.45
+		},
+		"status": {
+			"info": -29,
+			"success": 13,
+			"warning": 22,
+			"danger": -12
+		},
+		"neutral": {
+			"chroma": 2.7,
+			"hue": 21,
+			"light": 0
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(93% 0.034 272.788)"
+	}
+}

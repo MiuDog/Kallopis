@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "synthwave",
+	"name": "Synthwave（合成波）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(71% 0.202 349.761)、圓角 8px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 349.8,
+			"chroma": 0.202,
+			"lightness": 0.71
+		},
+		"status": {
+			"info": -25,
+			"success": 32,
+			"warning": 18,
+			"danger": 11
+		},
+		"neutral": {
+			"chroma": 20,
+			"hue": -175,
+			"dark": -0.035
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(28% 0.109 3.907)"
+	}
+}

@@ -268,7 +268,7 @@ export const STYLES = [
 ];
 
 // 復刻自開源 UI 庫的風格：配方在 kit/library/styles.json，設計包由 kit/library/scripts/build-styles.mjs 產生。
-// 名稱與描述來自配方；色調與質感標籤由設計包的參數算出。
+// 名稱用描述性的名字，不用來源庫的商標；描述寫明靈感來源與授權。色調與質感標籤由設計包的參數算出。
 const LIBRARY_PACKAGES = Object.fromEntries(
 	Object.values(import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' })).map((p) => [p.id, p]),
 );
@@ -303,7 +303,7 @@ const libraryStyles = libraryRecipes.styles.filter((r) => LIBRARY_PACKAGES[r.id]
 		source: { library: lib.name, version: recipe.source.version, license: lib.license, url: lib.repository ?? lib.homepage },
 		name: recipe.name,
 		desc: {
-			en: `Replicated from the ${lib.name} ${recipe.source.version} defaults: brand ${primary}, ${radiusPx}px corners, ${bodyPx}px body text. ${lib.license}.`,
+			en: `Inspired by the ${lib.name} ${recipe.source.version} defaults: brand ${primary}, ${radiusPx}px corners, ${bodyPx}px body text. ${lib.license}.`,
 			'zh-Hant': `${pkg.description}${lib.license} 授權。`,
 		},
 	};

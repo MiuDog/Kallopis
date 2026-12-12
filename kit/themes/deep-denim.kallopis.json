@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "deep-denim",
+	"name": "Deep Denim（深丹寧）",
+	"description": "靈感來自 Vuetify 4.4.0 的預設值：主色 #1867c0、圓角 4px、內文 16px。",
+	"author": "Kallopis，靈感來自 Vuetify（MIT）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 255.3,
+			"chroma": 0.1574,
+			"lightness": 0.5184
+		},
+		"status": {
+			"info": -13,
+			"success": -6,
+			"warning": -3,
+			"danger": -1
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

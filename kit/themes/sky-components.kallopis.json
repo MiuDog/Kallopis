@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "sky-components",
+	"name": "Sky Components（天藍元件）",
+	"description": "靈感來自 Shoelace 2.20.1 的預設值：主色 #0284c7、圓角 4px、內文 16px。",
+	"author": "Kallopis，靈感來自 Shoelace（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 242,
+			"chroma": 0.1389,
+			"lightness": 0.5876
+		},
+		"status": {
+			"success": -1,
+			"warning": -4,
+			"danger": 2
+		},
+		"neutral": {
+			"chroma": 0.9,
+			"hue": -154
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

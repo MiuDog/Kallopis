@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "code-review",
+	"name": "Code Review（程式審查）",
+	"description": "靈感來自 Primer CSS 22.3.4 的預設值：主色 #0969da、圓角 6px、內文 14px。",
+	"author": "Kallopis，靈感來自 Primer CSS（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 257.5,
+			"chroma": 0.1906,
+			"lightness": 0.5399
+		},
+		"status": {
+			"success": -2,
+			"warning": 13,
+			"danger": 0
+		},
+		"neutral": {
+			"chroma": 1.9,
+			"hue": 174
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

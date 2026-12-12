@@ -4,7 +4,7 @@
 	"version": 1,
 	"styles": [
 		{
-			"id": "bootstrap",
+			"id": "classic-blue",
 			"source": {
 				"library": "bootstrap",
 				"version": "5.3.9",
@@ -14,8 +14,8 @@
 				]
 			},
 			"name": {
-				"en": "Bootstrap 5",
-				"zh-Hant": "Bootstrap 5"
+				"en": "Classic Blue",
+				"zh-Hant": "經典藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -36,15 +36,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "shadcn",
+			"id": "mono-ink",
 			"source": {
 				"library": "shadcn-ui",
 				"version": "4.24.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "shadcn/ui",
-				"zh-Hant": "shadcn/ui 中性"
+				"en": "Mono Ink",
+				"zh-Hant": "墨黑單色"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -62,15 +62,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "tailwind",
+			"id": "indigo-utility",
 			"source": {
 				"library": "tailwindcss",
 				"version": "4.3.5",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Tailwind CSS",
-				"zh-Hant": "Tailwind 色板"
+				"en": "Indigo Utility",
+				"zh-Hant": "靛藍工具"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -90,15 +90,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "material-ui",
+			"id": "cobalt-paper",
 			"source": {
 				"library": "mui",
 				"version": "9.6.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Material UI",
-				"zh-Hant": "Material UI"
+				"en": "Cobalt Paper",
+				"zh-Hant": "鈷藍紙面"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -122,15 +122,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "material-3",
+			"id": "tonal-lavender",
 			"source": {
 				"library": "material-web",
 				"version": "2.5.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Material 3",
-				"zh-Hant": "Material 3"
+				"en": "Tonal Lavender",
+				"zh-Hant": "薰衣草色調"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -152,7 +152,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "ant-design",
+			"id": "enterprise-azure",
 			"source": {
 				"library": "ant-design",
 				"version": "6.7.3",
@@ -162,8 +162,8 @@
 				]
 			},
 			"name": {
-				"en": "Ant Design",
-				"zh-Hant": "Ant Design"
+				"en": "Enterprise Azure",
+				"zh-Hant": "企業天藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -184,15 +184,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "chakra",
+			"id": "friendly-sky",
 			"source": {
 				"library": "chakra-ui",
 				"version": "3.38.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Chakra UI",
-				"zh-Hant": "Chakra UI"
+				"en": "Friendly Sky",
+				"zh-Hant": "親和天空"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -212,15 +212,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "mantine",
+			"id": "cornflower",
 			"source": {
 				"library": "mantine",
 				"version": "9.9.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Mantine",
-				"zh-Hant": "Mantine"
+				"en": "Cornflower",
+				"zh-Hant": "矢車菊藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -241,7 +241,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "bulma",
+			"id": "mint-turquoise",
 			"source": {
 				"library": "bulma",
 				"version": "1.0.4",
@@ -251,8 +251,8 @@
 				]
 			},
 			"name": {
-				"en": "Bulma",
-				"zh-Hant": "Bulma"
+				"en": "Mint Turquoise",
+				"zh-Hant": "薄荷綠松"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -274,15 +274,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "fluent-2",
+			"id": "office-blue",
 			"source": {
 				"library": "fluent-ui",
 				"version": "9.75.3",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Fluent 2",
-				"zh-Hant": "Fluent 2"
+				"en": "Office Blue",
+				"zh-Hant": "辦公藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -305,15 +305,15 @@
 			"screen": "workbench"
 		},
 		{
-			"id": "carbon",
+			"id": "square-cobalt",
 			"source": {
 				"library": "carbon",
 				"version": "1.121.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Carbon",
-				"zh-Hant": "IBM Carbon"
+				"en": "Square Cobalt",
+				"zh-Hant": "方角鈷藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -337,7 +337,7 @@
 			"screen": "analytics"
 		},
 		{
-			"id": "primer",
+			"id": "code-review",
 			"source": {
 				"library": "primer",
 				"version": "22.3.4",
@@ -347,8 +347,8 @@
 				]
 			},
 			"name": {
-				"en": "Primer",
-				"zh-Hant": "GitHub Primer"
+				"en": "Code Review",
+				"zh-Hant": "程式審查"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -367,7 +367,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "radix-themes",
+			"id": "royal-iris",
 			"source": {
 				"library": "radix-themes",
 				"version": "3.3.0",
@@ -378,8 +378,8 @@
 				]
 			},
 			"name": {
-				"en": "Radix Themes",
-				"zh-Hant": "Radix Themes"
+				"en": "Royal Iris",
+				"zh-Hant": "皇家鳶尾"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -396,15 +396,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "pico",
+			"id": "semantic-sea",
 			"source": {
 				"library": "pico",
 				"version": "2.1.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Pico CSS",
-				"zh-Hant": "Pico 語意"
+				"en": "Semantic Sea",
+				"zh-Hant": "語意海藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -420,15 +420,15 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "foundation",
+			"id": "flat-ocean",
 			"source": {
 				"library": "foundation",
 				"version": "6.9.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Foundation",
-				"zh-Hant": "Foundation"
+				"en": "Flat Ocean",
+				"zh-Hant": "平直海洋"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -448,7 +448,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "uikit",
+			"id": "square-azure",
 			"source": {
 				"library": "uikit",
 				"version": "3.25.33",
@@ -458,8 +458,8 @@
 				]
 			},
 			"name": {
-				"en": "UIkit",
-				"zh-Hant": "UIkit"
+				"en": "Square Azure",
+				"zh-Hant": "方角晴藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -478,7 +478,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "element-plus",
+			"id": "light-azure",
 			"source": {
 				"library": "element-plus",
 				"version": "2.14.9",
@@ -488,8 +488,8 @@
 				]
 			},
 			"name": {
-				"en": "Element Plus",
-				"zh-Hant": "Element Plus"
+				"en": "Light Azure",
+				"zh-Hant": "淺晴藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -508,15 +508,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "vuetify",
+			"id": "deep-denim",
 			"source": {
 				"library": "vuetify",
 				"version": "4.4.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Vuetify",
-				"zh-Hant": "Vuetify"
+				"en": "Deep Denim",
+				"zh-Hant": "深丹寧"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -537,15 +537,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "naive-ui",
+			"id": "jade-console",
 			"source": {
 				"library": "naive-ui",
 				"version": "2.45.3",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Naive UI",
-				"zh-Hant": "Naive UI"
+				"en": "Jade Console",
+				"zh-Hant": "翠玉主控台"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -565,15 +565,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "arco",
+			"id": "electric-blue",
 			"source": {
 				"library": "arco-design",
 				"version": "2.66.19",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Arco Design",
-				"zh-Hant": "Arco Design"
+				"en": "Electric Blue",
+				"zh-Hant": "電光藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -593,15 +593,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "tdesign",
+			"id": "deep-sapphire",
 			"source": {
 				"library": "tdesign",
 				"version": "1.21.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "TDesign",
-				"zh-Hant": "TDesign"
+				"en": "Deep Sapphire",
+				"zh-Hant": "深藍寶石"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -620,15 +620,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "semi",
+			"id": "vivid-ultramarine",
 			"source": {
 				"library": "semi-design",
 				"version": "2.105.2",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Semi Design",
-				"zh-Hant": "Semi Design"
+				"en": "Vivid Ultramarine",
+				"zh-Hant": "鮮群青"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -648,15 +648,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "blueprint",
+			"id": "analyst-desk",
 			"source": {
 				"library": "blueprint",
 				"version": "6.24.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Blueprint",
-				"zh-Hant": "Blueprint"
+				"en": "Analyst Desk",
+				"zh-Hant": "分析師桌面"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -676,15 +676,15 @@
 			"screen": "analytics"
 		},
 		{
-			"id": "slds",
+			"id": "cloud-console",
 			"source": {
 				"library": "slds",
 				"version": "2.264.3",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Lightning",
-				"zh-Hant": "Salesforce Lightning"
+				"en": "Cloud Console",
+				"zh-Hant": "雲端主控台"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -703,15 +703,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "uswds",
+			"id": "civic-navy",
 			"source": {
 				"library": "uswds",
 				"version": "3.14.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "USWDS",
-				"zh-Hant": "美國政府網頁設計系統"
+				"en": "Civic Navy",
+				"zh-Hant": "公共海軍藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -735,15 +735,15 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "patternfly",
+			"id": "rounded-ops",
 			"source": {
 				"library": "patternfly",
 				"version": "6.7.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "PatternFly",
-				"zh-Hant": "PatternFly"
+				"en": "Rounded Ops",
+				"zh-Hant": "圓角維運"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -767,15 +767,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "ionic",
+			"id": "mobile-cobalt",
 			"source": {
 				"library": "ionic",
 				"version": "9.1.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Ionic",
-				"zh-Hant": "Ionic"
+				"en": "Mobile Cobalt",
+				"zh-Hant": "行動鈷藍"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -795,15 +795,15 @@
 			"screen": "media"
 		},
 		{
-			"id": "shoelace",
+			"id": "sky-components",
 			"source": {
 				"library": "shoelace",
 				"version": "2.20.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Shoelace",
-				"zh-Hant": "Shoelace"
+				"en": "Sky Components",
+				"zh-Hant": "天藍元件"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -822,15 +822,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "spectre",
+			"id": "soft-violet",
 			"source": {
 				"library": "spectre",
 				"version": "0.5.9",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Spectre.css",
-				"zh-Hant": "Spectre"
+				"en": "Soft Violet",
+				"zh-Hant": "柔紫"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -849,15 +849,15 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "milligram",
+			"id": "minimal-purple",
 			"source": {
 				"library": "milligram",
 				"version": "1.4.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Milligram",
-				"zh-Hant": "Milligram"
+				"en": "Minimal Purple",
+				"zh-Hant": "極簡紫"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -874,15 +874,15 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "semantic-ui",
+			"id": "natural-blue",
 			"source": {
 				"library": "semantic-ui",
 				"version": "2.5.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Semantic UI",
-				"zh-Hant": "Semantic UI"
+				"en": "Natural Blue",
+				"zh-Hant": "自然藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -902,15 +902,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "windows-98",
+			"id": "retro-desktop",
 			"source": {
 				"library": "css-98",
 				"version": "0.1.21",
 				"method": "documented"
 			},
 			"name": {
-				"en": "98.css",
-				"zh-Hant": "98 經典桌面"
+				"en": "Retro Desktop",
+				"zh-Hant": "復古桌面"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -928,15 +928,15 @@
 			"screen": "creative"
 		},
 		{
-			"id": "nes",
+			"id": "pixel-console",
 			"source": {
 				"library": "nes-css",
 				"version": "2.3.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "NES.css",
-				"zh-Hant": "NES 像素"
+				"en": "Pixel Console",
+				"zh-Hant": "像素遊戲機"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -959,15 +959,15 @@
 			"screen": "creative"
 		},
 		{
-			"id": "heroui",
+			"id": "round-bright",
 			"source": {
 				"library": "heroui",
 				"version": "3.2.9",
 				"method": "documented"
 			},
 			"name": {
-				"en": "HeroUI",
-				"zh-Hant": "HeroUI"
+				"en": "Round Bright",
+				"zh-Hant": "圓潤明亮"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -987,15 +987,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "atlassian",
+			"id": "team-planner",
 			"source": {
 				"library": "atlassian",
 				"version": "20.15.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Atlassian",
-				"zh-Hant": "Atlassian"
+				"en": "Team Planner",
+				"zh-Hant": "團隊規劃"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1015,15 +1015,15 @@
 			"screen": "workbench"
 		},
 		{
-			"id": "paste",
+			"id": "signal-blue",
 			"source": {
 				"library": "twilio-paste",
 				"version": "21.5.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Paste",
-				"zh-Hant": "Twilio Paste"
+				"en": "Signal Blue",
+				"zh-Hant": "訊號藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1043,15 +1043,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "lumo",
+			"id": "app-blue",
 			"source": {
 				"library": "vaadin-lumo",
 				"version": "25.3.9",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Lumo",
-				"zh-Hant": "Vaadin Lumo"
+				"en": "App Blue",
+				"zh-Hant": "應用藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1070,15 +1070,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "kendo",
+			"id": "coral-grid",
 			"source": {
 				"library": "kendo-default",
 				"version": "14.11.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Kendo Default",
-				"zh-Hant": "Kendo 預設"
+				"en": "Coral Grid",
+				"zh-Hant": "珊瑚網格"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1100,15 +1100,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "clarity",
+			"id": "steel-ops",
 			"source": {
 				"library": "clarity",
 				"version": "18.5.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Clarity",
-				"zh-Hant": "VMware Clarity"
+				"en": "Steel Ops",
+				"zh-Hant": "鋼藍維運"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1128,15 +1128,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "grommet",
+			"id": "round-purple",
 			"source": {
 				"library": "grommet",
 				"version": "2.59.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Grommet",
-				"zh-Hant": "Grommet"
+				"en": "Round Purple",
+				"zh-Hant": "圓潤紫"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -1156,15 +1156,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "materialize",
+			"id": "teal-card",
 			"source": {
 				"library": "materialize",
 				"version": "1.0.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Materialize",
-				"zh-Hant": "Materialize"
+				"en": "Teal Card",
+				"zh-Hant": "青綠卡片"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -1182,15 +1182,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "evergreen",
+			"id": "periwinkle-desk",
 			"source": {
 				"library": "evergreen",
 				"version": "7.1.9",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Evergreen",
-				"zh-Hant": "Evergreen"
+				"en": "Periwinkle Desk",
+				"zh-Hant": "長春花桌面"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1210,15 +1210,15 @@
 			"screen": "admin"
 		},
 		{
-			"id": "base-web",
+			"id": "black-white",
 			"source": {
 				"library": "base-web",
 				"version": "18.2.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Base Web",
-				"zh-Hant": "Base Web"
+				"en": "Black and White",
+				"zh-Hant": "黑白"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1234,15 +1234,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "flowbite",
+			"id": "utility-cobalt",
 			"source": {
 				"library": "flowbite",
 				"version": "5.0.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Flowbite",
-				"zh-Hant": "Flowbite"
+				"en": "Utility Cobalt",
+				"zh-Hant": "實用鈷藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1262,15 +1262,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "nuxt-ui",
+			"id": "green-stack",
 			"source": {
 				"library": "nuxt-ui",
 				"version": "4.13.2",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Nuxt UI",
-				"zh-Hant": "Nuxt UI"
+				"en": "Green Stack",
+				"zh-Hant": "翠綠開發"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1288,15 +1288,15 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "tremor",
+			"id": "dashboard-blue",
 			"source": {
 				"library": "tremor",
 				"version": "3.18.7",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Tremor",
-				"zh-Hant": "Tremor 儀表板"
+				"en": "Dashboard Blue",
+				"zh-Hant": "儀表板藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1316,15 +1316,15 @@
 			"screen": "analytics"
 		},
 		{
-			"id": "water",
+			"id": "plain-water",
 			"source": {
 				"library": "water-css",
 				"version": "2.1.1",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Water.css",
-				"zh-Hant": "Water.css"
+				"en": "Plain Water",
+				"zh-Hant": "素水"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1340,15 +1340,15 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "gestalt",
+			"id": "bold-red",
 			"source": {
 				"library": "gestalt",
 				"version": "177.0.12",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Gestalt",
-				"zh-Hant": "Pinterest Gestalt"
+				"en": "Bold Red",
+				"zh-Hant": "醒目紅"
 			},
 			"base": "moonstone",
 			"scheme": "auto",
@@ -1365,15 +1365,15 @@
 			"screen": "media"
 		},
 		{
-			"id": "orbit",
+			"id": "travel-teal",
 			"source": {
 				"library": "orbit",
 				"version": "27.7.1-alpha.0",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Orbit",
-				"zh-Hant": "Kiwi Orbit"
+				"en": "Travel Teal",
+				"zh-Hant": "旅程青"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1391,15 +1391,15 @@
 			"screen": "general"
 		},
 		{
-			"id": "spectrum",
+			"id": "studio-blue",
 			"source": {
 				"library": "spectrum",
 				"version": "16.0.2",
 				"method": "documented"
 			},
 			"name": {
-				"en": "Spectrum",
-				"zh-Hant": "Adobe Spectrum"
+				"en": "Studio Blue",
+				"zh-Hant": "工作室藍"
 			},
 			"base": "paper",
 			"scheme": "auto",
@@ -1419,7 +1419,7 @@
 			"screen": "creative"
 		},
 		{
-			"id": "daisyui-abyss",
+			"id": "abyss",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1429,8 +1429,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Abyss",
-				"zh-Hant": "daisyUI 深淵"
+				"en": "Abyss",
+				"zh-Hant": "深淵"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1454,7 +1454,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-acid",
+			"id": "acid",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1464,8 +1464,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Acid",
-				"zh-Hant": "daisyUI 酸性"
+				"en": "Acid",
+				"zh-Hant": "酸性"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1489,7 +1489,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-aqua",
+			"id": "aqua",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1499,8 +1499,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Aqua",
-				"zh-Hant": "daisyUI 水色"
+				"en": "Aqua",
+				"zh-Hant": "水色"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1524,7 +1524,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-autumn",
+			"id": "autumn",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1534,8 +1534,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Autumn",
-				"zh-Hant": "daisyUI 秋日"
+				"en": "Autumn",
+				"zh-Hant": "秋日"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1559,7 +1559,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-black",
+			"id": "pure-black",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1569,8 +1569,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Black",
-				"zh-Hant": "daisyUI 純黑"
+				"en": "Pure Black",
+				"zh-Hant": "純黑"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1594,7 +1594,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-bumblebee",
+			"id": "bumblebee",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1604,8 +1604,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Bumblebee",
-				"zh-Hant": "daisyUI 熊蜂"
+				"en": "Bumblebee",
+				"zh-Hant": "熊蜂"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1629,7 +1629,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-business",
+			"id": "business",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1639,8 +1639,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Business",
-				"zh-Hant": "daisyUI 商務"
+				"en": "Business",
+				"zh-Hant": "商務"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1664,7 +1664,7 @@
 			"screen": "admin"
 		},
 		{
-			"id": "daisyui-caramellatte",
+			"id": "caramel-latte",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1674,8 +1674,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Caramellatte",
-				"zh-Hant": "daisyUI 焦糖拿鐵"
+				"en": "Caramel Latte",
+				"zh-Hant": "焦糖拿鐵"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1698,7 +1698,7 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "daisyui-cmyk",
+			"id": "print-cmyk",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1708,8 +1708,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI CMYK",
-				"zh-Hant": "daisyUI CMYK"
+				"en": "Print CMYK",
+				"zh-Hant": "印刷四色"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1732,7 +1732,7 @@
 			"screen": "creative"
 		},
 		{
-			"id": "daisyui-coffee",
+			"id": "coffee",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1742,8 +1742,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Coffee",
-				"zh-Hant": "daisyUI 咖啡"
+				"en": "Coffee",
+				"zh-Hant": "咖啡"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1766,7 +1766,7 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "daisyui-corporate",
+			"id": "corporate",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1776,8 +1776,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Corporate",
-				"zh-Hant": "daisyUI 企業"
+				"en": "Corporate",
+				"zh-Hant": "企業"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1801,7 +1801,7 @@
 			"screen": "admin"
 		},
 		{
-			"id": "daisyui-cupcake",
+			"id": "cupcake",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1811,8 +1811,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Cupcake",
-				"zh-Hant": "daisyUI 杯子蛋糕"
+				"en": "Cupcake",
+				"zh-Hant": "杯子蛋糕"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1836,7 +1836,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-cyberpunk",
+			"id": "neon-punk",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1846,8 +1846,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Cyberpunk",
-				"zh-Hant": "daisyUI 賽博龐克"
+				"en": "Neon Punk",
+				"zh-Hant": "霓虹龐克"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1871,7 +1871,7 @@
 			"screen": "media"
 		},
 		{
-			"id": "daisyui-dark",
+			"id": "plain-dark",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1881,8 +1881,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Dark",
-				"zh-Hant": "daisyUI 暗色"
+				"en": "Plain Dark",
+				"zh-Hant": "素暗"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -1906,7 +1906,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-dim",
+			"id": "dim",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1916,8 +1916,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Dim",
-				"zh-Hant": "daisyUI 微暗"
+				"en": "Dim",
+				"zh-Hant": "微暗"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1940,7 +1940,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-dracula",
+			"id": "vampire-night",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1950,8 +1950,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Dracula",
-				"zh-Hant": "daisyUI 德古拉"
+				"en": "Vampire Night",
+				"zh-Hant": "吸血鬼之夜"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -1974,7 +1974,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-emerald",
+			"id": "emerald",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -1984,8 +1984,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Emerald",
-				"zh-Hant": "daisyUI 翡翠"
+				"en": "Emerald",
+				"zh-Hant": "翡翠"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2009,7 +2009,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-fantasy",
+			"id": "fantasy",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2019,8 +2019,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Fantasy",
-				"zh-Hant": "daisyUI 奇幻"
+				"en": "Fantasy",
+				"zh-Hant": "奇幻"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -2044,7 +2044,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-forest",
+			"id": "forest",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2054,8 +2054,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Forest",
-				"zh-Hant": "daisyUI 森林"
+				"en": "Forest",
+				"zh-Hant": "森林"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2078,7 +2078,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-garden",
+			"id": "garden",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2088,8 +2088,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Garden",
-				"zh-Hant": "daisyUI 花園"
+				"en": "Garden",
+				"zh-Hant": "花園"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2113,7 +2113,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-halloween",
+			"id": "halloween",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2123,8 +2123,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Halloween",
-				"zh-Hant": "daisyUI 萬聖節"
+				"en": "Halloween",
+				"zh-Hant": "萬聖節"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -2148,7 +2148,7 @@
 			"screen": "media"
 		},
 		{
-			"id": "daisyui-lemonade",
+			"id": "lemonade",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2158,8 +2158,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Lemonade",
-				"zh-Hant": "daisyUI 檸檬水"
+				"en": "Lemonade",
+				"zh-Hant": "檸檬水"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2183,7 +2183,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-light",
+			"id": "plain-light",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2193,8 +2193,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Light",
-				"zh-Hant": "daisyUI 亮色"
+				"en": "Plain Light",
+				"zh-Hant": "素亮"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -2217,7 +2217,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-lofi",
+			"id": "lo-fi",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2227,8 +2227,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Lofi",
-				"zh-Hant": "daisyUI Lo-fi"
+				"en": "Lo-fi",
+				"zh-Hant": "低保真"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2251,7 +2251,7 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "daisyui-luxury",
+			"id": "luxury",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2261,8 +2261,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Luxury",
-				"zh-Hant": "daisyUI 奢華"
+				"en": "Luxury",
+				"zh-Hant": "奢華"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -2285,7 +2285,7 @@
 			"screen": "media"
 		},
 		{
-			"id": "daisyui-night",
+			"id": "night",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2295,8 +2295,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Night",
-				"zh-Hant": "daisyUI 夜晚"
+				"en": "Night",
+				"zh-Hant": "夜晚"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2320,7 +2320,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-nord",
+			"id": "arctic",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2330,8 +2330,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Nord",
-				"zh-Hant": "daisyUI 北歐"
+				"en": "Arctic",
+				"zh-Hant": "北極"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2355,7 +2355,7 @@
 			"screen": "dev-tools"
 		},
 		{
-			"id": "daisyui-pastel",
+			"id": "pastel",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2365,8 +2365,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Pastel",
-				"zh-Hant": "daisyUI 粉彩"
+				"en": "Pastel",
+				"zh-Hant": "粉彩"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2390,7 +2390,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-retro",
+			"id": "retro",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2400,8 +2400,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Retro",
-				"zh-Hant": "daisyUI 復古"
+				"en": "Retro",
+				"zh-Hant": "復古"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2425,7 +2425,7 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "daisyui-silk",
+			"id": "silk",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2435,8 +2435,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Silk",
-				"zh-Hant": "daisyUI 絲綢"
+				"en": "Silk",
+				"zh-Hant": "絲綢"
 			},
 			"family": "daisyui",
 			"base": "moonstone",
@@ -2460,7 +2460,7 @@
 			"screen": "editorial"
 		},
 		{
-			"id": "daisyui-sunset",
+			"id": "sunset",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2470,8 +2470,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Sunset",
-				"zh-Hant": "daisyUI 日落"
+				"en": "Sunset",
+				"zh-Hant": "日落"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2495,7 +2495,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-synthwave",
+			"id": "synthwave",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2505,8 +2505,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Synthwave",
-				"zh-Hant": "daisyUI 合成波"
+				"en": "Synthwave",
+				"zh-Hant": "合成波"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2530,7 +2530,7 @@
 			"screen": "media"
 		},
 		{
-			"id": "daisyui-valentine",
+			"id": "valentine",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2540,8 +2540,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Valentine",
-				"zh-Hant": "daisyUI 情人節"
+				"en": "Valentine",
+				"zh-Hant": "情人節"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2565,7 +2565,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-winter",
+			"id": "winter",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2575,8 +2575,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Winter",
-				"zh-Hant": "daisyUI 冬日"
+				"en": "Winter",
+				"zh-Hant": "冬日"
 			},
 			"family": "daisyui",
 			"base": "paper",
@@ -2600,7 +2600,7 @@
 			"screen": "general"
 		},
 		{
-			"id": "daisyui-wireframe",
+			"id": "wireframe",
 			"source": {
 				"library": "daisyui",
 				"version": "5.8.3",
@@ -2610,8 +2610,8 @@
 				]
 			},
 			"name": {
-				"en": "daisyUI Wireframe",
-				"zh-Hant": "daisyUI 線框"
+				"en": "Wireframe",
+				"zh-Hant": "線框"
 			},
 			"family": "daisyui",
 			"base": "paper",

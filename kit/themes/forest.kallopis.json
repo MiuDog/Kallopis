@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "forest",
+	"name": "Forest（森林）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(68.628% 0.185 148.958)、圓角 32px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 149,
+			"chroma": 0.185,
+			"lightness": 0.6863
+		},
+		"status": {
+			"info": -26,
+			"success": 10,
+			"warning": 4,
+			"danger": 0
+		},
+		"neutral": {
+			"chroma": 0.2,
+			"hue": -72,
+			"dark": 0.023
+		},
+		"radius": {
+			"scale": 2.5
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(0% 0 0)"
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "caramel-latte",
+	"name": "Caramel Latte（焦糖拿鐵）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(0% 0 0)、圓角 8px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 0,
+			"chroma": 0,
+			"lightness": 0.15
+		},
+		"status": {
+			"info": 4,
+			"success": 17,
+			"warning": 22,
+			"danger": -3
+		},
+		"neutral": {
+			"chroma": 20,
+			"hue": 133,
+			"light": -0.006
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(100% 0 0)"
+	}
+}

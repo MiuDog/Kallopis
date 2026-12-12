@@ -29,7 +29,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"bootstrap"
+				"classic-blue"
 			],
 			"status": "replicated"
 		},
@@ -45,7 +45,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"shadcn"
+				"mono-ink"
 			],
 			"status": "replicated"
 		},
@@ -62,7 +62,7 @@
 			"verdict": "allowed",
 			"notes": "只取開源的 Tailwind CSS 預設色板；Tailwind Plus（原 Tailwind UI）是商業授權，不復刻",
 			"styles": [
-				"tailwind"
+				"indigo-utility"
 			],
 			"status": "replicated"
 		},
@@ -79,7 +79,7 @@
 			"verdict": "allowed",
 			"notes": "MUI X 的 Pro／Premium 元件是商業授權，不復刻",
 			"styles": [
-				"material-ui"
+				"cobalt-paper"
 			],
 			"status": "replicated"
 		},
@@ -96,7 +96,7 @@
 			"verdict": "allowed",
 			"notes": "Material 與 Google 是 Google 的商標；只復刻開源程式碼中的預設值",
 			"styles": [
-				"material-3"
+				"tonal-lavender"
 			],
 			"status": "replicated"
 		},
@@ -112,7 +112,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"ant-design"
+				"enterprise-azure"
 			],
 			"status": "replicated"
 		},
@@ -128,7 +128,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"chakra"
+				"friendly-sky"
 			],
 			"status": "replicated"
 		},
@@ -144,7 +144,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"mantine"
+				"cornflower"
 			],
 			"status": "replicated"
 		},
@@ -160,7 +160,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"bulma"
+				"mint-turquoise"
 			],
 			"status": "replicated"
 		},
@@ -177,7 +177,7 @@
 			"verdict": "allowed",
 			"notes": "Segoe UI 字型不隨附，只寫字型名稱",
 			"styles": [
-				"fluent-2"
+				"office-blue"
 			],
 			"status": "replicated"
 		},
@@ -194,7 +194,7 @@
 			"verdict": "allowed",
 			"notes": "IBM Plex 字型為 OFL，只寫字型名稱",
 			"styles": [
-				"carbon"
+				"square-cobalt"
 			],
 			"status": "replicated"
 		},
@@ -210,7 +210,7 @@
 			"kind": "design-system",
 			"verdict": "allowed",
 			"styles": [
-				"primer"
+				"code-review"
 			],
 			"status": "replicated"
 		},
@@ -226,7 +226,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"radix-themes"
+				"royal-iris"
 			],
 			"status": "replicated"
 		},
@@ -242,7 +242,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"pico"
+				"semantic-sea"
 			],
 			"status": "replicated"
 		},
@@ -258,7 +258,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"foundation"
+				"flat-ocean"
 			],
 			"status": "replicated"
 		},
@@ -274,7 +274,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"uikit"
+				"square-azure"
 			],
 			"status": "replicated"
 		},
@@ -290,7 +290,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"element-plus"
+				"light-azure"
 			],
 			"status": "replicated"
 		},
@@ -306,7 +306,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"vuetify"
+				"deep-denim"
 			],
 			"status": "replicated"
 		},
@@ -322,7 +322,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"naive-ui"
+				"jade-console"
 			],
 			"status": "replicated"
 		},
@@ -338,7 +338,7 @@
 			"kind": "design-system",
 			"verdict": "allowed",
 			"styles": [
-				"arco"
+				"electric-blue"
 			],
 			"status": "replicated"
 		},
@@ -354,7 +354,7 @@
 			"kind": "design-system",
 			"verdict": "allowed",
 			"styles": [
-				"tdesign"
+				"deep-sapphire"
 			],
 			"status": "replicated"
 		},
@@ -370,7 +370,7 @@
 			"kind": "design-system",
 			"verdict": "allowed",
 			"styles": [
-				"semi"
+				"vivid-ultramarine"
 			],
 			"status": "replicated"
 		},
@@ -386,7 +386,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"blueprint"
+				"analyst-desk"
 			],
 			"status": "replicated"
 		},
@@ -403,7 +403,7 @@
 			"verdict": "allowed",
 			"notes": "程式碼為 BSD-3-Clause；圖示與字型另有授權（CC BY-ND），不復刻",
 			"styles": [
-				"slds"
+				"cloud-console"
 			],
 			"status": "replicated"
 		},
@@ -420,7 +420,7 @@
 			"verdict": "allowed",
 			"notes": "GSA 的修改為公眾領域；內含字型與圖示另有授權，不復刻",
 			"styles": [
-				"uswds"
+				"civic-navy"
 			],
 			"status": "replicated"
 		},
@@ -437,7 +437,7 @@
 			"verdict": "allowed",
 			"notes": "npm 套件未附授權檔，依儲存庫的 MIT",
 			"styles": [
-				"patternfly"
+				"rounded-ops"
 			],
 			"status": "replicated"
 		},
@@ -453,7 +453,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"ionic"
+				"mobile-cobalt"
 			],
 			"status": "replicated"
 		},
@@ -469,7 +469,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"shoelace"
+				"sky-components"
 			],
 			"status": "replicated"
 		},
@@ -485,7 +485,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"spectre"
+				"soft-violet"
 			],
 			"status": "replicated"
 		},
@@ -501,7 +501,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"milligram"
+				"minimal-purple"
 			],
 			"status": "replicated"
 		},
@@ -517,7 +517,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"semantic-ui"
+				"natural-blue"
 			],
 			"status": "replicated"
 		},
@@ -534,7 +534,7 @@
 			"verdict": "allowed",
 			"notes": "Windows 是 Microsoft 的商標；只復刻開源 CSS 的色彩與比例",
 			"styles": [
-				"windows-98"
+				"retro-desktop"
 			],
 			"status": "replicated"
 		},
@@ -551,7 +551,7 @@
 			"verdict": "allowed",
 			"notes": "Press Start 2P 字型為 OFL，只寫字型名稱",
 			"styles": [
-				"nes"
+				"pixel-console"
 			],
 			"status": "replicated"
 		},
@@ -568,7 +568,7 @@
 			"verdict": "allowed",
 			"notes": "NextUI 2.x 為 MIT，HeroUI 3.x 為 Apache-2.0",
 			"styles": [
-				"heroui"
+				"round-bright"
 			],
 			"status": "replicated"
 		},
@@ -585,7 +585,7 @@
 			"verdict": "allowed",
 			"notes": "只取 Apache-2.0 的 token 套件；Atlassian 品牌素材不在此授權內",
 			"styles": [
-				"atlassian"
+				"team-planner"
 			],
 			"status": "replicated"
 		},
@@ -602,7 +602,7 @@
 			"verdict": "allowed",
 			"notes": "npm 套件未附授權檔，依儲存庫的 MIT",
 			"styles": [
-				"paste"
+				"signal-blue"
 			],
 			"status": "replicated"
 		},
@@ -618,7 +618,7 @@
 			"kind": "tokens",
 			"verdict": "allowed",
 			"styles": [
-				"lumo"
+				"app-blue"
 			],
 			"status": "replicated"
 		},
@@ -635,7 +635,7 @@
 			"verdict": "allowed",
 			"notes": "主題套件在沒有商業授權時適用 Apache-2.0；Kendo 元件本身是商業授權，不復刻",
 			"styles": [
-				"kendo"
+				"coral-grid"
 			],
 			"status": "replicated"
 		},
@@ -652,7 +652,7 @@
 			"verdict": "allowed",
 			"notes": "npm 套件未附授權檔，依儲存庫的 MIT",
 			"styles": [
-				"clarity"
+				"steel-ops"
 			],
 			"status": "replicated"
 		},
@@ -668,7 +668,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"grommet"
+				"round-purple"
 			],
 			"status": "replicated"
 		},
@@ -684,7 +684,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"materialize"
+				"teal-card"
 			],
 			"status": "replicated"
 		},
@@ -700,7 +700,7 @@
 			"kind": "component-library",
 			"verdict": "allowed",
 			"styles": [
-				"evergreen"
+				"periwinkle-desk"
 			],
 			"status": "replicated"
 		},
@@ -717,7 +717,7 @@
 			"verdict": "allowed",
 			"notes": "npm 套件未附授權檔，依儲存庫的 MIT",
 			"styles": [
-				"base-web"
+				"black-white"
 			],
 			"status": "replicated"
 		},
@@ -734,41 +734,41 @@
 			"verdict": "allowed",
 			"notes": "35 套內建主題全部依 theme/*.css 的值換算",
 			"styles": [
-				"daisyui-abyss",
-				"daisyui-acid",
-				"daisyui-aqua",
-				"daisyui-autumn",
-				"daisyui-black",
-				"daisyui-bumblebee",
-				"daisyui-business",
-				"daisyui-caramellatte",
-				"daisyui-cmyk",
-				"daisyui-coffee",
-				"daisyui-corporate",
-				"daisyui-cupcake",
-				"daisyui-cyberpunk",
-				"daisyui-dark",
-				"daisyui-dim",
-				"daisyui-dracula",
-				"daisyui-emerald",
-				"daisyui-fantasy",
-				"daisyui-forest",
-				"daisyui-garden",
-				"daisyui-halloween",
-				"daisyui-lemonade",
-				"daisyui-light",
-				"daisyui-lofi",
-				"daisyui-luxury",
-				"daisyui-night",
-				"daisyui-nord",
-				"daisyui-pastel",
-				"daisyui-retro",
-				"daisyui-silk",
-				"daisyui-sunset",
-				"daisyui-synthwave",
-				"daisyui-valentine",
-				"daisyui-winter",
-				"daisyui-wireframe"
+				"abyss",
+				"acid",
+				"aqua",
+				"autumn",
+				"pure-black",
+				"bumblebee",
+				"business",
+				"caramel-latte",
+				"print-cmyk",
+				"coffee",
+				"corporate",
+				"cupcake",
+				"neon-punk",
+				"plain-dark",
+				"dim",
+				"vampire-night",
+				"emerald",
+				"fantasy",
+				"forest",
+				"garden",
+				"halloween",
+				"lemonade",
+				"plain-light",
+				"lo-fi",
+				"luxury",
+				"night",
+				"arctic",
+				"pastel",
+				"retro",
+				"silk",
+				"sunset",
+				"synthwave",
+				"valentine",
+				"winter",
+				"wireframe"
 			],
 			"status": "replicated"
 		},
@@ -785,7 +785,7 @@
 			"verdict": "allowed",
 			"notes": "Flowbite Pro 與 Blocks 是商業授權，不復刻",
 			"styles": [
-				"flowbite"
+				"utility-cobalt"
 			],
 			"status": "replicated"
 		},
@@ -802,7 +802,7 @@
 			"verdict": "allowed",
 			"notes": "Nuxt UI Pro 的付費範本不復刻",
 			"styles": [
-				"nuxt-ui"
+				"green-stack"
 			],
 			"status": "replicated"
 		},
@@ -819,7 +819,7 @@
 			"verdict": "allowed",
 			"notes": "npm 套件未附授權檔，依儲存庫的 Apache-2.0",
 			"styles": [
-				"tremor"
+				"dashboard-blue"
 			],
 			"status": "replicated"
 		},
@@ -835,7 +835,7 @@
 			"kind": "css-framework",
 			"verdict": "allowed",
 			"styles": [
-				"water"
+				"plain-water"
 			],
 			"status": "replicated"
 		},
@@ -852,7 +852,7 @@
 			"verdict": "allowed",
 			"notes": "Pinterest 是 Pinterest 的商標；只復刻開源程式碼中的預設值",
 			"styles": [
-				"gestalt"
+				"bold-red"
 			],
 			"status": "replicated"
 		},
@@ -868,7 +868,7 @@
 			"kind": "design-system",
 			"verdict": "allowed",
 			"styles": [
-				"orbit"
+				"travel-teal"
 			],
 			"status": "replicated"
 		},
@@ -885,7 +885,7 @@
 			"verdict": "allowed",
 			"notes": "Adobe Clean 字型不開源，只寫替代字型",
 			"styles": [
-				"spectrum"
+				"studio-blue"
 			],
 			"status": "replicated"
 		},

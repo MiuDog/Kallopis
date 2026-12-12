@@ -1,0 +1,35 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "friendly-sky",
+	"name": "Friendly Sky（親和天空）",
+	"description": "靈感來自 Chakra UI 3.38.0 的預設值：主色 #3182ce、圓角 6px、內文 16px。",
+	"author": "Kallopis，靈感來自 Chakra UI（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 250.3,
+			"chroma": 0.1398,
+			"lightness": 0.5946
+		},
+		"status": {
+			"info": -12,
+			"success": 6,
+			"warning": -8,
+			"danger": -2
+		},
+		"neutral": {
+			"chroma": 4.1,
+			"hue": -176
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

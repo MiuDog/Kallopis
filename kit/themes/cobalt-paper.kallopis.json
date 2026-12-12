@@ -1,0 +1,36 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "cobalt-paper",
+	"name": "Cobalt Paper（鈷藍紙面）",
+	"description": "靈感來自 Material UI 9.6.0 的預設值：主色 #1976d2、圓角 4px、內文 14px。",
+	"author": "Kallopis，靈感來自 Material UI（MIT）",
+	"base": "moonstone",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 253.3,
+			"chroma": 0.1633,
+			"lightness": 0.5645
+		},
+		"status": {
+			"info": -19,
+			"success": -6,
+			"warning": -8,
+			"danger": -2
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--font-family-title": "Roboto, \"Helvetica Neue\", Arial, sans-serif"
+	}
+}

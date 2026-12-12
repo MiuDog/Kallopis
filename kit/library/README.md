@@ -40,9 +40,9 @@ cd kit && npm test
 
 ```json
 {
-	"id": "bootstrap",
+	"id": "classic-blue",
 	"source": { "library": "bootstrap", "version": "5.3.9", "method": "extracted", "files": ["dist/css/bootstrap.css"] },
-	"name": { "en": "Bootstrap 5", "zh-Hant": "Bootstrap 5" },
+	"name": { "en": "Classic Blue", "zh-Hant": "經典藍" },
 	"base": "paper",
 	"scheme": "auto",
 	"from": { "primary": "#0d6efd", "text": "#212529", "info": "#0dcaf0", "success": "#198754", "warning": "#ffc107", "danger": "#dc3545", "radiusPx": 6, "bodyPx": 16 },
@@ -55,6 +55,7 @@ cd kit && npm test
 - `from` 只放來源庫的原始值；顏色可寫 hex、`rgb()` 或 `oklch()`。`surface`、`ink` 選填。
 - `tokens` 選填，用來補參數表達不了的差異（例如標題字型 `--font-family-title`），鍵為 master-ui 的 CSS 變數。
 - `family` 選填，把同一個庫的多套主題歸成一組（例如 daisyUI 的 35 套）。
+- `name` 用描述性的名字，不用來源庫的名稱或商標；來源與授權由 `source` 記錄，設計包的 `description` 與 `author` 寫「靈感來自 某庫（授權）」。
 - `use` 是適合的用途，第一個決定 `screen`。
 
 `build-styles.mjs` 把 `from` 換算成設計包 v3 的 `params`：主色直接取色相、彩度、明度；狀態色記成相對 Kallopis 基準的色相差；文字色決定灰階的色相與彩度；`radiusPx` 除以基準控制項圓角得到 `radius.scale`；`bodyPx` 除以 14 得到 `type.scale`。產生的設計包必須通過 `lib/rules.mjs` 的 R1～R7；不通過時腳本做最小修正（縮小灰階位移、把相撞的狀態色相移開），並印出改了什麼。

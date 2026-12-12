@@ -1,0 +1,33 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "deep-sapphire",
+	"name": "Deep Sapphire（深藍寶石）",
+	"description": "靈感來自 TDesign 1.21.1 的預設值：主色 #0052d9、圓角 3px、內文 14px。",
+	"author": "Kallopis，靈感來自 TDesign（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 261.4,
+			"chroma": 0.2174,
+			"lightness": 0.4919
+		},
+		"status": {
+			"success": 10,
+			"warning": -7,
+			"danger": -1
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

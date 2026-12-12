@@ -1,0 +1,37 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "autumn",
+	"name": "Autumn（秋日）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(40.723% 0.161 17.53)、圓角 8px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 17.5,
+			"chroma": 0.161,
+			"lightness": 0.4072
+		},
+		"status": {
+			"info": -45,
+			"success": 25,
+			"warning": 19,
+			"danger": 26
+		},
+		"neutral": {
+			"chroma": 0,
+			"light": -0.028
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(88.144% 0.032 17.53)"
+	}
+}

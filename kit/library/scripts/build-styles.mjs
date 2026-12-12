@@ -80,7 +80,7 @@ export function describe(recipe, source) {
 	if (recipe.desc) return recipe.desc['zh-Hant'];
 	const f = recipe.from;
 	const lib = source ? `${source.name}${recipe.source.version ? ` ${recipe.source.version}` : ''}` : recipe.source.library;
-	return `依 ${lib} 的預設值復刻：主色 ${f.primary}、圓角 ${f.radiusPx}px、內文 ${f.bodyPx}px。`;
+	return `靈感來自 ${lib} 的預設值：主色 ${f.primary}、圓角 ${f.radiusPx}px、內文 ${f.bodyPx}px。`;
 }
 
 // 配方 → 設計包。規則不過時依序修正並記錄：R4 先縮小灰階明度位移；R7 把撞色的狀態色相往外推
@@ -96,7 +96,7 @@ export function buildPackage(recipe, sources, context) {
 		id: recipe.id,
 		name: recipe.name.en === recipe.name['zh-Hant'] ? recipe.name.en : `${recipe.name.en}（${recipe.name['zh-Hant']}）`,
 		description: describe(recipe, source),
-		author: `Kallopis 復刻自 ${source?.name ?? recipe.source.library}（${source?.license ?? '未知授權'}）`,
+		author: `Kallopis，靈感來自 ${source?.name ?? recipe.source.library}（${source?.license ?? '未知授權'}）`,
 		base: recipe.base,
 		scheme: recipe.scheme ?? 'auto',
 		params,

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "lemonade",
+	"name": "Lemonade（檸檬水）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(58.92% 0.199 134.6)、圓角 8px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 134.6,
+			"chroma": 0.199,
+			"lightness": 0.5892
+		},
+		"status": {
+			"info": -38,
+			"success": 8,
+			"warning": 22,
+			"danger": 1
+		},
+		"neutral": {
+			"chroma": 0.7,
+			"hue": 44,
+			"light": 0
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(11.784% 0.039 134.6)"
+	}
+}

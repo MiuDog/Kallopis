@@ -1,0 +1,37 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "neon-punk",
+	"name": "Neon Punk（霓虹龐克）",
+	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(74.22% 0.209 6.35)、圓角 0px、內文 14px。",
+	"author": "Kallopis，靈感來自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 6.4,
+			"chroma": 0.209,
+			"lightness": 0.7422
+		},
+		"status": {
+			"info": -30,
+			"success": 10,
+			"warning": 22,
+			"danger": 15
+		},
+		"neutral": {
+			"chroma": 0,
+			"light": -0.039
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(14.844% 0.041 6.35)"
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "analyst-desk",
+	"name": "Analyst Desk（分析師桌面）",
+	"description": "靈感來自 Blueprint 6.24.0 的預設值：主色 #2d72d2、圓角 2px、內文 14px。",
+	"author": "Kallopis，靈感來自 Blueprint（Apache-2.0）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 257.6,
+			"chroma": 0.1634,
+			"lightness": 0.5603
+		},
+		"status": {
+			"success": 5,
+			"warning": 0,
+			"danger": -2
+		},
+		"neutral": {
+			"chroma": 2.3,
+			"hue": 173
+		},
+		"radius": {
+			"scale": 0.4
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}
