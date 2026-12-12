@@ -101,7 +101,7 @@
 					</div>
 
 					<div class="mega-panel" data-panel="usage" hidden>
-						<button type="button" class="mega-item" data-href="studio/#/export">
+						<button type="button" class="mega-item" data-href="#/design/export">
 							<strong>
 								<span class="mega-title-lead">
 									<svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
@@ -121,7 +121,7 @@
 							</strong>
 							<span data-i18n="mUsageSkillsDesc">Drop-in style constraint skills and versioned style packs</span>
 						</button>
-						<button type="button" class="mega-item" data-href="studio/#/">
+						<button type="button" class="mega-item" data-href="#/design">
 							<strong>
 								<span class="mega-title-lead">
 									<svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z"/><path d="M8 8h7M8 12h7"/></svg>
@@ -529,7 +529,7 @@
 					<h2 data-i18n="navUsage">Usage</h2>
 				</div>
 				<div class="usage-trio">
-					<button type="button" class="usage-card-btn" data-href="studio/#/export" data-klp-component="KlpCard">
+					<button type="button" class="usage-card-btn" data-href="#/design/export" data-klp-component="KlpCard">
 						<div class="usage-card-top">
 							<strong data-i18n="mUsageLib">Use Library</strong>
 							<span>↗</span>
@@ -543,7 +543,7 @@
 						</div>
 						<p data-i18n="mUsageSkillsDesc">Drop-in style constraint skills and versioned style packs</p>
 					</button>
-					<button type="button" class="usage-card-btn" data-href="studio/#/" data-klp-component="KlpCard">
+					<button type="button" class="usage-card-btn" data-href="#/design" data-klp-component="KlpCard">
 						<div class="usage-card-top">
 							<strong data-i18n="mUsageRef">References</strong>
 							<span>↗</span>
@@ -623,6 +623,25 @@
 		</section>
 	</main>
 
+	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
+	<main id="view-design" class="style-page-shell view-pane" hidden>
+		<div class="style-page-topbar">
+			<div class="klp-pub-u77">
+				<a class="klp-btn" href="#/" data-i18n="backHomeBtn">← Back to Home</a>
+				<div>
+					<span class="pub-eyebrow" data-i18n="pickMeta">DESIGN · STEP 1 OF 2</span>
+					<h1 class="klp-pub-u78" data-i18n="pickTitle">Pick a style to start from</h1>
+				</div>
+			</div>
+		</div>
+		<section class="style-block" aria-labelledby="design-pick-title">
+			<div class="style-block-head">
+				<p class="klp-pub-u80" id="design-pick-title" data-i18n="pickBody">The Studio edits a copy of the style you pick.</p>
+			</div>
+			<div class="style-grid-4" id="design-pick-grid"></div>
+		</section>
+	</main>
+
 	<!-- ==================== 素材庫：某風格下某類別的全部元件（#/styles/<id>/<category>） ==================== -->
 	<main id="view-library" class="style-page-shell view-pane" hidden>
 		<div class="style-page-topbar">
@@ -671,18 +690,18 @@
 
 				<div class="footer-col">
 					<h4 data-i18n="navDesign">Design</h4>
-					<button type="button" data-href="studio/#/theme" data-i18n="mDesignColor">Color Palette</button>
+					<button type="button" data-href="#/design/theme" data-i18n="mDesignColor">Color Palette</button>
 					<button type="button" data-jump-home="#styles-grid" data-i18n="mDesignComp">Component Preview</button>
-					<button type="button" data-href="studio/#/" data-i18n="mDesignLibrary">Layout Design</button>
+					<button type="button" data-href="#/design" data-i18n="mDesignLibrary">Layout Design</button>
 					<button type="button" data-open-preview="modern-minimal" data-i18n="themeMinimal">Editorial Minimal</button>
 					<button type="button" data-open-preview="parchment" data-i18n="themeParchment">Parchment</button>
 				</div>
 
 				<div class="footer-col">
 					<h4 data-i18n="navUsage">Usage</h4>
-					<button type="button" data-href="studio/#/export" data-i18n="mUsageLib">Use Library</button>
+					<button type="button" data-href="#/design/export" data-i18n="mUsageLib">Use Library</button>
 					<button type="button" data-href="https://github.com/MiuDog/Kallopis/blob/main/kit/AGENTS.md" data-external data-i18n="mUsageSkills">AI Skills</button>
-					<button type="button" data-href="studio/#/" data-i18n="mUsageRef">References</button>
+					<button type="button" data-href="#/design" data-i18n="mUsageRef">References</button>
 					<a href="kit/tokens.json" target="_blank" rel="noopener" data-i18n="footerIndexJson">Theme Index JSON ↗</a>
 				</div>
 

@@ -40,6 +40,7 @@ const i18n = {
 		variantLabel: 'VARIANT', editInStudio: 'Edit in Studio ↗', exportStyle: 'Export Kit ↗',
 		styleTokensTitle: 'Style Tokens', styleTokensNote: 'Every value here comes from this style\'s design package. Change them in the Studio and export the result.',
 		editTokensBtn: 'Edit tokens in Studio ↗', backStyleBtn: '← Back to Style', styleLabel: 'STYLE',
+		pickMeta: 'DESIGN · STEP 1 OF 2', pickTitle: 'Pick a style to start from', pickBody: 'The Studio edits a copy of the style you pick. Choose the one closest to what you want; you can switch later inside the Studio.',
 		openInStudio: 'Open in Studio ↗', copyHtml: 'Copy HTML', copied: 'Copied', needsScript: 'Needs behaviors.js', optionalScript: 'Script optional',
 		componentsCount: (n) => `${n} components`, baseLabel: (b) => `base · ${b}`,
 		masterCardDomain: 'Original', masterUiName: 'Master UI',
@@ -61,6 +62,7 @@ const i18n = {
 		variantLabel: '變體', editInStudio: '在 Studio 編輯 ↗', exportStyle: '匯出 Kit ↗',
 		styleTokensTitle: '風格 Token', styleTokensNote: '這裡的每個值都來自此風格的設計包。到 Studio 修改後即可匯出。',
 		editTokensBtn: '在 Studio 編輯 Token ↗', backStyleBtn: '← 回到風格', styleLabel: '風格',
+		pickMeta: '設計 · 第 1 步，共 2 步', pickTitle: '先選一個風格作為範本', pickBody: 'Studio 會以你選的風格為起點編輯。挑最接近目標的一套，進入 Studio 後仍可切換。',
 		openInStudio: '在 Studio 開啟 ↗', copyHtml: '複製 HTML', copied: '已複製', needsScript: '需要 behaviors.js', optionalScript: '可選腳本',
 		componentsCount: (n) => `${n} 個元件`, baseLabel: (b) => `基準 · ${b}`,
 		masterCardDomain: '原始外觀', masterUiName: 'Master UI',
@@ -283,16 +285,28 @@ function renderStylePage(id) {
 	renderOtherStyles(style.id);
 }
 
-function renderOtherStyles(currentId) {
-	const grid = document.getElementById('other-styles-grid');
-	grid.innerHTML = STYLES.filter((s) => s.id !== currentId).map((s) => `
-		<a class="style-grid-card" href="${href.style(s.id)}">
+// 風格縮圖卡：其他風格（連到風格頁）與設計入口的範本選擇（連進 Studio）共用
+function styleCards(grid, list, link) {
+	grid.innerHTML = list.map((s) => `
+		<a class="style-grid-card" href="${link(s)}">
 			<div class="rep-canvas kp-other-canvas" data-other="${s.id}"></div>
 			<div class="revolve-card-footer"><span class="revolve-card-name">${esc(local(s.name))}</span><span class="revolve-card-arrow">↗</span></div>
 		</a>`).join('');
 	for (const el of grid.querySelectorAll('[data-other]')) {
 		stage(el, el.dataset.other, `<div class="kp-other" inert><span class="badge badge-dot badge-success">${esc(el.dataset.other)}</span><div class="kp-row"><button type="button" class="btn btn-sm btn-primary">Primary</button><button type="button" class="btn btn-sm">Secondary</button></div><div class="kp-other-swatches"><span style="background:var(--color-surface-raised)"></span><span style="background:var(--color-surface-tray)"></span><span style="background:var(--color-brand)"></span></div></div>`);
 	}
+}
+
+function renderOtherStyles(currentId) {
+	styleCards(document.getElementById('other-styles-grid'), STYLES.filter((s) => s.id !== currentId), (s) => href.style(s.id));
+}
+
+// ---------- 設計入口：先選範本再進 Studio ----------
+// next 是進入 Studio 後要開的頁面（theme、export），沒有就開總覽
+const STUDIO_PAGES = ['theme', 'export'];
+function renderDesignPicker(next) {
+	const path = STUDIO_PAGES.includes(next) ? `#/${next}` : '#/';
+	styleCards(document.getElementById('design-pick-grid'), STYLES, (s) => href.studio(s.id, path));
 }
 
 // ---------- 素材庫 ----------
@@ -335,6 +349,7 @@ function renderLibrary(id, category) {
 // ---------- 路由 ----------
 function parseRoute() {
 	const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+	if (parts[0] === 'design') return { view: 'design', next: parts[1] };
 	if (parts[0] === 'styles' && parts[1]) return parts[2] ? { view: 'library', id: parts[1], cat: parts[2] } : { view: 'style', id: parts[1] };
 	return { view: 'home' };
 }
@@ -344,12 +359,13 @@ function render() {
 	const r = parseRoute();
 	for (const pane of document.querySelectorAll('.view-pane')) pane.hidden = pane.id !== `view-${r.view}`;
 	navMenuBtns.forEach((btn) => {
-		const current = btn.dataset.menu === 'home';
+		const current = btn.dataset.menu === (r.view === 'design' ? 'design' : 'home');
 		btn.setAttribute('aria-current', current ? 'page' : 'false');
 	});
 	if (r.view === 'style') renderStylePage(r.id);
 	if (r.view === 'library') renderLibrary(r.id, r.cat);
 	if (r.view === 'home') renderMasterCards();
+	if (r.view === 'design') renderDesignPicker(r.next);
 	closeMegaMenu();
 	if (lastView !== null) window.scrollTo({ top: 0, behavior: 'smooth' });
 	lastView = r.view;
@@ -415,14 +431,14 @@ function closeMegaMenu() {
 	closeTimer = setTimeout(() => { if (!openMenuKey) megaPanels.forEach((p) => { p.hidden = true; }); }, 290);
 }
 navMenuBtns.forEach((btn) => {
-	// 「設計」就是 Studio：不展開選單，點了直接進入
+	// 「設計」不展開選單，點了先選範本再進 Studio
 	const open = () => (btn.hasAttribute('data-direct') ? closeMegaMenu() : openMegaMenu(btn.dataset.menu));
 	btn.addEventListener('mouseenter', open);
 	btn.addEventListener('focus', open);
 	btn.addEventListener('click', () => {
 		if (btn.dataset.menu === 'home') location.hash = '#/';
-		// 「設計」直接進 Studio；元件預覽要從主頁的風格卡片進入
-		if (btn.dataset.menu === 'design') location.href = STUDIO;
+		// 「設計」先到範本選擇頁，選好風格才進 Studio；元件預覽要從主頁的風格卡片進入
+		if (btn.dataset.menu === 'design') location.hash = '#/design';
 	});
 });
 topbarEl.addEventListener('mouseleave', closeMegaMenu);
@@ -473,7 +489,7 @@ document.addEventListener('click', (e) => {
 	}
 });
 for (const id of ['header-preview-btn', 'hero-open-style-btn']) {
-	document.getElementById(id)?.addEventListener('click', () => { location.href = STUDIO; });
+	document.getElementById(id)?.addEventListener('click', () => { location.hash = '#/design'; });
 }
 document.getElementById('brand-home-btn').addEventListener('click', () => { location.hash = '#/'; });
 document.getElementById('footer-back-top')?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
