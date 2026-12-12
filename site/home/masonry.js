@@ -45,21 +45,26 @@ export function shuffle(list, rand) {
  */
 export function spreadOrder(list, rand, { kind, group }) {
 	const pool = shuffle(list, rand);
+	const count = (key) => pool.reduce((m, x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1), new Map());
+	const kinds = count(kind);
+	const groups = count(group);
 	const out = [];
 	while (pool.length) {
 		const a = out.at(-1);
 		const b = out.at(-2);
 		const ok = (x) => (!a || (kind(x) !== kind(a) && group(x) !== group(a))) && (!b || group(x) !== group(b));
 		// 剩最多的種類、風格優先，不然最後會剩一堆同種的卡只能擠在一起；同分時照洗牌後的順序
-		const left = (key, v) => pool.reduce((n, y) => n + (key(y) === v), 0);
 		let k = -1;
 		let best = -1;
 		pool.forEach((x, j) => {
 			if (!ok(x)) return;
-			const score = left(kind, kind(x)) * pool.length + left(group, group(x));
+			const score = kinds.get(kind(x)) * pool.length + groups.get(group(x));
 			if (score > best) [k, best] = [j, score];
 		});
-		out.push(pool.splice(Math.max(0, k), 1)[0]);
+		const [x] = pool.splice(Math.max(0, k), 1);
+		kinds.set(kind(x), kinds.get(kind(x)) - 1);
+		groups.set(group(x), groups.get(group(x)) - 1);
+		out.push(x);
 	}
 	return out;
 }
