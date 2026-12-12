@@ -23,6 +23,7 @@ site/
 		layers.css                      層順序：theme, base, site, defaults, components, utilities
 		public-site.css、kallopis-v1.css、theme-surfaces.css  舊站外框與風格縮圖樣式（包在 @layer site）
 		previews.css                    預覽容器的排版（顏色一律讀 master-ui token）
+		masonry.js                      設計頁瀑布流的擺放規則（純函式）
 	public/kallopis-logo.svg
 	studio/index.html                 Studio 入口
 	src/
@@ -40,7 +41,9 @@ site/
 | 介面 | 對象 | 契約 |
 | --- | --- | --- |
 | 讀取 `kit/lib/*.mjs`、`kit/dist/tokens.json`、`kit/vendor/master-ui/`、`kit/themes/*`、`kit/schemas/*` | kit | 建置前先跑 kit 建置，檢查失敗即中止 |
-| 首頁網址 `#/`、`#/design[/theme|/export]`、`#/styles/<id>`、`#/styles/<id>/<類別>` | 使用者 | 深層連結與重新整理停在同一頁 |
+| 首頁網址 `#/`、`#/design[/theme|/export]` | 使用者 | 深層連結與重新整理停在同一頁 |
+| 舊網址 `#/styles/<id>`、`#/styles/<id>/<類別>` | 舊連結 | 風格頁與素材庫已移除，改以 `studio/?style=<id>` 開啟該風格（不存在的 id 開預設風格） |
+| localStorage 鍵 `kallopis-mode`（`light`／`dark`） | 首頁與 Studio | 網頁的日夜狀態，換頁、進出 Studio、按上一頁回來都沿用 |
 | Studio 網址 `studio/`、`studio/#/components/<name>`（捲到該元件） | 使用者 | 同上 |
 | `studio/?style=<id>` | 首頁的「在 Studio 編輯」 | 載入該內建風格（覆蓋 localStorage 內容），隨即移除參數 |
 | localStorage 鍵 `kallopis.studio.v2` | 使用者瀏覽器 | 內容為設計包 v2；無法解析或不合法時捨棄並回到預設主題 |
@@ -49,9 +52,11 @@ site/
 
 - `theme/store` 是唯一狀態擁有者。每次修改先交給 `parsePackage`，合法才採用；不合法時回傳錯誤，套用的仍是上一個合法狀態。套用方式：`<style id="studio-theme">` 寫入 `shared/scoped-theme.js` 產生的 CSS，只作用在 `[data-kp-style="studio"]` 的舞台容器（樣本、元件預覽、token 色塊），重新宣告全部 212 個 token。`toCss` 只用於匯出。
 - 外框沿用首頁的 Kallopis 樣式（`home/public-site.css` 的懸浮玻璃頂列、`ref-*` 工作台、`klp-btn`、`mini-tab`），外加 `src/studio.css`（`@layer site`）。外框不隨風格改變（Studio v2 規格 SV-09）；元件變數的修改只套到舞台內的同名元件。
-- 日夜模式與首頁相同（`chrome/mode.ts`，預設淺色）。設計包明暗為「跟隨網頁」時舞台跟著切換，固定淺色或深色時舞台不跟。
-- 頂列與首頁同樣是「主頁／設計／使用／社群」，Studio 就是「設計」。首頁的「設計」不展開選單，點擊後先到範本選擇頁 `#/design`，選一個風格才以 `studio/?style=<id>` 進入 Studio；首頁所有進 Studio 的入口都先經過這一頁。設計頁是所有風格的瀏覽頁：卡片分整套風格、整個畫面、單一元件、單一屬性四種（類型也是標籤）；瀑布流（依欄寬分欄，卡片以絕對定位依序放進最矮的位置，整個畫面的卡片橫跨兩欄、放在相鄰兩欄中較高者之下）、搜尋、標籤篩選（`styles.js` 的 `TAG_GROUPS`；點進搜尋框才展開，點標籤立即篩選，一律取交集）。整張卡片是進入 Studio 的連結，卡片只有預覽、沒有下方的名稱區；名稱、類型、說明與標籤放在跟隨游標的提示框（優先放在卡片右側、其次左側，不蓋住目前的卡片），滑過或聚焦時卡片邊框高亮。欄數依頁寬決定，桌面最多 6 欄。卡片預覽以至少 300px 的寬度排版、內容更寬就放寬，再以 zoom 等比縮到卡片寬度，完整呈現且寬度對齊。設計頁背景是流動的霧化光源（沿用首頁 Hero 的光暈）加淡點陣，拉開卡片與頁面背景的對比。頁面捲軸套用 Kallopis 樣式（首頁與 Studio 共用 `public-site.css`）。
-- `shared/` 放首頁與 Studio 共用的程式：`scoped-theme.js`（設計包轉成只作用在容器的 CSS）、`dropdown.js`／`dropdown.css`（Kallopis 下拉選單，首頁素材庫使用）。
+- 日夜模式與首頁相同（`chrome/mode.ts`，預設淺色，存在 localStorage `kallopis-mode` 與首頁共用）。切換語言時只重畫目前頁面，捲動位置不變；換頁才回到頂端。設計包明暗為「跟隨網頁」時舞台跟著切換，固定淺色或深色時舞台不跟。
+- 頂列與首頁同樣是「主頁／設計／使用／社群」，Studio 就是「設計」。首頁的「設計」不展開選單，點擊後先到範本選擇頁 `#/design`，選一個風格才以 `studio/?style=<id>` 進入 Studio；首頁所有進 Studio 的入口都先經過這一頁。設計頁是所有風格的瀏覽頁：卡片分整套風格、整個畫面、單一元件、單一屬性四種（類型也是標籤）；瀑布流（依欄寬分欄，擺放規則在 `home/masonry.js` 的 `planMasonry`，有 `test/masonry.test.ts` 量測：卡片高度先對齊 32px 格距，單欄卡依序放進最矮的欄、上方一律緊貼上一張；整個畫面每三套風格一張、橫跨兩欄，只放在兩欄剛好等高的位置，等不到時先挑一張高度剛好補齊的單欄卡，久等才把較矮欄最後一張拉長最多兩格，單欄卡放完仍等不到時改成一欄寬；跨欄卡之間至少隔欄數張單欄卡且上下錯開，不並排）、搜尋、標籤篩選（`styles.js` 的 `TAG_GROUPS`；點進搜尋框才展開，點標籤立即篩選，一律取交集）。整張卡片是進入 Studio 的連結，卡片只有預覽、沒有下方的名稱區；名稱、類型、說明與標籤放在跟隨游標的提示框（優先放在卡片右側、其次左側，不蓋住目前的卡片），滑過或聚焦時卡片邊框高亮。欄數依頁寬決定，桌面最多 6 欄。卡片預覽以至少 300px 的寬度排版，量出內容實際伸到的最右邊再加上右側留白，以 zoom 等比縮到卡片寬度，左右留白相同、完整呈現不貼邊；預覽在卡片內上下置中。設計頁背景是流動的霧化光源（沿用首頁 Hero 的光暈）加淡點陣，拉開卡片與頁面背景的對比。頁面捲軸套用 Kallopis 樣式（首頁與 Studio 共用 `public-site.css`）。
+- `shared/` 放首頁與 Studio 共用的程式：`scoped-theme.js`（設計包轉成只作用在容器的 CSS）、`screen-preview.js`／`screen-preview.css`（完整畫面：工作區視窗＋常用元件列，版面以 container query 依畫面寬度切換桌面、平板、手機；設計頁的整個畫面卡與 Studio 的畫面預覽共用）、`dropdown.js`／`dropdown.css`（Kallopis 下拉選單）。
+- Studio 舞台的第一個群組是「畫面預覽」（`catalog/ScreenPreview.tsx`）：原本網站風格頁的畫面預覽原樣搬入，即時套用編輯中的風格，可切換桌面 1280px、平板 820px、手機 390px，畫面比舞台寬時整體等比縮小。修改被規則拒絕時，在畫面右下角跳出提示（`chrome/RuleToast.tsx`，8 秒自動收起，滑過或聚焦時暫停），不佔風格面板。
+- 網站的「使用 → 下載 Kit」與它開啟的風格頁、素材庫已移除；主頁的風格卡改為直接以該風格開啟 Studio。
 - 預覽：`Stage` 把規格的 `example` 原樣放進頁面，呼叫 master-ui 的 `attach()` 掛上行為，卸載時清除；舞台設 `transform` 讓 fixed 元素留在舞台內。modifier 切換只作用在該 modifier 的 `of` 元素，同一 `exclusive` 群組互斥。
 - 首頁的局部換膚：master-ui 的衍生 token 在 `:root` 就已算好，只覆寫單一 token 不會連動，所以每個 `[data-kp-style]` 容器重新宣告全部 212 個 token（基準值＋設計包覆寫），明暗以容器的 `color-scheme` 切換。舊站外框 CSS 包在 `@layer site`，排在 master-ui 的 base 之後、components 之前，外框的元素選擇器不會蓋掉預覽元件。
 - 匯出只組裝 kit 已有的檔案：zip 內的 master-ui 檔與鎖定檔逐位元組相同（測試保證）。
@@ -63,4 +68,4 @@ site/
 
 ## 測試狀態
 
-`test/store.test.ts`：預設（parchment）、`?style=` 開啟、切換、修改與還原、拒絕不合法值與匯入、保存與損壞回復。`test/export.test.ts`：設計包與主題 CSS、離線 catalog 無外部資源、zip 內容與 vendor 雜湊、匯回還原。首頁沒有自動測試；列印預覽與整體視覺屬 human-pending。
+`test/masonry.test.ts`：2～6 欄各 300 組隨機高度實際擺放，檢查上方不留白、跨欄卡等高才插入且不並排、拉長不超過兩格。`test/store.test.ts`：預設（parchment）、`?style=` 開啟、切換、修改與還原、拒絕不合法值與匯入、保存與損壞回復。`test/export.test.ts`：設計包與主題 CSS、離線 catalog 無外部資源、zip 內容與 vendor 雜湊、匯回還原。首頁沒有自動測試；列印預覽與整體視覺屬 human-pending。

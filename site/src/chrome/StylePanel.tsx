@@ -1,11 +1,9 @@
 // 左側風格面板：Studio 唯一的輸入區，直接從設計參數開始（不放風格標題與規則狀態列）；其餘 token 由產生器推導。範本在設計頁挑選。
-// 任何修改違反規則 R1～R7 都會被拒絕：滑桿停在最後一個合法值，上方列出規則編號與差距（Studio v2 規格 SV-04）。
+// 任何修改違反規則 R1～R7 都會被拒絕：滑桿停在最後一個合法值，右下角跳出提示列出規則編號與差距（RuleToast，Studio v2 規格 SV-04）。
 // 設計包的匯入與匯出在頂列；使用（下載元件、套到頁面）不在 Studio，兩者解耦。
-import { useMemo, useState } from 'react';
-import { RULES } from '../../../kit/lib/rules.mjs';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { tokens } from '../kit';
 import {
-	clearRejection,
 	currentParams,
 	PARAM_SPECS,
 	setMeta,
@@ -48,8 +46,6 @@ export function StylePanel() {
 
 	return (
 		<aside className="studio-panel" aria-label="風格">
-			<RuleStatus rejection={rejection} />
-
 			{SECTIONS.map((section) => (
 				<section className="studio-panel-block" key={section.title} aria-label={section.title}>
 					<div className="studio-panel-head">
@@ -81,31 +77,6 @@ export function StylePanel() {
 	);
 }
 
-function RuleStatus({ rejection }: { rejection: ReturnType<typeof useRejection> }) {
-	// 沒有被拒絕的修改時不顯示任何狀態；面板直接從參數開始
-	if (!rejection) return null;
-	const rules = rejection.rules.length ? rejection.rules : null;
-	return (
-		<div className="studio-rule-bad" role="alert">
-			<div className="studio-panel-head">
-				<strong>沒有套用「{rejection.what}」</strong>
-				<button type="button" className="studio-text-btn" onClick={clearRejection}>
-					知道了
-				</button>
-			</div>
-			<ul>
-				{rules
-					? [...new Map(rules.map((v) => [`${v.rule}${v.tokens.join()}`, v])).values()].slice(0, 4).map((v) => (
-							<li key={v.message}>
-								<b title={(RULES as Record<string, string>)[v.rule]}>{v.rule}</b> {v.message.replace(/^R\d（[^）]*）：|^R\d：/, '')}
-							</li>
-						))
-					: rejection.errors.slice(0, 4).map((e) => <li key={e}>{e}</li>)}
-			</ul>
-		</div>
-	);
-}
-
 function ParamSlider({ k, value, rejected }: { k: ParamKey; value: number; rejected: boolean }) {
 	const spec = PARAM_SPECS[k]!;
 	const id = `param-${k.replace('.', '-')}`;
@@ -126,6 +97,7 @@ function ParamSlider({ k, value, rejected }: { k: ParamKey; value: number; rejec
 				max={spec.max}
 				step={spec.step}
 				value={value}
+				style={{ '--fill': `${((value - spec.min) / (spec.max - spec.min)) * 100}%` } as CSSProperties}
 				onChange={(e) => setParam(k, Number(e.target.value))}
 				onDoubleClick={() => spec.unitValue !== undefined && setParam(k, spec.unitValue)}
 			/>

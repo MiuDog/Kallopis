@@ -1,14 +1,30 @@
 // 網頁的日夜模式（和首頁相同：預設淺色，只跟站內切換，不跟系統）。
 // 外框讀 html[data-klp-mode]；舞台在設計包明暗為「跟隨」時跟著這個值。
+// 狀態存在 localStorage（與首頁共用 kallopis-mode），在主頁、設計頁與 Studio 之間切換時保持一致。
 import { useSyncExternalStore } from 'react';
 
 export type Mode = 'light' | 'dark';
 
 const listeners = new Set<() => void>();
 let mode: Mode = 'light';
+const MODE_KEY = 'kallopis-mode';
+
+export function storedMode(): Mode | null {
+	try {
+		const v = localStorage.getItem(MODE_KEY);
+		return v === 'dark' || v === 'light' ? v : null;
+	} catch {
+		return null;
+	}
+}
 
 export function setMode(next: Mode) {
 	mode = next;
+	try {
+		localStorage.setItem(MODE_KEY, next);
+	} catch {
+		// 無法寫入（隱私模式）時只影響這一頁
+	}
 	document.documentElement.dataset.klpMode = next;
 	for (const listener of listeners) listener();
 }

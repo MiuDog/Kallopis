@@ -100,17 +100,7 @@
 						</button>
 					</div>
 
-					<div class="mega-panel" data-panel="usage" hidden>
-						<button type="button" class="mega-item" data-href="#/styles/parchment">
-							<strong>
-								<span class="mega-title-lead">
-									<svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-									<span data-i18n="mUsageLib">Use Library</span>
-								</span>
-								<span>↗</span>
-							</strong>
-							<span data-i18n="mUsageLibDesc">Install and compose Kallopis in React, Flutter, or HTML</span>
-						</button>
+					<div class="mega-panel cols-2" data-panel="usage" hidden>
 						<button type="button" class="mega-item" data-href="https://github.com/MiuDog/Kallopis/blob/main/kit/AGENTS.md" data-external>
 							<strong>
 								<span class="mega-title-lead">
@@ -528,14 +518,7 @@
 					<span class="pub-eyebrow">02 / USAGE</span>
 					<h2 data-i18n="navUsage">Usage</h2>
 				</div>
-				<div class="usage-trio">
-					<button type="button" class="usage-card-btn" data-href="#/styles/parchment" data-klp-component="KlpCard">
-						<div class="usage-card-top">
-							<strong data-i18n="mUsageLib">Use Library</strong>
-							<span>↗</span>
-						</div>
-						<p data-i18n="mUsageLibDesc">Install and compose Kallopis in React, Flutter, or HTML</p>
-					</button>
+				<div class="usage-trio usage-duo">
 					<button type="button" class="usage-card-btn" data-href="https://github.com/MiuDog/Kallopis/blob/main/kit/AGENTS.md" data-external data-klp-component="KlpCard">
 						<div class="usage-card-top">
 							<strong data-i18n="mUsageSkills">AI Skills</strong>
@@ -555,73 +538,6 @@
 		</section>
 	</main>
 
-
-	<!-- ==================== 風格頁：單一風格的畫面預覽、元件類別與其他風格（#/styles/<id>） ==================== -->
-	<main id="view-style" class="style-page-shell view-pane" hidden>
-		<div class="style-page-topbar">
-			<div class="klp-pub-u77">
-				<a class="klp-btn" href="#/" data-i18n="backHomeBtn">← Back to Home</a>
-				<div>
-					<span class="pub-eyebrow" id="style-meta"></span>
-					<h1 class="klp-pub-u78" id="style-title"></h1>
-				</div>
-			</div>
-			<div class="klp-pub-u79">
-				<div id="style-variant-bar" class="elevation-intensity-bar" hidden>
-					<span class="pub-eyebrow" data-i18n="variantLabel">VARIANT</span>
-					<div class="lang-tabs" id="style-variant-tabs" role="tablist"></div>
-				</div>
-				<a class="klp-btn" id="style-open-studio" data-i18n="editInStudio">Edit in Studio ↗</a>
-				<a class="klp-btn primary" id="style-open-export" data-i18n="exportStyle">Export Kit ↗</a>
-			</div>
-		</div>
-
-		<section class="style-block" aria-labelledby="style-block-rep">
-			<div class="style-block-head">
-				<div>
-					<span class="pub-eyebrow">01 / SCREEN PREVIEW</span>
-					<h2 id="style-block-rep" data-i18n="block1Title">Screen Preview</h2>
-				</div>
-				<p class="klp-pub-u80" id="style-desc"></p>
-			</div>
-			<div class="preview-with-palette-grid">
-				<div class="preview-left-stack">
-					<div id="style-rep-stage" class="kp-stage kp-rep-stage"></div>
-					<div id="style-live-dock" class="kp-stage kp-dock"></div>
-				</div>
-				<aside class="preview-palette-sidebar kp-token-side" aria-labelledby="style-token-title">
-					<div class="klp-pub-u81">
-						<strong class="klp-pub-u82" id="style-token-title" data-i18n="styleTokensTitle">Style Tokens</strong>
-						<span class="readonly-badge" id="style-base-badge"></span>
-					</div>
-					<div id="style-swatches" class="kp-swatches"></div>
-					<p class="kp-side-note" data-i18n="styleTokensNote">Every value here comes from this style's design package. Change them in the Studio and export the result.</p>
-					<a class="klp-btn primary" id="style-edit-tokens" data-i18n="editTokensBtn">Edit tokens in Studio ↗</a>
-				</aside>
-			</div>
-		</section>
-
-		<section class="style-block" aria-labelledby="style-block-cats">
-			<div class="style-block-head">
-				<div>
-					<span class="pub-eyebrow">02 / COMPONENT LIBRARY</span>
-					<h2 id="style-block-cats" data-i18n="block3CompTitle">Component Categories</h2>
-				</div>
-				<p class="klp-pub-u80" data-i18n="block3CompBody">Open a category to see every component in this style.</p>
-			</div>
-			<div class="category-grid" id="style-category-grid"></div>
-		</section>
-
-		<section class="style-block" aria-labelledby="style-block-others">
-			<div class="style-block-head">
-				<div>
-					<span class="pub-eyebrow">03 / EXPLORE MORE</span>
-					<h2 id="style-block-others" data-i18n="block4OthersTitle">Try Other Styles</h2>
-				</div>
-			</div>
-			<div class="style-grid-4" id="other-styles-grid"></div>
-		</section>
-	</main>
 
 	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
 	<main id="view-design" class="style-page-shell view-pane kp-browse" hidden>
@@ -650,28 +566,6 @@
 			<strong data-i18n="browseEmptyTitle">No style matches</strong>
 		</div>
 	</main>
-
-	<!-- ==================== 素材庫：某風格下某類別的全部元件（#/styles/<id>/<category>） ==================== -->
-	<main id="view-library" class="style-page-shell view-pane" hidden>
-		<div class="style-page-topbar">
-			<div class="klp-pub-u77">
-				<a class="klp-btn" id="library-back" data-i18n="backStyleBtn">← Back to Style</a>
-				<div>
-					<span class="pub-eyebrow" id="library-meta"></span>
-					<h1 class="klp-pub-u78" id="library-title"></h1>
-				</div>
-			</div>
-			<div class="klp-pub-u79">
-				<div class="kp-style-select">
-					<span class="pub-eyebrow" data-i18n="styleLabel">STYLE</span>
-					<div id="library-style-select" class="kp-style-dd"></div>
-				</div>
-			</div>
-		</div>
-		<nav class="kp-cat-tabs" id="library-cat-tabs" aria-label="Component categories"></nav>
-		<div class="kp-library-grid" id="library-grid"></div>
-	</main>
-
 
 	<!-- 仿 Craft 深炭黑圓角內縮 Footer（完整雙語資訊目錄） -->
 	<div class="footer-wrap">
@@ -708,7 +602,6 @@
 
 				<div class="footer-col">
 					<h4 data-i18n="navUsage">Usage</h4>
-					<button type="button" data-href="#/styles/parchment" data-i18n="mUsageLib">Use Library</button>
 					<button type="button" data-href="https://github.com/MiuDog/Kallopis/blob/main/kit/AGENTS.md" data-external data-i18n="mUsageSkills">AI Skills</button>
 					<button type="button" data-href="#/design" data-i18n="mUsageRef">References</button>
 					<a href="kit/tokens.json" target="_blank" rel="noopener" data-i18n="footerIndexJson">Theme Index JSON ↗</a>
