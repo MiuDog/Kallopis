@@ -16,7 +16,8 @@ kit/
 	vendor/master-ui/                @master/ui 2.4.0 npm 套件，原樣
 	vendor/master-ui.lock.json       每個 vendor 檔案的 sha256、套件 integrity
 	schemas/design-package.v2.json   設計包 JSON Schema
-	themes/*.kallopis.json           內建設計包：moonstone、paper，各有 auto／light／dark
+	themes/*.kallopis.json           內建設計包：master-ui 原生的 moonstone、paper（各有 auto／light／dark），
+	                                 以及由舊站 13 套風格轉成 v2 的 parchment（預設）、elevation、swiss-brutal 等
 	lib/package.mjs                  設計包解析、驗證、CSS 輸出（零相依，Node 與瀏覽器共用）
 	lib/catalog-html.mjs             離線單頁 catalog
 	scripts/check.mjs、build.mjs、kit-files.mjs
