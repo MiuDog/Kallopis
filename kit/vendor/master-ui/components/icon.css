@@ -1,0 +1,38 @@
+/*
+ * Icon: sizes an inline icon by the --icon-size its component provides.
+ * Put .icon on the <svg>, <img> or icon component itself. Components never reach into
+ * their children by element type; they set --icon-size and --icon-color instead.
+ *
+ * The drawing keeps its own stroke. An optically sized set such as Master Icons draws each size
+ * at its own width (1 on a 16 grid, 1.25 on 20, 1.5 on 24: a sixteenth of the grid at every size),
+ * so a single width written here would be wrong for two of the three. --icon-stroke is the
+ * exception a set asks for by name: when it is set, it replaces the drawing's width.
+ */
+@layer components.ui {
+  .icon {
+    /*
+     * Inline, in a line of words, as an <svg> is by default: a reset that makes every <svg> a block (Master CSS's
+     * base, Tailwind's preflight) would put an icon in a sentence or a banner on a line of its own. In a flex or a
+     * grid row the box is an item all the same.
+     */
+    display: inline-block;
+    flex: none;
+    width: var(--icon-size, 1em);
+    height: var(--icon-size, 1em);
+    /* Icons carry internal whitespace; a control pulls them toward its edge by --icon-offset. */
+    margin-inline: var(--icon-offset, 0);
+    /*
+     * Without --icon-stroke the declaration rolls back to the stroke-width the SVG carries, and to
+     * the initial 1 where it carries none. With it, the value replaces the drawing's; fill icons are unaffected.
+     */
+    stroke-width: var(--icon-stroke, revert-layer);
+    /* A component may quiet its icons next to a strong label; by default an icon takes the text color. */
+    color: var(--icon-color, inherit);
+    vertical-align: -.125em;
+  }
+
+  /* A class in this layer outweighs the browser's [hidden]: an icon swapped by a script still leaves. */
+  .icon[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

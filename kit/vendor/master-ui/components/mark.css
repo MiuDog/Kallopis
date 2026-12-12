@@ -1,0 +1,88 @@
+/*
+ * Mark: a stroke of highlighter over the words that matter, such as the part of a result that matches
+ * a search. It is a wash of ink, not a hue: it reads on every surface and never competes with status colors.
+ * A holder of results may set --mark-ink and --mark-weight, as an option of a listbox does.
+ * The match a reader has stepped to is filled with ink. The wash, the stroke and the fill are read through
+ * --mark-tone, --mark-line, --mark-fill, --mark-fill-ink and --mark-fill-text, which a surface of ink sets with @apply --on-ink,
+ * so a mark in a tooltip or a sent message is drawn from that surface's own text color.
+ */
+@layer components.ui {
+  .mark {
+    margin-inline: -.125em;
+    padding: .0625em .125em;
+    border-radius: calc(.1875rem * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--mark-tone, var(--color-mark));
+    /* A list of results sets --mark-ink and --mark-weight, so a match keeps the title's ink inside a muted line. */
+    color: var(--mark-ink, inherit);
+    font-weight: var(--mark-weight, inherit);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+    /* Brand: a wash of the brand color, for the one phrase a page is about. */
+    &.mark-brand {
+      background: color-mix(in oklab, var(--color-brand) 18%, transparent);
+    }
+
+    /*
+     * The current match among several: set aria-current="true" on it as the reader steps through. It follows the
+     * brand wash, so a current brand match is filled with ink too and its inverse words stay legible.
+     */
+    &[aria-current="true"] {
+      background: var(--mark-fill, var(--color-surface-inverse));
+      color: var(--mark-fill-ink, var(--color-text-inverse));
+      -webkit-text-fill-color: var(--mark-fill-text, currentColor);
+    }
+
+    /*
+     * Underline: the stroke runs along the foot of the words instead of over them. It is a thick underline,
+     * which the browser paints behind the letters and carries across line breaks.
+     */
+    &.mark-underline {
+      margin-inline: 0;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      /* Longhands: the compiler orders declarations, and the shorthand would reset the thickness after it. */
+      text-decoration-line: underline;
+      text-decoration-thickness: .4em;
+      text-decoration-color: var(--mark-line, var(--color-mark-underline));
+      text-decoration-skip-ink: none;
+      text-underline-offset: -.18em;
+
+      /* The current match is filled with ink as any mark's is, and the stroke steps aside under it. */
+      &[aria-current="true"] {
+        /* The fill stands a little past the letters, as a wash's does, without moving them. */
+        margin-inline: -.125em;
+        padding: .0625em .125em;
+        border-radius: calc(.1875rem * var(--corner-scale));
+        background: var(--mark-fill, var(--color-surface-inverse));
+        text-decoration-color: transparent;
+      }
+    }
+
+    @media (forced-colors: active) {
+      background: Mark;
+      color: MarkText;
+      forced-color-adjust: none;
+
+      &.mark-brand {
+        background: Mark;
+      }
+
+      /* The stroke takes the mark's color, and the words over it keep the page's ink. */
+      &.mark-underline {
+        background: none;
+        color: CanvasText;
+        text-decoration-color: Mark;
+      }
+
+      &[aria-current="true"], &.mark-underline[aria-current="true"] {
+        background: Highlight;
+        color: HighlightText;
+        -webkit-text-fill-color: currentColor;
+        text-decoration-color: transparent;
+      }
+    }
+  }
+}

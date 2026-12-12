@@ -1,0 +1,110 @@
+/*
+ * Data list: the facts about one thing, as terms and their values on hairlines. Use it on a <dl>.
+ * Rows share one subgrid, so every value starts on the same edge however long the terms are. The list is a
+ * size container: in a narrow column each term moves above its value.
+ * data-list-ruled draws a hairline over the first row and under the last as well; data-list-stacked sets each
+ * term over its value and the facts side by side, in as many columns as fit.
+ */
+@layer components.ui {
+  .data-list {
+    --data-list-column: 8rem;
+    container: data-list / inline-size;
+    display: grid;
+    /*
+     * The terms' column is as wide as its longest term, between 6rem and two fifths of the list: a term longer
+     * than that wraps, where it once took the whole row and left the value a sliver.
+     */
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+
+    /* Ruled: the facts stand between two hairlines, set apart from what is around them. */
+    &.data-list-ruled {
+      box-shadow: inset 0 1px 0 var(--color-line-hair), inset 0 -1px 0 var(--color-line-hair);
+
+      @media (forced-colors: active) {
+        border-block: 1px solid GrayText;
+      }
+    }
+
+    /*
+     * Stacked: a few facts side by side, a project's client, year and role, each column at least
+     * --data-list-column wide, and one under another where they do not fit.
+     */
+    &.data-list-stacked {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--data-list-column)), 1fr));
+    }
+  }
+
+  /* A row: a <div> around one term and its value. */
+  .data-list-item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding: .625rem 0;
+
+    &:not(:last-child) {
+      box-shadow: inset 0 -1px 0 var(--color-line-hair);
+    }
+
+    @container data-list (inline-size < 20rem) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: .125rem;
+    }
+
+    /* The shadow is not drawn here, so the rule becomes a border, and the row gives up a pixel of padding for it. */
+    @media (forced-colors: active) {
+      &:not(:last-child) {
+        padding-block-end: calc(.625rem - 1px);
+        border-block-end: 1px solid GrayText;
+      }
+    }
+
+    /* A stacked fact is a column of its own: its term over its value, parted from the next by the gap, not a rule. */
+    .data-list-stacked & {
+      grid-column: auto;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: .125rem;
+
+      &:not(:last-child) {
+        box-shadow: none;
+      }
+
+      @media (forced-colors: active) {
+        &:not(:last-child) {
+          padding-block-end: .625rem;
+          border-block-end: 0;
+        }
+      }
+    }
+  }
+
+  .data-list-term {
+    min-width: 6rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .data-list-value {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text-strong);
+    /* A value may run to a few lines, an address or a team: its last line keeps more than one word. */
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  :is(.data-list, .data-list-item)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

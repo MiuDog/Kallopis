@@ -1,0 +1,379 @@
+/*
+ * Badge: a small chip for a status, a category or a count. Hue appears with a status, in one of four tones, or with
+ * a category, read from --category-* (see category.css); the two are different facts and never share a badge.
+ * A badge may hold a picture (badge-media), a label that truncates (badge-label) and, as a compound, a smaller
+ * badge of its own (badge-addon) whose corner nests inside the outer one.
+ * The neutral face, the outline and the ink badge read their colors through --badge-surface, --badge-ink,
+ * --badge-line, --badge-line-strong, --badge-fill, --badge-fill-ink and --badge-fill-text, which a surface of
+ * ink sets with @apply --on-ink, so a badge in a primary button or a tooltip is drawn from that surface's own
+ * text color.
+ */
+@layer components.ui {
+  .badge {
+    --badge-height: 1.375rem;
+    --badge-padding-x: .4375rem;
+    --badge-font-size: var(--font-size-label);
+    --badge-radius: var(--radius-chip);
+    --badge-tone: var(--color-text-muted);
+    --badge-inset: .1875rem;
+    --icon-size: .875rem;
+    --icon-offset: -.0625rem;
+    display: inline-flex;
+    flex-shrink: 0;
+    /*
+     * The words stand on a line as tall as the badge, so they are centered in it, and the items share their
+     * baseline: the badge hands a row or a sentence the baseline of its words, never the foot of a leading dot, icon
+     * or picture, which center on their own.
+     */
+    align-items: baseline;
+    justify-content: center;
+    gap: .3125rem;
+    height: var(--badge-height);
+    min-width: var(--badge-height);
+    padding: 0 var(--badge-padding-x);
+    border-radius: calc(var(--badge-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--badge-surface, var(--color-surface-chip));
+    color: var(--badge-ink, var(--color-text-body));
+    box-shadow: inset 0 0 0 var(--contour-width) var(--badge-line, var(--color-line-contour));
+    font: var(--font-weight-control) var(--badge-font-size)/var(--badge-height) var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    white-space: nowrap;
+    /* A badge may be a link, such as the announcement over a hero; it never takes a link's underline. */
+    text-decoration: none;
+    vertical-align: middle;
+
+    &.badge-sm {
+      --badge-height: 1.125rem;
+      --badge-padding-x: .3125rem;
+      --badge-font-size: .65625rem;
+      --icon-size: .75rem;
+      --badge-radius: calc(var(--radius-chip) - 1px);
+      gap: .25rem;
+    }
+
+    &.badge-lg {
+      --badge-height: 1.625rem;
+      --badge-padding-x: .5625rem;
+      --badge-font-size: var(--font-size-meta);
+      --icon-size: 1rem;
+      --badge-radius: calc(var(--radius-chip) + 1px);
+    }
+
+    &.badge-pill {
+      --badge-radius: 999px;
+      corner-shape: round;
+      padding-inline: calc(var(--badge-padding-x) + 1px);
+    }
+
+    &.badge-outline {
+      background: transparent;
+      box-shadow: inset 0 0 0 var(--contour-width) var(--badge-line-strong, var(--color-line-strong));
+    }
+
+    /* Raised: a small sheet, for a badge that sits on a busy surface. */
+    &.badge-raised {
+      @apply --surface-sheet;
+      color: var(--color-text-strong);
+      box-shadow: var(--shadow-raised);
+    }
+
+    &.badge-ink {
+      --badge-tone: currentColor;
+      background: var(--badge-fill, var(--color-surface-inverse));
+      color: var(--badge-fill-ink, var(--color-text-inverse));
+      -webkit-text-fill-color: var(--badge-fill-text, currentColor);
+      box-shadow: inset 0 .5px 0 var(--color-ink-highlight), 0 0 0 var(--contour-width) var(--color-ink-edge);
+    }
+
+    &:is(.badge-info, .badge-success, .badge-warning, .badge-danger) {
+      background: color-mix(in oklab, var(--badge-tone) 8%, var(--color-surface-raised));
+      color: color-mix(in oklab, var(--badge-tone) 82%, var(--color-text-strong));
+      box-shadow: inset 0 0 0 var(--contour-width) color-mix(in oklab, var(--badge-tone) 36%, transparent);
+
+      /* An outline keeps no fill whatever its tone, as a category's does: the tone is its ink and its contour. */
+      &.badge-outline {
+        background: transparent;
+      }
+    }
+
+    /* A category: its tinted surface, its text and its line, with the mark as the dot. Neutral without one. */
+    &.badge-category {
+      --badge-tone: var(--category-mark, var(--color-text-muted));
+      background: var(--category-surface, var(--color-surface-chip));
+      color: var(--category-text, var(--color-text-body));
+      box-shadow: inset 0 0 0 var(--contour-width) var(--category-line, var(--color-line-contour));
+
+      &.badge-outline {
+        background: transparent;
+      }
+    }
+
+    &.badge-info { --badge-tone: var(--color-info); }
+    &.badge-success { --badge-tone: var(--color-success); }
+    &.badge-warning { --badge-tone: var(--color-warning); }
+    &.badge-danger { --badge-tone: var(--color-danger); }
+
+    /* A leading status dot in the badge's tone. */
+    &.badge-dot::before {
+      content: '';
+      flex: none;
+      align-self: center;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      corner-shape: round;
+      background: var(--badge-tone);
+    }
+
+    /* Live: the dot of something happening now sends out a ring. Without motion it is a plain dot. */
+    &.badge-live::before {
+      animation: badge-live 1.8s var(--easing-glide) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &.badge-live::before {
+        animation: none;
+      }
+    }
+
+    /* A label that may be long: the badge stops at its container's edge and the label ends in an ellipsis. */
+    &:has(.badge-label) {
+      /* It gives way beside a sibling too: a badge that never shrinks ran past the row by the sibling's width. */
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* A picture at the start stands as far from the badge's edge as from its top and bottom. */
+    &:has(.badge-media:first-child) {
+      padding-inline-start: var(--badge-inset);
+    }
+
+    /*
+     * Compound: a smaller badge (badge-addon) and a message inside one capsule, such as "New · Theming has a
+     * guide". The outer badge is taller by two insets, and its corner is the addon's corner plus the inset, so the
+     * two curves run parallel. A link around it is one target: the capsule takes the hover and the focus ring.
+     * The message is an element (a badge-label) beside the addon: a selector cannot see bare text, so an addon that
+     * is the only element would count as both ends and pull the message against the edge. Alone, it takes neither.
+     */
+    &.badge-compound {
+      --badge-height: 1.75rem;
+      --badge-padding-x: .625rem;
+      --badge-font-size: var(--font-size-meta);
+      --badge-radius: calc(var(--radius-chip) + var(--badge-inset));
+      gap: .5rem;
+
+      &:has(.badge-addon:first-child:not(:only-child)) {
+        padding-inline-start: var(--badge-inset);
+      }
+
+      &:has(.badge-addon:last-child:not(:only-child)) {
+        padding-inline-end: var(--badge-inset);
+      }
+
+      &.badge-pill .badge-addon {
+        --badge-radius: 999px;
+        corner-shape: round;
+      }
+    }
+
+    &:any-link {
+      -webkit-tap-highlight-color: transparent;
+      transition-property: box-shadow, color;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      @media (hover: hover) {
+        /* The contour firms toward the badge's own text, whatever its face. */
+        &:hover {
+          box-shadow: inset 0 0 0 var(--contour-width) color-mix(in oklab, currentColor 45%, transparent);
+        }
+      }
+
+      /* Pressed: the same firm contour, so a tap is answered where there is no pointer. */
+      &:active {
+        box-shadow: inset 0 0 0 var(--contour-width) color-mix(in oklab, currentColor 45%, transparent);
+      }
+
+      /* A raised badge keeps its sheet: it lifts its shadow, as a raised control does, instead of losing it. */
+      &.badge-raised {
+        @media (hover: hover) {
+          &:hover {
+            box-shadow: var(--shadow-raised-hover);
+          }
+        }
+
+        &:active {
+          box-shadow: var(--shadow-raised-hover);
+        }
+      }
+
+      &:focus-visible {
+        @apply --focus-ring;
+      }
+
+      /* On touch a link's target reaches 44px around it; the capsule keeps its height and its corner. */
+      @media (pointer: coarse) {
+        &:not(.badge-corner) {
+          position: relative;
+        }
+
+        &::after {
+          @apply --touch-target;
+        }
+      }
+    }
+
+    /* A count on the corner of its nearest positioned parent, cut out by a ring of the surface it sits on. */
+    &.badge-corner {
+      --badge-height: 1.125rem;
+      corner-shape: round;
+      --badge-padding-x: .3125rem;
+      --badge-font-size: .65625rem;
+      --badge-radius: 999px;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      translate: 35% -35%;
+      outline: 2px solid var(--badge-ring, var(--surface-color, var(--color-surface-base)));
+
+      /* It hangs off the end corner, whichever side that is. */
+      &:dir(rtl) {
+        translate: -35% -35%;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      /* The dot's tone would be forced to the canvas and vanish: it takes the text's system color. */
+      &.badge-dot::before {
+        background: CanvasText;
+      }
+
+      /* The words keep the system's text color, whatever face an ink surface would paint them in. */
+      &.badge-ink {
+        -webkit-text-fill-color: currentColor;
+      }
+    }
+  }
+
+  /* An icon in a badge has no baseline of its own: it centers on the badge instead of standing on the words. */
+  .badge .icon {
+    align-self: center;
+  }
+
+  :is(.badge, .badge-media, .badge-addon)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@layer components.ui {
+  /* The words of a badge that may be long: they shrink and end in an ellipsis, while a picture or a count keeps its size. */
+  .badge-label {
+    min-width: 0;
+    overflow: hidden;
+    /* The badge's line, as its bare words have: its descenders are never clipped, and its baseline is the badge's. */
+    line-height: inherit;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * A picture at the start of a badge: an avatar, a flag or a logo, sized to the badge less two insets and kept
+   * round, so it sits in the badge's end as a pearl sits in a setting. Put an avatar or an icon inside; this part
+   * sizes them through --avatar-size and --icon-size.
+   */
+  .badge-media {
+    --badge-media-size: calc(var(--badge-height) - 2 * var(--badge-inset));
+    --icon-size: calc(var(--badge-media-size) - .125rem);
+    display: inline-grid;
+    flex: none;
+    align-self: center;
+    place-items: center;
+    width: var(--badge-media-size);
+    height: var(--badge-media-size);
+    margin-inline-end: -.0625rem;
+    border-radius: 999px;
+    corner-shape: round;
+    overflow: hidden;
+
+    .avatar {
+      --avatar-size: var(--badge-media-size);
+    }
+  }
+
+  /*
+   * The smaller badge inside a compound badge: a raised face on the outer one's tint, one inset in from its edges,
+   * so its corner is the outer corner less the inset. It takes the category or the tone of the outer badge.
+   */
+  .badge-addon {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    align-items: center;
+    gap: .25rem;
+    height: calc(var(--badge-height) - 2 * var(--badge-inset));
+    padding: 0 .4375rem;
+    border-radius: calc(var(--badge-radius) * var(--corner-scale) - var(--badge-inset));
+    corner-shape: var(--corner-shape);
+    @apply --surface-sheet;
+    color: inherit;
+    box-shadow: var(--shadow-raised);
+    font-size: var(--font-size-label);
+    white-space: nowrap;
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /*
+   * In a neutral badge the addon's sheet keeps the page's ink. Off ink that is the badge's own; on ink the badge
+   * takes the surface's text color, which on a pearl sheet would vanish.
+   */
+  .badge:not(.badge-info, .badge-success, .badge-warning, .badge-danger, .badge-category, .badge-ink, .badge-raised) .badge-addon:not(.badge-ink) {
+    color: var(--color-text-body);
+  }
+
+  /*
+   * In an ink badge the addon is the inverse of what holds it: a pearl sheet in the strong ink. The badge's own
+   * words are the inverse ink, and painted in the face of an ink surface where it stands on one; inherited, either
+   * would leave the addon's words in the color of its sheet.
+   */
+  .badge.badge-ink .badge-addon {
+    color: var(--color-text-strong);
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /*
+   * An addon of ink in a badge that is not: a step number before what it names. It is the ink face at the addon's
+   * size, with the words of an ink surface, whatever the badge around it is. It fills as an ink badge does, so on
+   * an ink surface, which sets --badge-fill, it takes the surface's text color instead of vanishing into it.
+   */
+  .badge-addon.badge-ink {
+    background: var(--badge-fill, var(--color-surface-inverse));
+    color: var(--badge-fill-ink, var(--color-text-inverse));
+    -webkit-text-fill-color: var(--badge-fill-text, currentColor);
+    box-shadow: inset 0 .5px 0 var(--color-ink-highlight), 0 0 0 var(--contour-width) var(--color-ink-edge);
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+}
+
+@keyframes badge-live {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--badge-tone) 45%, transparent);
+  }
+
+  70%, to {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}

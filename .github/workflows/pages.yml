@@ -1,4 +1,5 @@
-name: Reference site
+# GitHub Pages：建置 Kit 與 Studio 後發布。首頁即 Studio；kit/ 下另附離線 catalog 與原始檔供直接取用。
+name: Pages
 
 on:
   push:
@@ -13,57 +14,33 @@ permissions:
   id-token: write
 
 concurrency:
-  group: reference-site-${{ github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: 取出程式碼
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && vars.KALLOPIS_PAGES_DEPLOY == 'true'
         with:
           enablement: true
-
-      - run: npm ci --prefix tool/reference_site
-      - run: npm test --prefix tool/reference_site
-      - run: npm test --prefix styles
-      - run: node styles/scripts/generate-themes.mjs --check
-      - run: node styles/scripts/generate-curated.mjs --check
-      - run: mkdir -p build && cp tool/reference_site/reference-api.json build/reference-api.json
-      - run: npm ci --prefix react
-      - run: npm run build --prefix react
-      - run: npm run build:example --prefix react
-      - run: node react/scripts/reference-components.mjs
-      - run: node --test tool/reference_site/test/react_specimens.test.mjs
-      - run: node --test tool/reference_site/test/react_scenarios.test.mjs
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.44.4
-      - run: flutter pub get
-        working-directory: flutter/example
-      - run: flutter analyze lib/gui_scenarios.dart lib/gui_scenario_metadata.dart
-        working-directory: flutter/example
-      - run: flutter test test/gui_scenario_metadata_test.dart test/gui_showcase_contract_test.dart
-        working-directory: flutter/example
-      - run: flutter build web --release --no-tree-shake-icons --base-href /Kallopis/examples/flutter/
-        working-directory: flutter/example
-      - run: node --test tool/reference_site/test/flutter_scenarios.test.mjs
-      - run: node tool/reference_site/generate.mjs --react --react-scenes --flutter-scenes
-      - run: node tool/reference_site/verify.mjs --react --react-scenes --flutter-scenes
-      - run: node --test react/test/showcase-contract.test.mjs
-
+      - run: npm ci --prefix site
+      - run: npm test --prefix site
+      - run: npm run build --prefix site
+      - name: 組合發布內容
+        run: |
+          mkdir -p _site/kit
+          cp -r site/dist/. _site/
+          cp -r kit/dist/. _site/kit/
+          cp -r kit/schemas _site/schemas
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/reference-site
+          path: _site
 
   deploy:
     if: github.event_name != 'pull_request' && vars.KALLOPIS_PAGES_DEPLOY == 'true'

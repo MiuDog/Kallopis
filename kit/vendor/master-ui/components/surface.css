@@ -1,0 +1,92 @@
+/*
+ * Surfaces: the material ladder in markup.
+ * tray (a recessed holder) → sheet (a raised face) → floating; a well sits below its surroundings.
+ * A sheet can also be ink, for the one surface on a page that asks for something.
+ * Radii nest by a 4px inset: tray 20 → sheet 16, and a control inside is 10.
+ * Each surface publishes its color as --surface-color, so a ring that cuts a shape out of it
+ * (a corner badge, a stack of avatars) matches whatever it sits on.
+ */
+@layer components.ui {
+  .sheet {
+    --surface-color: var(--color-surface-raised);
+    position: relative;
+    min-width: 0;
+    border-radius: calc(var(--radius-surface) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    @apply --surface-sheet;
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-lifted);
+
+    &.sheet-raised {
+      box-shadow: var(--shadow-raised);
+    }
+
+    &.sheet-floating {
+      --surface-color: var(--color-surface-floating);
+      background: var(--color-surface-floating);
+      box-shadow: var(--shadow-floating);
+    }
+
+    &.sheet-flat {
+      background: var(--color-surface-raised);
+      box-shadow: var(--shadow-flat);
+    }
+
+    /*
+     * Inverse: a sheet of ink, pearl on obsidian. It is the face of a primary button at the size of a surface:
+     * the same fall of light, the same line of light on its top edge. Use one on a page, for the moment
+     * that asks for something. Words on it take the inverse ink; a default button on it reads as the action.
+     */
+    &.sheet-inverse {
+      @apply --on-ink;
+      /* Focus rings stand on ink, so they are drawn in the ink of the words. */
+      --color-focus: var(--color-text-inverse);
+      --surface-color: var(--color-surface-inverse);
+      @apply --surface-ink;
+      color: var(--color-text-inverse);
+      box-shadow:
+        inset 0 .5px 0 var(--color-ink-highlight),
+        0 0 0 var(--contour-width) var(--color-ink-edge),
+        0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2), 0 4px 8px -4px var(--color-shade-3), 0 8px 16px -8px var(--color-shade-4);
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  .well {
+    --well-radius: var(--radius-control);
+    --surface-color: var(--color-surface-inset);
+    min-width: 0;
+    border-radius: calc(var(--well-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    box-shadow: var(--shadow-pressed);
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* A tray's corner is the sheet's corner plus its 4px inset, so the gap keeps one width around the bend. */
+  .tray {
+    --surface-color: var(--color-surface-tray);
+    position: relative;
+    min-width: 0;
+    padding: 4px;
+    border-radius: calc(var(--radius-surface) * var(--corner-scale) + 4px);
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-tray);
+    color: var(--color-text-body);
+    /* Recessed by tone and a hairline; it holds raised sheets, so it casts no shadow of its own. */
+    box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-hair), inset 0 1px 2px -1px var(--color-shade-2);
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+}

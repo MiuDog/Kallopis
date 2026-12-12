@@ -1,0 +1,54 @@
+/*
+ * Empty: what a view shows when it has nothing to show yet: what belongs here, and the action that fills it.
+ * A centered column, headed by an icon frame. It has no surface of its own; put it in a card, a sheet or a
+ * well, or let it stand on the page. The frame's material is the icon frame's; empty-media only gives it its
+ * place in the column.
+ */
+@layer components.ui {
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    min-width: 0;
+    padding: 2.5rem 1.5rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  /* The icon frame that names the kind of thing that is missing: a little more room under it than between the words. */
+  .empty-media {
+    margin-block-end: .625rem;
+  }
+
+  .empty-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--font-size-title)/1.4 var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .empty-description {
+    max-width: 24rem;
+    margin: 0;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* The actions stand 24px under the words: the column's 6px gap and 18px more. */
+  .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-block-start: 1.125rem;
+  }
+
+  :is(.empty, .empty-actions)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

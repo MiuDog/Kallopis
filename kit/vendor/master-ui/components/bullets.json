@@ -1,0 +1,30 @@
+{
+  "$schema": "../contract.schema.json",
+  "name": "bullets",
+  "title": "Bullets",
+  "tier": "component",
+  "category": "Typography",
+  "description": "A list in running text, with its markers hung in a column of their own.",
+  "use": "Points in an article, what a plan includes, steps written as prose. A marker is a dot, a check with bullets-check, or the item's number with bullets-numbered. Mark what is not included with bullets-off and say so in words.",
+  "instead": [
+    { "when": "The rows are things with media, a title and something at the end", "use": "list" },
+    { "when": "The reader ticks the items off", "use": "checklist" },
+    { "when": "The items are terms and their values", "use": "data-list" },
+    { "when": "It is a sequence with one step current", "use": "steps" }
+  ],
+  "script": "none",
+  "classes": [
+    { "name": "bullets", "kind": "root", "elements": ["ul", "ol"], "description": "The list: items 8px apart, each with a small dot in a 16px column 10px from the text. It takes the ink of the text it stands in, so it reads on a card and on an ink surface alike" },
+    { "name": "bullets-check", "kind": "modifier", "of": "bullets", "exclusive": "marker", "description": "A check in the ink of the text in place of the dot, for what is included" },
+    { "name": "bullets-numbered", "kind": "modifier", "of": "bullets", "exclusive": "marker", "description": "Numbers an ordered list with its native ordinals, including start, reversed and a value on an item. Nested lists choose their own markers." },
+    { "name": "bullets-item", "kind": "part", "of": "bullets", "elements": ["li"], "description": "One item; its marker stands on its first line and its text starts on one edge with the others" },
+    { "name": "bullets-off", "kind": "modifier", "of": "bullets-item", "description": "An item that is not included: a short dash in place of its marker and quieter words" }
+  ],
+  "properties": [
+    { "name": "--bullets-marker", "default": "1rem", "description": "Width of the marker column" },
+    { "name": "--bullets-gap", "default": ".5rem", "description": "Space between items" },
+    { "name": "--bullets-mark-fill", "default": "color-mix(in oklab, currentColor 45%, transparent)", "description": "Color of the marker: 45% of the text's ink for a dot, the text's own with bullets-check. A list may give its markers an accent; in forced colors they keep the system's ink" },
+    { "name": "--bullets-off-ink", "default": "color-mix(in oklab, currentColor 78%, transparent)", "description": "The ink of a bullets-off item: 78% of the text it stands in, which keeps 4.5:1 for body text. In a list set in a quieter ink, set it to currentColor" }
+  ],
+  "example": "<ul class=\"bullets bullets-check\">\n  <li class=\"bullets-item\">Unlimited projects</li>\n  <li class=\"bullets-item\">Custom domains</li>\n  <li class=\"bullets-item bullets-off\">Not included: single sign-on</li>\n</ul>"
+}

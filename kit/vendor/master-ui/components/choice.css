@@ -1,0 +1,251 @@
+/*
+ * Choice: an option large enough to explain itself: a plan, a method, a setting with a sentence under it.
+ * It is a <label> around a native radio or checkbox, so the whole face is the target and the input keeps the
+ * state and the keys. At rest it is a flat face on one contour; chosen, it rises and its contour turns to ink.
+ * The input stands at the end, after the words and whatever is at the end of the title's line; one written
+ * before the words stands at the start. The input stands on the title's first line and what stands at the end
+ * shares its baseline; a picture before the words centers on them, the title and the description together. A
+ * footer stands under the words at the foot of the option, so the footers of a row of options line up.
+ */
+
+@layer components.ui {
+  .choice {
+    --choice-padding: .875rem;
+    --choice-radius: var(--radius-control-lg);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    min-width: 0;
+    padding: var(--choice-padding);
+    border-radius: calc(var(--choice-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-raised);
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-flat);
+    font-size: var(--font-size-body);
+    line-height: 1.45;
+    cursor: pointer;
+    touch-action: manipulation;
+    /* The whole face is pressed, as a filter chip is: a quick second click chooses again instead of selecting words. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow var(--duration-quick) var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover:not(:has(:checked, :disabled)) {
+        box-shadow: 0 0 0 var(--contour-width) var(--color-line-mark);
+      }
+    }
+
+    /* Pressed: the option sinks into a well before it rises as the chosen one. */
+    &:active:not(:has(:checked, :disabled)) {
+      background: var(--color-surface-inset);
+      box-shadow: var(--shadow-pressed);
+      transition-duration: var(--duration-press);
+    }
+
+    /* Chosen: the face rises one step and its contour turns to ink: still a hairline, now at full strength. */
+    &:has(:checked) {
+      box-shadow:
+        inset 0 1px 0 var(--color-highlight),
+        0 0 0 var(--contour-width) var(--color-text-strong), 0 0 0 calc(var(--contour-width) * 2) color-mix(in oklab, var(--color-text-strong) 22%, transparent),
+        0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2), 0 4px 8px -4px var(--color-shade-3);
+    }
+
+    /* The ring belongs to the whole option, so the input inside does not draw a second one. */
+    &:has(:focus-visible) {
+      @apply --focus-ring;
+    }
+
+    &:has(:disabled) {
+      background: var(--color-surface-inset);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    /*
+     * Chosen and disabled: the contour stays, in the disabled ink and without the rise, so a choice that cannot be
+     * changed still reads as made, as a chosen chip and a scale's chosen cell do, and no longer outweighs the
+     * options that can still be chosen.
+     */
+    &:has(:checked:disabled) {
+      box-shadow: 0 0 0 var(--contour-width) var(--color-text-disabled), 0 0 0 calc(var(--contour-width) * 2) color-mix(in oklab, var(--color-text-disabled) 22%, transparent);
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      &:has(:checked):not(:has(:focus-visible)) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /* A radio's focus stands on the chosen option: its ring is not given up to the chosen outline, as in a poll. */
+      &:has(:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+
+      &:has(:disabled) {
+        outline-color: GrayText;
+        color: GrayText;
+      }
+
+      /* Chosen and disabled: the chosen outline, in the system's disabled color, as heavy as the chosen rule above. */
+      &:has(:checked:disabled) {
+        outline-color: GrayText;
+      }
+    }
+  }
+
+  .choice .checkbox:focus-visible, .choice .radio:focus-visible, .choice .switch:focus-visible {
+    outline: none;
+  }
+
+  /* The words: a title and an optional sentence, on one edge. */
+  .choice-body {
+    display: grid;
+    flex: 1 1 0;
+    gap: .125rem;
+    min-width: 0;
+  }
+
+  .choice-title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * A choice that cannot be made steps back as a whole: its title and what stands at its end take the disabled
+   * ink. Its description keeps the muted ink, since it is often what says why the choice cannot be made.
+   */
+  .choice:has(:disabled) :is(.choice-title, .choice-end, .choice-footer) {
+    color: inherit;
+  }
+
+  .choice-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * A picture before the words: an avatar, an icon frame, a logo. It keeps its own size and centers on the words,
+   * the title and its description together, as a list's picture does: one as tall as two lines, set on the
+   * title's line alone, rose above it into the padding.
+   */
+  .choice-media {
+    flex: none;
+    align-self: center;
+  }
+
+  /* A price, a badge or a figure at the end of the first line. */
+  .choice-end {
+    flex: none;
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  /* A price, a count or a limit under the words, at the foot of the option. */
+  .choice-footer {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  /*
+   * With something at its end or at its foot, the choice is a grid: the end takes its width from the title's line
+   * only, and the description runs on under it, instead of a one-line price keeping a column the full height of the
+   * words.
+   */
+  .choice:has(:is(.choice-end, .choice-footer):not([hidden])) {
+    display: grid;
+    grid-template-columns: [input] auto [words] minmax(0, 1fr) [end] auto;
+    align-items: start;
+    /* Stretched by a row of taller neighbors, the rows stay at the top, as the flex choice's words do. */
+    align-content: start;
+    gap: .125rem .75rem;
+
+    &:has(.choice-media:not([hidden])) {
+      grid-template-columns: [input] auto [media] auto [words] minmax(0, 1fr) [end] auto;
+    }
+
+    /* An input written after the words takes a column of its own at the very end, past what stands at the end. */
+    &:has(.choice-body ~ :is(.radio, .checkbox, .switch)) {
+      grid-template-columns: [words] minmax(0, 1fr) [end] auto [input] auto;
+
+      &:has(.choice-media:not([hidden])) {
+        grid-template-columns: [media] auto [words] minmax(0, 1fr) [end] auto [input] auto;
+      }
+
+      :is(.radio, .checkbox, .switch) {
+        grid-row: 1;
+        grid-column: input;
+      }
+    }
+
+    .choice-body:not([hidden]) {
+      display: contents;
+    }
+
+    /* The picture spans both rows and centers on them, so it never pushes the description down. */
+    .choice-media {
+      grid-row: 1 / span 2;
+      grid-column: media;
+      align-self: center;
+    }
+
+    /*
+     * The title and the end share a baseline: a price set larger than the title sits on the title's line. The end
+     * gives back a line of its height above, so however large it is set, it never pushes the title and the input
+     * beside it down.
+     */
+    .choice-title {
+      grid-row: 1;
+      grid-column: words;
+      align-self: baseline;
+    }
+
+    .choice-description {
+      grid-row: 2;
+      grid-column: words / -1;
+    }
+
+    .choice-end {
+      grid-row: 1;
+      grid-column: end;
+      align-self: baseline;
+      margin-block-start: -1lh;
+    }
+
+    /*
+     * The footer takes the last row, which takes the height the option is given beyond its words: in a row of
+     * options stretched to one height, the footers line up along the bottom however many lines a description takes.
+     */
+    &:has(.choice-footer:not([hidden])) {
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .choice-footer {
+      grid-row: 3;
+      grid-column: words / -1;
+      align-self: end;
+      margin-block-start: .5rem;
+    }
+  }
+
+  :is(.choice, .choice-body, .choice-media, .choice-footer)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

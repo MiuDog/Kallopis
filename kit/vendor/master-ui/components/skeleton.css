@@ -1,0 +1,65 @@
+/*
+ * Skeleton: the shape of content that is on its way.
+ * A chip-toned block that a soft band of light crosses; with reduced motion it rests.
+ * Hide it from assistive technology and mark the loading region with aria-busy.
+ */
+@layer components.ui {
+  .skeleton {
+    --skeleton-radius: var(--radius-chip);
+    display: block;
+    min-height: .75rem;
+    border-radius: calc(var(--skeleton-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background:
+      linear-gradient(100deg, transparent 35%, var(--color-sheen) 50%, transparent 65%) 150% 0 / 300% 100% no-repeat,
+      var(--color-surface-chip);
+    color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+    animation: skeleton-sweep 1.8s var(--easing-smooth) infinite;
+
+    /* The band crosses the way the words it stands for are read: from the right where they run from the right. */
+    &:dir(rtl) {
+      animation-direction: reverse;
+    }
+
+    /* One line of text: the block is as tall as the letters, centered in the line it stands for. */
+    &.skeleton-text {
+      height: .75em;
+      min-height: 0;
+      margin-block: calc((1lh - .75em) / 2);
+      border-radius: calc((var(--skeleton-radius) - 2px) * var(--corner-scale));
+    }
+
+    &.skeleton-circle {
+      aspect-ratio: 1;
+      border-radius: 999px;
+      corner-shape: round;
+    }
+
+    /* Lines in one block start one after another, so the band of light runs down the block as a single pass. */
+    @supports (width: calc(sibling-index() * 1px)) {
+      animation-delay: calc((sibling-index() - 1) * 90ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid GrayText;
+      outline-offset: -1px;
+    }
+  }
+
+  .skeleton[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}

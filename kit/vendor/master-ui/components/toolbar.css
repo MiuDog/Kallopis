@@ -1,0 +1,85 @@
+/*
+ * Toolbar: a small raised sheet that holds a row of quiet controls.
+ * Its 4px inset makes the corners nest: the toolbar's corner is a small control's corner plus the inset, so
+ * small quiet buttons, selects and segmented controls sit in it concentrically. It is 40px tall around 32px controls.
+ * The toolbar behavior makes it one tab stop that the arrow keys move through, where the browser's own
+ * focusgroup does not, and presses its toggle buttons.
+ */
+@layer components.ui {
+  .toolbar {
+    --toolbar-inset: 4px;
+    --surface-color: var(--color-surface-raised);
+    display: inline-flex;
+    /*
+     * Where the row is narrower than its tools (a phone, a long translated label), they wrap onto another row inside
+     * the sheet instead of running out past its edge, so every tool stays found and pressable.
+     */
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: var(--toolbar-inset);
+    border-radius: calc(var(--radius-control-sm) * var(--corner-scale) + var(--toolbar-inset));
+    corner-shape: var(--corner-shape);
+    @apply --surface-sheet;
+    color: var(--color-text-body);
+    box-shadow: var(--shadow-raised);
+    vertical-align: middle;
+
+    /* Standing: a column of tools beside a canvas. The arrows that move between them are Up and Down. */
+    &[aria-orientation="vertical"] {
+      flex-direction: column;
+    }
+
+    /* Over content: a selection bar or an editor's floating tools. */
+    &.toolbar-floating {
+      --surface-color: var(--color-surface-floating);
+      background: var(--color-surface-floating);
+      box-shadow: var(--shadow-floating);
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* A short rule between groups of controls. */
+  /*
+   * The tools stand 2px apart, so on touch a tool's target grows across the row only, above and below it, and
+   * in a column only to its sides: a target 44px every way lay over the end of the tool before it.
+   */
+  @media (pointer: coarse) {
+    .toolbar .btn::after {
+      @apply --touch-target-block;
+    }
+
+    .toolbar[aria-orientation="vertical"] .btn::after {
+      inset: 0 min(0px, calc((100% - 2.75rem) / 2));
+    }
+  }
+
+  .toolbar-separator {
+    flex: none;
+    align-self: stretch;
+    width: 1px;
+    margin: .375rem .25rem;
+    border: 0;
+    background: var(--color-line-divider);
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
+  .toolbar[aria-orientation="vertical"] .toolbar-separator {
+    align-self: stretch;
+    width: auto;
+    height: 1px;
+    margin: .25rem .375rem;
+  }
+
+  .toolbar[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

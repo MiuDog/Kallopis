@@ -1,0 +1,924 @@
+/*
+ * Input and field: a text field is a well cut into its surface, edged by a half-pixel contour.
+ * On focus the well rises to the sheet and takes one ink contour with a soft halo.
+ * A field is as tall as the button beside it: 32, 38 and 44px.
+ * A textarea can grow with its content, and an input group holds an icon, an addon or a button in the same well.
+ */
+@layer components.ui {
+  .input {
+    --input-height: 2.375rem;
+    --input-padding-x: .75rem;
+    /* A line of 14px text is 20.3px; 8px over and under keeps it inside the 38px the field shares with a button. */
+    --input-padding-y: .5rem;
+    --input-font-size: var(--font-size-body);
+    --input-radius: var(--radius-control);
+    width: 100%;
+    min-width: 0;
+    min-height: var(--input-height);
+    margin: 0;
+    padding: var(--input-padding-y) var(--input-padding-x);
+    border: 0;
+    border-radius: calc(var(--input-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    color: var(--color-text-strong);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+    /* One contour and a soft inner shade: the well's tone does the rest of the work of being found. */
+    box-shadow: var(--shadow-pressed);
+    font: 400 var(--input-font-size)/1.45 var(--font-family-sans);
+    font-feature-settings: inherit;
+    caret-color: var(--color-text-strong);
+    /*
+     * Typed words never move to another line once written. text-wrap is inherited, so a textarea in a
+     * balanced or pretty container would re-wrap the lines above the caret at each word.
+     */
+    text-wrap: stable;
+    resize: vertical;
+    appearance: none;
+    transition-property: box-shadow, background-color;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:focus, :disabled, [readonly]) {
+        background: var(--color-surface-inset-hover);
+      }
+    }
+
+    /*
+     * Read only: the value can be read, selected and copied, not changed. The field lays down its well and its
+     * contour and keeps its room, so the value stands where an editable field's words start and a form shown for
+     * reading reads as its values: a frame with nothing in it to type would read as a field to fill. The caret,
+     * the grip, and the marks that open a picker or step a number are gone, since none of them would act. It is as
+     * light as the base rule and comes before focus, so a reader who tabs into it still sees where the keys are,
+     * and an error after it still draws its edge.
+     */
+    &:where([readonly]:not(:disabled)) {
+      background: transparent;
+      box-shadow: none;
+      caret-color: transparent;
+      resize: none;
+
+      &::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      background: var(--color-surface-raised);
+      box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo);
+    }
+
+    /*
+     * Filled in by the browser: the engine paints its own background and does not let a page replace it, so the
+     * well is laid over it as an inset shadow, tinted just enough to say the value was not typed.
+     */
+    &:autofill {
+      box-shadow: var(--shadow-pressed), inset 0 0 0 100vmax color-mix(in oklab, var(--color-info) 7%, var(--color-surface-inset));
+
+      &:focus {
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo), inset 0 0 0 100vmax color-mix(in oklab, var(--color-info) 7%, var(--color-surface-raised));
+      }
+    }
+
+    /*
+     * An error keeps its boundary while focused; the focus halo takes the danger tone.
+     * :user-invalid reports native constraints (required, type, pattern) once the reader has tried, without script.
+     * It comes after the browser's fill, so a filled value that is wrong still shows that it is.
+     */
+    &:is([aria-invalid="true"], :user-invalid) {
+      box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) color-mix(in oklab, var(--color-danger) 45%, transparent);
+
+      &:focus {
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 3.5px color-mix(in oklab, var(--color-danger) 15%, transparent);
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      /* Safari paints a disabled field's text with its own fill and fades the field; the ink above is the whole state. */
+      -webkit-text-fill-color: currentColor;
+      opacity: 1;
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--color-text-disabled);
+      }
+    }
+
+    /* A search field's clear button, redrawn as a fine cross in the ink of an icon. */
+    &::-webkit-search-cancel-button {
+      width: 14px;
+      height: 14px;
+      margin-inline: .5rem -.125rem;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4L12 12'/%3E%3Cpath d='M4 12L12 4'/%3E%3C/svg%3E") center / contain no-repeat;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    /*
+     * The marks a browser puts in a date, a time or a number field, redrawn at the weight of an icon and in its
+     * ink: a calendar or a clock that opens the picker, and a pair of chevrons that step the number. Chromium and
+     * Safari expose these parts; Firefox keeps its own.
+     */
+    &::-webkit-calendar-picker-indicator {
+      box-sizing: border-box;
+      width: 1rem;
+      height: 1rem;
+      margin-inline: .5rem -.125rem;
+      padding: 0;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10.5' rx='1'/%3E%3Cpath d='M2.5 6.5L13.5 6.5'/%3E%3Cpath d='M5.5 2L5.5 4.5'/%3E%3Cpath d='M10.5 2L10.5 4.5'/%3E%3Ccircle cx='6' cy='9.5' r='0.625' fill='currentColor' stroke='none'/%3E%3Ccircle cx='10' cy='9.5' r='0.625' fill='currentColor' stroke='none'/%3E%3Ccircle cx='6' cy='12' r='0.625' fill='currentColor' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    /* The engine pads each part of a date by a pixel, which would make the field taller than its neighbors. */
+    &::-webkit-datetime-edit {
+      margin-block: -1px;
+    }
+
+    &[type="time"]::-webkit-calendar-picker-indicator {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.3333L8 7.8892A0.2 0.2 0 0 0 8.094 8.0588L10.6667 9.6667'/%3E%3C/svg%3E");
+    }
+
+    /*
+     * Chromium draws the same part at the end of a field with suggestions (a list attribute naming a datalist):
+     * there it opens the suggestions, so it is the select's chevron, not a calendar.
+     */
+    &[list]:not([type="date"], [type="month"], [type="week"], [type="datetime-local"], [type="time"])::-webkit-calendar-picker-indicator {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5' transform='rotate(90 8 8)'/%3E%3C/svg%3E");
+    }
+
+    /* The upper half of the mark steps up and the lower half steps down, as the browser's own does. */
+    &::-webkit-inner-spin-button {
+      width: 1rem;
+      margin-inline: .5rem -.125rem;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.25 5L13.1086 7.8586A0.2 0.2 0 0 1 13.1086 8.1414L10.25 11' transform='rotate(-90 8 8)'/%3E%3Cpath d='M10.25 5L13.1086 7.8586A0.2 0.2 0 0 1 13.1086 8.1414L10.25 11' transform='rotate(90 8 8)'/%3E%3C/svg%3E") center / 1rem no-repeat;
+      opacity: 1;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    &:disabled::-webkit-calendar-picker-indicator {
+      background: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    &:disabled::-webkit-inner-spin-button {
+      background: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &::-webkit-search-cancel-button {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+
+      &::-webkit-calendar-picker-indicator {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+
+      &::-webkit-inner-spin-button {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+
+      /* The file button's face is drawn with shadows, which forced colors drop: an outline keeps it a button. */
+      &::file-selector-button {
+        outline: 1px solid ButtonText;
+        outline-offset: -1px;
+      }
+    }
+
+    &.input-sm {
+      --input-height: 2rem;
+      --input-padding-x: .625rem;
+      --input-padding-y: .3125rem;
+      --input-font-size: var(--font-size-secondary);
+      --input-radius: var(--radius-control-sm);
+    }
+
+    &.input-lg {
+      --input-height: 2.75rem;
+      --input-padding-x: .875rem;
+      --input-padding-y: .625rem;
+      --input-font-size: 1rem;
+      --input-radius: var(--radius-control-lg);
+    }
+
+    /*
+     * A textarea that grows with its content, from --input-rows to --input-max-rows lines, then scrolls.
+     * Without field-sizing it keeps its minimum height and the resize handle.
+     */
+    &.input-auto {
+      --input-rows: 3;
+      --input-max-rows: 12;
+      min-height: max(var(--input-height), calc(var(--input-rows) * 1lh + var(--input-padding-y) * 2));
+
+      @supports (field-sizing: content) {
+        max-height: calc(var(--input-max-rows) * 1lh + var(--input-padding-y) * 2);
+        field-sizing: content;
+        resize: none;
+      }
+    }
+
+    /* A file input holds its button like a segmented track holds an option: 4px in, with a concentric corner. */
+    &[type="file"] {
+      padding-block: 4px;
+      padding-inline: 4px var(--input-padding-x);
+      color: var(--color-text-muted);
+      line-height: calc(var(--input-height) - 8px);
+      cursor: pointer;
+
+      &::file-selector-button {
+        height: calc(var(--input-height) - 8px);
+        margin-block: 0;
+        margin-inline: 0 .75rem;
+        padding: 0 .625rem;
+        border: 0;
+        border-radius: calc(var(--input-radius) * var(--corner-scale) - 4px);
+        corner-shape: var(--corner-shape);
+        @apply --surface-sheet;
+        color: var(--color-text-strong);
+        box-shadow: var(--shadow-raised);
+        font: var(--font-weight-control) var(--font-size-meta)/1 var(--font-family-sans);
+        font-feature-settings: inherit;
+        /* On the baseline the button would push its line, and the field, a fraction taller than a button's 38px. */
+        vertical-align: top;
+        cursor: pointer;
+      }
+
+      /* The button answers as a button in a group's well does: it lifts under the pointer and sinks when pressed. */
+      @media (hover: hover) {
+        &:hover:not(:disabled)::file-selector-button {
+          box-shadow: var(--shadow-raised-hover);
+        }
+      }
+
+      &:active:not(:disabled)::file-selector-button {
+        background: var(--color-surface-inset);
+        box-shadow: var(--shadow-pressed);
+      }
+
+      /* As heavy as the muted words above, which would otherwise keep their ink in a disabled field. */
+      &:disabled {
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+      }
+
+      &:disabled::file-selector-button {
+        background: transparent;
+        color: var(--color-text-disabled);
+        box-shadow: var(--shadow-flat);
+        cursor: not-allowed;
+      }
+    }
+
+    /* A color: the swatch fills the well, 4px in, with a concentric corner. */
+    &[type="color"] {
+      width: var(--input-height);
+      padding: 4px;
+      cursor: pointer;
+
+      &::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+
+      &::-webkit-color-swatch {
+        border: 0;
+        border-radius: calc(var(--input-radius) * var(--corner-scale) - 4px);
+        corner-shape: var(--corner-shape);
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-on-color);
+      }
+
+      &::-moz-color-swatch {
+        border: 0;
+        border-radius: calc(var(--input-radius) * var(--corner-scale) - 4px);
+        corner-shape: var(--corner-shape);
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-on-color);
+      }
+
+      /* Disabled, the swatch fades as a disabled slider does, so the color no longer reads as one to change. */
+      &:disabled {
+        cursor: not-allowed;
+
+        &::-webkit-color-swatch {
+          opacity: .5;
+        }
+
+        &::-moz-color-swatch {
+          opacity: .5;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid FieldText;
+      outline-offset: -1px;
+
+      /* A read-only field draws no edge here either, until it has focus. */
+      &:where([readonly]:not(:disabled)) {
+        outline: none;
+      }
+
+      &:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /*
+       * The danger edge and the halo are shadows, which forced colors drop: the outline says it instead, by its
+       * shape, since no system color is a danger and Mark is a highlighter's yellow, unseen on a light Canvas. A
+       * focused invalid field keeps the dashes in Highlight.
+       */
+      &:is([aria-invalid="true"], :user-invalid) {
+        outline-style: dashed;
+        outline-width: 2px;
+        outline-offset: -2px;
+      }
+
+      &:disabled {
+        outline-color: GrayText;
+      }
+    }
+  }
+
+  /*
+   * Input group: one well around a bare field and what belongs to it: an icon, a unit, a shortcut or a button.
+   * The group draws the field's states; the field inside keeps the semantics and the caret.
+   */
+  .input-group {
+    --input-height: 2.375rem;
+    --input-padding-x: .75rem;
+    --input-font-size: var(--font-size-body);
+    --input-radius: var(--radius-control);
+    --icon-size: 1rem;
+    --icon-offset: -.125rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    min-height: var(--input-height);
+    padding: 0 var(--input-padding-x);
+    border-radius: calc(var(--input-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    color: var(--color-text-muted);
+    box-shadow: var(--shadow-pressed);
+    font: 400 var(--input-font-size)/1.45 var(--font-family-sans);
+    font-feature-settings: inherit;
+    cursor: text;
+    transition-property: box-shadow, background-color;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    @media (hover: hover) {
+      &:hover:not(:has(.input-group-field:is(:focus, :disabled, [readonly]), .input-group-host:focus-within)) {
+        background: var(--color-surface-inset-hover);
+      }
+    }
+
+    /*
+     * A read-only field in a group keeps a flat contour where a lone one keeps none: the group holds what acts on
+     * the value, a button that copies it or an addon that completes it, and the contour keeps them one control.
+     * It rises when it has focus, since focus is heavier.
+     */
+    &:has(.input-group-field:where([readonly]:not(:disabled))) {
+      background: transparent;
+      box-shadow: var(--shadow-flat);
+    }
+
+    &:has(.input-group-field:focus, .input-group-host:focus-within) {
+      background: var(--color-surface-raised);
+      box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 var(--contour-width) var(--color-line-mark), 0 0 0 3.5px var(--color-focus-halo);
+    }
+
+    &:has(.input-group-field:is([aria-invalid="true"], :user-invalid)) {
+      box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) color-mix(in oklab, var(--color-danger) 45%, transparent);
+
+      &:has(.input-group-field:focus, .input-group-host:focus-within) {
+        box-shadow: inset 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 var(--contour-width) var(--color-danger), 0 0 0 3.5px color-mix(in oklab, var(--color-danger) 15%, transparent);
+      }
+    }
+
+    &:has(.input-group-field:disabled) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      /* Everything in the group takes the disabled ink, the fixed text beside the value too. */
+      .input-group-addon {
+        color: inherit;
+      }
+    }
+
+    &.input-group-sm {
+      --input-height: 2rem;
+      --input-padding-x: .625rem;
+      --input-font-size: var(--font-size-secondary);
+      --input-radius: var(--radius-control-sm);
+      --icon-size: .875rem;
+      --icon-offset: -.0625rem;
+      gap: .375rem;
+    }
+
+    &.input-group-lg {
+      --input-height: 2.75rem;
+      --input-padding-x: .875rem;
+      --input-font-size: 1rem;
+      --input-radius: var(--radius-control-lg);
+      --icon-size: 1.125rem;
+
+      /*
+       * The button steps up with the well: 36px tall beside a 16px value, it takes the label, padding and icon
+       * of a button of about its height, where the small label of the default well would read as a size smaller.
+       */
+      .btn {
+        --btn-font-size: var(--font-size-control);
+        --btn-padding-x: .75rem;
+        --icon-size: 1rem;
+      }
+    }
+
+    /* The browser filled the field in: the whole well takes the tint, not a box inside it. */
+    &:has(.input-group-field:autofill) {
+      background: color-mix(in oklab, var(--color-info) 7%, var(--color-surface-inset));
+
+      /* Focused, it rises to the sheet as any field does, and keeps the tint, as a lone field does. */
+      &:has(.input-group-field:focus, .input-group-host:focus-within) {
+        background: color-mix(in oklab, var(--color-info) 7%, var(--color-surface-raised));
+      }
+    }
+
+    /*
+     * Wrap: a field that collects several values. Each value is a chip in the well, the field takes what is
+     * left of the last line, and the well grows by a line when the values need one. A chip sits --input-inset
+     * in from the well's edge and takes the concentric corner.
+     */
+    &.input-group-wrap {
+      --input-inset: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-block: var(--input-inset);
+
+      &:has(.chip:first-child) {
+        padding-inline-start: var(--input-inset);
+      }
+
+      /* An end is what the group draws: a hidden part before the first chip does not take the inset from it. */
+      &:has(.chip:nth-child(1 of :not([popover], [hidden], [type="hidden"]))) {
+        padding-inline-start: var(--input-inset);
+      }
+
+      &.input-group-sm {
+        --input-inset: 4px;
+      }
+
+      /*
+       * A value longer than the well wraps inside its chip instead of running out of the well with its remove
+       * button. The line is set apart only past one line, so a chip of one line keeps its drawing.
+       */
+      .chip {
+        --chip-height: calc(var(--input-height) - var(--input-inset) * 2);
+        --chip-padding-x: .5rem;
+        max-width: 100%;
+        padding-block: .1875rem;
+        border-radius: calc(var(--input-radius) * var(--corner-scale) - var(--input-inset));
+        corner-shape: var(--corner-shape);
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      /*
+       * A button in a wrapping well stands where a chip does, --input-inset in from every edge it meets, so the
+       * well keeps its height and the button its concentric corner.
+       */
+      .btn {
+        --btn-height: calc(var(--input-height) - var(--input-inset) * 2);
+        --btn-radius: calc(var(--input-radius) - var(--input-inset) / var(--corner-scale));
+
+        &:first-child {
+          margin-inline-start: calc(var(--input-inset) - var(--input-padding-x));
+        }
+
+        &:last-child {
+          margin-inline-end: calc(var(--input-inset) - var(--input-padding-x));
+        }
+
+        &:nth-child(1 of :not([popover], [hidden], .copy-status)) {
+          margin-inline-start: calc(var(--input-inset) - var(--input-padding-x));
+        }
+
+        &:nth-last-child(1 of :not([popover], [hidden], .copy-status)) {
+          margin-inline-end: calc(var(--input-inset) - var(--input-padding-x));
+        }
+      }
+
+      .input-group-field {
+        flex: 1 1 5rem;
+        align-self: auto;
+        min-height: calc(var(--input-height) - var(--input-inset) * 2);
+      }
+
+      /*
+       * The words typed after the chips start as far in as a chip's words do, so a field that wraps to a line
+       * of its own keeps the edge of the chips' words above it.
+       */
+      .chip + .input-group-field {
+        margin-inline-start: .5rem;
+      }
+    }
+
+    /* A button in the well sits 4px in, so its corner is the well's corner minus that inset. */
+    .btn {
+      --btn-height: calc(var(--input-height) - 8px);
+      --btn-padding-x: .625rem;
+      --btn-font-size: var(--font-size-meta);
+      /* The button multiplies its radius by the corner scale itself, so the inset is divided by it here. */
+      --btn-radius: calc(var(--input-radius) - 4px / var(--corner-scale));
+      --btn-lift: 0px;
+      --icon-size: .875rem;
+      --icon-offset: -.0625rem;
+
+      &:first-child {
+        margin-inline-start: calc(4px - var(--input-padding-x));
+      }
+
+      &:last-child {
+        margin-inline-end: calc(4px - var(--input-padding-x));
+      }
+
+      /*
+       * An end is the first or last part the group draws, not the first or last node: a popover the button opens
+       * (a date picker's calendar), a hidden part or a copy button's unseen status may follow it and takes no room
+       * in the row. Where the browser can count only what is drawn, it does; elsewhere the rules above hold.
+       */
+      &:nth-child(1 of :not([popover], [hidden], .copy-status)) {
+        margin-inline-start: calc(4px - var(--input-padding-x));
+      }
+
+      &:nth-last-child(1 of :not([popover], [hidden], .copy-status)) {
+        margin-inline-end: calc(4px - var(--input-padding-x));
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid FieldText;
+      outline-offset: -1px;
+
+      &:has(.input-group-field:focus, .input-group-host:focus-within) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+
+      /* Invalid: a dashed edge, as a field's. */
+      &:has(.input-group-field:is([aria-invalid="true"], :user-invalid)) {
+        outline-style: dashed;
+        outline-width: 2px;
+        outline-offset: -2px;
+      }
+
+      &:has(.input-group-field:disabled) {
+        outline-color: GrayText;
+      }
+    }
+  }
+
+  /* The native field inside a group: no material of its own, it fills the well. */
+  /*
+   * Host: where a field that is not the page's own is mounted, in place of input-group-field: the frame of a
+   * payment provider's card number, which keeps the number out of the page. The page cannot see the field inside
+   * the frame, only that focus is in it, so the group takes its focused face while focus is anywhere in the host.
+   * The provider styles the text in its frame; give it the group's type so the two read as one field.
+   */
+  .input-group-host {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .input-group-field {
+    flex: 1 1 0;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-strong);
+    box-shadow: none;
+    font: inherit;
+    font-feature-settings: inherit;
+    caret-color: var(--color-text-strong);
+    text-wrap: stable;
+    appearance: none;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    /* The engine's autofill color never arrives, so the well under the field keeps drawing it. */
+    &:autofill {
+      transition: background-color 0s 600000s;
+    }
+
+    /* Read only: no caret and no marks that would not act, as on a lone read-only field. */
+    &:where([readonly]:not(:disabled)) {
+      caret-color: transparent;
+
+      &::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+
+    &::-webkit-search-cancel-button {
+      width: 14px;
+      height: 14px;
+      margin-inline-start: .5rem;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4L12 12'/%3E%3Cpath d='M4 12L12 4'/%3E%3C/svg%3E") center / contain no-repeat;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    /* The same marks as a plain field draws for a date, a time or a number. */
+    &::-webkit-calendar-picker-indicator {
+      box-sizing: border-box;
+      width: 1rem;
+      height: 1rem;
+      margin-inline: .5rem 0;
+      padding: 0;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='10.5' rx='1'/%3E%3Cpath d='M2.5 6.5L13.5 6.5'/%3E%3Cpath d='M5.5 2L5.5 4.5'/%3E%3Cpath d='M10.5 2L10.5 4.5'/%3E%3Ccircle cx='6' cy='9.5' r='0.625' fill='currentColor' stroke='none'/%3E%3Ccircle cx='10' cy='9.5' r='0.625' fill='currentColor' stroke='none'/%3E%3Ccircle cx='6' cy='12' r='0.625' fill='currentColor' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    /* The engine pads each part of a date by a pixel, which would make the field taller than its neighbors. */
+    &::-webkit-datetime-edit {
+      margin-block: -1px;
+    }
+
+    &[type="time"]::-webkit-calendar-picker-indicator {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.3333L8 7.8892A0.2 0.2 0 0 0 8.094 8.0588L10.6667 9.6667'/%3E%3C/svg%3E");
+    }
+
+    /*
+     * Chromium draws the same part at the end of a field with suggestions (a list attribute naming a datalist):
+     * there it opens the suggestions, so it is the select's chevron, not a calendar.
+     */
+    &[list]:not([type="date"], [type="month"], [type="week"], [type="datetime-local"], [type="time"])::-webkit-calendar-picker-indicator {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5' transform='rotate(90 8 8)'/%3E%3C/svg%3E");
+    }
+
+    /* The upper half of the mark steps up and the lower half steps down, as the browser's own does. */
+    &::-webkit-inner-spin-button {
+      width: 1rem;
+      margin-inline: .5rem 0;
+      background: var(--color-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.25 5L13.1086 7.8586A0.2 0.2 0 0 1 13.1086 8.1414L10.25 11' transform='rotate(-90 8 8)'/%3E%3Cpath d='M10.25 5L13.1086 7.8586A0.2 0.2 0 0 1 13.1086 8.1414L10.25 11' transform='rotate(90 8 8)'/%3E%3C/svg%3E") center / 1rem no-repeat;
+      opacity: 1;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    &:disabled::-webkit-calendar-picker-indicator {
+      background: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    &:disabled::-webkit-inner-spin-button {
+      background: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      &::-webkit-search-cancel-button {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+
+      &::-webkit-calendar-picker-indicator {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+
+      &::-webkit-inner-spin-button {
+        background: FieldText;
+        forced-color-adjust: none;
+      }
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      -webkit-text-fill-color: currentColor;
+      opacity: 1;
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--color-text-disabled);
+      }
+    }
+  }
+
+  /*
+   * A button of the page's that clears the field, the same in every browser, Firefox included, which draws none.
+   * The group hides the browser's own clear button while it holds one, so two crosses never stand side by side,
+   * and while a field with a placeholder is empty the button keeps its room unseen.
+   */
+  .input-group:has(.input-group-clear) .input-group-field::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .input-group:has(.input-group-field:placeholder-shown) .input-group-clear {
+    visibility: hidden;
+  }
+
+  /* Fixed text beside the value, such as a protocol, a unit or a domain. */
+  .input-group-addon {
+    flex: none;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* A <fieldset> that groups related controls under one caption, without the browser's groove. */
+  .fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Its <legend>: the group's label, in the same voice as a field's. */
+  .fieldset-legend {
+    margin: 0 0 .75rem;
+    padding: 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    line-height: 1.4;
+    /* A long caption, or one in a language without spaces, wraps in the group's column instead of widening it. */
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+
+    /* A disabled group's caption takes disabled ink with the controls it names, as a signature's label does. */
+    .fieldset:disabled & {
+      color: var(--color-text-disabled);
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+
+  /* A label stacked over its control, with optional guidance below, all on one edge. */
+  .field {
+    display: grid;
+    gap: .5rem;
+    min-width: 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-control);
+    line-height: 1.4;
+    /* A label that wraps is balanced, as a title is; the control in it keeps the stable lines of typed text. */
+    text-wrap: balance;
+    /* A label with a long word, an address or a URL wraps in its column instead of running past it. */
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * A field whose control cannot be used steps its label back with it, as a disabled group's legend does. The
+   * guidance keeps its own ink: it may say why the control is unavailable.
+   */
+  .field:has(:is(.input, .select, .input-group-field, .slider):disabled) {
+    color: var(--color-text-disabled);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  /*
+   * Guidance sits closer to its control than the label does: 6px below against 8px above. An error often quotes
+   * what was typed, an address or a link, so it breaks anywhere rather than widen the form.
+   */
+  .field-hint, .field-error {
+    margin: -.125rem 0 0;
+    font-size: var(--font-size-caption);
+    font-weight: 400;
+    line-height: 1.5;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .field-hint {
+    color: var(--color-text-muted);
+  }
+
+  /*
+   * Help beside a label: a question mark in muted ink over a dotted line, the mark of a word that has more to
+   * say. It is a button that stands after the label, never inside it, and shows a tooltip on hover, focus and
+   * a tap. It draws no face: the glyph takes the label's size and line, so the two share a baseline, and the
+   * place a pointer lands reaches a little past the glyph.
+   */
+  .field-help {
+    position: relative;
+    flex: none;
+    margin: 0;
+    padding: 0 .125em;
+    border: 0;
+    border-radius: calc(var(--radius-chip) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-weight: 400;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    cursor: help;
+    appearance: none;
+    transition: color var(--duration-quick) var(--easing-glide);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -.25rem -.375rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-text-strong);
+      }
+    }
+
+    &:focus-visible {
+      color: var(--color-text-strong);
+      @apply --focus-ring;
+    }
+
+    /*
+     * On touch the target reaches 44px, except toward the control under the label: there it stops halfway down
+     * the field's gap, so a tap on the top of the control focuses the control instead of opening the help.
+     */
+    @media (pointer: coarse) {
+      &::after {
+        @apply --touch-target;
+        inset-block-end: -.25rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      color: ButtonText;
+    }
+  }
+
+  /* The error appears with the invalid state it explains, and steps aside while the value is valid. */
+  .field-error {
+    color: var(--color-danger);
+  }
+
+  .field:not(:has([aria-invalid="true"], :user-invalid)) .field-error {
+    display: none;
+  }
+
+  /* While an error shows, it replaces the hint instead of stacking under it. */
+  .field:has([aria-invalid="true"], :user-invalid):has(.field-error) .field-hint {
+    display: none;
+  }
+
+  :is(.input-group, .input-group-host, .fieldset, .field)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

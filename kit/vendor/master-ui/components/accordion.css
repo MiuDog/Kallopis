@@ -1,0 +1,167 @@
+/*
+ * Accordion: native <details> rows on hairlines. The browser keeps the toggle, the keys and find-in-page;
+ * sharing a name attribute keeps one row open at a time. The panel opens to its own height by transitioning
+ * ::details-content with interpolate-size, and opens at once where that is not supported. On paper, where no
+ * row can be opened, every panel prints open where the browser exposes ::details-content.
+ */
+@layer components.ui {
+  .accordion {
+    display: grid;
+    min-width: 0;
+  }
+
+  .accordion-item {
+    min-width: 0;
+    /* Lets block-size travel from 0 to auto. */
+    interpolate-size: allow-keywords;
+
+    &:not(:last-child) {
+      box-shadow: inset 0 -1px 0 var(--color-line-hair);
+    }
+
+    /* The last row drawn has no line under it, though a hidden one, filtered out, follows it in the markup. */
+    &:nth-last-child(1 of .accordion-item:not([hidden])) {
+      box-shadow: none;
+    }
+
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      opacity: 0;
+      transition-property: block-size, opacity, content-visibility;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--easing-glide);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::details-content {
+        transition-property: opacity, content-visibility;
+      }
+    }
+
+    /* A closed answer would be lost on paper: every panel prints, and no chevron says it is closed. */
+    @media print {
+      &::details-content {
+        block-size: auto;
+        opacity: 1;
+        content-visibility: visible;
+      }
+
+      & .accordion-trigger .accordion-chevron {
+        display: none;
+      }
+    }
+
+    /* The chevron turns over when its row is open. A closed row nested in an open one keeps its own. */
+    &[open] .accordion-trigger .accordion-chevron {
+      rotate: x 180deg;
+    }
+
+    &[open] .accordion-item:not([open]) .accordion-trigger .accordion-chevron {
+      rotate: none;
+    }
+
+    /* The hairline keeps the system's quiet color, as a list's, a checklist's and a data list's do. */
+    @media (forced-colors: active) {
+      &:not(:last-child) {
+        border-block-end: 1px solid GrayText;
+      }
+
+      &:nth-last-child(1 of .accordion-item:not([hidden])) {
+        border-block-end: none;
+      }
+    }
+  }
+
+  /* The <summary>: the row's title with a chevron at its end. */
+  .accordion-trigger {
+    display: flex;
+    /*
+     * A question often wraps. The words and the chevron start on the first line, and the padding is what makes
+     * one line a 48px row: a chevron centred on three lines pointed at the middle one. --accordion-padding-y
+     * sets that padding and --accordion-font-size the question's size, for a list of questions on a page that is
+     * read at leisure; --accordion-content-padding-y is the room under an answer.
+     */
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--accordion-padding-y, max(.75rem, calc((3rem - 1lh) / 2))) 0;
+    border-radius: calc((var(--radius-chip) - 2px) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    color: var(--color-text-strong);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--accordion-font-size, var(--font-size-body))/1.4 var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    list-style: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion-chevron {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      /* Centred on the first line of the title. */
+      margin-block: calc((1lh - 1rem) / 2);
+      color: var(--color-text-muted);
+      transition: rotate var(--duration-base) var(--easing-glide);
+    }
+
+    /* A row answers the pointer at once: the chevron takes the strong ink without a fade, as a trace's does. */
+    @media (hover: hover) {
+      &:hover .accordion-chevron {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* Pressed: the chevron takes the strong ink, as under the pointer. */
+    &:active .accordion-chevron {
+      color: var(--color-text-strong);
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-chevron {
+        transition: none;
+      }
+    }
+
+    /* As heavy as the pointer's and the press's rules, or their ink would turn to Canvas and the chevron vanish. */
+    @media (forced-colors: active) {
+      .accordion-chevron, &:is(:hover, :active) .accordion-chevron {
+        color: CanvasText;
+      }
+    }
+  }
+
+  /* The panel: running text under the title, on the same edge. */
+  .accordion-content {
+    padding: 0 0 var(--accordion-content-padding-y, 1rem);
+    padding-inline-end: 2rem;
+    color: var(--color-text-body);
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.accordion, .accordion-trigger)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

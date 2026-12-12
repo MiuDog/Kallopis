@@ -1,0 +1,185 @@
+/*
+ * Stepper: a number between the two buttons that step it.
+ * It is an input group around a native number input: the well holds a small raised button at each end, 4px in,
+ * and the figure stands centered between them in tabular numerals. The field keeps what the platform gives a
+ * number input: the arrow keys, min, max, step and the spinbutton role. The buttons call stepDown() and
+ * stepUp() from a few lines of script; without it the field still types and steps from the keys.
+ * The browser's own spin buttons are removed, since the two buttons replace them.
+ * The well is as wide as its figure. Where field-sizing exists it follows the digits typed, between
+ * --stepper-min and --stepper-max; elsewhere it keeps --stepper-min.
+ * A figure written with a unit, a currency or grouping stands in a stepper-display over the field, shown while
+ * the field is not focused; a stepper-scrub handle or label steps the number as it is dragged sideways.
+ */
+@layer components.ui {
+  .stepper {
+    --stepper-min: 3ch;
+    --stepper-max: 9ch;
+    display: inline-flex;
+    max-width: 100%;
+    vertical-align: middle;
+    /* The buttons stand 4px from the figure's box, as they stand 4px from the well. */
+    gap: 4px;
+    cursor: default;
+
+    /* A step that has reached its limit lies flat in the well: no face, no edge, only its quiet glyph. */
+    .btn:disabled {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  .stepper-field {
+    flex: 1 1 auto;
+    width: calc(var(--stepper-min) + 1rem);
+    padding-inline: .5rem;
+    font-weight: var(--font-weight-control);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    text-align: center;
+    appearance: textfield;
+    cursor: text;
+
+    /* Its own text cursor would otherwise stand over the group's not-allowed one. */
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
+      display: none;
+    }
+
+    /*
+     * A unit after the field belongs to the figure: the digits stand at the field's end and the unit follows them
+     * at the gap, as one phrase.
+     */
+    &:has(+ .input-group-addon) {
+      /* Its room is the digits' and the start padding's: the end padding it gives up is not kept as width either. */
+      width: calc(var(--stepper-min) + .5rem);
+      padding-inline-end: 0;
+      text-align: end;
+    }
+
+    /*
+     * Sized by its digits, the field stops at --stepper-max even in a wider stepper. The room it leaves goes to
+     * either side of the figure, and of its unit when one follows, so the figure stays centered between the
+     * buttons and the buttons keep to the ends.
+     */
+    @supports (field-sizing: content) {
+      width: auto;
+      min-width: calc(var(--stepper-min) + 1rem);
+      max-width: calc(var(--stepper-max) + 1rem);
+      margin-inline: auto;
+      field-sizing: content;
+
+      /*
+       * With its unit the field's floor and ceiling are the digits' alone, so no empty width stands before a
+       * short figure and the figure and its unit stay centered as one phrase.
+       */
+      &:has(+ .input-group-addon) {
+        min-width: var(--stepper-min);
+        max-width: var(--stepper-max);
+        margin-inline-end: 0;
+      }
+
+      + .input-group-addon {
+        margin-inline-end: auto;
+      }
+    }
+  }
+
+  /*
+   * A formatted figure: the field and its display stacked in one cell, as wide as the wider of the two. The
+   * field always fills the cell, so a press anywhere on the figure lands in it. While the field is not focused
+   * its own digits are clear and the display shows the formatted figure in the same place; while it is
+   * focused the display steps aside and the plain number is edited. Without the script the display is empty
+   * and the field shows its number as usual.
+   */
+  .stepper-value {
+    display: inline-grid;
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-width: 0;
+
+    .stepper-field {
+      grid-area: 1 / 1;
+      min-width: 100%;
+    }
+
+    &:not(:focus-within):has(.stepper-display:not(:empty)) .stepper-field {
+      color: transparent;
+    }
+
+    &:focus-within .stepper-display {
+      visibility: hidden;
+    }
+
+    &:has(.stepper-field:disabled) .stepper-display {
+      color: var(--color-text-disabled);
+    }
+
+    /*
+     * Forced colors would repaint the clear digits in the field's text color, over the display's. The field
+     * keeps its own colors there while the display stands in for it.
+     */
+    @media (forced-colors: active) {
+      &:not(:focus-within):has(.stepper-display:not(:empty)) .stepper-field {
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  /*
+   * On touch the buttons stand 4px from the figure, closer than their 44px reach: their targets grow above and
+   * below only, so a tap at the edge of the figure lands in the field and not on a step.
+   */
+  @media (pointer: coarse) {
+    .stepper .btn::after {
+      @apply --touch-target-block;
+    }
+  }
+
+  /* A unit stands as far from the button after it as the figure stands from the button before. */
+  .stepper .input-group-addon {
+    padding-inline-end: .5rem;
+  }
+
+  .stepper-display {
+    grid-area: 1 / 1;
+    align-self: center;
+    min-width: calc(var(--stepper-min) + 1rem);
+    max-width: calc(var(--stepper-max) + 1rem);
+    padding-inline: .5rem;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-control);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /*
+   * A scrub handle: a handle in the well, or a label of the field anywhere in the page. Dragged sideways it
+   * steps the number. It keeps a vertical swipe for the page and takes the sideways one.
+   */
+  .stepper-scrub {
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A field that is disabled or read-only steps nothing, so a handle in its well no longer offers to drag. */
+  .stepper:has(.stepper-field:is(:disabled, [readonly])) .stepper-scrub {
+    cursor: inherit;
+  }
+
+  :is(.stepper, .stepper-value)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

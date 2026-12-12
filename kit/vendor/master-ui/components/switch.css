@@ -1,0 +1,174 @@
+/*
+ * Switch: a native checkbox with role="switch", a well whose pearl thumb slides onto ink.
+ * Thumb and track are concentric: the thumb keeps an even 3px from every edge, 2px in the small track.
+ */
+@layer components.ui {
+  .switch {
+    --switch-width: 2.25rem;
+    --switch-height: 1.375rem;
+    --switch-inset: 3px;
+    --switch-thumb: calc(var(--switch-height) - var(--switch-inset) * 2);
+    /* Pressing stretches the thumb toward its travel, like a finger on a physical toggle. */
+    --switch-stretch: 0px;
+    position: relative;
+    flex: none;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    margin: max(0px, calc((1lh - var(--switch-height)) / 2)) 0;
+    padding: 0;
+
+    /*
+     * Beside its words in a check label the track centers on their first line even where it is taller than the
+     * line, as the default and the large track are: it overhangs the line by the difference, instead of
+     * standing on the line's top and leaving the words above its middle.
+     */
+    .check & {
+      margin-block: calc((1lh - var(--switch-height)) / 2);
+    }
+    border: 0;
+    border-radius: 999px;
+    corner-shape: round;
+    background: var(--color-surface-inset);
+    /* The unchecked track doubles its half-pixel contour so it reads on a white sheet. */
+    box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-line-contour);
+    vertical-align: middle;
+    appearance: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, box-shadow;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--easing-glide);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: var(--switch-inset);
+      inset-inline-start: var(--switch-inset);
+      width: calc(var(--switch-thumb) + var(--switch-stretch));
+      height: var(--switch-thumb);
+      border-radius: 999px;
+      corner-shape: round;
+      @apply --surface-thumb;
+      box-shadow: 0 0 0 var(--contour-width) var(--color-line-strong), 0 1px 2px -.5px var(--color-shade-1), 0 2px 4px -1px var(--color-shade-2);
+      transition-property: translate, width;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--easing-glide);
+    }
+
+    /*
+     * Off, under the pointer, the well darkens a step, as a checkbox's and a radio's do. Forced colors keep their
+     * own field, since the switch opts out of them.
+     */
+    @media (hover: hover) and (forced-colors: none) {
+      &:hover:not(:checked, :disabled) {
+        background: var(--color-surface-inset-hover);
+      }
+    }
+
+    &:active:not(:disabled) {
+      --switch-stretch: 3px;
+    }
+
+    &:checked {
+      background: var(--color-surface-inverse);
+      box-shadow: var(--shadow-ink-well);
+
+      &::before {
+        box-shadow: var(--shadow-thumb-on-ink);
+        translate: calc(var(--switch-width) - var(--switch-height) - var(--switch-stretch)) 0;
+        background: linear-gradient(180deg, var(--color-thumb-on-high), var(--color-thumb-on-low));
+      }
+    }
+
+    /* Where words run from the right, on is at the left: the thumb travels the other way. */
+    &:checked:dir(rtl)::before {
+      translate: calc(-1 * (var(--switch-width) - var(--switch-height) - var(--switch-stretch))) 0;
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+    }
+
+    &:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* On touch the track keeps its size and its target grows to 44px around it. */
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc((var(--switch-height) - 2.75rem) / 2) min(0px, calc((var(--switch-width) - 2.75rem) / 2));
+      }
+    }
+
+    &.switch-sm {
+      --switch-width: 1.75rem;
+      --switch-height: 1.125rem;
+      --switch-inset: 2px;
+    }
+
+    &.switch-lg {
+      --switch-width: 2.75rem;
+      --switch-height: 1.625rem;
+    }
+
+    /*
+     * Reduced motion: the thumb does not stretch and does not glide; it stands at its end at once, as a segmented
+     * control's sheet does, and the track's fill still fades between off and on.
+     */
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition-property: none;
+      }
+
+      &:active:not(:disabled) {
+        --switch-stretch: 0px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: Field;
+      box-shadow: inset 0 0 0 1px FieldText;
+
+      &::before {
+        background: FieldText;
+        box-shadow: none;
+      }
+
+      &:checked {
+        background: Highlight;
+        box-shadow: none;
+
+        &::before {
+          background: HighlightText;
+        }
+      }
+
+      &:disabled {
+        opacity: 1;
+        box-shadow: inset 0 0 0 1px GrayText;
+
+        &::before {
+          background: GrayText;
+        }
+      }
+
+      /* On and disabled: the track takes the disabled system color, as a checked checkbox's fill does. */
+      &:checked:disabled {
+        background: GrayText;
+
+        &::before {
+          background: Field;
+        }
+      }
+
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+}

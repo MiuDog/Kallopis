@@ -1,0 +1,485 @@
+/*
+ * Card: a raised sheet with a small structure: media, a header, a body and a footer of actions.
+ * The card is a size container, so its parts follow the room the card is given, not the viewport: the header's
+ * action drops under the words (a button with a label under 24rem, anything under 15rem) while a close stays in
+ * the corner, the footer's buttons stack in a narrow card, and a split card sets its media beside its content
+ * once it is wide enough. Queries measure the card's content box, inside its padding.
+ * Media sits 4px inside, and its corner is the card's corner minus that inset.
+ * A card that is one destination and also holds other controls marks its title's link card-link: the link's
+ * target is stretched over the card, under the description, the body, the action, the close and the footer, so
+ * the words stay selectable and every other control stays its own target.
+ * In a browser without :has(), the links keep their targets and focus rings while the cards stay at rest.
+ */
+@layer components.ui {
+  .card {
+    --card-padding: 1.25rem;
+    --card-radius: var(--radius-surface);
+    --card-media-inset: 4px;
+    --card-title-size: var(--font-size-title);
+    /* The ink line of a card that is chosen or current, over whatever depth the card has: none at rest. */
+    --card-ring: 0 0 0 0 transparent;
+    /*
+     * The width of that line. A card has a contour of its own, so a line as wide as the contour only changed its
+     * color, and in a column of cards the current one was hard to find: the mark is a pixel wider than the contour.
+     */
+    --card-mark: calc(var(--contour-width) + 1px);
+    /* The card's depth, which each state names and the card's shadow draws under the ring; a bare card draws none. */
+    --card-depth: var(--shadow-lifted);
+    --card-media-ratio: 16 / 9;
+    --card-media-radius: calc(var(--card-radius) * var(--corner-scale) - var(--card-media-inset));
+    --surface-color: var(--color-surface-raised);
+    container: card / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: var(--card-padding);
+    border-radius: calc(var(--card-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    @apply --surface-sheet;
+    color: var(--color-text-body);
+    box-shadow: var(--card-ring), var(--card-depth);
+    font-size: var(--font-size-body);
+    line-height: 1.55;
+    text-decoration: none;
+
+    /* One contour and no lift, for cards in a dense list or on a tray. */
+    &.card-flat {
+      --card-depth: var(--shadow-flat);
+      background: var(--color-surface-raised);
+    }
+
+    /* A card that is one link or button: it lifts under the pointer and sinks when pressed, as a button does. */
+    &.card-interactive {
+      --card-lift: calc(-2 * var(--lift));
+      /* On a <button>, the browser's own border, face and type give way to the card's. */
+      margin: 0;
+      border: 0;
+      font-family: inherit;
+      text-align: inherit;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition-property: box-shadow, translate;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      /* The card that is open beside the others has nowhere further to go: it rests under the pointer. */
+      @media (hover: hover) {
+        &:hover:not(:disabled, [aria-disabled="true"], [aria-current="true"]) {
+          --card-depth: var(--shadow-floating);
+          translate: 0 var(--card-lift);
+        }
+      }
+
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        --card-depth: var(--shadow-raised);
+        translate: 0 0;
+        transition-duration: var(--duration-press);
+      }
+
+      /*
+       * Chosen: a card that is a pressed button, one of several that may be picked. It is marked in ink with a
+       * faint echo around the mark, as a chosen choice is; its depth stays the card's own.
+       */
+      &[aria-pressed="true"] {
+        --card-ring: 0 0 0 var(--card-mark) var(--color-text-strong), 0 0 0 calc(var(--card-mark) + 2.5px) color-mix(in oklab, var(--color-text-strong) 12%, transparent);
+      }
+
+      /* Current: the card whose record is open beside the others. The ink mark alone, with no echo. */
+      &[aria-current="true"] {
+        --card-ring: 0 0 0 var(--card-mark) var(--color-text-strong);
+      }
+
+      &:focus-visible {
+        @apply --focus-ring;
+      }
+
+      /* A card that cannot be followed now lies flat in a well, in disabled ink, as a disabled button does. */
+      &:is(:disabled, [aria-disabled="true"]) {
+        --card-depth: var(--shadow-flat);
+        background: var(--color-surface-inset);
+        color: var(--color-text-disabled);
+        cursor: not-allowed;
+
+        /* Chosen and disabled: the mark stays, in the disabled ink and without its echo, as a choice's does. */
+        &[aria-pressed="true"] {
+          --card-ring: 0 0 0 var(--card-mark) var(--color-text-disabled);
+        }
+
+        .card-title, .card-description {
+          color: inherit;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        --card-lift: 0px;
+      }
+    }
+
+    /*
+     * A card whose title is its main link: it lifts while the pointer is over the link's stretched target, not over
+     * a control or the words above it, and the link's focus rings the whole card.
+     */
+    &:has(.card-link) {
+      --card-lift: calc(-2 * var(--lift));
+      transition-property: box-shadow, translate;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      /* What stands over the link's target keeps the pointer: words to select, and controls of its own. */
+      .card-description, .card-action, .card-close, .card-body, .card-footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        --card-lift: 0px;
+      }
+    }
+
+    /* A card whose main link is the current one: the ink mark, on the card the link belongs to and no other. */
+    &:has(.card-link[aria-current="true"]):not(:has(.card .card-link[aria-current="true"])) {
+      --card-ring: 0 0 0 var(--card-mark) var(--color-text-strong);
+    }
+
+    /* A pointer on a nested card's link changes that card's depth only, and a current card rests under it. */
+    @media (hover: hover) {
+      &:has(.card-link:hover):not(:has(.card .card-link:hover), :has(.card-link[aria-current="true"]:hover)) {
+        --card-depth: var(--shadow-floating);
+        translate: 0 var(--card-lift);
+      }
+    }
+
+    &:has(.card-link:active):not(:has(.card .card-link:active)) {
+      --card-depth: var(--shadow-raised);
+      translate: 0 0;
+      transition-duration: var(--duration-press);
+    }
+
+    /*
+     * Bare: the picture and the words alone, with no face, contour or padding, as the works on a portfolio's page
+     * are. The media meets the card's edge and keeps its corner. It has no depth to change, so a bare card that is
+     * a link stays where it is under the pointer and its title takes a quiet link's line instead: none at rest,
+     * a firm one under the pointer, ink when pressed. Disabled, it keeps no well to lie in: its ink says it.
+     */
+    &.card-bare {
+      --card-padding: 0px;
+      --card-media-inset: 0px;
+      --card-lift: 0px;
+      background: none;
+      box-shadow: var(--card-ring);
+
+      &:is(.card-interactive, :has(.card-link)) .card-title {
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: max(1px, .0625em);
+        text-underline-offset: .2em;
+        transition: text-decoration-color var(--duration-quick) var(--easing-glide);
+      }
+
+      @media (hover: hover) {
+        &:is(.card-interactive:hover:not(:disabled, [aria-disabled="true"]), :has(.card-link:hover)) .card-title {
+          text-decoration-color: var(--color-line-mark);
+        }
+      }
+
+      &:is(.card-interactive:active:not(:disabled, [aria-disabled="true"]), :has(.card-link:active)) .card-title {
+        text-decoration-color: currentColor;
+      }
+
+      &.card-interactive:is(:disabled, [aria-disabled="true"]) {
+        background: none;
+      }
+
+      /*
+       * With no face around the words, the ring of the main link turned the card's corner through them. Under the
+       * words it reaches a little past them and turns a control's corner; only the corners over the media turn as
+       * the media does.
+       */
+      &:has(.card-header, .card-body, .card-footer) .card-link::after {
+        inset-block-end: -.375rem;
+        border-end-start-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+        border-end-end-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+      }
+
+      @media (forced-colors: active) {
+        outline: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+
+      /* The hairline is a shadow, which forced colors drop: the chosen and the current card take a firmer outline. */
+      &:is(.card-interactive[aria-pressed="true"], .card-interactive[aria-current="true"], :has(.card-link[aria-current="true"]):not(:has(.card .card-link[aria-current="true"]))) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  /*
+   * The main link may be a <button>, for a card that opens something in place instead of going somewhere: the
+   * browser's border, face, padding and type give way, and it keeps the words' place in the title.
+   */
+  :where(.card-link) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    appearance: none;
+  }
+
+  /*
+   * The main link, on the <a> or the <button> in the title. Its target is a box stretched over the whole card, so
+   * a press on the media, the padding or the title follows it. Its ring belongs to that box and stays on the
+   * nearest card.
+   */
+  .card-link {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: calc(var(--card-radius) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @apply --focus-ring;
+
+        @media (forced-colors: active) {
+          outline-color: Highlight;
+        }
+      }
+    }
+  }
+
+  /* An image or video at the top of the card, finished with a faint inward outline so pale pixels keep an edge. */
+  .card-media {
+    display: block;
+    flex: none;
+    width: calc(100% + (var(--card-padding) - var(--card-media-inset)) * 2);
+    max-width: none;
+    margin: calc(var(--card-media-inset) - var(--card-padding));
+    margin-block-end: 0;
+    border-radius: var(--card-media-radius);
+    corner-shape: var(--corner-shape);
+    aspect-ratio: var(--card-media-ratio);
+    object-fit: cover;
+    background: var(--color-surface-chip);
+    outline: 1px solid var(--color-line-image);
+    outline-offset: -1px;
+  }
+
+  /*
+   * The title and its description, with an optional action at the end of the first line. The words are the
+   * columns the title, the description and the action share; a close stands after them, in a column of its own.
+   */
+  .card-header {
+    display: grid;
+    grid-template-columns: [words-start] minmax(0, 1fr) auto [words-end];
+    gap: .25rem 1rem;
+    align-items: start;
+  }
+
+  .card-title {
+    grid-column: 1;
+    margin: 0;
+    color: var(--color-text-strong);
+    font: var(--font-weight-title, var(--font-weight-control)) var(--card-title-size)/1.4 var(--font-family-title, var(--font-family-sans));
+    font-feature-settings: inherit;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* The description runs under the title and under an action that stands beside the title, to the header's end. */
+  .card-description {
+    grid-column: words;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-secondary);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * A control or a status at the end of the header. It belongs to the title, so it stands beside the title's line
+   * and takes its width from that line alone: a badge a line tall leaves the description the whole header.
+   * Under 15rem of content it moves below the text it belongs to.
+   */
+  .card-action {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+
+    @container card (inline-size < 15rem) {
+      grid-row: auto;
+      grid-column: 1;
+      justify-self: start;
+      margin-block-start: .375rem;
+    }
+  }
+
+  /*
+   * A button there centers on the title's first line, as one in an alert does: it reaches as far above and below
+   * that line as it is taller than it, so it stands beside the title, not hanging below it, and does not deepen
+   * the header. The line is the title's, --card-title-size at 1.4. Under the text, it is a row of its own again.
+   */
+  .card-action.btn, .card-action .btn {
+    margin-block: calc((var(--card-title-size) * 1.4 - var(--btn-height)) / 2);
+
+    @container card (inline-size < 15rem) {
+      margin-block: 0;
+    }
+  }
+
+  .card-action.btn {
+    @container card (inline-size < 15rem) {
+      margin-block-start: .375rem;
+    }
+  }
+
+  /*
+   * A button or a switch is taller than the title's line and reaches under it, so a header that holds one keeps
+   * the description out of its column: the two would meet at the end of the description's first line.
+   */
+  .card-header:has(.card-action.btn, .card-action .btn, .card-action.switch) {
+    .card-description {
+      grid-column: 1;
+    }
+
+    .card-action {
+      grid-row: 1 / span 2;
+
+      @container card (inline-size < 15rem) {
+        grid-row: auto;
+      }
+    }
+  }
+
+  /*
+   * Under 24rem of content a button would leave the description a column of two or three words a line, as on a
+   * phone: the button moves under the words it belongs to, as every action does under 15rem, and the description
+   * takes the header's width. A switch and a square button (a menu, a close) are narrow and stay beside the title:
+   * a close button under the description, at the start, was no longer found where a close is looked for.
+   */
+  .card-header:has(.card-action.btn:not(.btn-square), .card-action .btn:not(.btn-square)) {
+    @container card (inline-size < 24rem) {
+      .card-title, .card-description {
+        grid-column: words;
+      }
+
+      .card-action {
+        grid-row: auto;
+        grid-column: 1;
+        justify-self: start;
+        margin-block-start: .375rem;
+      }
+
+      .card-action.btn, .card-action .btn {
+        margin-block: 0;
+      }
+    }
+  }
+
+  /* Under 15rem every action is below the words, and the title takes the column it left. */
+  .card-header:has(.card-action) {
+    @container card (inline-size < 15rem) {
+      .card-title {
+        grid-column: words;
+      }
+    }
+  }
+
+  /*
+   * A close: a quiet square button that dismisses the card, a tip or a notice the reader can put away. It stands at
+   * the end of the header, after an action, beside the title's first line at every width, since a close is looked
+   * for in the corner; the words never run under it. Its glyph hangs into the padding, as a dialog's close does, so
+   * it lines up with the end of the words below.
+   */
+  .card-header:has(.card-close) {
+    grid-template-columns: [words-start] minmax(0, 1fr) auto [words-end] auto;
+
+    &:not(:has(.card-action)) {
+      grid-template-columns: [words-start] minmax(0, 1fr) [words-end] auto;
+    }
+  }
+
+  .card-close {
+    grid-row: 1;
+    grid-column: -2;
+    align-self: start;
+    justify-self: end;
+  }
+
+  /* As a hanging button does, it may be wider than its column by its hang. */
+  .card-close.btn, .card-close .btn {
+    max-width: calc(100% - var(--btn-hang));
+    margin-block: calc((var(--card-title-size) * 1.4 - var(--btn-height)) / 2);
+    margin-inline-end: var(--btn-hang);
+  }
+
+  .card-body {
+    min-width: 0;
+  }
+
+  /* Actions at the foot of the card. Under 15rem of content they stack at full width, the last one first. */
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-block-start: auto;
+
+    @container card (inline-size < 15rem) {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+
+  /*
+   * Split: from 28rem of content the media stands beside it, 4px inside the card on three sides.
+   * A container cannot restyle itself from its own query, so the media is placed against the card's edge and
+   * the other parts make room for it.
+   */
+  .card-split {
+    --card-split: .4;
+
+    @container card (inline-size >= 28rem) {
+      .card-media {
+        position: absolute;
+        inset-block: var(--card-media-inset);
+        inset-inline-start: var(--card-media-inset);
+        width: calc(100% * var(--card-split) - var(--card-media-inset));
+        height: calc(100% - var(--card-media-inset) * 2);
+        margin: 0;
+        aspect-ratio: auto;
+      }
+
+      .card-header, .card-body, .card-footer {
+        /* The media ends at --card-split of the card's width; a percentage here is of the content box. */
+        margin-inline-start: calc((100% + var(--card-padding) * 2) * var(--card-split));
+      }
+    }
+  }
+
+  :is(.card, .card-media, .card-header, .card-footer)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,518 @@
+/*
+ * Kanban: a board of columns, each a named section that holds a list of items, where an item is moved to
+ * another place in its column or into another column: by dragging its handle, with the keys, or by choosing a
+ * column and a position in the mover.
+ * The board is a row that scrolls across; a column is a tray as wide as --kanban-column-width, never wider than
+ * the board less a peek of the next, and its list scrolls by itself once the column is as tall as the board.
+ * A column's corner is the corner of what it holds plus its inset, and its title starts on the line the
+ * items' words start on. What an item holds is the page's: a card, a badge, an avatar.
+ * Nothing moves while an item is carried. The item stays in its place and fades, a line stands in the gap it
+ * would land in, kanban-item-target before an item or kanban-items-target at the end of a list, and a small
+ * sheet with the item's name follows the pointer in the top layer, clear of every column's clipping, placed
+ * by --kanban-x and --kanban-y at the width --kanban-width. Those three are the only things the behavior
+ * measures and writes. On the release the sheet leaves where it is, at once, and the item, whole again, is what
+ * moves: the sheet holds only the item's name, and sent on to the item's place it slid, a second and smaller
+ * picture of the item, over the item itself.
+ * Without the popover API there is no sheet: the faded item and the line still say what is carried and where.
+ */
+@layer components.ui {
+  .kanban {
+    --kanban-column-width: 17.5rem;
+    --kanban-gap: .75rem;
+    --kanban-inset: .375rem;
+    --kanban-item-gap: .375rem;
+    --kanban-padding: .75rem;
+    --kanban-radius: var(--radius-control-lg);
+    --kanban-marker: var(--color-focus);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--kanban-gap);
+    min-width: 0;
+    min-height: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+
+    /* While an item is carried the cursor is a closed hand wherever the pointer goes, and no text is selected. */
+    &:has(.kanban-handle[aria-pressed="true"]) {
+      cursor: grabbing;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* A card the board holds takes the board's corner and padding, so the column's corner and title follow it. */
+    .card {
+      --card-radius: var(--kanban-radius);
+      --card-padding: var(--kanban-padding);
+    }
+
+    @media (forced-colors: active) {
+      scrollbar-color: auto;
+    }
+  }
+
+  /* A column: a tray that holds its header and its list, as tall as what it holds and never taller than the board. */
+  .kanban-column {
+    --surface-color: var(--color-surface-tray);
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: min(var(--kanban-column-width), 100% - 2rem);
+    min-width: 0;
+    max-height: 100%;
+    border-radius: calc(var(--kanban-radius) * var(--corner-scale) + var(--kanban-inset));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-tray);
+    color: var(--color-text-body);
+    box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-hair), inset 0 1px 2px -1px var(--color-shade-2);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /* The head of a column stays while its list scrolls. Its words start where the items' words start. */
+  .kanban-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: .375rem calc(var(--kanban-inset) + var(--kanban-padding)) .125rem;
+  }
+
+  .kanban-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-secondary);
+    font-weight: var(--font-weight-title, var(--font-weight-control));
+    font-family: var(--font-family-title, inherit);
+    line-height: 1.4;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* The list. It is the one part of a column that scrolls, and it keeps room for the line of a place at its ends. */
+  .kanban-items {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--kanban-item-gap);
+    min-height: 0;
+    margin: 0;
+    padding: var(--kanban-item-gap) var(--kanban-inset) var(--kanban-inset);
+    overflow-y: auto;
+    /* Its end does not move the page under it; a swipe or a wheel across still reaches the board, which scrolls that way. */
+    overscroll-behavior-y: contain;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+
+    @media (forced-colors: active) {
+      scrollbar-color: auto;
+    }
+  }
+
+  .kanban-item {
+    position: relative;
+    flex: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    scroll-margin: var(--kanban-inset);
+    transition-property: opacity;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    /* Carried: it keeps its place and fades, so the reader sees where it came from. */
+    &:has(.kanban-handle[aria-pressed="true"]) {
+      opacity: .45;
+    }
+
+    /* Held by the keys, its handle has focus: it fades less, so the ring around the grip stays plain. */
+    &:has(.kanban-handle[aria-pressed="true"]:focus) {
+      opacity: .7;
+    }
+
+    /* The place before this item: a line in the middle of the gap over it. */
+    &.kanban-item-target::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: calc(var(--kanban-item-gap) / -2 - 1px);
+      height: 2px;
+      border-radius: 1px;
+      background: var(--kanban-marker);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: none;
+    }
+
+    @media (forced-colors: active) {
+      &.kanban-item-target::before {
+        background: Highlight;
+      }
+    }
+  }
+
+  /* An empty list with no well to show keeps its room, and the line of a place is drawn across the middle of it. */
+  .kanban-items-target:not(:has(.kanban-item)) {
+    background: linear-gradient(var(--kanban-marker), var(--kanban-marker)) center / calc(100% - var(--kanban-inset) * 2) 2px no-repeat;
+
+    @media (forced-colors: active) {
+      background-image: linear-gradient(Highlight, Highlight);
+    }
+  }
+
+  /*
+   * An item is carried by any part of it with a mouse, and says so with the hand where a pointer hovers; a
+   * link, a button or a field in it keeps its own cursor and its own press.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .kanban-item:has(.kanban-handle:enabled) {
+      cursor: grab;
+    }
+  }
+
+  /*
+   * A move is drawn by the platform where it can be: the behavior starts a view transition scoped to the board,
+   * each item is named by its own node, and every item glides from where it stood to where it stands. A list is
+   * named too and holds its items' pictures, clipped as the list clips them: an item past the foot of a long
+   * column, or scrolled under its head, stays out of sight on the way. An item that changes column is drawn by
+   * the list it arrives in, so it comes in from that list's edge; the carried sheet has left at the release, so
+   * this is the one picture of it that moves. The names stay inside the board, so a page's own transitions take
+   * the board as one picture.
+   */
+  @supports (view-transition-scope: all) {
+    .kanban {
+      view-transition-scope: all;
+    }
+
+    .kanban-items {
+      view-transition-name: match-element;
+      view-transition-class: kanban-items;
+      view-transition-group: contain;
+    }
+
+    .kanban-item {
+      view-transition-name: match-element;
+      view-transition-class: kanban-item;
+    }
+
+    /*
+     * The board takes no press while the pictures glide, so the glide is quick, the board's own picture with
+     * it: a reader who drops one card and reaches for the next finds it answering.
+     */
+    .kanban::view-transition-group(*),
+    .kanban::view-transition-old(*),
+    .kanban::view-transition-new(*) {
+      animation-duration: var(--duration-quick);
+      animation-timing-function: var(--easing-glide);
+    }
+
+    .kanban::view-transition-group-children(.kanban-items) {
+      overflow: clip;
+    }
+  }
+
+  /*
+   * The place at the end of a list: a line under its last item, in the middle of the gap the item would leave
+   * there. It is drawn by that item, out of flow as the line over an item is, so marking a place never changes
+   * how far the list scrolls: a line that was an item of the list made it 2px longer and moved every item.
+   */
+  .kanban-items-target .kanban-item:nth-last-child(1 of .kanban-item)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--kanban-item-gap) / -2 - 1px);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--kanban-marker);
+    pointer-events: none;
+
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
+  }
+
+  /*
+   * What an empty column shows: a shallow well with a few words, in place of its list. A column that is the
+   * place an item would land in has no gap to draw a line in, so the well takes the marker's ink as a ring.
+   */
+  .kanban-empty {
+    display: none;
+    place-items: center;
+    min-height: 3.5rem;
+    margin: var(--kanban-item-gap) var(--kanban-inset) var(--kanban-inset);
+    padding: .5rem var(--kanban-padding);
+    border-radius: calc(var(--kanban-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-inset);
+    color: var(--color-text-muted);
+    box-shadow: inset 0 0 0 var(--contour-width) var(--color-line-hair);
+    font-size: var(--font-size-secondary);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .kanban-column:not(:has(.kanban-item)):has(.kanban-empty) {
+    .kanban-items {
+      display: none;
+    }
+
+    .kanban-empty:not([hidden]) {
+      display: grid;
+    }
+
+    &:has(.kanban-items-target) .kanban-empty {
+      color: var(--color-text-strong);
+      box-shadow: inset 0 0 0 1.5px var(--kanban-marker);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  /*
+   * An item's two controls, a quiet pair of the same size: the handle, which carries the item, and the button
+   * that opens the mover. Each holds its icon, a grip and two arrows that pass, at 14px; each is 24px and shows
+   * only that icon until the pointer or the keys reach it, and its target is 44px tall on touch without moving it.
+   */
+  .kanban-handle,
+  .kanban-move {
+    --icon-size: .875rem;
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-chip) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: transparent;
+    color: var(--color-text-muted);
+    appearance: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, color;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -.25rem;
+
+      @media (pointer: coarse) {
+        inset: min(-.25rem, calc((100% - 2.75rem) / 2));
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--color-surface-chip);
+        color: var(--color-text-strong);
+      }
+    }
+
+    &:focus-visible {
+      @apply --focus-ring;
+      outline-offset: 0;
+      color: var(--color-text-strong);
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /*
+   * The pair at the end of an item's first line. The two stand close; the pair reaches into the item's padding
+   * by .5rem, as far as the grip's points stand in from its box, so the points meet the edge the words under
+   * them end on and only a hover chip shows past it; and it centers on a line of --kanban-line, a card title's
+   * by default, so it stands beside the first line and does not deepen it.
+   */
+  .kanban-controls {
+    --kanban-line: calc(var(--font-size-title) * 1.4);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .125rem;
+    margin-block: calc((var(--kanban-line) - 1.5rem) / 2);
+    margin-inline-end: -.5rem;
+  }
+
+  /*
+   * The two stand .125rem apart, so on the side where they meet each target stops halfway: a target that reached
+   * its full depth there lay over the other button, and a press on the edge of one answered as the other.
+   */
+  .kanban-controls:has(.kanban-handle) .kanban-move::after {
+    inset-inline-end: -.0625rem;
+  }
+
+  .kanban-controls:has(.kanban-move) .kanban-handle::after {
+    inset-inline-start: -.0625rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kanban-item:hover .kanban-move,
+    .kanban-item:focus-within .kanban-move,
+    .kanban-move[aria-expanded="true"] {
+      opacity: 1;
+    }
+  }
+
+  .kanban-handle {
+    cursor: grab;
+    /* A drag that starts on the grip never scrolls; the rest of the item still does. */
+    touch-action: none;
+
+    /* Carried: the grip sits in a well, as a pressed button does. */
+    &[aria-pressed="true"] {
+      background: var(--color-surface-inset);
+      color: var(--color-text-strong);
+      box-shadow: var(--shadow-pressed);
+      cursor: grabbing;
+    }
+  }
+
+  .kanban-move {
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /*
+     * Where a pointer hovers, the way to move without a drag waits out of sight until the pointer or the keys
+     * are on its item: a board of cards then shows one grip to a card, not a pair. While the mover it opened is
+     * open (aria-expanded, which the behavior writes) it stays, so the mover is never anchored to nothing. A finger
+     * has no hover, so on a touch screen it is always drawn.
+     */
+    @media (hover: hover) and (pointer: fine) {
+      opacity: 0;
+      transition-property: background-color, color, opacity;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: background-color, color;
+      }
+    }
+  }
+
+  /*
+   * The carried item's name on a small raised sheet, in the top layer, where no column clips it. It is a manual
+   * popover the behavior shows; it stands at the viewport's corner and --kanban-x and --kanban-y carry it to the
+   * pointer, with no easing between the two. On the release it leaves where it is, in the time of a press.
+   */
+  .kanban-preview {
+    display: none;
+    position: fixed;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    width: var(--kanban-width, 16rem);
+    max-width: calc(100vw - 1rem);
+    margin: 0;
+    /*
+     * The room under the words is a clear border, not padding: the clamp cuts at the padding's edge, and an
+     * engine that still paints the line after the last showed the top of it in padding there.
+     */
+    padding: .625rem var(--kanban-padding, .75rem) 0;
+    border: 0;
+    border-block-end: .625rem solid transparent;
+    border-radius: calc(var(--kanban-radius, var(--radius-control-lg)) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: hidden;
+    @apply --surface-sheet;
+    color: var(--color-text-strong);
+    box-shadow: var(--shadow-floating);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-control);
+    line-height: 1.4;
+    translate: var(--kanban-x, 0px) var(--kanban-y, 0px);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: translate;
+
+    @supports selector(:popover-open) {
+      opacity: 0;
+      transition-property: opacity, overlay, display;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+      transition-behavior: allow-discrete;
+
+      &:popover-open {
+        display: -webkit-box;
+        opacity: 1;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+
+    /* Released: it leaves in the time of a press, so the item that now moves is never seen twice. */
+    &.kanban-preview-landing {
+      transition-duration: var(--duration-press);
+    }
+
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  /* The mover: the form of a popover where a column and a position are chosen, for a hand that does not drag. */
+  .kanban-mover {
+    display: grid;
+    gap: .75rem;
+    width: 15rem;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* The mover's buttons stand at its end, the one that moves last. */
+  .kanban-mover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
+  }
+
+  /* What the status region says is for assistive technology: it takes no room. */
+  .kanban-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :is(
+    .kanban, .kanban-column, .kanban-header, .kanban-items, .kanban-empty, .kanban-handle,
+    .kanban-move, .kanban-controls, .kanban-preview, .kanban-mover, .kanban-mover-actions
+  )[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,127 @@
+/*
+ * Bullets: a list in running text, with its markers hung in a column of their own.
+ * The list and its markers take the ink of the text they stand in, so it reads on a page, a card and an ink
+ * surface alike. A marker is a small dot; with bullets-check it is a check, for what is included; with
+ * bullets-numbered each item counts itself in tabular figures. The marker stands on the first line of its
+ * item, however the text wraps, and the text of every item starts on one edge.
+ * An item that is bullets-off is what is not included: a short dash in place of its marker and quieter words.
+ * Say so in words as well, for a reader who sees neither.
+ * Geometry: a 16px marker column, 10px from the text, and 8px between items.
+ */
+@layer components.ui {
+  /* A list's own margins and indent go with no weight, so a part the list is also (a card-body) keeps its place. */
+  :where(.bullets) {
+    margin: 0;
+    padding: 0;
+  }
+
+  .bullets {
+    --bullets-marker: 1rem;
+    --bullets-gap: .5rem;
+    display: grid;
+    gap: var(--bullets-gap);
+    min-width: 0;
+    list-style: none;
+    /* The closest list supplies the mark, including when different kinds of list nest. */
+    --bullets-mark-content: '';
+    --bullets-native-inset: 0px;
+    --bullets-mark-size: .3125rem;
+    --bullets-mark-inset: calc((var(--bullets-marker) - var(--bullets-mark-size)) / 2);
+    --bullets-mark-radius: 999px;
+    --bullets-mark-fill: color-mix(in oklab, currentColor 45%, transparent);
+    --bullets-mark-mask: none;
+    /* The ink of what is not included: 78% of the text it stands in. In a list that is set in a quiet ink already, set it to currentColor. */
+    --bullets-off-ink: color-mix(in oklab, currentColor 78%, transparent);
+
+    /* A list inside an item stands a little apart from the words over it. */
+    & & {
+      margin-block-start: var(--bullets-gap);
+    }
+
+    &.bullets-check {
+      --bullets-mark-size: .875rem;
+      --bullets-mark-inset: 0;
+      --bullets-mark-radius: 0;
+      --bullets-mark-fill: currentColor;
+      --bullets-mark-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8L6.3532 11.3532A0.2 0.2 0 0 0 6.6412 11.3479L13 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &.bullets-numbered {
+      --bullets-marker: 1.25rem;
+      --bullets-mark-content: none;
+      --bullets-native-inset: var(--bullets-marker);
+      padding-inline-start: var(--bullets-native-inset);
+      list-style-type: decimal;
+    }
+  }
+
+  /* One item: the marker in its column, the words beside it. */
+  .bullets-item {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: calc(var(--bullets-marker) + .625rem - var(--bullets-native-inset));
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+
+    /* The native marker reads start, reversed and value on the first paint. */
+    &::marker {
+      color: color-mix(in oklab, currentColor 78%, transparent);
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-family-figures, inherit);
+    }
+
+    &::before {
+      content: var(--bullets-mark-content);
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: var(--bullets-mark-inset);
+      width: var(--bullets-mark-size);
+      height: var(--bullets-mark-size);
+      margin-block: calc((1lh - var(--bullets-mark-size)) / 2);
+      border-radius: var(--bullets-mark-radius);
+      background: var(--bullets-mark-fill);
+      mask: var(--bullets-mark-mask);
+    }
+
+    /* The system's ink, written on the mark itself, so a list that gives its markers an accent keeps them in forced colors. */
+    @media (forced-colors: active) {
+      &::before {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * Not included: a dash where the marker was, and quieter words. They are still words to read: at 78% of the body
+   * ink they keep 4.5:1 on a raised face in both themes, where 62% fell to about 3.3:1.
+   */
+  .bullets .bullets-item.bullets-off {
+    list-style-type: none;
+    color: var(--bullets-off-ink);
+
+    &::before {
+      content: '';
+      inset-inline-start: calc((var(--bullets-marker) - .5rem) / 2 - var(--bullets-native-inset));
+      width: .5rem;
+      /* A whole pixel count: a 1.5px dash on a fractional line snapped to one device row on one item and two on the next. */
+      height: 2px;
+      margin-block: calc((1lh - 2px) / 2);
+      border-radius: 999px;
+      background: currentColor;
+      mask: none;
+    }
+
+    /* The dash's current color would be forced to the canvas and vanish: it takes the quiet system color. */
+    @media (forced-colors: active) {
+      &::before {
+        background: GrayText;
+      }
+    }
+  }
+
+  .bullets[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

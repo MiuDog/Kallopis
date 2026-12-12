@@ -1,0 +1,409 @@
+/*
+ * Listbox: a list of options to choose from, the surface a combobox and a command palette open.
+ * The stylesheet draws every state from ARIA and leaves the behavior to the script that drives it:
+ * aria-selected marks the active option, the one the arrow keys are on; aria-checked marks a chosen value
+ * with a check. In the flow of the page it is a plain list; with the popover attribute it is a floating
+ * sheet placed against its anchor, whose corner is a row's corner plus its 4px inset.
+ * An option follows one alignment: its icon, its words and its end center on one another, which holds while the
+ * words are a title and one line under it, a description or a path. With an excerpt, a passage of up to two
+ * lines, the option turns to its first line: the icon and the end stand beside the title and the rest runs
+ * under it. A match in an option is a mark, in the title's ink and weight so it is found in a muted line too.
+ */
+@layer components.ui {
+  .listbox {
+    --listbox-inset: 4px;
+    --listbox-option-radius: var(--radius-control-sm);
+    min-width: 0;
+    margin: 0;
+    padding: var(--listbox-inset);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--color-text-strong);
+    font: 400 var(--font-size-control)/1.2 var(--font-family-sans);
+    font-feature-settings: inherit;
+    /* A label, a description or a query echoed in the empty state wraps rather than scroll the list sideways. */
+    overflow-wrap: anywhere;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+
+    /*
+     * The list holds focus while aria-activedescendant moves through it: the active row shows where, with the
+     * ink outline the keys leave inside a row, so it never reads as a row under the pointer.
+     */
+    &:focus-visible {
+      outline: none;
+
+      .listbox-option[aria-selected="true"] {
+        outline: 2px solid var(--color-focus);
+        outline-offset: -2px;
+      }
+    }
+
+    /*
+     * Until an option is active (the script has not run yet, a press gave the list focus, or every option is
+     * filtered out) the list itself shows that it holds the keys.
+     */
+    &:focus-visible:not(:has(.listbox-option[aria-selected="true"]:not([hidden]))) {
+      @apply --focus-ring;
+    }
+
+    /* Floating: opened with showPopover() by the script that owns the field. */
+    &[popover] {
+      --surface-color: var(--color-surface-floating);
+      min-width: 11rem;
+      max-width: min(24rem, calc(100vw - 1rem));
+      max-height: min(20rem, 60dvh);
+      border: 0;
+      border-radius: calc(var(--listbox-option-radius) * var(--corner-scale) + var(--listbox-inset));
+      corner-shape: var(--corner-shape);
+      background: var(--color-surface-floating);
+      box-shadow: var(--shadow-floating);
+      transform-origin: top;
+      @apply --anchored;
+      @apply --pop;
+    }
+
+    @media (forced-colors: active) {
+      &[popover] {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+      }
+    }
+  }
+
+  /* An option: role="option" on any element. */
+  .listbox-option {
+    --icon-size: 1rem;
+    --icon-offset: -.0625rem;
+    --icon-color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 2rem;
+    padding: .25rem .5rem;
+    border-radius: calc(var(--listbox-option-radius) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    outline: none;
+    color: var(--color-text-strong);
+    scroll-margin: var(--listbox-inset);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* A script filters by setting hidden; a display on this rule would otherwise bring the option back. */
+    &[hidden] {
+      display: none;
+    }
+
+    /* A row answers at once: no fade between rows as the pointer or the keys travel. */
+    @media (hover: hover) {
+      &:hover:not([aria-disabled="true"]) {
+        --icon-color: currentColor;
+        background: var(--color-surface-chip);
+      }
+    }
+
+    /* Pressed: a step deeper than the pointer's tone. */
+    &:active:not([aria-disabled="true"]) {
+      background: var(--color-surface-inset-hover);
+    }
+
+    &[aria-selected="true"] {
+      --icon-color: currentColor;
+      background: var(--color-surface-chip);
+    }
+
+    /* With real focus on the option, the ink outline says so. */
+    &:focus-visible {
+      --icon-color: currentColor;
+      background: var(--color-surface-chip);
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    &[aria-disabled="true"] {
+      --icon-color: currentColor;
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    /* A checkable option keeps room for its mark at the end, so nothing moves when it is chosen. */
+    &[aria-checked]::after {
+      content: '';
+      flex: none;
+      width: 14px;
+      height: 14px;
+      margin-inline-start: auto;
+      opacity: 0;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8L6.3532 11.3532A0.2 0.2 0 0 0 6.6412 11.3479L13 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /* Beside something at the end of the option, the mark follows it: only one of the two is pushed to the end. */
+    &[aria-checked]:has(.listbox-end)::after {
+      margin-inline-start: 0;
+    }
+
+    &[aria-checked="true"]::after {
+      opacity: 1;
+    }
+
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+
+    @media (forced-colors: active) {
+      /*
+       * A lit row is kept out of forced colors, and so is what it holds: a shortcut's keycaps would keep the theme's
+       * muted ink on Highlight, where it cannot be read. They take the row's system ink, as the words beside them do.
+       */
+      &:is(:focus-visible, [aria-selected="true"]):not([aria-disabled="true"]) {
+        --kbd-ink: currentColor;
+        --kbd-line: currentColor;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+
+      /* Only a pointer that hovers lights a row: a tap would leave it lit on a touch screen. */
+      @media (hover: hover) {
+        &:hover:not([aria-disabled="true"]) {
+          --kbd-ink: currentColor;
+          --kbd-line: currentColor;
+          background: Highlight;
+          color: HighlightText;
+          forced-color-adjust: none;
+        }
+      }
+
+      &[aria-disabled="true"] {
+        color: GrayText;
+      }
+
+      /* The check is a fill cut by a mask: kept out of forced colors, it takes the row's system ink. */
+      &::after {
+        forced-color-adjust: none;
+        background: currentColor;
+      }
+    }
+  }
+
+  /* A title with a line under it, for an option that needs a sentence. */
+  .listbox-body {
+    display: grid;
+    flex: 1 1 0;
+    gap: .125rem;
+    min-width: 0;
+    padding-block: .125rem;
+  }
+
+  .listbox-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /*
+   * Where an option is: the steps of a path on one line under the title, a chevron between them. They are not
+   * links (an option is one target), so this is not a breadcrumb. The line never wraps: its steps give way
+   * together and end in an ellipsis.
+   */
+  .listbox-path {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .listbox-crumb {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:not(:first-child)::before {
+      content: '';
+      display: inline-block;
+      width: .75rem;
+      height: .75rem;
+      margin-inline: .125rem;
+      background: var(--color-text-disabled);
+      vertical-align: -.125rem;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    &:dir(rtl)::before {
+      scale: -1 1;
+    }
+  }
+
+  /*
+   * A passage under an option's words, where a search shows what it matched: two lines at most, then an ellipsis.
+   * Without line-clamp the passage runs to its end.
+   */
+  .listbox-excerpt {
+    display: -webkit-box;
+    margin: .125rem 0 0;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-caption);
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  /*
+   * An icon names the option, so it stands on the title's line whatever the body holds under it: a description,
+   * a path or an excerpt. Centred on two lines it sat between the title and the line under, beside neither, and a
+   * list that mixes results with and without an excerpt showed its icons at two heights. A picture, an avatar or
+   * a thumbnail, is as tall as the two lines and still centers on them, and so does an icon-frame: the icon it
+   * holds, and one in the words, keep the places their own parts give them.
+   */
+  .listbox-option:has(.listbox-body) {
+    /* The title's line and the body's padding, in rem: the end reads it at its own smaller size. */
+    --listbox-line: calc(var(--font-size-control) * 1.2 + .25rem);
+
+    .icon:not(.icon-frame .icon, .listbox-body .icon) {
+      align-self: start;
+      margin-block: calc((var(--listbox-line) - var(--icon-size)) / 2);
+    }
+  }
+
+  /*
+   * Centering reads as one row for a title and a line under it. An excerpt makes the words taller than that, so
+   * the option turns to its first line: the icon, the end and the check stand beside the title, each in a box
+   * as tall as the title's line with the body's own padding, and the row keeps a little more room around it.
+   */
+  .listbox-option:has(.listbox-excerpt) {
+    align-items: start;
+    padding-block: .375rem;
+
+    .listbox-end {
+      min-height: var(--listbox-line);
+    }
+
+    &[aria-checked]::after {
+      margin-block: calc((var(--listbox-line) - 14px) / 2);
+    }
+  }
+
+  /*
+   * A result's title leads smaller lines, so it takes a control's weight and they do not. A list of results
+   * keeps one weight whether or not a result has a passage to show.
+   */
+  .listbox-option:has(.listbox-path, .listbox-excerpt) {
+    font-weight: var(--font-weight-control);
+
+    :is(.listbox-description, .listbox-path, .listbox-excerpt, .listbox-end) {
+      font-weight: 400;
+    }
+  }
+
+  /* A match: the title's ink and a control's weight over the wash, so it is found at a glance in a muted line. */
+  .listbox-option .mark {
+    --mark-weight: var(--font-weight-control);
+  }
+
+  .listbox-option:not([aria-disabled="true"]) .mark {
+    --mark-ink: var(--color-text-strong);
+  }
+
+  /* A shortcut or a hint at the end of an option. */
+  .listbox-end {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .25rem;
+    margin-inline-start: auto;
+    padding-inline-start: 1rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  /* Secondary ink must follow the system-selected foreground, including on highlighted options. */
+  @media (forced-colors: active) {
+    :is(.listbox-description, .listbox-path, .listbox-excerpt, .listbox-end) {
+      color: inherit;
+    }
+
+    /* The chevron is a fill cut by a mask: it takes the row's system ink, as the check does. */
+    .listbox-crumb:not(:first-child)::before {
+      forced-color-adjust: none;
+      background: currentColor;
+    }
+  }
+
+  /* A group: role="group" around a caption and its options. With every option filtered out, it steps aside. */
+  .listbox-group:not(:has(.listbox-option:not([hidden]))) {
+    display: none;
+  }
+
+  /*
+   * A quiet caption over a group of options. It belongs to the options under it: the room above parts its group from
+   * the one before, and the room below is small, so the caption reads with the options it leads. The first group still
+   * shown, or one after a separator, has nothing to part from or a hairline that does it, and keeps a little room.
+   * Without :nth-child(of), the first group keeps the larger room.
+   */
+  .listbox-label {
+    margin: 0;
+    padding: .75rem .5rem .25rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    user-select: none;
+    -webkit-user-select: none;
+
+    .listbox-separator + .listbox-group & {
+      padding-block-start: .375rem;
+    }
+
+    .listbox-group:nth-child(1 of .listbox-group:has(.listbox-option:not([hidden]))) & {
+      padding-block-start: .375rem;
+    }
+  }
+
+  /* A hairline between groups, running to the list's edges. */
+  .listbox-separator {
+    height: 1px;
+    margin: var(--listbox-inset) calc(-1 * var(--listbox-inset));
+    border: 0;
+    background: var(--color-line-hair);
+
+    /* Forced colors repaint the background as the canvas; a system color keeps the rule. */
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+
+  /* What the list says when nothing matches. It shows by itself once every option is hidden. */
+  .listbox-empty {
+    margin: 0;
+    padding: 1.5rem .75rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .listbox:has(.listbox-option:not([hidden])) .listbox-empty {
+    display: none;
+  }
+
+  /* A caption or a rule with no visible option left under its list has nothing to introduce. */
+  .listbox:not(:has(.listbox-option:not([hidden]))) :is(.listbox-label, .listbox-separator) {
+    display: none;
+  }
+
+  :is(.listbox-option, .listbox-body, .listbox-path, .listbox-excerpt, .listbox-end)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

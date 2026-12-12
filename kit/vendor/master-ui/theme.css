@@ -1,0 +1,777 @@
+/*
+ * Master UI theme: Moonstone / Obsidian.
+ *
+ * One light source above and slightly left. Light mode is moonstone, a clean zinc pearl;
+ * dark mode is obsidian, a zinc-95 glass whose surfaces step apart and keep a legible edge.
+ * Every surface is a step on one ladder: base (canvas) → tray → raised (sheet) → floating;
+ * an inset (well) sits below its surroundings. Edges are soft: a half-pixel contour, a short fading shadow
+ * and corners that nest and, where the browser can draw them, turn with continuous curvature. Neutrals are the preset's zinc (hue 265, chroma under .003);
+ * lines and shadows carry no hue of their own. The interface is monochrome: hue marks status only,
+ * and the brand color is kept for one moment per view.
+ *
+ * Tokens use the Master CSS preset vocabulary, so markup can compose the same materials:
+ * bg-surface-raised, b-line-contour, shadow-raised, fg-text-muted …
+ */
+@theme {
+  /* Surfaces */
+  --color-surface-base: light-dark(oklch(98.6% .0008 265), oklch(19.4% .0019 265));
+  --color-surface-tray: light-dark(oklch(96% .0012 265), oklch(17.4% .0018 265));
+  --color-surface-raised: light-dark(oklch(100% 0 none), oklch(24.2% .0022 265));
+  --color-surface-raised-low: light-dark(oklch(99.3% .0005 265), oklch(22.8% .0021 265));
+  --color-surface-inset: light-dark(oklch(96.6% .0011 265), oklch(16.4% .0017 265));
+  --color-surface-inset-hover: light-dark(oklch(95.8% .0012 265), oklch(15.4% .0016 265));
+  --color-surface-floating: light-dark(oklch(100% 0 none), oklch(26.4% .0024 265));
+  --color-surface-chip: light-dark(oklch(96.5% .0011 265), oklch(100% 0 none / .07));
+  --color-surface-inverse: light-dark(oklch(22% .0022 265), oklch(95% .0012 265));
+  --color-surface-scrim: light-dark(oklch(18% 0 none / .2), oklch(0% 0 none / .55));
+
+  /*
+   * Lines: neutral ink on moonstone, white on obsidian, where each step is a little firmer so edges stay legible.
+   * hair and divider are 1px rules. contour, strong and mark are tuned for half-pixel rings: one device pixel on
+   * a dense screen, so an edge is found by its light and shadow before its line.
+   */
+  --color-line-hair: light-dark(oklch(22% .002 265 / .065), oklch(100% 0 none / .075));
+  --color-line-contour: light-dark(oklch(22% .002 265 / .12), oklch(100% 0 none / .14));
+  --color-line-divider: light-dark(oklch(22% .002 265 / .12), oklch(100% 0 none / .13));
+  --color-line-strong: light-dark(oklch(22% .002 265 / .2), oklch(100% 0 none / .23));
+  --color-line-mark: light-dark(oklch(22% .002 265 / .32), oklch(100% 0 none / .36));
+  --color-line-subtle: var(--color-line-hair);
+  --color-line-control: var(--color-line-strong);
+  /* The ink of a texture: points and hairlines drawn across a face, which read as a tone before they read as lines. */
+  --color-texture: var(--color-line-strong);
+
+  /* Text: a soft ink, never pure black or white. */
+  --color-text-strong: light-dark(oklch(21% .0022 265), oklch(95% .0012 265));
+  --color-text-body: light-dark(oklch(39.8% .0028 265), oklch(80% .0025 265));
+  --color-text-muted: light-dark(oklch(48.6% .003 265), oklch(68.6% .0028 265));
+  --color-text-disabled: light-dark(oklch(68.6% .0028 265), oklch(48.6% .003 265));
+  --color-text-inverse: light-dark(oklch(98.6% .0008 265), oklch(19.4% .0019 265));
+  --color-focus: light-dark(oklch(24.6% .0022 265), oklch(93.2% .0015 265));
+  /* The soft halo a focused field wears outside its contour. */
+  --color-focus-halo: light-dark(oklch(22% .002 265 / .09), oklch(100% 0 none / .11));
+
+  /* Light: the edge a raised face catches, the lip under a recess, and five falling shades. */
+  --color-highlight: light-dark(oklch(100% 0 none / .95), oklch(100% 0 none / .07));
+  --color-lip: light-dark(oklch(100% 0 none / .9), oklch(100% 0 none / .04));
+  --color-shade-1: light-dark(oklch(18% 0 none / .06), oklch(0% 0 none / .55));
+  --color-shade-2: light-dark(oklch(18% 0 none / .045), oklch(0% 0 none / .4));
+  --color-shade-3: light-dark(oklch(18% 0 none / .035), oklch(0% 0 none / .34));
+  --color-shade-4: light-dark(oklch(18% 0 none / .035), oklch(0% 0 none / .3));
+  --color-shade-5: light-dark(oklch(18% 0 none / .03), oklch(0% 0 none / .28));
+
+  /*
+   * Ink: a face filled with the inverse color. A sheet of ink falls from high to low like a raised sheet;
+   * a control of ink (the primary button) has a rounder fall and its own faces for hover and press.
+   * The line of light on its top edge and the hairline around it are the same on every ink face, from a
+   * checked checkbox to a sent message.
+   */
+  --color-surface-inverse-high: light-dark(oklch(27% .0026 265), oklch(98% .001 265));
+  --color-surface-inverse-low: light-dark(oklch(20% .0022 265), oklch(93% .0018 265));
+  --color-ink-high: light-dark(oklch(31% .0026 265), oklch(98.8% 0 none));
+  --color-ink-low: light-dark(oklch(20.5% .003 265), oklch(92% .0032 265));
+  --color-ink-high-hover: light-dark(oklch(35% .0028 265), oklch(100% 0 none));
+  --color-ink-low-hover: light-dark(oklch(23% .0034 265), oklch(94.5% .003 265));
+  --color-ink-pressed: light-dark(oklch(19% .003 265), oklch(88% .0035 265));
+  --color-ink-highlight: light-dark(oklch(100% 0 none / .28), oklch(100% 0 none));
+  --color-ink-edge: light-dark(oklch(15% .003 265), oklch(0% 0 none / .5));
+  /* A tip is ink on moonstone and a lighter slab on obsidian, so it never glares in the dark. */
+  --color-surface-tip: light-dark(var(--color-surface-inverse), oklch(33% .0026 265));
+
+  /* A toned face (brand, a destructive confirmation) catches the same light, whatever its hue. */
+  --color-tone-highlight: oklch(100% 0 none / .5);
+  --color-tone-highlight-soft: oklch(100% 0 none / .14);
+
+  /* The pearl thumb of a switch, a slider and a comparison: white in both themes, grey-black on a pearl track. */
+  --color-thumb-high: oklch(100% 0 none);
+  --color-thumb-low: oklch(96.5% .0011 265);
+  --color-thumb-on-high: light-dark(oklch(100% 0 none), oklch(26% .0024 265));
+  --color-thumb-on-low: light-dark(oklch(96.5% .0011 265), oklch(20% .002 265));
+
+  /*
+   * Pictures and arbitrary colors. An image takes an inward line so it never bleeds into the surface; a color
+   * a page supplies (a swatch) takes an edge and a line of light that read on any hue. What is drawn over a
+   * picture (the line and grip of a comparison) is white with a dark shade, in both themes.
+   */
+  --color-line-image: light-dark(oklch(0% 0 none / .08), oklch(100% 0 none / .08));
+  --color-line-image-strong: light-dark(oklch(0% 0 none / .1), oklch(100% 0 none / .1));
+  --color-line-on-color: light-dark(oklch(0% 0 none / .16), oklch(100% 0 none / .2));
+  --color-highlight-on-color: oklch(100% 0 none / .18);
+  --color-on-image: oklch(100% 0 none);
+  --color-on-image-shade: oklch(0% 0 none / .2);
+  /* The part of a picture left out of a crop: dimmed, the same in both themes, so the crop reads as lit. */
+  --color-image-dim: oklch(0% 0 none / .55);
+  /*
+   * A moving picture: the dark field a video stands on before it loads and around its letterbox, and the shade
+   * that rises from the frame's lower edge under the controls drawn over it. Dark in both themes, as a screen is.
+   */
+  --color-surface-media: oklch(13% .002 265);
+  --color-on-image-scrim: oklch(0% 0 none / .62);
+
+  /* A highlighter stroke, its underline form, and the light that passes over a skeleton. */
+  --color-mark: light-dark(oklch(22% .002 265 / .1), oklch(100% 0 none / .16));
+  --color-mark-underline: light-dark(oklch(22% .002 265 / .14), oklch(100% 0 none / .22));
+  --color-sheen: light-dark(oklch(100% 0 none / .75), oklch(100% 0 none / .06));
+
+  /* Status: the only hues in the interface, always paired with words. */
+  --color-info: light-dark(oklch(53% .2 262), oklch(76% .12 258));
+  --color-success: light-dark(oklch(52% .12 150), oklch(78% .12 150));
+  --color-warning: light-dark(oklch(62% .15 62), oklch(82% .13 80));
+  --color-danger: light-dark(oklch(54% .17 25), oklch(74% .14 22));
+
+  /*
+   * Category: the identity of a piece of data (a project, a calendar, a label), never a status. Each of the
+   * preset's named palettes gives four roles: a tinted surface, the text that reads on it, a decorative line and a
+   * mark for a dot or a bar. Every hue sits at one lightness per role, so no category shouts over another, and
+   * each role clears its contrast on its own surface and on the base and raised faces: text 4.5:1, a mark 3:1.
+   * Red here names a category; a danger is --color-danger. Components read these through --category-surface,
+   * --category-text, --category-line and --category-mark, which a category-<name> class sets for what it holds.
+   */
+  /* category:start (written by scripts/category.ts) */
+  --color-category-stone-surface: light-dark(oklch(96.2% .0081 72), oklch(27.5% .0081 72));
+  --color-category-stone-text: light-dark(oklch(47% .0249 72), oklch(86.5% .0203 72));
+  --color-category-stone-line: light-dark(oklch(55% .0365 72 / .3), oklch(80% .0291 72 / .3));
+  --color-category-stone-mark: light-dark(oklch(63.3% .0444 72), oklch(75% .0392 72));
+  --color-category-gray-surface: light-dark(oklch(96.2% 0 none), oklch(27.5% 0 none));
+  --color-category-gray-text: light-dark(oklch(47% 0 none), oklch(86.5% 0 none));
+  --color-category-gray-line: light-dark(oklch(55% 0 none / .3), oklch(80% 0 none / .3));
+  --color-category-gray-mark: light-dark(oklch(63% 0 none), oklch(75% 0 none));
+  --color-category-zinc-surface: light-dark(oklch(96.2% .0005 265), oklch(27.5% .0005 265));
+  --color-category-zinc-text: light-dark(oklch(47% .0024 265), oklch(86.5% .0018 265));
+  --color-category-zinc-line: light-dark(oklch(55% .0027 265 / .3), oklch(80% .0021 265 / .3));
+  --color-category-zinc-mark: light-dark(oklch(63% .0029 265), oklch(75% .0026 265));
+  --color-category-neutral-surface: light-dark(oklch(96.2% .0054 273), oklch(27.5% .0054 273));
+  --color-category-neutral-text: light-dark(oklch(47% .022 273), oklch(86.5% .0138 273));
+  --color-category-neutral-line: light-dark(oklch(55% .0266 273 / .3), oklch(80% .0177 273 / .3));
+  --color-category-neutral-mark: light-dark(oklch(63% .0279 273), oklch(75% .0225 273));
+  --color-category-slate-surface: light-dark(oklch(96.2% .0161 263.4), oklch(27.5% .0171 263.4));
+  --color-category-slate-text: light-dark(oklch(47% .0674 263.4), oklch(86.5% .0343 263.4));
+  --color-category-slate-line: light-dark(oklch(55% .0849 263.4 / .3), oklch(80% .0463 263.4 / .3));
+  --color-category-slate-mark: light-dark(oklch(63% .0821 263.4), oklch(75% .0665 263.4));
+  --color-category-brown-surface: light-dark(oklch(96.2% .0171 32.5), oklch(27.5% .0216 32.5));
+  --color-category-brown-text: light-dark(oklch(47% .096 32.5), oklch(86.5% .0637 32.5));
+  --color-category-brown-line: light-dark(oklch(55% .108 32.5 / .3), oklch(80% .0982 32.5 / .3));
+  --color-category-brown-mark: light-dark(oklch(64.3% .12 32.5), oklch(75% .1188 32.5));
+  --color-category-orange-surface: light-dark(oklch(96.2% .0174 36.7), oklch(27.5% .043 36.7));
+  --color-category-orange-text: light-dark(oklch(47% .15 36.7), oklch(86.5% .0714 36.7));
+  --color-category-orange-line: light-dark(oklch(55% .1781 36.7 / .3), oklch(80% .1125 36.7 / .3));
+  --color-category-orange-mark: light-dark(oklch(65.3% .2 36.7), oklch(75% .1478 36.7));
+  --color-category-amber-surface: light-dark(oklch(96.2% .0254 71.1), oklch(27.5% .0321 56.1));
+  --color-category-amber-text: light-dark(oklch(47% .1104 56.1), oklch(86.5% .1 71.1));
+  --color-category-amber-line: light-dark(oklch(55% .1137 71.1 / .3), oklch(80% .1537 71.1 / .3));
+  --color-category-amber-mark: light-dark(oklch(63.8% .1318 71.1), oklch(75% .155 71.1));
+  --color-category-yellow-surface: light-dark(oklch(96.2% .036 94.6), oklch(27.5% .0373 79.6));
+  --color-category-yellow-text: light-dark(oklch(47% .0878 79.6), oklch(86.5% .1 94.6));
+  --color-category-yellow-line: light-dark(oklch(55% .1084 94.6 / .3), oklch(80% .1503 94.6 / .3));
+  --color-category-yellow-mark: light-dark(oklch(63% .1242 94.6), oklch(75% .1478 94.6));
+  --color-category-lime-surface: light-dark(oklch(96.2% .036 133.9), oklch(27.5% .0407 133.9));
+  --color-category-lime-text: light-dark(oklch(47% .1199 133.9), oklch(86.5% .1 133.9));
+  --color-category-lime-line: light-dark(oklch(55% .1514 133.9 / .3), oklch(80% .17 133.9 / .3));
+  --color-category-lime-mark: light-dark(oklch(61.5% .1692 133.9), oklch(75% .17 133.9));
+  --color-category-green-surface: light-dark(oklch(96.2% .036 142.5), oklch(27.5% .045 142.5));
+  --color-category-green-text: light-dark(oklch(47% .1279 142.5), oklch(86.5% .1 142.5));
+  --color-category-green-line: light-dark(oklch(55% .1684 142.5 / .3), oklch(80% .17 142.5 / .3));
+  --color-category-green-mark: light-dark(oklch(61% .1993 142.5), oklch(75% .17 142.5));
+  --color-category-beryl-surface: light-dark(oklch(96.2% .036 155.4), oklch(27.5% .0379 155.4));
+  --color-category-beryl-text: light-dark(oklch(47% .0989 155.4), oklch(86.5% .1 155.4));
+  --color-category-beryl-line: light-dark(oklch(55% .1295 155.4 / .3), oklch(80% .17 155.4 / .3));
+  --color-category-beryl-mark: light-dark(oklch(61.3% .1443 155.4), oklch(75% .17 155.4));
+  --color-category-teal-surface: light-dark(oklch(96.2% .0284 190.5), oklch(27.5% .0284 190.5));
+  --color-category-teal-text: light-dark(oklch(47% .0654 190.5), oklch(86.5% .1 190.5));
+  --color-category-teal-line: light-dark(oklch(55% .0849 190.5 / .3), oklch(80% .123 190.5 / .3));
+  --color-category-teal-mark: light-dark(oklch(61.8% .1023 190.5), oklch(75% .1242 190.5));
+  --color-category-cyan-surface: light-dark(oklch(96.2% .0256 216.7), oklch(27.5% .0272 216.7));
+  --color-category-cyan-text: light-dark(oklch(47% .0805 216.7), oklch(86.5% .1 216.7));
+  --color-category-cyan-line: light-dark(oklch(55% .0942 216.7 / .3), oklch(80% .1322 216.7 / .3));
+  --color-category-cyan-mark: light-dark(oklch(62% .1062 216.7), oklch(75% .1284 216.7));
+  --color-category-sky-surface: light-dark(oklch(96.2% .017 248.5), oklch(27.5% .0498 248.5));
+  --color-category-sky-text: light-dark(oklch(47% .1231 248.5), oklch(86.5% .0669 248.5));
+  --color-category-sky-line: light-dark(oklch(55% .144 248.5 / .3), oklch(80% .1016 248.5 / .3));
+  --color-category-sky-mark: light-dark(oklch(63% .1649 248.5), oklch(75% .1294 248.5));
+  --color-category-blue-surface: light-dark(oklch(96.2% .0161 263.9), oklch(27.5% .05 263.9));
+  --color-category-blue-text: light-dark(oklch(47% .15 263.9), oklch(86.5% .0633 263.9));
+  --color-category-blue-line: light-dark(oklch(55% .2 263.9 / .3), oklch(80% .0963 263.9 / .3));
+  --color-category-blue-mark: light-dark(oklch(63.8% .1859 263.9), oklch(75% .1227 263.9));
+  --color-category-indigo-surface: light-dark(oklch(96.2% .0167 284.1), oklch(27.5% .05 284.1));
+  --color-category-indigo-text: light-dark(oklch(47% .15 284.1), oklch(86.5% .0564 284.1));
+  --color-category-indigo-line: light-dark(oklch(55% .2 284.1 / .3), oklch(80% .0916 284.1 / .3));
+  --color-category-indigo-mark: light-dark(oklch(64.5% .1896 284.1), oklch(75% .128 284.1));
+  --color-category-violet-surface: light-dark(oklch(96.2% .0186 297.8), oklch(27.5% .05 297.8));
+  --color-category-violet-text: light-dark(oklch(47% .15 297.8), oklch(86.5% .0664 297.8));
+  --color-category-violet-line: light-dark(oklch(55% .2 297.8 / .3), oklch(80% .1045 297.8 / .3));
+  --color-category-violet-mark: light-dark(oklch(65% .2 297.8), oklch(75% .1422 297.8));
+  --color-category-purple-surface: light-dark(oklch(96.2% .0208 307.2), oklch(27.5% .05 307.2));
+  --color-category-purple-text: light-dark(oklch(47% .15 307.2), oklch(86.5% .0821 307.2));
+  --color-category-purple-line: light-dark(oklch(55% .2 307.2 / .3), oklch(80% .1251 307.2 / .3));
+  --color-category-purple-mark: light-dark(oklch(65.3% .2 307.2), oklch(75% .1598 307.2));
+  --color-category-fuchsia-surface: light-dark(oklch(96.2% .0244 316.7), oklch(27.5% .045 316.7));
+  --color-category-fuchsia-text: light-dark(oklch(47% .15 316.7), oklch(86.5% .0966 316.7));
+  --color-category-fuchsia-line: light-dark(oklch(55% .2 316.7 / .3), oklch(80% .1474 316.7 / .3));
+  --color-category-fuchsia-mark: light-dark(oklch(65.5% .2 316.7), oklch(75% .17 316.7));
+  --color-category-pink-surface: light-dark(oklch(96.2% .0198 350.7), oklch(27.5% .045 350.7));
+  --color-category-pink-text: light-dark(oklch(47% .15 350.7), oklch(86.5% .082 350.7));
+  --color-category-pink-line: light-dark(oklch(55% .1989 350.7 / .3), oklch(80% .1301 350.7 / .3));
+  --color-category-pink-mark: light-dark(oklch(65.5% .2 350.7), oklch(75% .17 350.7));
+  --color-category-crimson-surface: light-dark(oklch(96.2% .017 15.3), oklch(27.5% .045 15.3));
+  --color-category-crimson-text: light-dark(oklch(47% .15 15.3), oklch(86.5% .0664 15.3));
+  --color-category-crimson-line: light-dark(oklch(55% .2 15.3 / .3), oklch(80% .1089 15.3 / .3));
+  --color-category-crimson-mark: light-dark(oklch(65.5% .2 15.3), oklch(75% .1463 15.3));
+  --color-category-red-surface: light-dark(oklch(96.2% .0169 28.6), oklch(27.5% .045 28.6));
+  --color-category-red-text: light-dark(oklch(47% .15 28.6), oklch(86.5% .0611 28.6));
+  --color-category-red-line: light-dark(oklch(55% .2 28.6 / .3), oklch(80% .1032 28.6 / .3));
+  --color-category-red-mark: light-dark(oklch(65.3% .2 28.6), oklch(75% .1449 28.6));
+  /* category:end */
+
+  /*
+   * Identity: the colors that tell people apart, such as the pointers and carets of collaborators. Hue here
+   * is a name, not a meaning: each person keeps one of the eight for the session, always beside their name.
+   * They share one lightness, so --color-identity-ink reads on every one of them at 4.8:1 or more, and each
+   * stands out from the page at about 5:1 in light and 9:1 in dark.
+   */
+  --color-identity-1: light-dark(oklch(53% .13 25), oklch(80% .11 25));
+  --color-identity-2: light-dark(oklch(53% .12 55), oklch(80% .11 55));
+  --color-identity-3: light-dark(oklch(53% .095 85), oklch(80% .11 85));
+  --color-identity-4: light-dark(oklch(53% .13 145), oklch(80% .11 145));
+  --color-identity-5: light-dark(oklch(53% .085 190), oklch(80% .1 190));
+  --color-identity-6: light-dark(oklch(53% .13 245), oklch(80% .1 245));
+  --color-identity-7: light-dark(oklch(53% .15 290), oklch(80% .1 290));
+  --color-identity-8: light-dark(oklch(53% .14 340), oklch(80% .11 340));
+  --color-identity-ink: light-dark(oklch(99% 0 none), oklch(20% .003 265));
+
+  /*
+   * Brand: indigo, kept for one moment per view. --color-brand is the face of a brand surface and
+   * --color-brand-ink the text on it; --color-brand-text is brand-colored text that reads on each theme.
+   * A brand surface derives its edge, light and glow from --color-brand, so one override retunes it.
+   */
+  --color-brand: var(--color-indigo-50);
+  --color-brand-ink: oklch(99% .004 284);
+  --color-brand-text: light-dark(var(--color-indigo-60), var(--color-indigo-30));
+
+  /*
+   * The width of a contour: the ring around a surface or a control, the ink hairline of a chosen state, the
+   * edge under a bar. Half a pixel is one device pixel on a dense screen, so an edge is found by its light and
+   * shadow before its line. A theme whose edges are ruled lines draws them at 1px here, and every component and
+   * every shadow below follows; a hairline between rows (hair, divider) is a 1px rule already.
+   */
+  --contour-width: .5px;
+
+  /*
+   * Elevation: pressed < flat < raised < raised-hover < lifted < floating < overlay.
+   * A contour is a half-pixel ring. Under it, every layer doubles its offset, blurs by twice that offset and pulls
+   * its spread in by the offset, so a shadow stays under its object and fades out instead of ending in a line.
+   */
+  --shadow-pressed: inset 0 1px 2px -.5px light-dark(oklch(18% 0 none / .07), oklch(0% 0 none / .5)), inset 0 0 0 var(--contour-width) var(--color-line-contour), 0 .5px 0 var(--color-lip);
+  --shadow-flat: 0 0 0 var(--contour-width) var(--color-line-contour);
+  --shadow-raised: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2), 0 4px 8px -4px var(--color-shade-3);
+  --shadow-raised-hover: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-strong),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3), 0 10px 20px -10px var(--color-shade-4);
+  --shadow-lifted: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3),
+    0 12px 24px -12px var(--color-shade-4), 0 24px 48px -24px var(--color-shade-5);
+  --shadow-floating: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3),
+    0 12px 24px -12px var(--color-shade-4), 0 24px 48px -24px var(--color-shade-4), 0 48px 96px -48px var(--color-shade-5);
+  --shadow-overlay: var(--shadow-floating), 0 32px 64px -24px light-dark(oklch(18% 0 none / .14), oklch(0% 0 none / .5));
+
+  /*
+   * Ink elevation. A control of ink is its own edge: a hairline one step darker than the face, a line of light
+   * along the top and a soft turn at the bottom, with no drawn outline. A mark is the small checked fill of a
+   * checkbox, a radio or a chosen day; a tip is a tooltip. An ink well is a filled track (a switch that is on),
+   * and the thumb that rides it casts a darker shade than one on a pearl track.
+   */
+  --shadow-ink:
+    inset 0 .5px 0 light-dark(oklch(100% 0 none / .3), oklch(100% 0 none)),
+    inset 0 1px 0 light-dark(oklch(100% 0 none / .1), oklch(100% 0 none)),
+    inset 0 -1px 2px -1px light-dark(oklch(0% 0 none / .5), oklch(0% 0 none / .2)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55)),
+    0 1px 2px -1px light-dark(oklch(18% 0 none / .3), oklch(0% 0 none / .55)),
+    0 2px 4px -2px light-dark(oklch(18% 0 none / .2), oklch(0% 0 none / .4)),
+    0 4px 8px -4px light-dark(oklch(18% 0 none / .14), oklch(0% 0 none / .34));
+  --shadow-ink-hover:
+    inset 0 .5px 0 light-dark(oklch(100% 0 none / .34), oklch(100% 0 none)),
+    inset 0 1px 0 light-dark(oklch(100% 0 none / .12), oklch(100% 0 none)),
+    inset 0 -1px 2px -1px light-dark(oklch(0% 0 none / .5), oklch(0% 0 none / .2)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55)),
+    0 1px 2px -1px light-dark(oklch(18% 0 none / .3), oklch(0% 0 none / .55)),
+    0 3px 6px -3px light-dark(oklch(18% 0 none / .22), oklch(0% 0 none / .4)),
+    0 6px 12px -6px light-dark(oklch(18% 0 none / .16), oklch(0% 0 none / .34)),
+    0 10px 20px -10px light-dark(oklch(18% 0 none / .12), oklch(0% 0 none / .3));
+  --shadow-ink-pressed:
+    inset 0 1px 3px light-dark(oklch(0% 0 none / .55), oklch(0% 0 none / .28)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55));
+  --shadow-ink-mark: inset 0 .5px 0 var(--color-ink-highlight), 0 0 0 var(--contour-width) var(--color-ink-edge), 0 1px 2px -1px var(--color-shade-1);
+  --shadow-ink-well: inset 0 1px 2px oklch(0% 0 none / .3), 0 0 0 var(--contour-width) var(--color-ink-edge);
+  --shadow-tip:
+    inset 0 .5px 0 light-dark(oklch(100% 0 none / .22), oklch(100% 0 none / .12)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .6)),
+    0 2px 4px -2px var(--color-shade-1), 0 4px 8px -4px var(--color-shade-2);
+  --shadow-thumb-on-ink: 0 0 0 var(--contour-width) oklch(0% 0 none / .3), 0 1px 2px -.5px oklch(0% 0 none / .35), 0 2px 4px -1px oklch(0% 0 none / .25);
+  /* The light a bar of ink catches along its top. */
+  --shadow-ink-top: inset 0 .5px 0 light-dark(oklch(100% 0 none / .3), oklch(100% 0 none)), inset 0 1px 0 light-dark(oklch(100% 0 none / .1), oklch(100% 0 none / .5));
+  /*
+   * The depth of a control of one hue (brand, a destructive confirmation): at rest, under the pointer and pressed.
+   * Unset (initial), the theme's --control-tone recipe mixes it from the control's own hue. A theme or a region
+   * whose hued controls stand another way names it here, such as a ruled edge with a hard offset shadow; under the
+   * pointer and under a press it stays the same unless those are named too. A value is resolved where it is set,
+   * so it is written with tokens, not with the control's --tone.
+   */
+  --shadow-tone: initial;
+  --shadow-tone-hover: initial;
+  --shadow-tone-pressed: initial;
+
+  /*
+   * Shape: radii are roles, like surfaces. A chip is a small mark, a control is something pressed or typed
+   * in, a surface is a sheet. Holders derive their corner from what they hold: inner radius plus the inset.
+   * These are the circular values; see the corner block below for how they are drawn.
+   */
+  /*
+   * Type: the sizes the components set text in, by role, from a micro label to a title. A theme raises a step
+   * for a script that needs it (13px for small CJK text) or retunes the ladder, and every component follows.
+   */
+  --font-size-micro: .6875rem;
+  --font-size-label: .71875rem;
+  --font-size-caption: .75rem;
+  --font-size-meta: .78125rem;
+  --font-size-secondary: .8125rem;
+  --font-size-control: .84375rem;
+  --font-size-body: .875rem;
+  --font-size-title: .9375rem;
+
+  --radius-chip: .375rem;
+  --radius-control-sm: .5rem;
+  --radius-control: .625rem;
+  --radius-control-lg: .75rem;
+  --radius-surface: 1rem;
+  /*
+   * A button's own corner, apart from a field's, at each size: btn-sm (and btn-xs, a pixel less), the default and
+   * btn-lg. Unset (initial), a button takes the control's corner of its size. A holder that works out a
+   * concentric corner for the button it holds (an alert, a toast, an input group, a file row) keeps it.
+   */
+  --radius-button-sm: initial;
+  --radius-button: initial;
+  --radius-button-lg: initial;
+
+  /* Type: controls label at a light medium; size and ink carry hierarchy. */
+  --font-weight-control: 460;
+  /*
+   * The weight of a title: a card's, a dialog's, a row's, a heading's. Unset (initial), a title is as heavy as a
+   * control's label, so one weight still runs through the interface and a scope that retunes it retunes both. A
+   * theme whose titles are heavier than its controls names the weight here.
+   */
+  --font-weight-title: initial;
+  /*
+   * The face of figures that line up: a value, a count, a time, a column of amounts. Unset (initial), each such
+   * part keeps the font it has, with tabular figures. A theme whose font draws no tabular figures names a face that
+   * does, such as one that holds only the digits of another font, and every part that lines up figures takes it.
+   */
+  --font-family-figures: initial;
+  /*
+   * The face of a title: a heading's and every part that takes --font-weight-title (a card's, a dialog's, a row's).
+   * Unset (initial), a title is set in the face of the text around it. A theme whose titles have a face of their
+   * own, such as a serif over a sans body, names it here, and a region can name another for its own titles.
+   */
+  --font-family-title: initial;
+
+  /*
+   * Travel: how far a raised control rises under the pointer and sinks under a press. A card rises twice as
+   * far. Zero makes a theme without travel; reduced motion already sets it to zero for the reader who asks.
+   */
+  --lift: .5px;
+
+  /* Motion: one easing family; interaction is quick, explanation calm. */
+  --easing-glide: cubic-bezier(.22, 1, .36, 1);
+  --duration-press: 60ms;
+  --duration-quick: 160ms;
+  --duration-base: 280ms;
+}
+
+/*
+ * Corners. A circular arc meets a straight edge with a sudden change of curvature, which the eye reads as a
+ * hard shoulder. Where the browser supports corner-shape, components draw a squircle instead: the curve
+ * starts earlier and turns gradually, like a polished stone. A squircle hugs its corner more closely than a
+ * circle of the same radius, so components multiply their radius by --corner-scale to keep the same apparent
+ * roundness. Elsewhere the scale is 1 and corners are the circular radii above.
+ * Set --corner-shape: round and --corner-scale: 1 to keep circular corners everywhere.
+ */
+@layer theme {
+  :root, :host {
+    --corner-shape: round;
+    --corner-scale: 1;
+  }
+
+  @supports (corner-shape: squircle) {
+    :root, :host {
+      --corner-shape: squircle;
+      --corner-scale: 1.6;
+    }
+  }
+
+  /*
+   * More contrast, when the reader asks the system for it: every line is a step firmer and the two quiet
+   * inks a step nearer the text, so a contour is found without its shadow and a hint is read without effort.
+   */
+  @media (prefers-contrast: more) {
+    :root, :host {
+      --color-line-hair: light-dark(oklch(22% .002 265 / .16), oklch(100% 0 none / .18));
+      --color-line-contour: light-dark(oklch(22% .002 265 / .3), oklch(100% 0 none / .34));
+      --color-line-divider: light-dark(oklch(22% .002 265 / .28), oklch(100% 0 none / .3));
+      --color-line-strong: light-dark(oklch(22% .002 265 / .44), oklch(100% 0 none / .48));
+      --color-line-mark: light-dark(oklch(22% .002 265 / .62), oklch(100% 0 none / .66));
+      --color-text-muted: light-dark(oklch(38% .003 265), oklch(80% .0028 265));
+      --color-text-disabled: light-dark(oklch(55% .0028 265), oklch(62% .003 265));
+    }
+  }
+}
+
+/*
+ * Scope: the tokens above that are made of other tokens, declared again where a region retunes one of them.
+ * A custom property is substituted where it is declared, so at the root a shadow holds the root's line, its
+ * shade and its contour width for the whole page; a region that sets --color-line-contour for itself would
+ * leave every contour drawn through a shadow as it was. The scope class applies this mixin to the region, and
+ * what it holds reads shadows, aliases and tips worked out from the region's own values. A token that reads
+ * only the preset's palette (the brand's) is not here: declaring it again would take back what a project set.
+ * A theme that declares one of these tokens, or makes a token of others, writes this mixin again, whole:
+ * scripts/scope.ts writes it, and a test holds it to the theme.
+ */
+@mixin --scope {
+  /* scope:start (written by scripts/scope.ts) */
+  --color-line-subtle: var(--color-line-hair);
+  --color-line-control: var(--color-line-strong);
+  --color-texture: var(--color-line-strong);
+  --color-surface-tip: light-dark(var(--color-surface-inverse), oklch(33% .0026 265));
+  --shadow-pressed: inset 0 1px 2px -.5px light-dark(oklch(18% 0 none / .07), oklch(0% 0 none / .5)), inset 0 0 0 var(--contour-width) var(--color-line-contour), 0 .5px 0 var(--color-lip);
+  --shadow-flat: 0 0 0 var(--contour-width) var(--color-line-contour);
+  --shadow-raised: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 2px 4px -2px var(--color-shade-2), 0 4px 8px -4px var(--color-shade-3);
+  --shadow-raised-hover: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-strong),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3), 0 10px 20px -10px var(--color-shade-4);
+  --shadow-lifted: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3),
+    0 12px 24px -12px var(--color-shade-4), 0 24px 48px -24px var(--color-shade-5);
+  --shadow-floating: inset 0 1px 0 var(--color-highlight), 0 0 0 var(--contour-width) var(--color-line-contour),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2), 0 6px 12px -6px var(--color-shade-3),
+    0 12px 24px -12px var(--color-shade-4), 0 24px 48px -24px var(--color-shade-4), 0 48px 96px -48px var(--color-shade-5);
+  --shadow-overlay: var(--shadow-floating), 0 32px 64px -24px light-dark(oklch(18% 0 none / .14), oklch(0% 0 none / .5));
+  --shadow-ink: inset 0 .5px 0 light-dark(oklch(100% 0 none / .3), oklch(100% 0 none)),
+    inset 0 1px 0 light-dark(oklch(100% 0 none / .1), oklch(100% 0 none)),
+    inset 0 -1px 2px -1px light-dark(oklch(0% 0 none / .5), oklch(0% 0 none / .2)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55)),
+    0 1px 2px -1px light-dark(oklch(18% 0 none / .3), oklch(0% 0 none / .55)),
+    0 2px 4px -2px light-dark(oklch(18% 0 none / .2), oklch(0% 0 none / .4)),
+    0 4px 8px -4px light-dark(oklch(18% 0 none / .14), oklch(0% 0 none / .34));
+  --shadow-ink-hover: inset 0 .5px 0 light-dark(oklch(100% 0 none / .34), oklch(100% 0 none)),
+    inset 0 1px 0 light-dark(oklch(100% 0 none / .12), oklch(100% 0 none)),
+    inset 0 -1px 2px -1px light-dark(oklch(0% 0 none / .5), oklch(0% 0 none / .2)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55)),
+    0 1px 2px -1px light-dark(oklch(18% 0 none / .3), oklch(0% 0 none / .55)),
+    0 3px 6px -3px light-dark(oklch(18% 0 none / .22), oklch(0% 0 none / .4)),
+    0 6px 12px -6px light-dark(oklch(18% 0 none / .16), oklch(0% 0 none / .34)),
+    0 10px 20px -10px light-dark(oklch(18% 0 none / .12), oklch(0% 0 none / .3));
+  --shadow-ink-pressed: inset 0 1px 3px light-dark(oklch(0% 0 none / .55), oklch(0% 0 none / .28)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .55));
+  --shadow-ink-mark: inset 0 .5px 0 var(--color-ink-highlight), 0 0 0 var(--contour-width) var(--color-ink-edge), 0 1px 2px -1px var(--color-shade-1);
+  --shadow-ink-well: inset 0 1px 2px oklch(0% 0 none / .3), 0 0 0 var(--contour-width) var(--color-ink-edge);
+  --shadow-tip: inset 0 .5px 0 light-dark(oklch(100% 0 none / .22), oklch(100% 0 none / .12)),
+    0 0 0 var(--contour-width) light-dark(oklch(15% .003 265), oklch(0% 0 none / .6)),
+    0 2px 4px -2px var(--color-shade-1), 0 4px 8px -4px var(--color-shade-2);
+  --shadow-thumb-on-ink: 0 0 0 var(--contour-width) oklch(0% 0 none / .3), 0 1px 2px -.5px oklch(0% 0 none / .35), 0 2px 4px -1px oklch(0% 0 none / .25);
+  /* scope:end */
+}
+
+/*
+ * A raised face: the sheet catches the light at its top and settles slightly darker below.
+ * A solid color sits under the gradient, so no frame of a state change is ever transparent.
+ */
+@mixin --surface-sheet {
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface-raised-low)) var(--color-surface-raised-low);
+}
+
+/* A sheet of ink: the inverse surface, with the same fall of light as a raised sheet. */
+@mixin --surface-ink {
+  background: linear-gradient(180deg, var(--color-surface-inverse-high), var(--color-surface-inverse-low)) var(--color-surface-inverse);
+}
+
+/*
+ * A band of the brand's color: a step lighter at its top edge, as light falls on it, and closed by an edge a
+ * step darker below. Both are mixed from --color-brand, so one override retunes the band.
+ */
+@mixin --surface-brand {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-brand), white 10%), var(--color-brand)) var(--color-brand);
+  box-shadow: inset 0 calc(-1 * var(--contour-width)) 0 color-mix(in oklab, var(--color-brand), black 30%);
+}
+
+/*
+ * A control of ink at rest, under the pointer and under a press: the primary button. Each carries its face
+ * and its shadow, so a theme changes what "primary" looks like in one place.
+ */
+@mixin --control-ink {
+  background: linear-gradient(180deg, var(--color-ink-high), var(--color-ink-low)) var(--color-ink-low);
+  box-shadow: var(--shadow-ink);
+}
+
+@mixin --control-ink-hover {
+  background: linear-gradient(180deg, var(--color-ink-high-hover), var(--color-ink-low-hover)) var(--color-ink-low-hover);
+  box-shadow: var(--shadow-ink-hover);
+}
+
+@mixin --control-ink-pressed {
+  background: var(--color-ink-pressed);
+  box-shadow: var(--shadow-ink-pressed);
+}
+
+/*
+ * A control of one hue. The face, its edge, the light on it and the glow under it are all mixed from --tone,
+ * which the control sets beside --tone-ink for its label, so brand and a destructive confirmation share one recipe.
+ * Its depth gives way to --shadow-tone, -hover and -pressed where a theme or a region names them.
+ */
+@mixin --control-tone {
+  color: var(--tone-ink);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--tone), white 15%), var(--tone) 55%, color-mix(in oklab, var(--tone), black 9%)) var(--tone);
+  box-shadow: var(--shadow-tone,
+    inset 0 .5px 0 var(--color-tone-highlight),
+    inset 0 1px 0 var(--color-tone-highlight-soft),
+    inset 0 -1px 2px -1px color-mix(in oklab, var(--tone), black 50%),
+    0 0 0 var(--contour-width) color-mix(in oklab, var(--tone), black 26%),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2),
+    0 10px 18px -8px color-mix(in oklab, var(--tone) 36%, transparent));
+}
+
+@mixin --control-tone-hover {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--tone), white 21%), color-mix(in oklab, var(--tone), white 5%) 55%, color-mix(in oklab, var(--tone), black 5%)) var(--tone);
+  box-shadow: var(--shadow-tone-hover, var(--shadow-tone,
+    inset 0 .5px 0 var(--color-tone-highlight),
+    inset 0 1px 0 var(--color-tone-highlight-soft),
+    inset 0 -1px 2px -1px color-mix(in oklab, var(--tone), black 50%),
+    0 0 0 var(--contour-width) color-mix(in oklab, var(--tone), black 26%),
+    0 1px 2px -1px var(--color-shade-1), 0 3px 6px -3px var(--color-shade-2),
+    0 14px 24px -10px color-mix(in oklab, var(--tone) 46%, transparent)));
+}
+
+@mixin --control-tone-pressed {
+  background: color-mix(in oklab, var(--tone), black 12%);
+  box-shadow: var(--shadow-tone-pressed, var(--shadow-tone,
+    inset 0 1px 3px color-mix(in oklab, var(--tone), black 62%),
+    0 0 0 var(--contour-width) color-mix(in oklab, var(--tone), black 30%)));
+}
+
+/* The pearl thumb: the face a switch, a slider and a comparison grip share. */
+@mixin --surface-thumb {
+  background: linear-gradient(180deg, var(--color-thumb-high), var(--color-thumb-low));
+}
+
+/*
+ * On ink. A surface filled with the inverse color holds the same sentences a page does. The small chips a
+ * sentence carries (inline code, a keycap, a citation, a badge) and the highlighter over its words (a mark)
+ * take their ink, their tone and their edge from the surface's own text color through their own properties, so
+ * they need no variant, and a raised control that stands on the same surface is left alone. Off ink each of
+ * these properties is unset and the part keeps its own tokens.
+ *
+ * A part that fills with ink (a citation that is open, an ink badge, the current mark) fills here with the
+ * surface's text color. currentColor is only the surface's while the part keeps the color it inherits, so its
+ * -fill-ink leaves the color as it is, and the words are painted in the surface's own face through its
+ * -fill-text, which the part gives to -webkit-text-fill-color.
+ */
+@mixin --on-ink {
+  --code-ink: currentColor;
+  --code-tone: color-mix(in oklab, currentColor 12%, transparent);
+  --code-line: color-mix(in oklab, currentColor 20%, transparent);
+  --kbd-ink: color-mix(in oklab, currentColor 72%, transparent);
+  --kbd-line: color-mix(in oklab, currentColor 32%, transparent);
+  --citation-ink: currentColor;
+  --citation-tone: color-mix(in oklab, currentColor 14%, transparent);
+  --citation-line: color-mix(in oklab, currentColor 22%, transparent);
+  --citation-fill: currentColor;
+  --citation-fill-ink: currentColor;
+  --citation-fill-text: var(--surface-color, var(--color-surface-inverse));
+  --badge-surface: color-mix(in oklab, currentColor 14%, transparent);
+  --badge-ink: currentColor;
+  --badge-line: color-mix(in oklab, currentColor 22%, transparent);
+  --badge-line-strong: color-mix(in oklab, currentColor 40%, transparent);
+  --badge-fill: currentColor;
+  --badge-fill-ink: currentColor;
+  --badge-fill-text: var(--surface-color, var(--color-surface-inverse));
+  --mark-tone: color-mix(in oklab, currentColor 20%, transparent);
+  --mark-line: color-mix(in oklab, currentColor 28%, transparent);
+  --mark-fill: currentColor;
+  --mark-fill-ink: currentColor;
+  --mark-fill-text: var(--surface-color, var(--color-surface-inverse));
+  /* A quiet button: a quieter step of the ink at rest, the ink itself with a tint of it under the pointer and pressed. */
+  --btn-quiet-ink: color-mix(in oklab, currentColor 72%, transparent);
+  --btn-quiet-ink-strong: currentColor;
+  --btn-quiet-tone: color-mix(in oklab, currentColor 12%, transparent);
+  --btn-quiet-tone-pressed: color-mix(in oklab, currentColor 18%, transparent);
+  --btn-quiet-shadow: none;
+}
+
+/*
+ * The check: a small well with a firmer edge than a surface, found at a glance, which fills with ink and
+ * shows a check or a dash. The checkbox and the checkable rows of a tree are drawn with it.
+ */
+@mixin --check-well {
+  background: var(--color-surface-inset);
+  box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-line-strong);
+}
+
+@mixin --check-well-hover {
+  background: var(--color-surface-inset-hover);
+  box-shadow: var(--shadow-pressed), inset 0 0 0 var(--contour-width) var(--color-text-muted);
+}
+
+@mixin --check-ink {
+  background: var(--color-surface-inverse);
+  box-shadow: var(--shadow-ink-mark);
+}
+
+@mixin --check-mark {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2 4.1 7.3 8 2.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@mixin --check-dash {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 5h5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Keyboard focus: an ink outline, never a colored glow. */
+@mixin --focus-ring {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/*
+ * Touch target: an empty box, applied to a pseudo-element of a positioned control under (pointer: coarse), that
+ * reaches 44px around the control and draws nothing. What the control draws keeps its size, its radius and its
+ * text at every pointer; only where a finger lands grows. A control already 44px on an axis adds nothing on it.
+ * --touch-target-block grows the block axis only, for parts packed edge to edge (a segment, a cell, a button in a
+ * joined group), whose targets would otherwise reach over a neighbor.
+ */
+@mixin --touch-target {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 2.75rem) / 2));
+}
+
+@mixin --touch-target-block {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - 2.75rem) / 2)) 0;
+}
+
+/*
+ * Anchored: a popover placed against the control that opened it. The popover API gives it an implicit anchor,
+ * so no anchor names are written. --anchored-block picks the side, --anchored-inline the edge it lines up with,
+ * and the panel flips when it would leave the viewport. Without anchor positioning it stays centered, as the
+ * browser places any popover.
+ * A panel taller than the room on either side, a long menu beside a field in a short window, takes the room
+ * there is and scrolls inside it: its own side while that leaves 10rem, otherwise the other side, so its last
+ * items are never past the window's edge. Chromium tries five fallbacks at most, so there are no more.
+ */
+@position-try --anchored-room {
+  min-block-size: 10rem;
+  max-block-size: -webkit-fill-available;
+  max-block-size: stretch;
+}
+
+@mixin --anchored {
+  @supports (position-area: block-end) {
+    inset: auto;
+    margin: var(--anchored-gap, 6px) 0;
+    position-area: var(--anchored-block, block-end) var(--anchored-inline, span-inline-end);
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --anchored-room, --anchored-room flip-block;
+  }
+}
+
+/*
+ * Pop: how a popover enters and leaves the top layer. It fades in from a slightly smaller size; display and
+ * overlay transition discretely, so the exit plays before the element is removed. Reduced motion keeps the fade.
+ * A popover that appears often and under the pointer, such as a tooltip, sets --pop-scale (where it grows from,
+ * .97), --pop-enter and --pop-leave (how long it takes to arrive and to go, both --duration-quick) to come
+ * quicker and from nearer; it leaves no slower than it enters.
+ */
+@mixin --pop {
+  opacity: 0;
+  scale: var(--pop-scale, .97);
+  transition-property: opacity, scale, overlay, display;
+  transition-duration: var(--pop-leave, var(--duration-quick));
+  transition-timing-function: var(--easing-glide);
+  transition-behavior: allow-discrete;
+
+  /* Open, no transform at all, so the popover is not the box a fixed element inside it is placed in. */
+  &:popover-open {
+    opacity: 1;
+    scale: none;
+    transition-duration: var(--pop-enter, var(--duration-quick));
+
+    @starting-style {
+      opacity: 0;
+      scale: var(--pop-scale, .97);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    scale: none;
+
+    &:popover-open {
+      scale: none;
+
+      @starting-style {
+        scale: none;
+      }
+    }
+  }
+}
+
+/*
+ * The color picker's drawings. The picker chooses in OKLCH, the space every color of this theme is written in,
+ * and its behavior publishes the color it holds as four numbers on its root: --color-picker-lightness (0 to 1),
+ * --color-picker-chroma, --color-picker-hue (degrees) and --color-picker-alpha (0 to 1). These mixins are where
+ * the numbers become colors, since a component writes no color function of its own.
+ *
+ * The color held, and the same color opaque: what a swatch, the thumb and the opacity track show.
+ */
+@mixin --color-picker-color {
+  --color-picker-color: oklch(var(--color-picker-lightness) var(--color-picker-chroma) var(--color-picker-hue) / var(--color-picker-alpha));
+  --color-picker-solid: oklch(var(--color-picker-lightness) var(--color-picker-chroma) var(--color-picker-hue));
+}
+
+/*
+ * The hue track: the circle of hues at one lightness and chroma, a stop every 30°, so the chord Oklab draws from
+ * one stop to the next stays within 4% of the circle. These stops are the hue wheel itself, the one drawing here
+ * that does not follow the color held. --color-picker-run turns it around right to left.
+ */
+@mixin --color-picker-hues {
+  --slider-background: linear-gradient(var(--color-picker-run, 90deg), oklch(72% .15 0), oklch(72% .15 30), oklch(72% .15 60), oklch(72% .15 90), oklch(72% .15 120), oklch(72% .15 150), oklch(72% .15 180), oklch(72% .15 210), oklch(72% .15 240), oklch(72% .15 270), oklch(72% .15 300), oklch(72% .15 330), oklch(72% .15 360));
+}
+
+/*
+ * The field: lightness from 100% at the top to 0 at the bottom and chroma from 0 to .37 (as far as Display P3
+ * reaches) along the line, at the hue held. A gradient runs along one axis only, so the field is drawn in rows,
+ * each exact along the line: grey to .37 at the row's lightness, interpolated in Oklab, which keeps the hue.
+ * --color-picker-field draws nine rows at every eighth of the lightness; --color-picker-field-between draws the
+ * eight halfway between them, which the stylesheet lays over the first under a mask that rises and falls from
+ * one row to the next. The first rows reach a pixel past their eighth, where the rows between them are whole, so
+ * no seam shows when an edge falls between two pixels; and the field stays within a just noticeable difference
+ * of the color under the thumb. The browser fits a row's colors to the screen as it fits the thumb's own.
+ */
+@mixin --color-picker-field {
+  background:
+    linear-gradient(var(--color-picker-run, 90deg), oklch(100% 0 var(--color-picker-hue)), oklch(100% .37 var(--color-picker-hue))) 0 0 / 100% calc(6.25% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(87.5% 0 var(--color-picker-hue)), oklch(87.5% .37 var(--color-picker-hue))) 0 7.1429% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(75% 0 var(--color-picker-hue)), oklch(75% .37 var(--color-picker-hue))) 0 21.4286% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(62.5% 0 var(--color-picker-hue)), oklch(62.5% .37 var(--color-picker-hue))) 0 35.7143% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(50% 0 var(--color-picker-hue)), oklch(50% .37 var(--color-picker-hue))) 0 50% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(37.5% 0 var(--color-picker-hue)), oklch(37.5% .37 var(--color-picker-hue))) 0 64.2857% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(25% 0 var(--color-picker-hue)), oklch(25% .37 var(--color-picker-hue))) 0 78.5714% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(12.5% 0 var(--color-picker-hue)), oklch(12.5% .37 var(--color-picker-hue))) 0 92.8571% / 100% calc(12.5% + 1px) no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(0% 0 var(--color-picker-hue)), oklch(0% .37 var(--color-picker-hue))) 0 100% / 100% calc(6.25% + 1px) no-repeat;
+}
+
+@mixin --color-picker-field-between {
+  background:
+    linear-gradient(var(--color-picker-run, 90deg), oklch(93.75% 0 var(--color-picker-hue)), oklch(93.75% .37 var(--color-picker-hue))) 0 0 / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(81.25% 0 var(--color-picker-hue)), oklch(81.25% .37 var(--color-picker-hue))) 0 14.2857% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(68.75% 0 var(--color-picker-hue)), oklch(68.75% .37 var(--color-picker-hue))) 0 28.5714% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(56.25% 0 var(--color-picker-hue)), oklch(56.25% .37 var(--color-picker-hue))) 0 42.8571% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(43.75% 0 var(--color-picker-hue)), oklch(43.75% .37 var(--color-picker-hue))) 0 57.1429% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(31.25% 0 var(--color-picker-hue)), oklch(31.25% .37 var(--color-picker-hue))) 0 71.4286% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(18.75% 0 var(--color-picker-hue)), oklch(18.75% .37 var(--color-picker-hue))) 0 85.7143% / 100% 12.5% no-repeat,
+    linear-gradient(var(--color-picker-run, 90deg), oklch(6.25% 0 var(--color-picker-hue)), oklch(6.25% .37 var(--color-picker-hue))) 0 100% / 100% 12.5% no-repeat;
+}

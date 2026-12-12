@@ -1,0 +1,22 @@
+# Kallopis Kit
+
+> HTML/CSS 元件庫。元件、主題 token、行為腳本與規格原樣取自 master-ui（@master/ui 2.4.0，MIT）；Kallopis 以「設計包」（JSON，只寫和基準不同的值）做主題，並提供線上編輯的 Style Studio。
+
+## 入口
+
+- [AGENTS.md](AGENTS.md)：給 AI 的閱讀順序與規則
+- [README.md](README.md)：使用方式與指令
+
+## 元件
+
+- [vendor/master-ui/dist/contracts.json](vendor/master-ui/dist/contracts.json)：140 個元件規格（class、狀態、鍵盤、平台降級、公開變數、正確標記）
+- [vendor/master-ui/dist/standalone.css](vendor/master-ui/dist/standalone.css)：整套元件＋Moonstone 主題
+- [vendor/master-ui/dist/themes/paper.css](vendor/master-ui/dist/themes/paper.css)：整套元件＋Paper 主題
+- [vendor/master-ui/behaviors/index.js](vendor/master-ui/behaviors/index.js)：互動元件的參考腳本
+
+## 主題
+
+- [vendor/master-ui/dist/theme.json](vendor/master-ui/dist/theme.json)：212 個 token
+- [schemas/design-package.v2.json](schemas/design-package.v2.json)：設計包格式
+- [themes/](themes/)：內建設計包（Moonstone、Paper，各有跟隨系統、淺色、深色）
+- [lib/package.mjs](lib/package.mjs)：設計包驗證與 CSS 輸出（零相依，Node 與瀏覽器共用）

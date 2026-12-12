@@ -1,0 +1,1253 @@
+/*
+ * Chart: numbers drawn in one SVG, in every form the chart behavior lays out: lines, areas and bars, a scatter,
+ * a pie and a donut, rings, a radar, a waterfall, ranges, a slope, a bump, a marimekko, a histogram, a box plot,
+ * a heatmap, a funnel, a waffle, a treemap and a sunburst.
+ * The plot is an SVG with no box of its own units: it is as wide as the room it is given and --chart-height
+ * tall, and everything that stands on a scale (a hairline, a tick, a bar, a dot) is placed by percentages of it.
+ * Only what must be a path (a line, an area, a slice) is drawn in chart-canvas, a 100 by 100 box inside the plot
+ * that stretches to it, with strokes that keep their width however far it stretches. So one drawing fits any
+ * width, nothing is measured, and text is never scaled. A pie, a donut and rings are square, --chart-size wide.
+ *
+ * A chart of one series is ink, as a progress bar fills with ink. Several series, and the parts of a whole, are
+ * told apart by category: a mark with a category-<name> class takes that category's mark color, and its name
+ * stands in the legend. The scale is hairlines with the baseline one step firmer, and its figures are muted.
+ * Bars turn their corners at the end away from the baseline, and stacked bars are parted by a gap of
+ * --chart-gap. A line is --chart-stroke wide; the area under it fades out downward.
+ *
+ * Each step of the scale, each slice and each dot is a chart-point: a list item that says its values in words.
+ * Under the pointer, or with the focus, a point shows the hairline through it and its dots, and the bars and
+ * slices of the other points step back to a tint, at once. chart-tip is the readout beside the point: it stands
+ * at --chart-x and --chart-y of the plot, on the side with more room, and never leaves the plot.
+ * In a chart-quiet chart every bar is a tint and the point marked aria-current is ink.
+ * With the behavior's select, a point can be chosen: marked aria-selected, it shows as the point under the pointer
+ * does, and the others step back until it is let go, as they do beside the pointer and the focus.
+ *
+ * Marks that are steps of one color (a heatmap's cells, a funnel's stages, the outer ring of a sunburst) take
+ * --chart-tone of it. A waterfall's steps up and down are the two status inks, beside the sign of their value.
+ *
+ * Marks draw themselves in when they first appear: bars rise from the baseline, lines run in from the start,
+ * slices and shapes open from the center, a ring fills. Reduced motion removes all of it.
+ * The area's fade is a mask and the bars' corners a clip; a browser without either on an SVG shape shows an even
+ * tint and square bars. Labels thin out in a narrow plot with a container query, and stay without one.
+ */
+@layer components.ui {
+  .chart {
+    --chart-height: 14rem;
+    --chart-size: 12rem;
+    --chart-color: var(--color-surface-inverse);
+    --chart-stroke: 2px;
+    --chart-dot: 4px;
+    --chart-bar-radius: .25rem;
+    --chart-gap: 2px;
+    /* The surface the chart stands on, which a card or a sheet publishes: gaps and the rings around dots are cut from it. */
+    --chart-surface: var(--surface-color, var(--color-surface-base));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .875rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font: 400 var(--font-size-label)/1.4 var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+
+    /* Split: the legend stands beside the plot as a column of names and figures, and goes under it when there is no room. */
+    &.chart-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.75rem;
+
+      .chart-body {
+        flex: 1 1 14rem;
+      }
+
+      .chart-body:has(.chart-plot-radial) {
+        flex: none;
+      }
+
+      .chart-legend {
+        flex: 1 1 9rem;
+        flex-direction: column;
+        gap: .125rem;
+      }
+
+      .chart-key-value {
+        margin-inline-start: auto;
+        padding-inline-start: 1rem;
+      }
+    }
+
+    /* Quiet: bars are a tint, and the point marked aria-current is the ink, as a chosen point is. For a period in which one day matters. */
+    &.chart-quiet {
+      /*
+       * A bar that steps back keeps the quiet tint: stepping back to the louder tint of other charts would darken
+       * every bar but the one under the pointer, which would then hardly stand out.
+       */
+      --chart-bar-back: 16%;
+
+      .chart-point:not([aria-current='true'], [aria-selected='true']) .chart-bar {
+        fill: color-mix(in oklab, var(--chart-bar-color) 16%, var(--chart-surface));
+      }
+
+      @media (hover: hover) {
+        .chart-point:not([aria-current='true'], [aria-selected='true']):hover .chart-bar {
+          fill: color-mix(in oklab, var(--chart-bar-color) 36%, var(--chart-surface));
+        }
+      }
+
+      .chart-point:not([aria-current='true'], [aria-selected='true']):focus .chart-bar {
+        fill: color-mix(in oklab, var(--chart-bar-color) 36%, var(--chart-surface));
+      }
+
+      /* In forced colors the current point is the system's highlight, as a gantt's and a schedule's current mark is. */
+      @media (forced-colors: active) {
+        .chart-point[aria-current='true'] .chart-bar {
+          fill: Highlight;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      --chart-color: CanvasText;
+      --chart-surface: Canvas;
+    }
+  }
+
+  /*
+   * The plot's place: the tip is placed against it, and the figures of the scale stand in the room beside and
+   * under it, --chart-gutter digits wide. It is the container the labels' thinning asks about.
+   */
+  .chart-body {
+    position: relative;
+    container-type: inline-size;
+    min-width: 0;
+    /* The plot runs from the left in every language, so its gutter and its tail are left and right. */
+    margin-left: calc(var(--chart-gutter, 0) * 1ch + min(var(--chart-gutter, 0), 1) * .625rem);
+    margin-right: calc(var(--chart-tail, 0) * 1ch + min(var(--chart-tail, 0), 1) * .625rem);
+
+    &:has(.chart-tick-x) {
+      margin-bottom: 1.375rem;
+    }
+
+    /* Values written over the bars need a line above the plot; those written beside or on a mark do not. */
+    &:has(.chart-value) {
+      margin-top: 1rem;
+    }
+
+    &:has(.chart-value-across), &:has(.chart-value-before), &:has(.chart-value-tile) {
+      margin-top: 0;
+    }
+
+    /* Over a lollipop's dot the value stands higher, clear of the dot, and needs that much more. */
+    &:has(.chart-stem):has(.chart-value):not(:has(.chart-value-across)) {
+      margin-top: calc(1rem + var(--chart-dot) + 2px);
+    }
+
+    /* A pie, a donut and rings: a square, as wide as --chart-size and no wider than its room. */
+    &:has(.chart-plot-radial) {
+      container-type: normal;
+      width: var(--chart-size);
+      max-width: 100%;
+      margin-inline: auto;
+    }
+
+    /* A radar: a square in the middle of the plot, with room beside it for the names around it. */
+    &:has(.chart-plot-radar) {
+      --chart-side: min(var(--chart-height), 100cqi - 9rem);
+      margin-block: .75rem;
+    }
+  }
+
+  .chart-plot {
+    display: block;
+    width: 100%;
+    height: var(--chart-height);
+    overflow: visible;
+    /* The scale runs from the left in every language, so a label's anchor means the same side. */
+    direction: ltr;
+    /* A finger moves along the points; the page still scrolls the other way. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    /* A point a finger focuses is marked on its marks: the browser's tap flash would cover its whole box. */
+    -webkit-tap-highlight-color: transparent;
+
+    &.chart-plot-radial {
+      height: auto;
+      aspect-ratio: 1;
+      touch-action: auto;
+    }
+
+    &.chart-plot-radar {
+      height: var(--chart-side);
+      touch-action: auto;
+    }
+
+    /*
+     * Under the pointer, with the focus or chosen, a point keeps its ink and the bars and slices of the other points
+     * step back to a tint, at once. A chosen point stays beside the one under the pointer, so both are seen. A box
+     * steps back with its whiskers and the readings far from it, so no whisker shows through a faded box. Where
+     * nothing hovers, a point a finger left keeps no hover, so the pointer is left out of it.
+     */
+    @media (hover: hover) {
+      &:has(.chart-point:is(:hover, :focus, [aria-selected='true'])) .chart-point:not(:hover, :focus, [aria-selected='true']) {
+        .chart-bar {
+          fill: color-mix(in oklab, var(--chart-bar-color) var(--chart-bar-back, 30%), var(--chart-surface));
+        }
+
+        .chart-slice, .chart-arc, .chart-line, .chart-knot, .chart-unit, .chart-stage, .chart-box, .chart-stem, .chart-whisker, .chart-dot-outlier {
+          opacity: .32;
+        }
+      }
+    }
+
+    @media (hover: none) {
+      &:has(.chart-point:is(:focus, [aria-selected='true'])) .chart-point:not(:focus, [aria-selected='true']) {
+        .chart-bar {
+          fill: color-mix(in oklab, var(--chart-bar-color) var(--chart-bar-back, 30%), var(--chart-surface));
+        }
+
+        .chart-slice, .chart-arc, .chart-line, .chart-knot, .chart-unit, .chart-stage, .chart-box, .chart-stem, .chart-whisker, .chart-dot-outlier {
+          opacity: .32;
+        }
+      }
+    }
+  }
+
+  /* The box paths are written in: it stretches to the plot, or keeps its shape in a radial chart. */
+  .chart-canvas {
+    overflow: visible;
+  }
+
+  /* The scale: a hairline at each tick. The baseline is one step firmer. */
+  .chart-grid {
+    stroke: var(--color-line-hair);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+
+    &.chart-grid-base {
+      stroke: var(--color-line-divider);
+    }
+
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  /* A figure of the scale or a name along it, placed on its hairline and moved into the room beside the plot. */
+  .chart-tick {
+    fill: currentColor;
+    stroke: none;
+
+    &.chart-tick-y {
+      text-anchor: end;
+      dominant-baseline: central;
+      transform: translate(-.625rem, 0);
+    }
+
+    &.chart-tick-x {
+      text-anchor: middle;
+      transform: translate(0, 1.25rem);
+    }
+
+    /* Around a radar: moved from the middle of the plot to its place in the square. */
+    &.chart-tick-around {
+      text-anchor: middle;
+      dominant-baseline: central;
+      fill: var(--color-text-body);
+      transform: translate(calc((var(--chart-x) - .5) * var(--chart-side)), calc((var(--chart-y) - .5) * var(--chart-side)));
+    }
+
+    &.chart-tick-start {
+      text-anchor: start;
+    }
+
+    &.chart-tick-end {
+      text-anchor: end;
+    }
+
+    /* A figure of a radar's scale: small, beside the first spoke, in the room between two rings. */
+    &.chart-tick-scale {
+      text-anchor: start;
+      dominant-baseline: auto;
+      fill: currentColor;
+      font-size: .625rem;
+      transform: translate(calc((var(--chart-x) - .5) * var(--chart-side) + .25rem), calc((var(--chart-y) - .5) * var(--chart-side) - .1875rem));
+    }
+
+    /* Every other name gives way when the plot is narrow, and a small radar keeps only its names. */
+    @container (width < 24rem) {
+      &.chart-tick-minor, &.chart-tick-scale {
+        display: none;
+      }
+    }
+
+    /* Every other long name gives way until the plot is wide enough for all of them side by side. */
+    @container (width < 32rem) {
+      &.chart-tick-minor.chart-tick-long {
+        display: none;
+      }
+    }
+
+    /* A fill named from a token is an author color: the names around a radar take the system's text. */
+    @media (forced-colors: active) {
+      &.chart-tick-around {
+        fill: CanvasText;
+      }
+    }
+  }
+
+  /* A line: one series from point to point. */
+  .chart-line {
+    fill: none;
+    stroke: var(--category-mark, var(--chart-color));
+    stroke-width: var(--chart-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    /* It runs in from the start; the clip stays a little outside the line so its round ends are whole. */
+    clip-path: inset(-12% -4% -12% -4%);
+    transition: clip-path 720ms var(--easing-glide);
+
+    @starting-style {
+      clip-path: inset(-12% 100% -12% -4%);
+    }
+
+    /*
+     * Into and out of a period still running: dashed, as a figure that may yet change is. It draws on once the line
+     * before it has nearly arrived, since it is the end of the same line.
+     */
+    &.chart-line-partial {
+      stroke-dasharray: 2 5;
+      transition-duration: 320ms;
+      transition-delay: 480ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* The area under a line: a wash of its color that fades out downward. */
+  .chart-area {
+    /* A wash of a category's color; ink, which is far darker, is thinned first so its wash is as quiet. */
+    fill: color-mix(in oklab, var(--category-mark, color-mix(in oklab, var(--chart-color) 55%, transparent)) 22%, transparent);
+    stroke: none;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    transition: opacity 720ms var(--easing-glide);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    /* Stacked: each layer is a tint of its own that hides the one under it. */
+    &.chart-area-stacked {
+      fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) 26%, var(--chart-surface));
+      mask-image: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /*
+   * One step of the scale, one slice, one ring or one dot, with its marks: a list item that says its values.
+   * It takes the focus from the keys, and what marks it then is drawn on its marks, not around its box.
+   */
+  .chart-point {
+    outline: none;
+
+    @media (hover: hover) {
+      &:hover {
+        .chart-cursor, .chart-dot {
+          opacity: 1;
+        }
+      }
+    }
+
+    &:focus, &[aria-selected='true'] {
+      .chart-cursor, .chart-dot {
+        opacity: 1;
+      }
+    }
+
+    /* A point that can be chosen says so to the pointer. */
+    &[aria-selected] {
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      .chart-hit {
+        stroke: var(--color-focus);
+      }
+
+      .chart-slice, .chart-track, .chart-stage {
+        stroke: var(--color-focus);
+        stroke-width: 2px;
+      }
+
+      /* A mark cut by a clip takes the ring in place of the cut, so the ring is whole. */
+      .chart-cell, .chart-unit, .chart-tile {
+        stroke: var(--color-focus);
+        stroke-width: 2px;
+        clip-path: none;
+      }
+
+      /* A line's ring is a band of the focus color along it. */
+      .chart-hit-line {
+        stroke: color-mix(in oklab, var(--color-focus) 24%, transparent);
+      }
+    }
+
+    /*
+     * Every ring a point draws is the system's highlight, and along a line it stays a band of it, as it is
+     * without forced colors, so the line under it still shows. A chosen point's bars are the highlight too, as a
+     * chosen option is.
+     */
+    @media (forced-colors: active) {
+      &[aria-selected='true'] .chart-bar {
+        fill: Highlight;
+      }
+
+      &:focus-visible {
+        .chart-hit, .chart-slice, .chart-track, .chart-stage, .chart-cell, .chart-unit, .chart-tile {
+          stroke: Highlight;
+        }
+
+        .chart-hit-line {
+          stroke: color-mix(in oklab, Highlight 24%, transparent);
+        }
+      }
+    }
+  }
+
+  /* What the pointer lands on: the whole band of a step, the room around a dot, a radar's wedge. The focus ring is drawn on it. */
+  .chart-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+    rx: var(--chart-bar-radius);
+    pointer-events: all;
+
+    /* Along a line: a wide stroke nobody sees, so the pointer does not have to find a line two pixels wide. */
+    &.chart-hit-line {
+      fill: none;
+      stroke-width: 18px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: stroke;
+    }
+  }
+
+  /* The hairline through the point under the pointer. */
+  .chart-cursor {
+    stroke: var(--color-line-mark);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+    opacity: 0;
+    pointer-events: none;
+
+    /* A hairline named from a token: in forced colors it is the system's gray, as the grid is. */
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  /*
+   * A bar. Its corners turn at the end away from the baseline, cut with a clip so the radius is true at any
+   * width, and it rises from the baseline when it first appears, each a moment after the one before it.
+   */
+  .chart-bar {
+    --chart-bar-color: var(--category-mark, var(--chart-color));
+    fill: var(--chart-bar-color);
+    stroke: none;
+    clip-path: inset(0 round var(--chart-bar-radius) var(--chart-bar-radius) 0 0);
+    transition: clip-path 560ms var(--easing-glide) calc(min(var(--chart-index, 0), 30) * 14ms);
+
+    @starting-style {
+      clip-path: inset(100% 0 0 0 round var(--chart-bar-radius) var(--chart-bar-radius) 0 0);
+    }
+
+    /* Under another bar of its stack: square, with the gap above it. */
+    &.chart-bar-inner {
+      clip-path: inset(var(--chart-gap) 0 0 0);
+
+      @starting-style {
+        clip-path: inset(100% 0 0 0);
+      }
+    }
+
+    /* A value under zero: it hangs from the baseline. */
+    &.chart-bar-down {
+      clip-path: inset(0 round 0 0 var(--chart-bar-radius) var(--chart-bar-radius));
+
+      @starting-style {
+        clip-path: inset(0 0 100% 0 round 0 0 var(--chart-bar-radius) var(--chart-bar-radius));
+      }
+    }
+
+    &.chart-bar-down.chart-bar-inner {
+      clip-path: inset(0 0 var(--chart-gap) 0);
+
+      @starting-style {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+
+    /* Across: a row of a ranking, turned at its far end. */
+    &.chart-bar-across {
+      clip-path: inset(0 round 0 var(--chart-bar-radius) var(--chart-bar-radius) 0);
+
+      @starting-style {
+        clip-path: inset(0 100% 0 0 round 0 var(--chart-bar-radius) var(--chart-bar-radius) 0);
+      }
+    }
+
+    &.chart-bar-across.chart-bar-inner {
+      clip-path: inset(0 var(--chart-gap) 0 0);
+
+      @starting-style {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+
+    &.chart-bar-across.chart-bar-down {
+      clip-path: inset(0 round var(--chart-bar-radius) 0 0 var(--chart-bar-radius));
+
+      @starting-style {
+        clip-path: inset(0 0 0 100% round var(--chart-bar-radius) 0 0 var(--chart-bar-radius));
+      }
+    }
+
+    &.chart-bar-across.chart-bar-down.chart-bar-inner {
+      clip-path: inset(0 0 0 var(--chart-gap));
+
+      @starting-style {
+        clip-path: inset(0 0 0 100%);
+      }
+    }
+
+    /* Between two values, with no end on the baseline: both ends are turned, and it opens from its middle. */
+    &.chart-bar-floating {
+      clip-path: inset(0 round var(--chart-bar-radius));
+
+      @starting-style {
+        clip-path: inset(50% round var(--chart-bar-radius));
+      }
+    }
+
+    /* A histogram's bin: it meets the bins beside it, parted by a hairline of the surface. */
+    &.chart-bar-bin {
+      clip-path: inset(0 .5px 0 .5px round var(--chart-bar-radius) var(--chart-bar-radius) 0 0);
+
+      @starting-style {
+        clip-path: inset(100% .5px 0 .5px round var(--chart-bar-radius) var(--chart-bar-radius) 0 0);
+      }
+    }
+
+    /*
+     * A period still running, such as this month so far: hatched, as a figure that may yet change is, so a short bar
+     * is not read as a fall. Fine stripes of its color stand on a tint of it, at true pixels at any width.
+     */
+    &.chart-bar-partial {
+      mask-image: repeating-linear-gradient(-45deg, black 0 1.5px, color-mix(in srgb, black 32%, transparent) 1.5px 5px);
+    }
+
+    /* A waterfall's step up and step down: the two status inks, beside the sign written with the value. */
+    &.chart-bar-rise {
+      --chart-bar-color: var(--color-success);
+    }
+
+    &.chart-bar-fall {
+      --chart-bar-color: var(--color-danger);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A point of a line or a scatter: a dot of its color with a ring of the surface, so it reads where lines cross. */
+  .chart-dot {
+    r: var(--chart-dot);
+    fill: var(--category-mark, var(--chart-color));
+    stroke: var(--chart-surface);
+    stroke-width: 2px;
+    paint-order: stroke;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+
+    /* Shown only while its point is under the pointer or has the focus. */
+    &.chart-dot-quiet {
+      opacity: 0;
+    }
+
+    /* A bubble: a wash of its color inside an edge of it, so bubbles that overlap show through each other. */
+    &.chart-dot-bubble {
+      fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) 34%, transparent);
+      stroke: var(--category-mark, var(--chart-color));
+      stroke-width: 1.5px;
+      paint-order: normal;
+    }
+
+    /* A reading far from the others in a box plot: small and hollow. */
+    &.chart-dot-outlier {
+      r: 2.5px;
+      fill: var(--chart-surface);
+      stroke: var(--category-mark, var(--chart-color));
+      stroke-width: 1.5px;
+      paint-order: normal;
+    }
+  }
+
+  /* In a radial canvas a length is a share of the square: a dot there is drawn by its own r. */
+  .chart-canvas .chart-dot {
+    r: 1.7px;
+  }
+
+  /* A value written at a bar's end. */
+  .chart-value {
+    fill: var(--color-text-body);
+    stroke: none;
+    text-anchor: middle;
+    transform: translate(0, -.4375rem);
+    pointer-events: none;
+
+    &.chart-value-across {
+      text-anchor: start;
+      dominant-baseline: central;
+      transform: translate(.5rem, 0);
+    }
+
+    /* Before the plot, ending at its edge: a slope's value at its first end. */
+    &.chart-value-before {
+      text-anchor: end;
+      dominant-baseline: central;
+      transform: translate(-.5rem, 0);
+    }
+
+    /* On a tile, from its first corner: its name. */
+    &.chart-value-tile {
+      fill: var(--color-text-strong);
+      font-weight: var(--font-weight-control);
+      text-anchor: start;
+      dominant-baseline: hanging;
+      transform: translate(.5rem, .5625rem);
+    }
+
+    /* Under a tile's name: its value, quieter. */
+    &.chart-value-quiet {
+      fill: var(--color-text-muted);
+      font-weight: 400;
+      transform: translate(.5rem, 1.5625rem);
+    }
+
+    /* Its fill is named from a token, an author color: in forced colors every value takes the system's text. */
+    @media (forced-colors: active) {
+      fill: CanvasText;
+    }
+  }
+
+  /* At a lollipop's end the value clears the dot and its ring, as it clears a bar's end, instead of touching it. */
+  .chart-body:has(.chart-stem) {
+    .chart-value {
+      transform: translate(0, calc(-.4375rem - var(--chart-dot) - 2px));
+    }
+
+    .chart-value-across {
+      transform: translate(calc(.5rem + var(--chart-dot) + 2px), 0);
+    }
+  }
+
+  /* A slice of a pie or a donut. It opens from the center when it first appears. */
+  .chart-slice {
+    /* A slice of an outer ring takes a share of its part's color, --chart-tone. */
+    fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) var(--chart-tone, 100%), var(--chart-surface));
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    paint-order: stroke;
+    transition: opacity 480ms var(--easing-glide) calc(min(var(--chart-index, 0), 12) * 40ms), scale 640ms var(--easing-glide) calc(min(var(--chart-index, 0), 12) * 40ms);
+
+    @starting-style {
+      opacity: 0;
+      scale: .9;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A ring's track: the whole it is read against, in a tint of its color. */
+  .chart-track {
+    fill: none;
+    stroke: color-mix(in oklab, var(--category-mark, var(--chart-color)) 16%, transparent);
+    pointer-events: stroke;
+  }
+
+  /* A ring's value: it fills from the top, with round ends. */
+  .chart-arc {
+    fill: none;
+    stroke: var(--category-mark, var(--chart-color));
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    pointer-events: stroke;
+    transition: stroke-dashoffset 900ms var(--easing-glide) calc(min(var(--chart-index, 0), 12) * 80ms);
+
+    @starting-style {
+      stroke-dashoffset: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A radar's web: a ring at each tick and a spoke to each name. */
+  .chart-web {
+    fill: none;
+    stroke: var(--color-line-contour);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  /* A radar's series: its outline, with a wash of the same color that lets the others show through. */
+  .chart-shape {
+    fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) 14%, transparent);
+    stroke: var(--category-mark, var(--chart-color));
+    stroke-width: var(--chart-stroke);
+    /* Where a missing value parts the outline, its ends are round, as a line's are. */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 480ms var(--easing-glide), scale 720ms var(--easing-glide);
+
+    @starting-style {
+      opacity: 0;
+      scale: .6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* What a line's values may be: a band between their lower and upper ends, behind the line. */
+  .chart-band {
+    fill: color-mix(in oklab, var(--category-mark, color-mix(in oklab, var(--chart-color) 55%, transparent)) 18%, transparent);
+    stroke: none;
+    transition: opacity 720ms var(--easing-glide);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A stem: a lollipop's line from the baseline to its dot, and the line between a dumbbell's ends. */
+  .chart-stem {
+    stroke: color-mix(in oklab, var(--category-mark, var(--chart-color)) 42%, var(--chart-surface));
+    stroke-width: 2px;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  /* A whisker: from the lowest to the highest a value may be, through a bar's end or a box. */
+  .chart-whisker {
+    /* Halfway between the ink and the surface, so it reads over a bar of ink and over the plot alike. */
+    stroke: color-mix(in oklab, var(--chart-color) 52%, var(--chart-surface));
+    stroke-width: 1.5px;
+    pointer-events: none;
+  }
+
+  /* A box plot's box: from the first quartile to the third. */
+  .chart-box {
+    fill: var(--category-mark, var(--chart-color));
+    stroke: none;
+    clip-path: inset(0 round calc(var(--chart-bar-radius) * .75));
+  }
+
+  /* The median: a line of the surface cut through the box. */
+  .chart-median {
+    stroke: var(--chart-surface);
+    stroke-width: 2px;
+    pointer-events: none;
+  }
+
+  /* A waterfall's hairline from one bar's end to the next bar. */
+  .chart-link {
+    fill: none;
+    stroke: var(--color-line-mark);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    shape-rendering: crispEdges;
+
+    @media (forced-colors: active) {
+      stroke: GrayText;
+    }
+  }
+
+  /* A point of a slope or a bump: a round end of no length, so it stays a circle in a canvas that stretches. */
+  .chart-knot {
+    fill: none;
+    stroke: var(--category-mark, var(--chart-color));
+    stroke-width: calc(var(--chart-dot) * 2);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  /* A heatmap's cell: as much of its color as its value is of the range, --chart-tone, parted from its neighbors. */
+  .chart-cell {
+    fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) var(--chart-tone, 100%), var(--chart-surface));
+    stroke: none;
+    clip-path: inset(1px round 3px);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+
+  /* Under the pointer a cell takes the gap around it. */
+  @media (hover: hover) {
+    .chart-point:hover .chart-cell {
+      clip-path: inset(0 round 3px);
+    }
+  }
+
+  /* A waffle's unit: one percent of the whole. */
+  .chart-unit {
+    fill: var(--category-mark, var(--chart-color));
+    stroke: none;
+    clip-path: inset(1.5px round 3px);
+    transition: opacity 400ms var(--easing-glide) calc(min(var(--chart-index, 0), 12) * 60ms);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A funnel's stage: a step lighter than the stage before it. */
+  .chart-stage {
+    fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) var(--chart-tone, 100%), var(--chart-surface));
+    stroke: transparent;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 480ms var(--easing-glide) calc(min(var(--chart-index, 0), 12) * 60ms);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* A treemap's tile: a tint that holds its name, in its category's surface or a wash of ink. */
+  .chart-tile {
+    fill: var(--category-surface, color-mix(in oklab, var(--chart-color) 7%, var(--chart-surface)));
+    stroke: none;
+    clip-path: inset(1px round calc(var(--chart-bar-radius) * 1.25));
+  }
+
+  @media (hover: hover) {
+    .chart-point:hover .chart-tile {
+      fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) 16%, var(--chart-surface));
+    }
+  }
+
+  .chart-point:focus .chart-tile {
+    fill: color-mix(in oklab, var(--category-mark, var(--chart-color)) 16%, var(--chart-surface));
+  }
+
+  /* What stands in a donut's hole or within rings: a figure and what it counts. */
+  .chart-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .125rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .chart-center-value {
+    margin: 0;
+    color: var(--color-text-strong);
+    font: 400 1.5rem/1.15 var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    /* The shorthand resets the chart's figures; a figure that changes keeps its width. */
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+  }
+
+  .chart-center-label {
+    margin: 0;
+    font-size: var(--font-size-caption);
+    line-height: 1.3;
+  }
+
+  /*
+   * The readout beside the point under the pointer: the point's name, then a row for each series with a stroke
+   * of its color, its name and its value. It stands at --chart-x and --chart-y of the plot, past the point's
+   * marks (--chart-reach) on the side with more room, and slides along its own height so it never leaves the plot.
+   */
+  .chart-tip {
+    --chart-tip-gap: .75rem;
+    /* 0 while the point is in the first half of the plot, 1 in the second: which side the readout stands on. */
+    --chart-tip-side: clamp(0, (var(--chart-x, 0) - .5) * 1000, 1);
+    position: absolute;
+    top: calc(var(--chart-y, 0) * 100%);
+    left: calc((var(--chart-x, 0) + var(--chart-reach, 0) * (1 - 2 * var(--chart-tip-side))) * 100%);
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: .4375rem;
+    row-gap: .1875rem;
+    align-items: center;
+    width: max-content;
+    min-width: 5.5rem;
+    max-width: 16rem;
+    margin: 0;
+    padding: .4375rem .625rem .5rem;
+    border-radius: calc(var(--radius-control-sm) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--color-surface-tip);
+    color: light-dark(var(--color-text-inverse), var(--color-text-strong));
+    box-shadow: var(--shadow-tip);
+    font-size: var(--font-size-caption);
+    line-height: 1.35;
+    white-space: nowrap;
+    translate: calc(var(--chart-tip-side) * (-100% - 2 * var(--chart-tip-gap)) + var(--chart-tip-gap)) calc(var(--chart-y, 0) * -100%);
+    pointer-events: none;
+    transition-property: opacity, display, top, left, translate;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--easing-glide);
+    transition-behavior: allow-discrete;
+
+    /*
+     * A readout wider than the room on its side would leave the plot, and in a narrow card the card: it is held
+     * between the plot's two edges, the body's width read as 100cqi, and covers the point's marks before it leaves.
+     */
+    @supports (width: 1cqi) {
+      --chart-tip-at: calc((var(--chart-x, 0) + var(--chart-reach, 0) * (1 - 2 * var(--chart-tip-side))) * 100cqi);
+      translate: clamp(-1 * var(--chart-tip-at), var(--chart-tip-side) * (-100% - 2 * var(--chart-tip-gap)) + var(--chart-tip-gap), 100cqi - 100% - var(--chart-tip-at)) calc(var(--chart-y, 0) * -100%);
+    }
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    &[hidden] {
+      display: none;
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: opacity, display;
+    }
+
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
+  /*
+   * Over bars that run across, the readout stands under the row in the upper half of the plot and over it in the
+   * lower half, clear of the bar by --chart-reach, and slides along its own width.
+   */
+  .chart-body:has(.chart-bar-across) .chart-tip {
+    --chart-tip-gap: .375rem;
+    --chart-tip-under: clamp(0, (.5 - var(--chart-y, 0)) * 1000, 1);
+    top: calc((var(--chart-y, 0) + var(--chart-reach, 0) * (2 * var(--chart-tip-under) - 1)) * 100%);
+    left: calc(var(--chart-x, 0) * 100%);
+    translate: calc(var(--chart-x, 0) * -100%) calc(var(--chart-tip-under) * (100% + 2 * var(--chart-tip-gap)) - 100% - var(--chart-tip-gap));
+  }
+
+  /* In a square the readout stands on the point and slides along both of its sides. */
+  .chart-body:has(.chart-plot-radial) .chart-tip {
+    left: calc(var(--chart-x, 0) * 100%);
+    translate: calc(var(--chart-x, 0) * -100%) calc(var(--chart-y, 0) * -100%);
+  }
+
+  .chart-body:has(.chart-plot-radar) .chart-tip {
+    top: calc(var(--chart-y, 0) * var(--chart-side));
+    left: calc(50% + (var(--chart-x, 0) - .5) * var(--chart-side));
+    translate: calc(var(--chart-x, 0) * -100%) calc(var(--chart-y, 0) * -100%);
+  }
+
+  /*
+   * In a donut or rings the readout takes the middle: the value as the figure and the series' name under it,
+   * in the place of what the middle held, so nothing covers the marks.
+   */
+  .chart-body:has(.chart-center) {
+    .chart-tip {
+      inset: 0;
+      grid-template-columns: auto auto;
+      place-content: center;
+      column-gap: .3125rem;
+      row-gap: .125rem;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      padding: 0;
+      background: none;
+      color: var(--color-text-muted);
+      box-shadow: none;
+      translate: none;
+      transition-property: opacity, display;
+
+      @media (forced-colors: active) {
+        outline: none;
+      }
+    }
+
+    .chart-tip-value {
+      grid-row: 1;
+      grid-column: 1 / -1;
+      padding: 0;
+      color: var(--color-text-strong);
+      font: 400 1.5rem/1.15 var(--font-family-figures, var(--font-family-sans));
+      font-feature-settings: inherit;
+      /* The shorthand resets the readout's tabular figures, which keep the value still as the point changes. */
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.02em;
+      text-align: center;
+    }
+
+    .chart-tip-key {
+      grid-row: 2;
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+    }
+
+    .chart-tip-name {
+      grid-row: 2;
+      color: inherit;
+    }
+
+    &:has(.chart-tip:not([hidden])) .chart-center {
+      visibility: hidden;
+    }
+  }
+
+  .chart-tip-title {
+    grid-column: 1 / -1;
+    margin: 0 0 .0625rem;
+    color: color-mix(in oklab, currentColor 64%, transparent);
+    font-size: var(--font-size-micro);
+  }
+
+  /* One series of the readout. Its parts stand in the readout's columns. */
+  .chart-tip-row {
+    display: contents;
+    margin: 0;
+  }
+
+  /* A short stroke of the series' color. */
+  .chart-tip-key {
+    width: .625rem;
+    height: .125rem;
+    border-radius: 1px;
+    corner-shape: round;
+    background: var(--category-mark, currentColor);
+
+    /*
+     * It keeps its series' color in forced colors, as the legend's mark does, instead of the forced canvas. A
+     * series with no category is the system's text, as its marks are, not the readout's own ink.
+     */
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background: var(--category-mark, CanvasText);
+    }
+  }
+
+  .chart-tip-name {
+    overflow: hidden;
+    color: color-mix(in oklab, currentColor 76%, transparent);
+    text-overflow: ellipsis;
+  }
+
+  .chart-tip-value {
+    padding-inline-start: .625rem;
+    font-weight: var(--font-weight-control);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+    text-align: end;
+  }
+
+  /* The legend: the name of each series beside a mark of its color. */
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .125rem 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    /* The entries' touch targets stand behind them, within the legend. */
+    isolation: isolate;
+    color: var(--color-text-body);
+    font-size: var(--font-size-caption);
+    line-height: 1.35;
+    list-style: none;
+  }
+
+  /* One entry. With a checkbox in it, it shows and hides its series. */
+  .chart-key {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .4375rem;
+    min-height: 1.5rem;
+    margin: 0;
+    padding: 0;
+
+    &:has(.chart-key-input) {
+      border-radius: calc(var(--radius-chip) * var(--corner-scale));
+      corner-shape: var(--corner-shape);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-text-strong);
+        }
+      }
+    }
+
+    /* A hidden series: its name steps back and its mark is an outline. */
+    &:has(.chart-key-input:not(:checked)) {
+      color: var(--color-text-disabled);
+
+      .chart-key-mark {
+        background: transparent;
+        box-shadow: inset 0 0 0 1.5px var(--color-line-mark);
+      }
+
+      .chart-key-value {
+        visibility: hidden;
+      }
+
+      /* It can still be shown again: under the pointer its name comes a step forward, as a shown one's does. */
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-text-muted);
+        }
+      }
+
+      /* Forced colors would make the name the text color again and the outline an author color: both are the system's gray. */
+      @media (forced-colors: active) {
+        &, &:hover {
+          color: GrayText;
+        }
+
+        .chart-key-mark {
+          box-shadow: inset 0 0 0 1.5px GrayText;
+        }
+      }
+    }
+
+    &:has(.chart-key-input:focus-visible) {
+      @apply --focus-ring;
+
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
+    }
+
+    /*
+     * A finger's target reaches above and below the entry, behind every entry, so where it overlaps the entry
+     * beside or under it in a column or a wrapped row, the entry that is seen is the one that is touched.
+     */
+    @media (pointer: coarse) {
+      &:has(.chart-key-input)::after {
+        @apply --touch-target-block;
+        z-index: -1;
+      }
+    }
+  }
+
+  /* The checkbox: it keeps its place in the tab order and its name, and the entry is what is seen. */
+  .chart-key-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* The mark: a small block of the series' color, as a bar, an area or a slice is. */
+  .chart-key-mark {
+    flex: none;
+    width: .625rem;
+    height: .625rem;
+    border-radius: calc(.1875rem * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--category-mark, var(--chart-color));
+
+    /* A short stroke, as a line is. */
+    &.chart-key-line {
+      width: .875rem;
+      height: .125rem;
+      border-radius: 1px;
+      corner-shape: round;
+    }
+
+    /* A dot, as a scatter's point is. */
+    &.chart-key-dot {
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      corner-shape: round;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+    }
+  }
+
+  /* A figure after the name: a slice's share, a ring's value. */
+  .chart-key-value {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-family-figures, inherit);
+  }
+
+  :is(
+    .chart, .chart-split, .chart-plot, .chart-center, .chart-tip, .chart-tip-row,
+    .chart-legend, .chart-key
+  )[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,89 @@
+/*
+ * Marquee: a row that passes by without end: the names of customers, a line of quotes, a ticker.
+ * The row is written twice, each copy a track; both travel one track's length and start again, so the seam
+ * never shows. The second copy is aria-hidden and inert: it exists for the eye only, and nothing in it takes focus. Both ends fade into whatever is
+ * behind the marquee with a mask, so it needs no surface of its own.
+ * It stops while the pointer or the keyboard is on it. With reduced motion nothing travels: the copy is
+ * removed and the first track stands still on its one line, which the reader scrolls. The marquee keeps the
+ * height it has in motion, so the page around it does not move when the preference changes.
+ */
+@layer components.ui {
+  .marquee {
+    --marquee-duration: 40s;
+    --marquee-gap: 3rem;
+    --marquee-fade: 4rem;
+    display: flex;
+    gap: var(--marquee-gap);
+    min-width: 0;
+    /* Room for the focus ring of a link in the row, which the clip would cut; the margin gives the room back. */
+    margin-block: -.25rem;
+    padding-block: .25rem;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black var(--marquee-fade), black calc(100% - var(--marquee-fade)), transparent);
+
+    @media (hover: hover) {
+      &:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+
+    &:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* The row passes the other way, for the second of two rows. */
+    &.marquee-reverse .marquee-track {
+      animation-direction: reverse;
+    }
+
+    /* Still: the row scrolls under the reader's hand instead, on a thin quiet scrollbar, as a scroll area does. */
+    @media (prefers-reduced-motion: reduce) {
+      overflow: auto hidden;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-line-strong) transparent;
+      mask-image: none;
+    }
+  }
+
+  /*
+   * One copy of the row. It is at least as wide as the marquee, with its items spread along it, so a short
+   * row still reaches both ends.
+   */
+  .marquee-track {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--marquee-gap);
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* Linear: the row moves at one speed, and an eased loop would pause at the seam. */
+    animation: marquee-travel var(--marquee-duration) linear infinite;
+
+    /* From right to left the second copy stands to the left of the first, so the row travels the other way. */
+    &:dir(rtl) {
+      --marquee-sign: -1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+
+      &[aria-hidden="true"] {
+        display: none;
+      }
+    }
+  }
+
+  :is(.marquee, .marquee-track)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}
+
+@keyframes marquee-travel {
+  to {
+    translate: calc((-100% - var(--marquee-gap)) * var(--marquee-sign, 1)) 0;
+  }
+}

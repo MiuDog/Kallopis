@@ -1,0 +1,416 @@
+/*
+ * Gantt: things that last, as bars on one scale of time.
+ * It is a list. The scale runs from --gantt-from to --gantt-to, in any unit: days, weeks, hours. Each row
+ * carries where its bar begins and ends as --from and --to, its name in gantt-label and what the bar says as
+ * the text of gantt-bar, so the list reads as data to anyone who is not looking at it. The stylesheet does the
+ * placing: names in one column, bars in the other, a hairline at every unit of the scale.
+ * A bar is a tint of ink, 28px tall, and fills with a firmer tint as far as --progress percent. The row
+ * marked aria-current has an ink bar. A milestone is a point, not a span: a small ink diamond at --from.
+ * gantt-now draws an ink line down the rows at --gantt-now.
+ * In a narrow container the name stands over its bar instead of beside it.
+ * A bar the reader moves is one the page marks role="slider"; the behavior then writes --from and --to as it
+ * is dragged or moved with the keys. Such a bar shows a grab cursor, a grip at each end on hover and focus
+ * (always on a touch screen, where they are wider too), and the focus ring. Held, it says aria-busy: it lifts
+ * with the lifted shadow and a firmer tint, and follows the pointer at once, while a key or a value set from
+ * outside glides it to its place. gantt-resize-start and gantt-resize-end mark the end the pointer holds, so
+ * the cursor resizes wherever the pointer goes. A read-only or disabled bar has none of this.
+ */
+@layer components.ui {
+  .gantt {
+    --gantt-from: 0;
+    --gantt-to: 12;
+    --gantt-now: 0;
+    --gantt-gap: .375rem;
+    --gantt-color: var(--color-surface-inverse);
+    /*
+     * The surface the chart stands on, which a card or a sheet publishes. A bar's tint is mixed with it, so the
+     * hairlines of the scale and the line of now pass under a bar instead of showing through it and its words.
+     */
+    --gantt-surface: var(--surface-color, var(--color-surface-base));
+    --gantt-span: calc(var(--gantt-to) - var(--gantt-from));
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--gantt-gap) 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-body);
+    font: 400 var(--font-size-secondary)/1.25rem var(--font-family-figures, var(--font-family-sans));
+    font-feature-settings: inherit;
+    font-variant-numeric: tabular-nums;
+    list-style: none;
+    /* The bars, the line of now and a held bar stack inside the chart, never over a sticky header beside it. */
+    isolation: isolate;
+
+    /*
+     * The line of now: drawn in every row, so it runs the height of the chart. It passes under the bars, as a
+     * schedule's passes under its events, so it never strikes through their words.
+     */
+    &.gantt-now .gantt-row:not(.gantt-scale)::after {
+      content: '';
+      z-index: 0;
+      grid-area: 1 / 2;
+      align-self: stretch;
+      justify-self: start;
+      width: 1px;
+      margin-block: calc(var(--gantt-gap) / -2);
+      margin-inline-start: calc((var(--gantt-now) - var(--gantt-from)) / var(--gantt-span) * 100% - .5px);
+      background: var(--color-text-strong);
+      pointer-events: none;
+    }
+
+    /* While a bar is held, the cursor stays what it was at the press, wherever the pointer goes. */
+    &:has(.gantt-bar[aria-busy="true"]) {
+      cursor: grabbing;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    &:has(.gantt-resize-start, .gantt-resize-end) {
+      cursor: ew-resize;
+    }
+
+    /* Under the pointer a row's bar is a step firmer and its name takes the strong ink, at once. */
+    @media (hover: hover) {
+      .gantt-row:not([aria-current="true"]):hover {
+        .gantt-bar {
+          --gantt-tint: color-mix(in oklab, var(--gantt-color) 16%, var(--gantt-surface));
+          --gantt-done: color-mix(in oklab, var(--gantt-color) 30%, var(--gantt-surface));
+        }
+
+        .gantt-label {
+          color: var(--color-text-strong);
+        }
+      }
+    }
+
+    @container (width < 26rem) {
+      .gantt-row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: .125rem;
+      }
+
+      .gantt-label {
+        grid-area: 1 / 1;
+        max-width: none;
+      }
+
+      .gantt-row::before, .gantt-bar, .gantt-ticks {
+        grid-area: 2 / 1;
+      }
+
+      &.gantt-now .gantt-row:not(.gantt-scale)::after {
+        grid-area: 2 / 1;
+      }
+
+      .gantt-scale .gantt-ticks {
+        grid-area: 1 / 1;
+      }
+    }
+
+    @media (forced-colors: active) {
+      --gantt-color: CanvasText;
+      --gantt-surface: Canvas;
+
+      /* The line of now is a fill, which forced colors would otherwise paint as the canvas. */
+      &.gantt-now .gantt-row:not(.gantt-scale)::after {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+    }
+  }
+
+  /* One row: the name in the first column, and the track with its bar in the second. */
+  .gantt-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    min-width: 0;
+    min-height: 1.75rem;
+    margin: 0;
+    padding: 0;
+
+    /* A row the page filters out is hidden, as the behavior expects: the grid above would otherwise beat [hidden]. */
+    &[hidden] {
+      display: none;
+    }
+
+    /* The scale behind the bar: a hairline at each unit, joined to the row above and below. */
+    &::before {
+      content: '';
+      grid-area: 1 / 2;
+      align-self: stretch;
+      margin-block: calc(var(--gantt-gap) / -2);
+      background: repeating-linear-gradient(90deg, var(--color-line-hair) 0 1px, transparent 1px calc(100% / var(--gantt-span)));
+      box-shadow: 1px 0 0 var(--color-line-hair);
+      pointer-events: none;
+    }
+
+    /* Where the scale runs from the right, so do its hairlines, and the closing one is at the left. */
+    &:dir(rtl)::before {
+      background: repeating-linear-gradient(270deg, var(--color-line-hair) 0 1px, transparent 1px calc(100% / var(--gantt-span)));
+      box-shadow: -1px 0 0 var(--color-line-hair);
+    }
+
+    /* The hairlines are a gradient and a shadow, which forced colors drop: kept, in the system's gray. */
+    @media (forced-colors: active) {
+      &::before {
+        forced-color-adjust: none;
+        background: repeating-linear-gradient(90deg, GrayText 0 1px, transparent 1px calc(100% / var(--gantt-span)));
+        box-shadow: 1px 0 0 GrayText;
+      }
+
+      &:dir(rtl)::before {
+        background: repeating-linear-gradient(270deg, GrayText 0 1px, transparent 1px calc(100% / var(--gantt-span)));
+        box-shadow: -1px 0 0 GrayText;
+      }
+    }
+
+    /* The row that matters now: its bar is ink. */
+    &[aria-current="true"] {
+      .gantt-bar {
+        background: var(--gantt-color);
+        color: var(--color-text-inverse);
+        box-shadow: var(--shadow-ink-top);
+      }
+
+      .gantt-label {
+        color: var(--color-text-strong);
+      }
+    }
+
+    /* The row of the scale itself: its names, and no track of its own. */
+    &.gantt-scale {
+      min-height: 1.25rem;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  /* What the row is. */
+  .gantt-label {
+    grid-area: 1 / 1;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The bar: from --from to --to of the scale, filled as far as --progress percent. Its text is what it says. */
+  .gantt-bar {
+    --gantt-tint: color-mix(in oklab, var(--gantt-color) 10%, var(--gantt-surface));
+    --gantt-done: color-mix(in oklab, var(--gantt-color) 22%, var(--gantt-surface));
+    z-index: 1;
+    grid-area: 1 / 2;
+    box-sizing: border-box;
+    width: calc((var(--to, 1) - var(--from, 0)) / var(--gantt-span) * 100%);
+    min-width: .25rem;
+    height: 1.75rem;
+    margin-inline-start: calc((var(--from, 0) - var(--gantt-from)) / var(--gantt-span) * 100%);
+    padding: .25rem .5rem;
+    border-radius: calc(var(--radius-chip) * var(--corner-scale));
+    corner-shape: var(--corner-shape);
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--gantt-done) calc(var(--progress, 0) * 1%), var(--gantt-tint) 0);
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-control);
+    font-size: var(--font-size-meta);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* A bar answers the pointer and is not a line to select. */
+    cursor: default;
+
+    &:dir(rtl) {
+      background-image: linear-gradient(270deg, var(--gantt-done) calc(var(--progress, 0) * 1%), var(--gantt-tint) 0);
+    }
+
+    /* A bar the reader moves: one stop in the tab order for the whole chart, with the focus ring above the rows. */
+    &[role="slider"] {
+      position: relative;
+
+      &:focus-visible {
+        z-index: 3;
+        @apply --focus-ring;
+      }
+    }
+
+    &[role="slider"]:not([aria-readonly="true"], [aria-disabled="true"]) {
+      cursor: grab;
+      /* A finger that moves along the bar drags it; one that moves down the page still scrolls it. */
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      /* A key or a value set from outside glides the bar to its place; the pointer moves it at once. */
+      transition-property: margin-inline-start, width;
+      transition-duration: var(--duration-quick);
+      transition-timing-function: var(--easing-glide);
+
+      /* The grips: an end of the bar is where the pointer resizes it, marked with a short upright line. */
+      &::before, &::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        width: min(.5rem, 30%);
+        background: linear-gradient(currentColor 0 0) center / 2px .75rem no-repeat;
+        opacity: 0;
+        cursor: ew-resize;
+        transition: opacity var(--duration-quick) var(--easing-glide);
+      }
+
+      &::before {
+        inset-inline-start: 0;
+      }
+
+      &::after {
+        inset-inline-end: 0;
+      }
+
+      @media (hover: hover) {
+        &:hover::before, &:hover::after {
+          opacity: .45;
+        }
+      }
+
+      &:focus-visible::before, &:focus-visible::after, &[aria-busy="true"]::before, &[aria-busy="true"]::after {
+        opacity: .45;
+      }
+
+      /* A milestone is a point: it moves, and has no ends to resize. */
+      &.gantt-milestone {
+        &::before, &::after {
+          content: none;
+        }
+      }
+
+      /* Held: it lifts above the rows on a firmer tint, and follows the pointer with no easing. */
+      &[aria-busy="true"] {
+        --gantt-tint: color-mix(in oklab, var(--gantt-color) 16%, var(--gantt-surface));
+        --gantt-done: color-mix(in oklab, var(--gantt-color) 30%, var(--gantt-surface));
+        z-index: 3;
+        box-shadow: var(--shadow-lifted);
+        cursor: grabbing;
+        transition-property: none;
+      }
+
+      /* The end the pointer holds: its grip is firm and the cursor resizes. */
+      &.gantt-resize-start, &.gantt-resize-end {
+        cursor: ew-resize;
+      }
+
+      &.gantt-resize-start::before, &.gantt-resize-end::after {
+        opacity: 1;
+      }
+
+      /*
+       * A touch screen has no hover to show the grips, so they stay, and wider for a finger. The bar keeps its
+       * 28px: the rows stand too close for a target to reach past it, and 28px is more than a finger is owed.
+       */
+      @media (pointer: coarse) {
+        &::before, &::after {
+          width: min(.75rem, 30%);
+          opacity: .45;
+        }
+
+        /* The words step in with the wider grips, so a grip's line keeps clear of the first letter and the last. */
+        &:not(.gantt-milestone) {
+          padding-inline: .75rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: none;
+
+        &::before, &::after {
+          transition: none;
+        }
+      }
+    }
+
+    /* A disabled bar is drawn in the disabled ink; a read-only one looks as any bar does. */
+    &[aria-disabled="true"] {
+      color: var(--color-text-disabled);
+    }
+
+    /* A milestone: a point in time, drawn as a diamond on it. Its text is kept for assistive technology. */
+    &.gantt-milestone {
+      width: .75rem;
+      min-width: 0;
+      height: .75rem;
+      margin-inline-start: calc((var(--from, 0) - var(--gantt-from)) / var(--gantt-span) * 100% - .375rem);
+      padding: 0;
+      border-radius: 2px;
+      corner-shape: round;
+      background: var(--gantt-color);
+      color: transparent;
+      font-size: 0;
+      rotate: 45deg;
+    }
+
+    /* The canvas goes under the fill, so the part already done still shows, in either direction. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+      forced-color-adjust: none;
+      background-color: Canvas;
+      color: CanvasText;
+
+      &.gantt-milestone {
+        background: CanvasText;
+      }
+
+      /* A disabled bar takes the system's disabled ink, which the adjustment above would otherwise lose. */
+      &[aria-disabled="true"] {
+        outline-color: GrayText;
+        color: GrayText;
+      }
+
+      /* The current row's bar is the system's highlight, as a schedule's current event is, with its text for the words. */
+      .gantt-row[aria-current="true"] & {
+        background: Highlight;
+        color: HighlightText;
+      }
+
+      &[role="slider"]:focus-visible, &[aria-busy="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  /* The names of the scale's units, one to a unit, each over the hairline that begins it. */
+  .gantt-ticks {
+    display: grid;
+    grid-area: 1 / 2;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    line-height: 1.25rem;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  /* What the status region says is for assistive technology: it takes no room. */
+  .gantt-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :is(.gantt, .gantt-row, .gantt-ticks)[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../contract.schema.json",
+  "name": "list",
+  "title": "List",
+  "tier": "component",
+  "category": "Content",
+  "description": "Rows of things with media, words and something at the end.",
+  "use": "Members, files, integrations, notifications or settings: each row has something to recognize it by, a title with an optional second line, and a value, a status or a control at its end; a time or a status that needs a line of its own stands under the words as list-meta. It has no surface of its own: put it in a card or a sheet.",
+  "instead": [
+    { "when": "Rows are compared column by column", "use": "table" },
+    { "when": "It states the facts about one thing as terms and values", "use": "data-list" },
+    { "when": "It is a short list of destinations with icons and no second line", "use": "nav" },
+    { "when": "The rows are options chosen with the keys", "use": "listbox" },
+    { "when": "The items are sentences in running text", "use": "bullets" }
+  ],
+  "composes": ["icon"],
+  "script": "none",
+  "platform": [
+    { "feature": "anchor-scope and anchor()", "fallback": "The hairline under a row spans the whole row instead of starting at the words" }
+  ],
+  "classes": [
+    { "name": "list", "kind": "root", "description": "The list" },
+    { "name": "list-row", "kind": "part", "of": "list", "description": "A row: a list item, or a link or a button when the whole row goes somewhere" },
+    { "name": "list-media", "kind": "part", "of": "list", "description": "What the row is recognized by, at its start: an avatar, an icon or a thumbnail" },
+    { "name": "list-body", "kind": "part", "of": "list", "description": "The words: a title and an optional description, and nothing else; a third line is list-meta" },
+    { "name": "list-title", "kind": "part", "of": "list", "description": "The name of the row, on one line that ends in an ellipsis" },
+    { "name": "list-description", "kind": "part", "of": "list", "description": "A quieter second line, on one line that ends in an ellipsis" },
+    { "name": "list-meta", "kind": "part", "of": "list", "description": "A third line under the words, after list-body in the row: a time, a status, a count. The media and the end stay centered on the title and the description, not on the three lines" },
+    { "name": "list-end", "kind": "part", "of": "list", "description": "A value, a status or a control at the end of the row" },
+    { "name": "list-interactive", "kind": "modifier", "of": "list", "description": "Rows that open or select: each is a rounded target that answers the pointer and a press, at least 44px tall on a touch screen, and the hairlines are not drawn" },
+    { "name": "list-link", "kind": "part", "of": "list", "elements": ["a", "button"], "description": "The main link of a row that also holds controls of its own, on the a in its title, or on a button there when the row opens something in place: its target is stretched over the row, its focus rings the row, the row answers the pointer and a press, and what stands at the row's end stays its own target. In a list that is not interactive the row keeps its hairlines and its tone reaches --list-inset past the words" },
+    { "name": "list-wrap", "kind": "modifier", "of": "list", "description": "Rows whose words are read to the end: the title and the description wrap, and the media and the end start with the words instead of centering on them" }
+  ],
+  "states": [
+    { "on": "list-row", "name": "current", "mark": "aria-current=\"page\"", "description": "In an interactive list, or aria-current=\"true\": the row rises as a small raised sheet in strong ink, apart from the chip tone of hover" },
+    { "on": "list-row", "name": "selected", "mark": "aria-selected=\"true\"", "description": "In an interactive list: drawn the same as current" },
+    { "on": "list-link", "name": "current", "mark": "aria-current=\"page\"", "description": "Or aria-current=\"true\", on the main link: its row is the current one; in a list that is not interactive it keeps the pointer's tone with a short mark of ink at its start, as a table's current row does" },
+    { "on": "list-row", "name": "disabled", "mark": ":disabled", "description": "In an interactive list, or aria-disabled=\"true\" on a link: disabled ink and no answer to the pointer" }
+  ],
+  "properties": [
+    { "name": "--list-padding-y", "default": ".75rem", "description": "Block padding of a row" },
+    { "name": "--list-gap", "default": ".75rem", "description": "Space between media, words and end" },
+    { "name": "--list-inset", "description": "In an interactive list, the room at each row's sides, .625rem when unset; it is read, not declared, so set on a container it reaches a heading over the list too, which then lines up with the rows' words" },
+    { "name": "--list-title-size", "on": "list-title", "description": "A title's type size, the row's when unset; it is read, not declared, so set on a list or a region it reaches every title in it" }
+  ],
+  "example": "<ul class=\"list\">\n  <li class=\"list-row\">\n    <div class=\"list-body\">\n      <p class=\"list-title\">Ada Lovelace</p>\n      <p class=\"list-description\">ada@example.com</p>\n    </div>\n    <span class=\"list-end\">Owner</span>\n  </li>\n  <li class=\"list-row\">\n    <div class=\"list-body\">\n      <p class=\"list-title\">Alan Turing</p>\n      <p class=\"list-description\">alan@example.com</p>\n    </div>\n    <span class=\"list-end\">Admin</span>\n  </li>\n</ul>"
+}

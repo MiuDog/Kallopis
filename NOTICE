@@ -1,0 +1,9 @@
+Kallopis
+Copyright 2026 The Kallopis authors
+
+kit/vendor/master-ui is @master/ui 2.4.0, copied unmodified from the npm
+package. Copyright Aoyue Design LLC, licensed under the MIT License; see
+kit/vendor/master-ui/LICENSE and kit/vendor/master-ui/THIRD_PARTY_NOTICES.md.
+
+site/src/route.ts is adapted from PactUI apps/catalog, licensed under the
+Apache License, Version 2.0. Modified: routes for the Kallopis Studio pages.
