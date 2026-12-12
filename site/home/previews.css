@@ -158,6 +158,8 @@
 	.kp-masonry > .kp-browse-card { display: flex; flex-direction: column; }
 	.kp-masonry > .kp-browse-card > .kp-browse-stage { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
 	.kp-masonry .kp-browse-sample { flex: none; }
+	/* 效能：位置與高度固定（main.js 加上 is-placed）後，畫面外的卡片略過排版與繪製；量測時會先拿掉 is-placed */
+	.kp-masonry > .kp-browse-card.is-placed { content-visibility: auto; contain-intrinsic-size: auto none; }
 	/* 滑過或聚焦：邊框高亮
 	.kp-browse-card::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 2px transparent; pointer-events: none; transition: box-shadow 160ms ease; }
 	.kp-browse-card:hover { box-shadow: var(--elev-card-hover); transform: translateY(-3px); }

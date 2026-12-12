@@ -116,6 +116,7 @@ function stage(el, styleId, html) {
 }
 function syncModes() {
 	for (const el of document.querySelectorAll('[data-kp-style]')) el.dataset.kpMode = mode;
+	// 設計頁快取的卡片篩選掉時不在頁面上，重新放回時才同步（見 browseCard）
 }
 
 // 預覽內的範例連結（href="/projects" 之類）不跳頁
@@ -222,18 +223,21 @@ function buildFeed() {
 		wides.forEach((w, j) => at[j] === k && items.push(w));
 		items.push(x);
 	});
+	// 篩選時只比對預先算好的小寫文字與標籤集合，不在每次點標籤時重組字串
+	for (const item of items) {
+		const s = item.style;
+		item.search = [item.title, item.desc, item.text, s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...item.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
+		item.tagSet = new Set(item.tags);
+	}
 	feedCache = { lang, items };
 	return items;
 }
 
 function itemMatches(item, { query, tags }) {
-	const q = query.trim().toLowerCase();
-	if (q) {
-		const s = item.style;
-		const text = [item.title, item.desc, item.text, s.id, s.name.en, s.name['zh-Hant'], s.desc.en, s.desc['zh-Hant'], ...item.tags.flatMap((tag) => [tag, TAG_LABELS[tag]?.en, TAG_LABELS[tag]?.['zh-Hant']])].join(' ').toLowerCase();
-		if (!q.split(/\s+/).every((w) => text.includes(w))) return false;
-	}
-	return [...tags].every((tag) => item.tags.includes(tag));
+	const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+	if (!words.every((w) => item.search.includes(w))) return false;
+	for (const tag of tags) if (!item.tagSet.has(tag)) return false;
+	return true;
 }
 
 // 搜尋框：已選標籤以膠囊顯示在框內；點進框才展開標籤面板，面板內的數字是「加上這個標籤」後會剩幾套
@@ -249,8 +253,13 @@ function renderSearchBox() {
 	panel.hidden = !browse.open;
 	document.getElementById('browse-filters').classList.toggle('is-open', browse.open);
 	if (!browse.open) return;
-	const feed = buildFeed();
-	const countWith = (tag) => feed.filter((item) => itemMatches(item, { query: draft.query, tags: new Set([...draft.tags, tag]) })).length;
+	// 標籤一律取交集，所以「加上這個標籤後剩幾張」就是目前符合的卡片裡帶有這個標籤的張數：掃一次就全部算好
+	const counts = new Map();
+	for (const item of buildFeed()) {
+		if (!itemMatches(item, draft)) continue;
+		for (const tag of item.tagSet) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	}
+	const countWith = (tag) => counts.get(tag) ?? 0;
 	panel.innerHTML = TAG_GROUPS.map((g) => `
 		<div class="kp-tag-group" role="group" aria-label="${esc(local(g.name))}">
 			<span class="kp-tag-group-name">${esc(local(g.name))}</span>
@@ -262,6 +271,41 @@ function renderSearchBox() {
 		</div>`).join('');
 }
 
+// 設計頁的卡片只建一次：同一種語言下以卡片 key 快取，篩選只是挑出要顯示的卡片重新排位置，
+// 不重建 DOM、不重新掛 master-ui 行為。進 Studio 的連結依 next 不同，放回頁面時才更新
+const browseCards = new Map();
+function browseCard(item, next) {
+	const cacheKey = `${lang}:${item.key}`;
+	let card = browseCards.get(cacheKey);
+	if (!card) {
+		card = document.createElement('article');
+		card.className = `kp-browse-card kp-browse-${item.kind}`;
+		if (item.span) card.dataset.span = String(item.span);
+		const descId = `browse-desc-${browseCards.size}`;
+		// 卡片只有預覽；名稱、類型、說明與標籤放在跟隨游標的提示框（螢幕閱讀器讀連結名稱與隱藏說明）
+		card.innerHTML = `
+			<div class="kp-browse-stage" data-browse="${item.style.id}"></div>
+			<a class="kp-browse-link" aria-describedby="${descId}"><span class="kp-visually-hidden">${esc(item.title)}</span></a>
+			<span class="kp-visually-hidden" id="${descId}">${esc(local(TAG_LABELS[item.kind]))}：${esc(item.desc)}</span>`;
+		tipContent.set(card, `
+			<span class="kp-browse-kind">${esc(local(TAG_LABELS[item.kind]))}</span>
+			<strong class="kp-browse-tip-title">${esc(item.title)}</strong>
+			<p>${esc(item.desc)}</p>
+			${item.kind === 'style' ? `<div class="kp-browse-card-tags">${item.style.tags.map((tag) => `<span class="kp-tag kp-tag-sm">${esc(local(TAG_LABELS[tag]))}</span>`).join('')}</div>` : ''}`);
+		stage(card.querySelector('[data-browse]'), item.style.id, `<div class="kp-browse-sample" inert>${item.html}</div>`);
+		browseCards.set(cacheKey, card);
+	}
+	// 從首頁「使用」選單進來時（#/design/export 等），風格與屬性卡進 Studio 的該頁；元件卡一律開該元件
+	const nextPath = STUDIO_PAGES.includes(next) ? `#/${next}` : null;
+	const link = href.studio(item.style.id, item.kind === 'component' ? item.path : nextPath ?? item.path);
+	const a = card.querySelector('.kp-browse-link');
+	if (a.getAttribute('href') !== link) a.setAttribute('href', link);
+	// 篩選掉的卡片不在頁面上，日夜切換時不會被 syncModes 找到，放回來時補上
+	const box = card.firstElementChild;
+	if (box.dataset.kpMode !== mode) box.dataset.kpMode = mode;
+	return card;
+}
+
 function renderDesignPicker(next) {
 	browse.next = next;
 	hideTip();
@@ -271,28 +315,7 @@ function renderDesignPicker(next) {
 	const list = feed.filter((item) => itemMatches(item, applied));
 	document.getElementById('browse-count').textContent = t('browseCount', list.length, feed.length);
 	document.getElementById('browse-empty').hidden = list.length > 0;
-	// 從首頁「使用」選單進來時（#/design/export 等），風格與屬性卡進 Studio 的該頁；元件卡一律開該元件
-	const nextPath = STUDIO_PAGES.includes(next) ? `#/${next}` : null;
-	const cards = list.map((item, i) => {
-		const card = document.createElement('article');
-		card.className = `kp-browse-card kp-browse-${item.kind}`;
-		if (item.span) card.dataset.span = String(item.span);
-		const link = href.studio(item.style.id, item.kind === 'component' ? item.path : nextPath ?? item.path);
-		const descId = `browse-desc-${i}`;
-		// 卡片只有預覽；名稱、類型、說明與標籤放在跟隨游標的提示框（螢幕閱讀器讀連結名稱與隱藏說明）
-		card.innerHTML = `
-			<div class="kp-browse-stage" data-browse="${item.style.id}"></div>
-			<a class="kp-browse-link" href="${link}" aria-describedby="${descId}"><span class="kp-visually-hidden">${esc(item.title)}</span></a>
-			<span class="kp-visually-hidden" id="${descId}">${esc(local(TAG_LABELS[item.kind]))}：${esc(item.desc)}</span>`;
-		tipContent.set(card, `
-			<span class="kp-browse-kind">${esc(local(TAG_LABELS[item.kind]))}</span>
-			<strong class="kp-browse-tip-title">${esc(item.title)}</strong>
-			<p>${esc(item.desc)}</p>
-			${item.kind === 'style' ? `<div class="kp-browse-card-tags">${item.style.tags.map((tag) => `<span class="kp-tag kp-tag-sm">${esc(local(TAG_LABELS[tag]))}</span>`).join('')}</div>` : ''}`);
-		stage(card.querySelector('[data-browse]'), item.style.id, `<div class="kp-browse-sample" inert>${item.html}</div>`);
-		return card;
-	});
-	masonry.set(cards);
+	masonry.set(list.map((item) => browseCard(item, next)));
 }
 
 // 卡片提示框：跟隨游標的垂直位置，優先放在卡片右側（不蓋住目前的卡片），右側放不下就放左側，兩側都不夠才放上下
@@ -367,31 +390,75 @@ function contentRight(sample) {
 	walk(sample);
 	return right;
 }
-function fitSample(card) {
-	const box = card.querySelector('.kp-browse-stage');
-	const sample = box?.firstElementChild;
-	const avail = box?.clientWidth;
-	if (!sample || !avail) return;
-	const base = card.classList.contains('kp-browse-screen') ? FIT_BASE_SCREEN : FIT_BASE;
-	sample.style.zoom = '';
-	sample.style.width = `${Math.max(avail, base)}px`;
-	const padRight = parseFloat(getComputedStyle(sample).paddingRight) || 0;
-	const need = Math.max(avail, base, Math.ceil(contentRight(sample) + padRight));
-	sample.style.width = `${need}px`;
-	sample.style.zoom = need === avail ? '' : String(avail / need);
+
+// 量測一批卡片在指定寬度下的縮放與自然高度。讀寫分批：先全部寫、再全部讀，
+// 一批卡片不論幾張都只觸發三次排版（逐張「寫了就讀」會讓瀏覽器每張卡重排一次整頁）
+function measureCards(jobs) {
+	if (!jobs.length) return;
+	const sampleOf = (card) => card.querySelector('.kp-browse-stage')?.firstElementChild;
+	for (const { card, width } of jobs) {
+		card.classList.remove('is-placed');
+		card.style.height = '';
+		card.style.width = `${width}px`;
+		const sample = sampleOf(card);
+		if (sample) sample.style.zoom = '';
+	}
+	const avails = jobs.map(({ card }) => card.querySelector('.kp-browse-stage')?.clientWidth ?? 0);
+	jobs.forEach(({ card }, i) => {
+		const sample = sampleOf(card);
+		const base = card.classList.contains('kp-browse-screen') ? FIT_BASE_SCREEN : FIT_BASE;
+		if (sample && avails[i]) sample.style.width = `${Math.max(avails[i], base)}px`;
+	});
+	const needs = jobs.map(({ card }, i) => {
+		const sample = sampleOf(card);
+		if (!sample || !avails[i]) return 0;
+		const base = card.classList.contains('kp-browse-screen') ? FIT_BASE_SCREEN : FIT_BASE;
+		const padRight = parseFloat(getComputedStyle(sample).paddingRight) || 0;
+		return Math.max(avails[i], base, Math.ceil(contentRight(sample) + padRight));
+	});
+	jobs.forEach(({ card }, i) => {
+		const sample = sampleOf(card);
+		if (!sample || !needs[i]) return;
+		sample.style.width = `${needs[i]}px`;
+		sample.style.zoom = needs[i] === avails[i] ? '' : String(avails[i] / needs[i]);
+	});
+	jobs.forEach((job, i) => {
+		const sample = sampleOf(job.card);
+		job.fit = { width: job.width, sampleWidth: sample?.style.width ?? '', zoom: sample?.style.zoom ?? '', h: job.card.offsetHeight };
+	});
+}
+// 套用量好的寬度與縮放：只寫不讀
+function applyFit(card, fit) {
+	card.style.width = `${fit.width}px`;
+	const sample = card.querySelector('.kp-browse-stage')?.firstElementChild;
+	if (sample) {
+		sample.style.width = fit.sampleWidth;
+		sample.style.zoom = fit.zoom;
+	}
 }
 
 // 瀑布流：依容器寬度決定欄數；每張卡的高度先對齊固定格距，擺放規則在 masonry.js（純函式，有測試量過）：
 // 卡片上方一律緊貼上一張、不留白；整個畫面的跨欄卡只放在兩欄剛好等高的位置，彼此錯開、不會擠在一起
+// 效能：每張卡在同一欄寬下只量一次（fits 快取，欄寬或字型改變才重量），篩選時只量新出現的卡片，
+// 其餘直接用快取的高度交給 planMasonry，最後一次寫入位置，不再讀排版
 const MASONRY_GAP = 16;
 const MASONRY_UNIT = 32;
 const masonry = {
 	cards: [],
 	cols: 0,
 	width: 0,
+	version: 0,
+	laidOut: -1,
+	// card → Map(欄寬 → { narrow, wide })：在該欄寬下量好的一欄寬與跨欄寬
+	fits: new WeakMap(),
 	set(cards) {
 		this.cards = cards;
-		this.cols = 0;
+		this.version++;
+		this.layout();
+	},
+	invalidate() {
+		this.fits = new WeakMap();
+		this.width = 0;
 		this.layout();
 	},
 	layout() {
@@ -400,50 +467,62 @@ const masonry = {
 		// 依頁寬決定欄數：每欄至少約 210px，桌面最多 6 欄
 		const width = grid.clientWidth;
 		const cols = Math.max(1, Math.min(6, Math.floor((width + MASONRY_GAP) / 226)));
-		if (cols === this.cols && width === this.width && grid.childElementCount === this.cards.length) return;
+		if (cols === this.cols && width === this.width && this.laidOut === this.version) return;
 		this.cols = cols;
 		this.width = width;
+		this.laidOut = this.version;
 		const colW = (width - MASONRY_GAP * (cols - 1)) / cols;
 		const spanOf = (card) => Math.min(cols, Number(card.dataset.span) || 1);
-		grid.replaceChildren(...this.cards);
-		// 先定好寬度並縮放預覽，量出自然高度，再交給 planMasonry 決定位置與對齊後的高度
-		// 跨欄卡另外量一次一欄寬的高度：真的找不到等高位置時改成一欄呈現
 		const spanW = (span) => colW * span + MASONRY_GAP * (span - 1);
-		const measured = this.cards.map((card) => {
-			card.style.height = '';
+		// 卡片先放進格線（還沒量過的卡要在頁面上才量得到）
+		const current = grid.children;
+		if (current.length !== this.cards.length || this.cards.some((c, i) => current[i] !== c)) grid.replaceChildren(...this.cards);
+		// 只量這個欄寬下還沒量過的卡片；跨欄卡另外量一次一欄寬的高度，真的找不到等高位置時改成一欄呈現
+		// 每個欄寬各存一份：篩選後頁面變短、捲軸出現或消失讓欄寬來回變動時，不必整批重量
+		const fitOf = (card) => {
+			let byWidth = this.fits.get(card);
+			if (!byWidth) this.fits.set(card, (byWidth = new Map()));
+			let f = byWidth.get(colW);
+			if (!f) byWidth.set(colW, (f = {}));
+			return f;
+		};
+		const narrowJobs = [];
+		const wideJobs = [];
+		for (const card of this.cards) {
+			const f = fitOf(card);
 			const span = spanOf(card);
-			let hNarrow;
-			if (span > 1) {
-				card.style.width = `${spanW(1)}px`;
-				fitSample(card);
-				hNarrow = card.offsetHeight;
-			}
-			card.style.width = `${spanW(span)}px`;
-			fitSample(card);
-			return { h: card.offsetHeight, span, hNarrow };
+			if (span > 1 && !f.narrow) narrowJobs.push({ card, width: spanW(1), f });
+			if (!f.wide) wideJobs.push({ card, width: spanW(span), f, span });
+		}
+		measureCards(narrowJobs);
+		for (const j of narrowJobs) j.f.narrow = j.fit;
+		measureCards(wideJobs);
+		for (const j of wideJobs) j.f.wide = j.fit;
+		const measured = this.cards.map((card) => {
+			const f = fitOf(card);
+			const span = spanOf(card);
+			return { h: f.wide.h, span, hNarrow: span > 1 ? f.narrow.h : undefined };
 		});
 		const plan = planMasonry(measured, { cols, gap: MASONRY_GAP, unit: MASONRY_UNIT, seed: FEED_SEED });
 		// 依擺放順序排 DOM，鍵盤 Tab 的順序和畫面上由上而下一致
-		grid.replaceChildren(...plan.order.map((i) => this.cards[i]));
+		const ordered = plan.order.map((i) => this.cards[i]);
+		if (ordered.some((c, i) => current[i] !== c)) grid.replaceChildren(...ordered);
 		plan.cards.forEach((p, i) => {
 			const card = this.cards[i];
-			if (p.narrowed) {
-				card.style.width = `${spanW(1)}px`;
-				fitSample(card);
-			}
+			const f = fitOf(card);
+			applyFit(card, p.narrowed ? f.narrow : f.wide);
 			card.style.left = `${p.col * (colW + MASONRY_GAP)}px`;
 			card.style.top = `${p.top}px`;
 			card.style.height = `${p.h}px`;
+			// 位置與高度固定後，畫面外的卡片交給瀏覽器略過繪製（content-visibility）
+			card.classList.add('is-placed');
 		});
 		grid.style.height = `${plan.height}px`;
 	},
 };
 new ResizeObserver(() => masonry.layout()).observe(document.getElementById('browse-grid'));
 // 字型載入後寬度會變，重新縮放
-document.fonts?.ready.then(() => {
-	masonry.width = 0;
-	masonry.layout();
-});
+document.fonts?.ready.then(() => masonry.invalidate());
 
 const copyFilter = (f) => ({ query: f.query, tags: new Set(f.tags) });
 function setBrowseOpen(open) {
