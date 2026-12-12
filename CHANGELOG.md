@@ -29,3 +29,4 @@
 - 設計頁瀑布流加入隨機 seed：每次重新整理卡片順序、出現哪幾張整個畫面、大卡位置都不同；同一個 seed 結果固定，演算法與測試說明見 `site/architecture.md`。
 - 移除 Kallopis 自製的 51 個 klp 元件、132 個 klp token、28 個 v1 設計包、元件規格格式與字型檔。
 - 移除 Flutter、React 套件、舊文件網站與舊 token 系統。
+- 設計頁點標籤篩選不再卡頓：卡片只建一次並快取，篩選只重新排位置；量測整批讀寫、依欄寬快取，畫面外的卡片略過繪製。`site/architecture.md` 新增效能規則，`site/test/design-perf.test.ts` 檢查篩選時不建卡、不強制重排。
