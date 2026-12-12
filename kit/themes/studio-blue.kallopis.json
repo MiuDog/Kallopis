@@ -20,7 +20,8 @@
 			"danger": -2
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.046
 		},
 		"radius": {
 			"scale": 2.5
@@ -28,6 +29,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Source Sans 3",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Source Code Pro",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Spectrum 使用 Adobe Clean（專有字型）；改用 Adobe 開源的 Source Sans 3 與 Source Code Pro。"
 	},
 	"tokens": {}
 }

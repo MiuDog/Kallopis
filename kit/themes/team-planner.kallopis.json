@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 259.4,
 			"chroma": 0.2065,
-			"lightness": 0.5419
+			"lightness": 0.5419,
+			"darkLightness": 0.154,
+			"darkChroma": 0.78
 		},
 		"status": {
 			"success": 10,
@@ -21,7 +23,8 @@
 		},
 		"neutral": {
 			"chroma": 11.3,
-			"hue": -180
+			"hue": -180,
+			"dark": 0.06
 		},
 		"radius": {
 			"scale": 0.6
@@ -29,6 +32,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Atlassian 使用 Atlassian Sans（不是開放授權）；改用 Inter。"
 	},
 	"tokens": {}
 }

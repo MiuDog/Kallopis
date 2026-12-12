@@ -1,7 +1,7 @@
 // 參數產生器（Studio v2 規格 SV-03）：少數設計參數 → 色彩、圓角、字級 token。
 // 純函式：同參數必得同結果；以單位參數推導時不輸出任何 token（結果等於基準）。
 // 基準值（baseValues）由 kit 建置時從 master-ui 發行的 CSS 展開成「每個 token 在淺色與深色下的實際值」，存於 dist/base-values.json。
-import { clampChroma, formatOklch, parseColor, resolveValue, toPx } from './color.mjs';
+import { clampChroma, contrast, formatOklch, parseColor, resolveValue, toPx } from './color.mjs';
 
 // ---------- 參數 ----------
 
@@ -10,6 +10,9 @@ export const PARAMS = {
 	'brand.hue': { min: 0, max: 360, step: 1, label: '主色色相', unit: '°' },
 	'brand.chroma': { min: 0, max: 0.32, step: 0.005, label: '主色彩度' },
 	'brand.lightness': { min: 0.15, max: 0.85, step: 0.005, label: '主色明度' },
+	// 深色模式的主色：色相共用，明度與彩度相對淺色調整（來源庫有深色主題時取它的主色）
+	'brand.darkLightness': { min: -0.7, max: 0.75, step: 0.005, label: '深色主色明度位移', unitValue: 0 },
+	'brand.darkChroma': { min: 0, max: 2, step: 0.01, label: '深色主色彩度倍率', unit: '×', unitValue: 1 },
 	'status.info': { min: -45, max: 45, step: 1, label: '資訊色相', unit: '°', unitValue: 0 },
 	'status.success': { min: -45, max: 45, step: 1, label: '成功色相', unit: '°', unitValue: 0 },
 	'status.warning': { min: -45, max: 45, step: 1, label: '警告色相', unit: '°', unitValue: 0 },
@@ -123,13 +126,21 @@ export function derive(params, base, baseValues) {
 	const ratio = b0.chroma > 0 ? p.brand.chroma / b0.chroma : 1;
 	const turn = (h) => (h == null ? null : h + (p.brand.hue - b0.hue));
 	const brand = { l: p.brand.lightness, c: p.brand.chroma, h: p.brand.hue, alpha: 1 };
-	emit('--color-brand', brand, brand);
+	const brandDark = { l: Math.min(0.95, Math.max(0.15, p.brand.lightness + p.brand.darkLightness)), c: Math.min(0.32, p.brand.chroma * p.brand.darkChroma), h: p.brand.hue, alpha: 1 };
+	const brandOf = { light: brand, dark: brandDark };
+	emit('--color-brand', brand, brandDark);
 	const [tl, td] = MODES.map((m) => {
 		const c = color('--color-brand-text', m);
-		return { l: c.l, c: c.c * ratio, h: turn(c.h), alpha: 1 };
+		return { l: c.l, c: c.c * ratio * (m === 'dark' ? p.brand.darkChroma : 1), h: turn(c.h), alpha: 1 };
 	});
 	emit('--color-brand-text', tl, td);
-	const [il, id] = MODES.map((m) => ({ ...color('--color-brand-ink', m), h: turn(color('--color-brand-ink', m).h) }));
+	// 主色上的文字：基準是淺色字；主色太亮、淺色字的對比不到 3:1 時改用深色字
+	const [il, id] = MODES.map((m) => {
+		const ink = { ...color('--color-brand-ink', m), h: turn(color('--color-brand-ink', m).h) };
+		const fill = clampChroma(brandOf[m]);
+		const dark = { l: 0.2, c: Math.min(0.04, fill.c * 0.3), h: fill.h, alpha: 1 };
+		return contrast(ink, fill) < 3 && contrast(dark, fill) > contrast(ink, fill) ? dark : ink;
+	});
 	emit('--color-brand-ink', il, id);
 
 	// 狀態色（輔色）：基準色相加上各自的微調（R7 限制間距）

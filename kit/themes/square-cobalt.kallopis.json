@@ -21,7 +21,8 @@
 			"danger": 1
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.015
 		},
 		"radius": {
 			"scale": 0
@@ -30,7 +31,28 @@
 			"scale": 1
 		}
 	},
-	"tokens": {
-		"--font-family-title": "\"IBM Plex Sans\", \"Helvetica Neue\", Arial, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "IBM Plex Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "IBM Plex Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "IBM Plex Sans",
+			"license": "OFL-1.1"
+		},
+		"figures": {
+			"family": "IBM Plex Mono",
+			"license": "OFL-1.1"
+		},
+		"note": "Carbon 使用 IBM Plex Sans 與 IBM Plex Mono（OFL）。"
+	},
+	"tokens": {}
 }

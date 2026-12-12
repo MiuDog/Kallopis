@@ -21,7 +21,8 @@
 			"danger": -1
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": -0.012
 		},
 		"radius": {
 			"scale": 0.4
@@ -29,6 +30,21 @@
 		"type": {
 			"scale": 1.14
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Vuetify 預設 Roboto（OFL）。"
 	},
 	"tokens": {}
 }

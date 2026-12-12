@@ -34,5 +34,23 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Rajdhani",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Orbitron",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Share Tech Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		}
+	},
 	"tokens": {}
 }

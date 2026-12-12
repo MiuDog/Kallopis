@@ -13,6 +13,7 @@ import { attach } from '../../kit/vendor/master-ui/behaviors/index.js';
 import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import { scopedThemeCss } from '../shared/scoped-theme.js';
+import { fontWatcher } from '../shared/fonts.js';
 import { hasScreen, screenHtml, screenTitle } from '../shared/screens/index.js';
 import { icon } from '../shared/screens/ui.js';
 import { planMasonry, seededRandom, shuffle, spreadOrder } from './masonry.js';
@@ -104,12 +105,14 @@ document.head.append(styleSheet);
 
 // 預覽容器：套上風格與明暗，掛上 master-ui 行為；舊的行為先解除
 const detachers = new WeakMap();
+const fonts = fontWatcher((id) => packages[id]);
 function stage(el, styleId, html) {
 	detachers.get(el)?.();
 	el.dataset.kpStyle = styleId;
 	el.dataset.kpMode = mode;
 	el.innerHTML = html;
 	detachers.set(el, attach(el));
+	fonts.observe(el);
 }
 function syncModes() {
 	for (const el of document.querySelectorAll('[data-kp-style]')) el.dataset.kpMode = mode;

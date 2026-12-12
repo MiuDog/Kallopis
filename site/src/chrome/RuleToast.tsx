@@ -1,4 +1,4 @@
-// 規則提示：修改違反 R1～R7 被拒絕時，在畫面右下角跳出提示，列出規則編號與差距（Studio v2 規格 SV-04）。
+// 規則提示：修改違反 R1～R8 被拒絕時，在畫面右下角跳出提示，列出規則編號與差距（Studio v2 規格 SV-04）。
 // 不佔風格面板的位置；按「知道了」關閉，8 秒後自動收起（滑過或聚焦時暫停）。
 import { useEffect, useState } from 'react';
 import { RULES } from '../../../kit/lib/rules.mjs';

@@ -7,12 +7,14 @@
 	"description": "靈感來自 daisyUI 5.8.3 的預設值：主色 oklch(45% 0.24 277.023)、圓角 4px、內文 14px。",
 	"author": "Kallopis，靈感來自 daisyUI（MIT）",
 	"base": "moonstone",
-	"scheme": "light",
+	"scheme": "auto",
 	"params": {
 		"brand": {
 			"hue": 277,
 			"chroma": 0.24,
-			"lightness": 0.45
+			"lightness": 0.45,
+			"darkLightness": 0.13,
+			"darkChroma": 0.97
 		},
 		"status": {
 			"info": -29,
@@ -23,7 +25,8 @@
 		"neutral": {
 			"chroma": 2.7,
 			"hue": 21,
-			"light": 0
+			"light": 0,
+			"dark": 0.059
 		},
 		"radius": {
 			"scale": 0.4
@@ -31,6 +34,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "daisyUI 主題沒有指定字型（系統字型堆疊）；依主題的用途與氣氛挑選。"
 	},
 	"tokens": {
 		"--color-brand-ink": "oklch(93% 0.034 272.788)"

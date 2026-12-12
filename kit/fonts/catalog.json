@@ -1,0 +1,837 @@
+{
+	"format": "kallopis.font-catalog",
+	"version": 1,
+	"policy": "只收允許自由使用、修改與再散布（含商用）的字型：SIL Open Font License 1.1（OFL-1.1）或 Apache-2.0。授權依 google/fonts 儲存庫各字型的 METADATA.pb；字型檔由 Google Fonts 提供，本庫不附字型檔。",
+	"fonts": [
+		{
+			"family": "Albert Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Albert+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Archivo",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Archivo",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Archivo Black",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Archivo+Black",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Atkinson Hyperlegible",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400, 700],
+			"url": "https://fonts.google.com/specimen/Atkinson+Hyperlegible",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Audiowide",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Audiowide",
+			"roles": ["title"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Cactus Classical Serif",
+			"category": "serif",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Cactus+Classical+Serif",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Chocolate Classical Sans",
+			"category": "sans",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Chocolate+Classical+Sans",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Cinzel",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 900],
+			"url": "https://fonts.google.com/specimen/Cinzel",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Comfortaa",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Comfortaa",
+			"roles": ["title", "body"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Comic Neue",
+			"category": "handwriting",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [300, 400, 700],
+			"url": "https://fonts.google.com/specimen/Comic+Neue",
+			"roles": ["title", "body"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Cormorant Garamond",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Cormorant+Garamond",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Courier Prime",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400, 700],
+			"url": "https://fonts.google.com/specimen/Courier+Prime",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Creepster",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Creepster",
+			"roles": ["title"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "DM Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [300, 400, 500],
+			"url": "https://fonts.google.com/specimen/DM+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "DM Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 1000],
+			"url": "https://fonts.google.com/specimen/DM+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "EB Garamond",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 800],
+			"url": "https://fonts.google.com/specimen/EB+Garamond",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Exo 2",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Exo+2",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Figtree",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 900],
+			"url": "https://fonts.google.com/specimen/Figtree",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Fira Code",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Fira+Code",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Fira Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400, 500, 700],
+			"url": "https://fonts.google.com/specimen/Fira+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Fira Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+			"url": "https://fonts.google.com/specimen/Fira+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Fraunces",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Fraunces",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Fredoka",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Fredoka",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Geist",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Geist",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Geist Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Geist+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Hanken Grotesk",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Hanken+Grotesk",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Huninn",
+			"category": "sans",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Huninn",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "IBM Plex Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [100, 200, 300, 400, 500, 600, 700],
+			"url": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "IBM Plex Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 700],
+			"url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "IBM Plex Serif",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [100, 200, 300, 400, 500, 600, 700],
+			"url": "https://fonts.google.com/specimen/IBM+Plex+Serif",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Iansui",
+			"category": "handwriting",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Iansui",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Instrument Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 700],
+			"url": "https://fonts.google.com/specimen/Instrument+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Instrument Serif",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Instrument+Serif",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Inter",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Inter",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Inter Tight",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Inter+Tight",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "JetBrains Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 800],
+			"url": "https://fonts.google.com/specimen/JetBrains+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Jost",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Jost",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Karla",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 800],
+			"url": "https://fonts.google.com/specimen/Karla",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "LXGW WenKai TC",
+			"category": "handwriting",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weights": [300, 400, 700],
+			"url": "https://fonts.google.com/specimen/LXGW+WenKai+TC",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Lato",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+			"url": "https://fonts.google.com/specimen/Lato",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Lexend",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Lexend",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Libre Baskerville",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 700],
+			"url": "https://fonts.google.com/specimen/Libre+Baskerville",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Lora",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 700],
+			"url": "https://fonts.google.com/specimen/Lora",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Manrope",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 800],
+			"url": "https://fonts.google.com/specimen/Manrope",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Merriweather",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 900],
+			"url": "https://fonts.google.com/specimen/Merriweather",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Mona Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 900],
+			"url": "https://fonts.google.com/specimen/Mona+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Montserrat",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Montserrat",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Newsreader",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 800],
+			"url": "https://fonts.google.com/specimen/Newsreader",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Noto Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Noto+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Noto Sans Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Noto+Sans+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Noto Sans TC",
+			"category": "sans",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Noto+Sans+TC",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Noto Serif TC",
+			"category": "serif",
+			"script": "cjk",
+			"license": "OFL-1.1",
+			"weightRange": [200, 900],
+			"url": "https://fonts.google.com/specimen/Noto+Serif+TC",
+			"roles": ["cjk"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Nunito",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 1000],
+			"url": "https://fonts.google.com/specimen/Nunito",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Nunito Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 1000],
+			"url": "https://fonts.google.com/specimen/Nunito+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Open Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 800],
+			"url": "https://fonts.google.com/specimen/Open+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Orbitron",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 900],
+			"url": "https://fonts.google.com/specimen/Orbitron",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Outfit",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Outfit",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Pacifico",
+			"category": "handwriting",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Pacifico",
+			"roles": ["title"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Pixelify Sans",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 700],
+			"url": "https://fonts.google.com/specimen/Pixelify+Sans",
+			"roles": ["title", "body"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Playfair Display",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [400, 900],
+			"url": "https://fonts.google.com/specimen/Playfair+Display",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Plus Jakarta Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 800],
+			"url": "https://fonts.google.com/specimen/Plus+Jakarta+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Poppins",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+			"url": "https://fonts.google.com/specimen/Poppins",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Press Start 2P",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Press+Start+2P",
+			"roles": ["title", "body"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Public Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Public+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Quicksand",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Quicksand",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Rajdhani",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [300, 400, 500, 600, 700],
+			"url": "https://fonts.google.com/specimen/Rajdhani",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Red Hat Display",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 900],
+			"url": "https://fonts.google.com/specimen/Red+Hat+Display",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Red Hat Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Red+Hat+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Red Hat Text",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Red+Hat+Text",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Righteous",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Righteous",
+			"roles": ["title"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Roboto",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Roboto",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Roboto Flex",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 1000],
+			"url": "https://fonts.google.com/specimen/Roboto+Flex",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Roboto Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 700],
+			"url": "https://fonts.google.com/specimen/Roboto+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Rubik",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 900],
+			"url": "https://fonts.google.com/specimen/Rubik",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Share Tech Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/Share+Tech+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Silkscreen",
+			"category": "display",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400, 700],
+			"url": "https://fonts.google.com/specimen/Silkscreen",
+			"roles": ["title"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Source Code Pro",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 900],
+			"url": "https://fonts.google.com/specimen/Source+Code+Pro",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Source Sans 3",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 900],
+			"url": "https://fonts.google.com/specimen/Source+Sans+3",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Source Serif 4",
+			"category": "serif",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [200, 900],
+			"url": "https://fonts.google.com/specimen/Source+Serif+4",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Space Grotesk",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [300, 700],
+			"url": "https://fonts.google.com/specimen/Space+Grotesk",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Space Mono",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400, 700],
+			"url": "https://fonts.google.com/specimen/Space+Mono",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "VT323",
+			"category": "mono",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weights": [400],
+			"url": "https://fonts.google.com/specimen/VT323",
+			"roles": ["body", "title", "mono", "figures"],
+			"source": "Google Fonts"
+		},
+		{
+			"family": "Work Sans",
+			"category": "sans",
+			"script": "latin",
+			"license": "OFL-1.1",
+			"weightRange": [100, 900],
+			"url": "https://fonts.google.com/specimen/Work+Sans",
+			"roles": ["body", "title", "figures"],
+			"source": "Google Fonts"
+		}
+	]
+}

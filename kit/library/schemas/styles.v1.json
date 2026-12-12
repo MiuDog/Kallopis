@@ -4,53 +4,228 @@
 	"title": "Kallopis 風格配方",
 	"description": "每筆配方記錄來源庫的原始值（from），kit/library/scripts/build-styles.mjs 把它換成 kit/themes/<id>.kallopis.json 設計包。",
 	"type": "object",
-	"required": ["format", "version", "styles"],
+	"required": [
+		"format",
+		"version",
+		"styles"
+	],
 	"properties": {
-		"$schema": { "type": "string" },
-		"format": { "const": "kallopis.library-styles" },
-		"version": { "const": 1 },
-		"note": { "type": "string" },
+		"$schema": {
+			"type": "string"
+		},
+		"format": {
+			"const": "kallopis.library-styles"
+		},
+		"version": {
+			"const": 1
+		},
+		"note": {
+			"type": "string"
+		},
 		"styles": {
 			"type": "array",
 			"items": {
 				"type": "object",
-				"required": ["id", "source", "name", "base", "scheme", "from", "use", "screen"],
+				"required": [
+					"id",
+					"source",
+					"name",
+					"base",
+					"scheme",
+					"from",
+					"use",
+					"screen",
+					"fonts"
+				],
 				"additionalProperties": false,
 				"properties": {
-					"id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-					"family": { "type": "string" },
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$"
+					},
+					"family": {
+						"type": "string"
+					},
 					"source": {
 						"type": "object",
-						"required": ["library", "version", "method"],
+						"required": [
+							"library",
+							"version",
+							"method"
+						],
 						"properties": {
-							"library": { "type": "string", "description": "sources.json 的 id" },
-							"version": { "type": "string" },
-							"method": { "enum": ["extracted", "documented"], "description": "extracted：從套件檔案讀出；documented：依官方文件的預設值" },
-							"files": { "type": "array", "items": { "type": "string" } }
+							"library": {
+								"type": "string",
+								"description": "sources.json 的 id"
+							},
+							"version": {
+								"type": "string"
+							},
+							"method": {
+								"enum": [
+									"extracted",
+									"documented"
+								],
+								"description": "extracted：從套件檔案讀出；documented：依官方文件的預設值"
+							},
+							"files": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
 						}
 					},
-					"name": { "type": "object", "required": ["en", "zh-Hant"], "properties": { "en": { "type": "string" }, "zh-Hant": { "type": "string" } } },
-					"base": { "enum": ["moonstone", "paper"] },
-					"scheme": { "enum": ["auto", "light", "dark"] },
+					"name": {
+						"type": "object",
+						"required": [
+							"en",
+							"zh-Hant"
+						],
+						"properties": {
+							"en": {
+								"type": "string"
+							},
+							"zh-Hant": {
+								"type": "string"
+							}
+						}
+					},
+					"base": {
+						"enum": [
+							"moonstone",
+							"paper"
+						]
+					},
+					"scheme": {
+						"description": "來源文件記錄的是哪一種明暗（auto 視為淺色）；產生的設計包一律是 auto，淺色與深色都有",
+						"enum": [
+							"auto",
+							"light",
+							"dark"
+						]
+					},
 					"from": {
 						"type": "object",
-						"required": ["primary", "text", "radiusPx", "bodyPx"],
+						"required": [
+							"primary",
+							"text",
+							"radiusPx",
+							"bodyPx"
+						],
 						"properties": {
-							"primary": { "type": "string" },
-							"text": { "type": "string" },
-							"surface": { "type": "string" },
-							"ink": { "type": "string" },
-							"info": { "type": "string" },
-							"success": { "type": "string" },
-							"warning": { "type": "string" },
-							"danger": { "type": "string" },
-							"radiusPx": { "type": "number", "minimum": 0 },
-							"bodyPx": { "type": "number", "minimum": 10 }
+							"primary": {
+								"type": "string"
+							},
+							"text": {
+								"type": "string"
+							},
+							"surface": {
+								"type": "string"
+							},
+							"ink": {
+								"type": "string"
+							},
+							"info": {
+								"type": "string"
+							},
+							"success": {
+								"type": "string"
+							},
+							"warning": {
+								"type": "string"
+							},
+							"danger": {
+								"type": "string"
+							},
+							"radiusPx": {
+								"type": "number",
+								"minimum": 0
+							},
+							"bodyPx": {
+								"type": "number",
+								"minimum": 10
+							}
 						}
 					},
-					"tokens": { "type": "object", "additionalProperties": { "type": "string" } },
-					"use": { "type": "array", "items": { "type": "string" } },
-					"screen": { "type": "string", "description": "kit/library/screens/<screen>.html" }
+					"dark": {
+						"type": "object",
+						"additionalProperties": false,
+						"description": "來源庫自己的另一種明暗（深色或淺色主題）：surface 是頁面底色，primary 是該明暗下的主色；沒有這個區塊時由產生器依灰階演算法推導",
+						"properties": {
+							"surface": {
+								"type": "string"
+							},
+							"primary": {
+								"type": "string"
+							}
+						}
+					},
+					"light": {
+						"type": "object",
+						"additionalProperties": false,
+						"description": "來源庫自己的另一種明暗（深色或淺色主題）：surface 是頁面底色，primary 是該明暗下的主色；沒有這個區塊時由產生器依灰階演算法推導",
+						"properties": {
+							"surface": {
+								"type": "string"
+							},
+							"primary": {
+								"type": "string"
+							}
+						}
+					},
+					"fonts": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"body",
+							"mono",
+							"cjk"
+						],
+						"description": "風格字型；授權由字型目錄帶入",
+						"properties": {
+							"body": {
+								"type": "string",
+								"description": "kit/fonts/catalog.json 的字族名稱"
+							},
+							"title": {
+								"type": "string",
+								"description": "kit/fonts/catalog.json 的字族名稱"
+							},
+							"mono": {
+								"type": "string",
+								"description": "kit/fonts/catalog.json 的字族名稱"
+							},
+							"figures": {
+								"type": "string",
+								"description": "kit/fonts/catalog.json 的字族名稱"
+							},
+							"cjk": {
+								"type": "string",
+								"description": "kit/fonts/catalog.json 的字族名稱"
+							},
+							"note": {
+								"type": "string",
+								"description": "字型的來源或替換說明"
+							}
+						}
+					},
+					"tokens": {
+						"type": "object",
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"use": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"screen": {
+						"type": "string",
+						"description": "kit/library/screens/<screen>.html"
+					}
 				}
 			}
 		}

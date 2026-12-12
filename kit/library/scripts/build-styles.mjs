@@ -55,12 +55,29 @@ export function recipeParams(recipe, baseValues) {
 		params.neutral.chroma = round(clamp('neutral.chroma', chroma), 1);
 		if (chroma > 0 && text.h != null) params.neutral.hue = Math.round(clamp('neutral.hue', hueDelta(text.h, b.h)));
 	}
-	const surface = from.surface && parseColor(from.surface);
-	if (surface) {
+	// 表面明度：文件記錄的明暗用 from.surface，另一種明暗用 dark／light 區塊（來源庫自己的深色或淺色主題）
+	const other = mode === 'light' ? 'dark' : 'light';
+	for (const [m, value] of [[mode, from.surface], [other, recipe[other]?.surface]]) {
+		const surface = value && parseColor(value);
+		if (!surface) continue;
 		// 淺色模式只往暗處位移：基準的浮層表面已接近純白，再調亮會讓表面層級相等（R1）
-		const raw = surface.l - base('--color-surface-base').l;
-		const shift = mode === 'light' ? Math.min(0, raw) : raw;
-		params.neutral[mode] = round(clamp(`neutral.${mode}`, shift), 3);
+		const raw = surface.l - parseColor(values['--color-surface-base'][m]).l;
+		const shift = m === 'light' ? Math.min(0, raw) : raw;
+		params.neutral[m] = round(clamp(`neutral.${m}`, shift), 3);
+	}
+	// 主色：params.brand 記淺色下的主色；來源有另一種明暗的主色時，深色主色以明度位移與彩度倍率表示
+	const lightPrimary = parseColor(mode === 'light' ? from.primary : recipe.light?.primary ?? '');
+	const darkPrimary = parseColor(mode === 'dark' ? from.primary : recipe.dark?.primary ?? '');
+	if (lightPrimary && darkPrimary) {
+		params.brand = {
+			hue: round(clamp('brand.hue', (lightPrimary.c >= 0.02 ? lightPrimary.h : darkPrimary.h) ?? 0), 1),
+			chroma: round(clamp('brand.chroma', lightPrimary.c), 4),
+			lightness: round(clamp('brand.lightness', lightPrimary.l), 4),
+		};
+		const darkLightness = round(clamp('brand.darkLightness', darkPrimary.l - params.brand.lightness), 3);
+		const darkChroma = lightPrimary.c >= 0.005 ? round(clamp('brand.darkChroma', darkPrimary.c / lightPrimary.c), 2) : 1;
+		if (darkLightness !== 0) params.brand.darkLightness = darkLightness;
+		if (darkChroma !== 1) params.brand.darkChroma = darkChroma;
 	}
 	if (from.contrast) params.neutral.contrast = clamp('neutral.contrast', from.contrast);
 
@@ -73,6 +90,19 @@ export function recipeParams(recipe, baseValues) {
 		params.type = { scale: round(clamp('type.scale', from.bodyPx / body), 2) };
 	}
 	return params;
+}
+
+// 配方的字型只寫字族名稱；授權由字型目錄帶入（R8 會再核對一次）
+export function recipeFonts(recipe, catalog) {
+	if (!recipe.fonts) return undefined;
+	const out = {};
+	for (const [role, value] of Object.entries(recipe.fonts)) {
+		if (role === 'note') continue;
+		const font = catalog?.find((f) => f.family === value);
+		out[role] = { family: value, license: font?.license ?? '未知' };
+	}
+	if (recipe.fonts.note) out.note = recipe.fonts.note;
+	return out;
 }
 
 // 設計包的說明：配方有 desc 就用，沒有就由來源與數值組成
@@ -98,8 +128,10 @@ export function buildPackage(recipe, sources, context) {
 		description: describe(recipe, source),
 		author: `Kallopis，靈感來自 ${source?.name ?? recipe.source.library}（${source?.license ?? '未知授權'}）`,
 		base: recipe.base,
-		scheme: recipe.scheme ?? 'auto',
+		// 每套風格都有淺色與深色，跟著網頁的日夜切換；recipe.scheme 只表示來源文件記錄的是哪一種明暗
+		scheme: 'auto',
 		params,
+		fonts: recipeFonts(recipe, context.fonts),
 		tokens,
 		...(recipe.components ? { components: recipe.components } : {}),
 	};
@@ -127,7 +159,8 @@ function repair(pkg, params, recipe, context) {
 		if ([...rules].some((r) => !['R4', 'R7'].includes(r))) break;
 		if (rules.has('R4')) {
 			const n = params.neutral;
-			const key = ['light', 'dark'].find((m) => n[m]);
+			const failing = result.errors.find((e) => e.path === 'R4').violation.mode;
+			const key = n[failing] ? failing : ['light', 'dark'].find((m) => n[m]);
 			if (key) {
 				const next = round(n[key] * 0.8, 3);
 				note(`neutral.${key}`, n[key], Math.abs(next) < 0.004 ? 0 : next);

@@ -30,6 +30,21 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "來源只用系統字型堆疊，沒有指定字型檔；取堆疊中的 Roboto。"
+	},
 	"tokens": {
 		"--color-brand-ink": "#ffffff"
 	}

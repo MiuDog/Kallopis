@@ -15,6 +15,8 @@ export function readKit(root = KIT_ROOT) {
 	const themeJson = json(`${VENDOR}/dist/theme.json`);
 	const context = {
 		schema: json('schemas/design-package.v3.json'),
+		// 字型目錄（R8）：只收開放授權的字型
+		fonts: json('fonts/catalog.json').fonts,
 		base: loadBase(themeJson),
 		components: loadComponentProperties(contracts),
 		variants: { paper: readThemeValues(read(`${VENDOR}/dist/themes/paper.css`)) },

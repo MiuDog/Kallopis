@@ -31,5 +31,20 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Tailwind CSS 預設為系統字型堆疊（ui-sans-serif）；改用最常搭配的 Inter。"
+	},
 	"tokens": {}
 }

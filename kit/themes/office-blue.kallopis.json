@@ -20,7 +20,8 @@
 			"danger": -5
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.096
 		},
 		"radius": {
 			"scale": 0.8
@@ -29,7 +30,20 @@
 			"scale": 1
 		}
 	},
-	"tokens": {
-		"--font-family-title": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif"
-	}
+	"fonts": {
+		"body": {
+			"family": "Noto Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Noto Sans Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Fluent UI 使用 Segoe UI（微軟專有字型）；改用字形相近、開放授權的 Noto Sans。"
+	},
+	"tokens": {}
 }

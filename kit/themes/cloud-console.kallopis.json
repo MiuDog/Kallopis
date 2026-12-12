@@ -29,5 +29,20 @@
 			"scale": 0.93
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "SLDS 使用 Salesforce Sans（專有字型）；改用 Inter。"
+	},
 	"tokens": {}
 }

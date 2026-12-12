@@ -9,6 +9,7 @@
 
 import { derive, normalizeParams, paramErrors } from './derive.mjs';
 import { checkRules } from './rules.mjs';
+import { fontTokens, fontViolations, fontCredits } from './fonts.mjs';
 
 export const PACKAGE_FORMAT = 'kallopis.design-package';
 export const PACKAGE_VERSION = 3;
@@ -195,13 +196,15 @@ export function parsePackage(input, context) {
 	errors.push(...paramErrors(data.params));
 	if (errors.length) return fail(errors);
 
-	// 6. 參數推導＋進階手改，再檢查規則 R1～R7（Studio v2 規格 SV-04）；任一條不符就拒絕
+	// 6. 參數推導＋進階手改，再檢查規則 R1～R7（淺色與深色）與字型 R8（Studio v2 規格 SV-04）；任一條不符就拒絕
 	const params = normalizeParams(data.params, context.baseValues, data.base);
 	const manual = Object.fromEntries(tokens);
 	const effective = { ...derive(params, data.base, context.baseValues), ...manual };
 	const violations = checkRules(effective, data.base, context.baseValues, { params, manual });
+	// 7. 字型（R8）：只能用字型目錄裡開放授權、符合用途的字型；context 沒有字型目錄時略過
+	if (context.fonts) violations.push(...fontViolations(data.fonts, context.fonts));
 	if (violations.length) return fail(violations.map((v) => ({ path: v.rule, code: 'rule', message: v.message, violation: v })));
-	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', params, manual: tokens, tokens: new Map(Object.entries(effective)), components };
+	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', params, manual: tokens, tokens: new Map(Object.entries(effective)), components, fonts: data.fonts ?? null };
 }
 
 // 值的語法檢查：不執行瀏覽器，只擋明顯錯誤與會跳出宣告的字元
@@ -259,7 +262,11 @@ export const LAYER_ORDER = '@layer theme, base, defaults, components, utilities;
 export function toCss(parsed, context, selector = ':root') {
 	const lines = [];
 	for (const [name, value] of parsed.tokens) lines.push(`\t\t${name}: ${value};`);
+	// 字型：寫進 master-ui 預留的掛勾；字型檔不附在設計包裡，取得方式見各字型的網址（全部為開放授權）
+	const fonts = context.fonts && parsed.fonts ? fontTokens(parsed.fonts, context.fonts, { scoped: selector !== ':root' }) : {};
+	for (const [name, value] of Object.entries(fonts)) lines.push(`\t\t${name}: ${value};`);
 	let css = `${LAYER_ORDER}\n`;
+	if (Object.keys(fonts).length) css += `/* 字型：${fontCredits(parsed.fonts, context.fonts).map((f) => `${f.family}（${f.license}）`).join('、')} */\n`;
 	// master-ui 在 @layer base 宣告 :root { color-scheme: light dark }，固定明暗必須寫在同一層、後載入才會生效
 	if (parsed.scheme !== 'auto') css += `@layer base {\n\t${selector} {\n\t\tcolor-scheme: ${parsed.scheme};\n\t}\n}\n`;
 	if (lines.length) css += `@layer theme {\n\t${selector} {\n${lines.join('\n')}\n\t}\n}\n`;

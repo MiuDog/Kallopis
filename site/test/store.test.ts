@@ -12,6 +12,7 @@ import {
 	resetAll,
 	selectTheme,
 	setComponentProperty,
+	setFont,
 	setMeta,
 	setParam,
 	setToken,
@@ -56,10 +57,12 @@ describe('預設與範本', () => {
 		expect(getPackage().id).toBe('swiss-brutal');
 	});
 
-	test('master-ui 原生的 Moonstone 不輸出任何覆寫', () => {
+	test('master-ui 原生的 Moonstone 不輸出色彩覆寫，只帶自己的字型', () => {
 		expect(selectTheme('moonstone').ok).toBe(true);
 		expect(modifiedCount()).toBe(0);
-		expect(themeCss()).toBe('@layer theme, base, defaults, components, utilities;\n');
+		const css = themeCss();
+		expect(css).not.toMatch(/--color-/);
+		expect(css).toContain('--font-sans: "Inter", "Noto Sans TC", sans-serif;');
 	});
 });
 
@@ -114,6 +117,49 @@ describe('參數與規則', () => {
 		resetAll();
 		expect(modifiedCount()).toBe(0);
 		expect(getPackage()).toMatchObject({ name: '我的', id: DEFAULT_THEME_ID, tokens: {} });
+	});
+});
+
+describe('字型與深淺模式', () => {
+	test('換成目錄裡適合的字型：授權自動帶入，舞台載入該字型', () => {
+		selectTheme('parchment');
+		expect(setFont('body', 'Inter').ok).toBe(true);
+		expect(getPackage().fonts?.body).toEqual({ family: 'Inter', license: 'OFL-1.1' });
+		expect(modifiedCount()).toBe(1);
+		const css = document.getElementById('studio-theme')?.textContent ?? '';
+		expect(css).toContain('--font-family-sans:"Inter", "Noto Serif TC", sans-serif');
+		expect(css).toContain('font-family:var(--font-family-sans)');
+		expect([...document.querySelectorAll('link[data-kp-font]')].map((l) => (l as HTMLLinkElement).dataset.kpFont)).toContain('Inter');
+	});
+
+	test('不適合的字型被 R8 拒絕，保留原本的字型', () => {
+		selectTheme('parchment');
+		const before = getPackage().fonts?.mono?.family;
+		const result = setFont('mono', 'Inter');
+		expect(result.ok).toBe(false);
+		expect(getPackage().fonts?.mono?.family).toBe(before);
+		expect(getRejection()?.rules.some((v) => v.rule === 'R8')).toBe(true);
+		expect(getRejection()?.what).toBe('等寬字型');
+		expect(setFont('body', null).ok).toBe(false);
+	});
+
+	test('標題字型可以拿掉，改用內文字型', () => {
+		selectTheme('parchment');
+		expect(setFont('title', null).ok).toBe(true);
+		expect(getPackage().fonts?.title).toBeUndefined();
+	});
+
+	test('深色主色參數兩種模式都要通過規則', () => {
+		selectTheme('moonstone');
+		expect(setParam('brand.darkLightness', 0.2).ok).toBe(true);
+		expect(currentParams().brand.darkLightness).toBe(0.2);
+		expect(themeCss()).toMatch(/--color-brand: light-dark\(/);
+	});
+
+	test('固定明暗的範本也跟著網頁切換：舞台不鎖 color-scheme', () => {
+		selectTheme('paper-dark');
+		const css = document.getElementById('studio-theme')?.textContent ?? '';
+		expect(css).not.toMatch(/color-scheme/);
 	});
 });
 

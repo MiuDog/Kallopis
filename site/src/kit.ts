@@ -6,6 +6,7 @@ import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import packageSchema from '../../kit/schemas/design-package.v3.json';
 import tokenList from '../../kit/dist/tokens.json';
 import baseValuesJson from '../../kit/dist/base-values.json';
+import fontCatalogJson from '../../kit/fonts/catalog.json';
 
 export type ContractClass = { name: string; kind: 'root' | 'part' | 'modifier'; of?: string; exclusive?: string; elements?: string[]; description: string };
 export type Contract = {
@@ -32,7 +33,7 @@ export type TokenInfo = { name: string; type: TokenType; typeLabel: string; moon
 export type Base = 'moonstone' | 'paper';
 // 設計參數（設計包 v3）；範圍與標籤見 kit/lib/derive.mjs 的 PARAMS
 export type Params = {
-	brand?: { hue?: number; chroma?: number; lightness?: number };
+	brand?: { hue?: number; chroma?: number; lightness?: number; darkLightness?: number; darkChroma?: number };
 	status?: { info?: number; success?: number; warning?: number; danger?: number };
 	neutral?: { hue?: number; chroma?: number; contrast?: number; light?: number; dark?: number };
 	radius?: { scale?: number };
@@ -41,6 +42,23 @@ export type Params = {
 export type BaseValues = Record<Base, Record<string, { raw: string; ref: boolean; light: string | null; dark: string | null }>>;
 export const baseValues = baseValuesJson as unknown as BaseValues;
 export type Scheme = 'auto' | 'light' | 'dark';
+// 風格字型（設計包 v3 的 fonts）：每個用途一個字族，授權記在旁邊；字型目錄見 kit/fonts/catalog.json
+export type FontRole = 'body' | 'title' | 'mono' | 'figures' | 'cjk';
+export type FontLicense = 'OFL-1.1' | 'Apache-2.0';
+export type FontChoice = { family: string; license: FontLicense };
+export type Fonts = Partial<Record<FontRole, FontChoice>> & { note?: string };
+export type CatalogFont = {
+	family: string;
+	category: 'sans' | 'serif' | 'mono' | 'display' | 'handwriting';
+	script: 'latin' | 'cjk';
+	license: FontLicense;
+	weightRange?: [number, number];
+	weights?: number[];
+	url: string;
+	roles: FontRole[];
+	source: string;
+};
+export const fontCatalog = (fontCatalogJson as unknown as { fonts: CatalogFont[] }).fonts;
 export type DesignPackage = {
 	$schema?: string;
 	format: string;
@@ -52,6 +70,7 @@ export type DesignPackage = {
 	base: Base;
 	scheme?: Scheme;
 	params: Params;
+	fonts?: Fonts;
 	tokens: Record<string, string>;
 	components?: Record<string, Record<string, string>>;
 };
@@ -73,6 +92,7 @@ export const context = {
 	components: loadComponentProperties(contracts),
 	variants: { paper: new Map(tokens.filter((t) => t.paper !== null).map((t) => [t.name, t.paper!])) },
 	baseValues,
+	fonts: fontCatalog,
 };
 
 const themeModules = import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' }) as Record<string, DesignPackage>;

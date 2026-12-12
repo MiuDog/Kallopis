@@ -34,5 +34,19 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "DM Sans",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "DM Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		}
+	},
 	"tokens": {}
 }

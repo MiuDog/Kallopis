@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 2.3,
-			"hue": 173
+			"hue": 173,
+			"dark": 0.06
 		},
 		"radius": {
 			"scale": 0.4
@@ -29,6 +30,25 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Roboto",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "Source Code Pro",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"figures": {
+			"family": "Roboto Mono",
+			"license": "OFL-1.1"
+		},
+		"note": "來源只用系統字型堆疊，沒有指定字型檔（-apple-system、Segoe UI、Roboto…）；取堆疊中的 Roboto。"
 	},
 	"tokens": {}
 }

@@ -2,7 +2,8 @@
 // zip 是給消費端的成品：master-ui 原樣檔（CSS、規格、行為腳本、授權）＋目前設計包與其 CSS＋離線 catalog＋使用範例。
 import { strToU8, zipSync } from 'fflate';
 import { buildCatalogHtml } from '../../../kit/lib/catalog-html.mjs';
-import { contracts, masterUiVersion, type DesignPackage } from '../kit';
+import { fontCredits, fontFamilies, fontHref } from '../../../kit/lib/fonts.mjs';
+import { contracts, fontCatalog, masterUiVersion, type DesignPackage } from '../kit';
 import { parse, themeCss } from '../theme/store';
 
 const VENDOR = '../../../kit/vendor/master-ui/';
@@ -66,6 +67,19 @@ export async function kitZip(pkg: DesignPackage): Promise<Exported> {
 	return { filename: `${pkg.id}-kit.zip`, type: 'application/zip', data: zipSync(files, { level: 6 }) };
 }
 
+// 風格字型：開放授權（SIL OFL／Apache），由 Google Fonts 提供；匯出的頁面直接連結，不把字型檔打包進來
+const fontLinks = (pkg: DesignPackage) =>
+	fontFamilies(pkg.fonts)
+		.map((f: string) => fontHref(f, fontCatalog) as string | null)
+		.filter((href): href is string => Boolean(href))
+		.map((href: string) => `<link rel="stylesheet" href="${href.replace(/&/g, '&amp;')}">\n`)
+		.join('');
+const fontReadme = (pkg: DesignPackage) => {
+	const list = fontCredits(pkg.fonts, fontCatalog) as { family: string; license: string | null; url: string | null }[];
+	if (!list.length) return '';
+	return `\n## 字型\n\n這套風格用的字型都是開放授權，可自由使用與再散布；\`index.html\` 從 Google Fonts 載入，也可以自行下載後放在同一個網站。\n\n${list.map((f) => `- ${f.family}：${f.license}（${f.url}）`).join('\n')}\n`;
+};
+
 function readme(pkg: DesignPackage) {
 	const base = pkg.base === 'paper' ? 'master-ui/dist/themes/paper.css' : 'master-ui/dist/standalone.css';
 	return `# ${pkg.name}
@@ -78,7 +92,7 @@ function readme(pkg: DesignPackage) {
 - \`master-ui/dist/contracts.json\`：每個元件的 class、狀態、鍵盤與正確標記
 - \`master-ui/behaviors/\`：需要腳本的元件（下拉、分頁、樹狀等）的參考行為，\`import { attach } from './master-ui/behaviors/index.js'; attach();\`
 - \`catalog.html\`：離線元件目錄，可直接開啟或列印
-`;
+${fontReadme(pkg)}`;
 }
 
 function usageHtml(pkg: DesignPackage) {
@@ -89,7 +103,7 @@ function usageHtml(pkg: DesignPackage) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${pkg.name.replace(/[<&]/g, '')}</title>
-<link rel="stylesheet" href="master-ui/dist/base.css">
+${fontLinks(pkg)}<link rel="stylesheet" href="master-ui/dist/base.css">
 <link rel="stylesheet" href="${base}">
 <link rel="stylesheet" href="theme/${pkg.id}.css">
 </head>

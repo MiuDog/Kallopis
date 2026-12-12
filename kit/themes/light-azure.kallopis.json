@@ -21,7 +21,8 @@
 		},
 		"neutral": {
 			"chroma": 0.6,
-			"hue": -175
+			"hue": -175,
+			"dark": 0.006
 		},
 		"radius": {
 			"scale": 0.8
@@ -29,6 +30,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Element Plus 的堆疊是 Helvetica Neue、PingFang SC 等，都不是開放授權；改用 Inter 與思源黑體。"
 	},
 	"tokens": {}
 }

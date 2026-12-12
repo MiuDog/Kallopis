@@ -12,7 +12,9 @@
 		"brand": {
 			"hue": 261.4,
 			"chroma": 0.2174,
-			"lightness": 0.4919
+			"lightness": 0.4919,
+			"darkLightness": 0.124,
+			"darkChroma": 0.76
 		},
 		"status": {
 			"success": 10,
@@ -20,7 +22,8 @@
 			"danger": -1
 		},
 		"neutral": {
-			"chroma": 0
+			"chroma": 0,
+			"dark": 0.024
 		},
 		"radius": {
 			"scale": 0.6
@@ -28,6 +31,21 @@
 		"type": {
 			"scale": 1
 		}
+	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "TDesign 使用 PingFang SC、微軟雅黑與 Arial，都不是開放授權；改用 Inter 與思源黑體。"
 	},
 	"tokens": {}
 }

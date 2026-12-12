@@ -52,6 +52,7 @@ Studio 不是任意改 CSS 的工具。使用者在舞台上依分組看元件�
 | R5 | 灰階線性：全部中性色由基準值經同一組線性轉換得到，也就是色相偏移 Δh、彩度倍率 k、明度以 surface-base 為中心的對比倍率 s，再加淺色與深色各自的明度位移 | 產生器保證；進階手改的中性色須落在這組轉換上，誤差 ΔL ≤ 0.5%、ΔH ≤ 2° |
 | R6 | 尺寸順序：radius chip ≤ control-sm ≤ control ≤ control-lg ≤ surface；font-size micro < label < caption < meta < secondary < control < body < title；duration press ≤ quick ≤ base | 數值比較 |
 | R7 | 顏色可辨識：info、success、warning、danger 兩兩色相差 ≥ 30°；brand 與 warning、danger 的色相差 ≥ 30° | OKLCH 色相差 |
+| R8 | 字型：內文、等寬、中文必填，標題與數字選填；每個字型都要在字型目錄（`kit/fonts/catalog.json`）裡、授權是 OFL-1.1 或 Apache-2.0 且與目錄相同，並適合所在用途（等寬欄位只放等寬字型、中文欄位只放繁體中文字型、展示與手寫字型只放標題） | 查字型目錄 |
 
 已驗證的事實：Moonstone、Paper 的淺色與深色基準（共四組）都通過 R1～R7。R7 的範圍刻意不包含 brand 與 info、success：master-ui 本身就把 brand 放得很接近它們（Moonstone 的 brand 284° 與 info 262°；Paper 的 brand 155° 與 success 150°）。
 
@@ -72,6 +73,8 @@ Studio 不是任意改 CSS 的工具。使用者在舞台上依分組看元件�
 | SV-D3 | v2 | P1 | 任何規則不符一律拒絕，沒有「只警告」 | 不存在不符規則卻套用的狀態 | accepted |
 | SV-D4 | v2 | P1 | 現有 13 套風格擬合成參數：取最接近原色的參數組（色彩會有些微變化），擬合結果必須通過全部規則；原始的 v2 token 值不再保留 | 13 套風格都以參數表示且通過 `check.mjs`；首頁與 Studio 顯示的是擬合後的結果 | accepted |
 | SV-D5 | v2 | P1 | 設計包升為 v3：新增必填的 `params`；`tokens` 只存進階手改的差異；`components` 不變。v2 匯入時回傳版本錯誤，附轉換說明 | `schemas/design-package.v3.json`；Studio 匯出的 v3 原樣匯回後畫面相同；v2 匯入顯示版本錯誤 | accepted |
+| SV-D6 | v2 | P1 | 每套風格都有淺色與深色兩組色，預覽、卡片、整頁畫面與 Studio 舞台跟著網頁的日夜即時切換；參數 `brand.darkLightness`、`brand.darkChroma` 決定深色模式的主色，其餘深色值由同一組參數推導；兩種模式都要通過 R1～R7 | 切換網頁日夜時舞台跟著變；任一模式違規的修改被拒絕 | accepted |
+| SV-D7 | v2 | P1 | 每套風格有自己的字型（設計包 `fonts`，受 R8 約束），只在預覽、卡片、整頁畫面與舞台內生效，網頁外框維持 Kallopis 的字型；字型只在容器顯示時才從 Google Fonts 載入，只取 400～700 字重；Studio 側欄可換字型 | 換成不合用途的字型時被拒絕；外框字型不變 | accepted |
 | SV-07 | v2.x | P2 | 陰影層級規則：flat < raised < lifted < floating < overlay，以模糊半徑與位移比較 | — | deferred |
 | SV-08 | v2.x | P3 | 對比改用 APCA | — | deferred |
 

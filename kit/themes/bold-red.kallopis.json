@@ -27,5 +27,20 @@
 			"scale": 1.14
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Inter",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "JetBrains Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		},
+		"note": "Gestalt 使用系統字型堆疊（Pinterest Sans 不是開放授權）；改用 Inter。"
+	},
 	"tokens": {}
 }

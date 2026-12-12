@@ -16,7 +16,8 @@
 ## 規則
 
 - **不改 master-ui**：`vendor/master-ui/` 逐檔以 `vendor/master-ui.lock.json` 的雜湊鎖定，任何修改都會讓 `node scripts/check.mjs` 失敗。客製一律寫在設計包。
-- **設計包以參數為主（v3）**：`params` 描述主色、輔色（狀態色相微調）、灰階、圓角與字級，`lib/derive.mjs` 推導出 token；結果必須通過 `lib/rules.mjs` 的規則 R1～R7（層級順序、文字對比 ≥ 4.5:1、灰階線性、狀態色相距 ≥ 30° 等），不符的設計包會被拒絕。
+- **設計包以參數為主（v3）**：`params` 描述主色、輔色（狀態色相微調）、灰階、圓角與字級，`lib/derive.mjs` 推導出 token；結果必須在淺色與深色兩種模式都通過 `lib/rules.mjs` 的規則 R1～R7（層級順序、文字對比 ≥ 4.5:1、灰階線性、狀態色相距 ≥ 30° 等），不符的設計包會被拒絕。`brand.darkLightness`、`brand.darkChroma` 決定深色模式的主色。
+- **字型（`fonts`）**：內文 `body`、等寬 `mono`、中文 `cjk` 必填，標題 `title`、數字 `figures` 選填；每項寫 `{ "family", "license" }`。只能用 `fonts/catalog.json` 裡的字型（都是 OFL-1.1 或 Apache-2.0），而且要適合用途，這是規則 R8（`lib/fonts.mjs`）。輸出的 CSS 只寫字型名稱（`--font-sans`、`--font-mono`、`--font-family-title`、`--font-family-figures`），不內嵌字型檔；字型檔由 Google Fonts 提供，`fontHref()` 產生載入網址。內建風格一定要有 `fonts`。
 - **進階手改只寫差異**：`tokens` 以 master-ui 的 CSS 變數名稱為鍵、CSS 值為字串（例如 `"--color-brand": "oklch(60% .2 280)"`）；`components` 以規格名稱分組，只能設定該規格 `properties` 列出的變數；`base` 選 `moonstone` 或 `paper`；`scheme` 選 `auto`、`light`、`dark`。
 - **載入順序**：master-ui 的 CSS 在前，設計包輸出的 CSS 在後。輸出把 token 放進 `@layer theme`、固定明暗放進 `@layer base`、元件變數放進 `@layer components`，依 master-ui 的層規則生效。
 - **標記照規格寫**：class 只用規格列出的；狀態用規格 `states` 指定的屬性（`aria-pressed`、`aria-current`、`disabled`……），不要自創狀態 class。

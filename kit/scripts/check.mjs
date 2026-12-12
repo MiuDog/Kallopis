@@ -39,6 +39,7 @@ export function runCheck(root = KIT_ROOT) {
 		const parsed = parsePackage(data, kit.context);
 		if (!parsed.ok) errors.push(...parsed.errors.map((e) => `[theme] ${file}：${formatError(e)}`));
 		else if (`${data.id}.kallopis.json` !== file) errors.push(`[theme] ${file}：檔名必須是 <id>.kallopis.json`);
+		else if (!data.fonts) errors.push(`[theme] ${file}：內建風格必須指定字型（fonts）`);
 	}
 	for (const doc of ['AGENTS.md', 'llms.txt', 'README.md']) {
 		if (!fs.existsSync(path.join(root, doc))) errors.push(`[docs] 缺少 ${doc}`);

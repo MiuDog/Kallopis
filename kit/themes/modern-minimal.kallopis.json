@@ -34,5 +34,23 @@
 			"scale": 1
 		}
 	},
+	"fonts": {
+		"body": {
+			"family": "Hanken Grotesk",
+			"license": "OFL-1.1"
+		},
+		"title": {
+			"family": "Newsreader",
+			"license": "OFL-1.1"
+		},
+		"mono": {
+			"family": "IBM Plex Mono",
+			"license": "OFL-1.1"
+		},
+		"cjk": {
+			"family": "Noto Sans TC",
+			"license": "OFL-1.1"
+		}
+	},
 	"tokens": {}
 }
