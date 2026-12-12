@@ -7,3 +7,7 @@ kit/vendor/master-ui/LICENSE and kit/vendor/master-ui/THIRD_PARTY_NOTICES.md.
 
 site/src/route.ts is adapted from PactUI apps/catalog, licensed under the
 Apache License, Version 2.0. Modified: routes for the Kallopis Studio pages.
+
+kit/library collects design values and component structures from open-source UI
+libraries; their copyright notices and licenses are listed in
+kit/library/NOTICE.md.

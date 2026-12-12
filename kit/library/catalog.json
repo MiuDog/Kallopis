@@ -1,0 +1,2834 @@
+{
+	"format": "kallopis.library-catalog",
+	"version": 1,
+	"note": "由 kit/library/scripts/build-components.mjs 產生，請勿手改。origin 為 master-ui 的元件規格在 kit/vendor/master-ui/dist/contracts.json；origin 為 kallopis 的描述在 kit/library/components/<name>.json。",
+	"components": [
+		{
+			"name": "surface",
+			"origin": "master-ui",
+			"title": "Surface",
+			"category": "Materials",
+			"description": "Trays, sheets and wells: the material ladder every component is built on.",
+			"stylesheet": "components/surface.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Paper",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Box",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "card",
+			"origin": "master-ui",
+			"title": "Card",
+			"category": "Materials",
+			"description": "A raised sheet whose parts follow the room the card is given.",
+			"stylesheet": "components/card.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Card",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Card",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Card",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "card",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Card",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Card",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "window",
+			"origin": "master-ui",
+			"title": "Window",
+			"category": "Media",
+			"description": "The frame of an application around a screenshot, a demo or a terminal.",
+			"stylesheet": "components/window.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "mockup-browser",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "mockup-window",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "ticket",
+			"origin": "master-ui",
+			"title": "Ticket",
+			"category": "Materials",
+			"description": "A sheet with a tear line: a pass, a coupon, a receipt and its stub.",
+			"stylesheet": "components/ticket.css",
+			"equivalents": []
+		},
+		{
+			"name": "pile",
+			"origin": "master-ui",
+			"title": "Pile",
+			"category": "Materials",
+			"description": "Several things shown as one, with the edges of the others under it.",
+			"stylesheet": "components/pile.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "stack",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "device",
+			"origin": "master-ui",
+			"title": "Device",
+			"category": "Media",
+			"description": "The body of a phone around a screenshot, a video or a running demo.",
+			"stylesheet": "components/device.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "mockup-phone",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "hotspot",
+			"origin": "master-ui",
+			"title": "Hotspot",
+			"category": "Media",
+			"description": "Points on a picture that say what is there.",
+			"stylesheet": "components/hotspot.css",
+			"equivalents": []
+		},
+		{
+			"name": "divider",
+			"origin": "master-ui",
+			"title": "Divider",
+			"category": "Materials",
+			"description": "One hairline between sections, with an optional label.",
+			"stylesheet": "components/divider.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Divider",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Divider",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "divider",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Separator",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "texture",
+			"origin": "master-ui",
+			"title": "Texture",
+			"category": "Materials",
+			"description": "Dots, a grid, stripes, a crosshatch and a checker, drawn across the face of a surface.",
+			"stylesheet": "components/texture.css",
+			"equivalents": []
+		},
+		{
+			"name": "category",
+			"origin": "master-ui",
+			"title": "Category",
+			"category": "Materials",
+			"description": "Named colors that tell which category a piece of data belongs to.",
+			"stylesheet": "components/category.css",
+			"equivalents": []
+		},
+		{
+			"name": "scope",
+			"origin": "master-ui",
+			"title": "Scope",
+			"category": "Materials",
+			"description": "A region of the page that retunes the theme's tokens for what it holds.",
+			"stylesheet": "components/scope.css",
+			"equivalents": []
+		},
+		{
+			"name": "scroll-area",
+			"origin": "master-ui",
+			"title": "Scroll area",
+			"category": "Structure",
+			"description": "A scrolling region whose edges fade where content continues, and that can follow what arrives at its end.",
+			"stylesheet": "components/scroll-area.css",
+			"equivalents": [
+				{
+					"library": "shadcn-ui",
+					"name": "Scroll Area",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "reveal",
+			"origin": "master-ui",
+			"title": "Reveal",
+			"category": "Structure",
+			"description": "Content that arrives as it scrolls into view.",
+			"stylesheet": "components/reveal.css",
+			"equivalents": []
+		},
+		{
+			"name": "icon",
+			"origin": "master-ui",
+			"title": "Icon",
+			"category": "Content",
+			"description": "Size inline icons through the component that holds them.",
+			"stylesheet": "components/icon.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Icons",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Icon",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Icon",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "icon-frame",
+			"origin": "master-ui",
+			"title": "Icon frame",
+			"category": "Content",
+			"description": "A small well that holds an icon at its size beside a heading.",
+			"stylesheet": "components/icon-frame.css",
+			"equivalents": []
+		},
+		{
+			"name": "button",
+			"origin": "master-ui",
+			"title": "Button",
+			"category": "Actions",
+			"description": "A raised control that lifts on hover and sinks when pressed.",
+			"stylesheet": "components/button.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Buttons",
+					"match": "exact"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Button group",
+					"match": "exact"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Close button",
+					"match": "partial"
+				},
+				{
+					"library": "mui",
+					"name": "Button",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Button Group",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Button",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "button",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "join",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Button",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Toggle",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Button",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Delete",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "toolbar",
+			"origin": "master-ui",
+			"title": "Toolbar",
+			"category": "Actions",
+			"description": "A small raised sheet that holds a row of quiet controls.",
+			"stylesheet": "components/toolbar.css",
+			"equivalents": [
+				{
+					"library": "shadcn-ui",
+					"name": "Menubar",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "link",
+			"origin": "master-ui",
+			"title": "Link",
+			"category": "Actions",
+			"description": "Text that goes somewhere, in the ink of its sentence.",
+			"stylesheet": "components/link.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Link",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "link",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "skip",
+			"origin": "master-ui",
+			"title": "Skip link",
+			"category": "Navigation",
+			"description": "The first link of a page, shown while it has focus, that jumps past the navigation.",
+			"stylesheet": "components/skip.css",
+			"equivalents": []
+		},
+		{
+			"name": "input",
+			"origin": "master-ui",
+			"title": "Input",
+			"category": "Forms",
+			"description": "Text fields cut into the surface, with labels, hints, errors and groups.",
+			"stylesheet": "components/input.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Form control",
+					"match": "exact"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Input group",
+					"match": "partial"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Validation",
+					"match": "partial"
+				},
+				{
+					"library": "mui",
+					"name": "Text Field",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Input",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "input",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "label",
+					"match": "partial"
+				},
+				{
+					"library": "daisyui",
+					"name": "textarea",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "validator",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Input",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Label",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Textarea",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Input",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Textarea",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "editor",
+			"origin": "master-ui",
+			"title": "Editor",
+			"category": "Forms",
+			"description": "The frame of a rich text editor: its toolbar, its document and their states.",
+			"stylesheet": "components/editor.css",
+			"equivalents": []
+		},
+		{
+			"name": "select",
+			"origin": "master-ui",
+			"title": "Select",
+			"category": "Forms",
+			"description": "A native select whose option list is drawn in the same material.",
+			"stylesheet": "components/select.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Select",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Select",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Select",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "select",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Select",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Select",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "checkbox",
+			"origin": "master-ui",
+			"title": "Checkbox",
+			"category": "Forms",
+			"description": "A small native well that fills with ink when checked.",
+			"stylesheet": "components/checkbox.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Checks",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Checkbox",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Checkbox",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "checkbox",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Checkbox",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Checkbox",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "radio",
+			"origin": "master-ui",
+			"title": "Radio",
+			"category": "Forms",
+			"description": "A small round well for one choice among several.",
+			"stylesheet": "components/radio.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Radios",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Radio Group",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Radio",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "radio",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Radio Group",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Radio",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "switch",
+			"origin": "master-ui",
+			"title": "Switch",
+			"category": "Forms",
+			"description": "A pearl thumb that slides onto ink for settings that apply at once.",
+			"stylesheet": "components/switch.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Switches",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Switch",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Switch",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "toggle",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Switch",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "slider",
+			"origin": "master-ui",
+			"title": "Slider",
+			"category": "Forms",
+			"description": "A native range input: a thin well with a pearl thumb.",
+			"stylesheet": "components/slider.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Range",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Slider",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Slider",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "range",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Slider",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "range",
+			"origin": "master-ui",
+			"title": "Range",
+			"category": "Forms",
+			"description": "Two values on one track, with ink between them.",
+			"stylesheet": "components/range.css",
+			"equivalents": []
+		},
+		{
+			"name": "dial",
+			"origin": "master-ui",
+			"title": "Dial",
+			"category": "Forms",
+			"description": "A value set by turning a thumb around a circle.",
+			"stylesheet": "components/dial.css",
+			"equivalents": []
+		},
+		{
+			"name": "segmented",
+			"origin": "master-ui",
+			"title": "Segmented control",
+			"category": "Forms",
+			"description": "A few options in one well; a sheet glides to the current one.",
+			"stylesheet": "components/segmented.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Toggle Button",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Segmented",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "filter",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Toggle Group",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "chip",
+			"origin": "master-ui",
+			"title": "Chip",
+			"category": "Forms",
+			"description": "A small pill that is a filter or a removable value.",
+			"stylesheet": "components/chip.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Chip",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Tag",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Tags",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "tags",
+			"origin": "master-ui",
+			"title": "Tags",
+			"category": "Forms",
+			"description": "A field that turns what is typed into values, each a chip in the well.",
+			"stylesheet": "components/tags.css",
+			"equivalents": []
+		},
+		{
+			"name": "editable",
+			"origin": "master-ui",
+			"title": "Editable",
+			"category": "Forms",
+			"description": "A value read as text that becomes a field in place.",
+			"stylesheet": "components/editable.css",
+			"equivalents": []
+		},
+		{
+			"name": "swatch",
+			"origin": "master-ui",
+			"title": "Swatch",
+			"category": "Forms",
+			"description": "A color to look at or to pick, as a disc with a finished edge.",
+			"stylesheet": "components/swatch.css",
+			"equivalents": []
+		},
+		{
+			"name": "rating",
+			"origin": "master-ui",
+			"title": "Rating",
+			"category": "Forms",
+			"description": "A score out of a few stars, as native radios.",
+			"stylesheet": "components/rating.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Rating",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Rate",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "rating",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "vote",
+			"origin": "master-ui",
+			"title": "Vote",
+			"category": "Forms",
+			"description": "A score that a reader moves up or down by one.",
+			"stylesheet": "components/vote.css",
+			"equivalents": []
+		},
+		{
+			"name": "choice",
+			"origin": "master-ui",
+			"title": "Choice",
+			"category": "Forms",
+			"description": "A radio or checkbox option large enough to explain itself.",
+			"stylesheet": "components/choice.css",
+			"equivalents": []
+		},
+		{
+			"name": "poll",
+			"origin": "master-ui",
+			"title": "Poll",
+			"category": "Forms",
+			"description": "A question, a few answers, and how the votes fell once one is chosen.",
+			"stylesheet": "components/poll.css",
+			"equivalents": []
+		},
+		{
+			"name": "scale",
+			"origin": "master-ui",
+			"title": "Scale",
+			"category": "Forms",
+			"description": "One answer on a row of numbers, from one end to the other.",
+			"stylesheet": "components/scale.css",
+			"equivalents": []
+		},
+		{
+			"name": "keypad",
+			"origin": "master-ui",
+			"title": "Keypad",
+			"category": "Forms",
+			"description": "The keys of a phone, for a code or an amount typed with a thumb.",
+			"stylesheet": "components/keypad.css",
+			"equivalents": []
+		},
+		{
+			"name": "checklist",
+			"origin": "master-ui",
+			"title": "Checklist",
+			"category": "Forms",
+			"description": "A short list of things to do that counts how many are done.",
+			"stylesheet": "components/checklist.css",
+			"equivalents": []
+		},
+		{
+			"name": "dropzone",
+			"origin": "master-ui",
+			"title": "Dropzone",
+			"category": "Forms",
+			"description": "A wide target for choosing or dropping files.",
+			"stylesheet": "components/dropzone.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Upload",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "File",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "signature",
+			"origin": "master-ui",
+			"title": "Signature",
+			"category": "Forms",
+			"description": "A well to sign in with a finger, a pen or a mouse, or a name typed instead.",
+			"stylesheet": "components/signature.css",
+			"equivalents": []
+		},
+		{
+			"name": "otp",
+			"origin": "master-ui",
+			"title": "OTP",
+			"category": "Forms",
+			"description": "A short code typed one character to a slot.",
+			"stylesheet": "components/otp.css",
+			"equivalents": [
+				{
+					"library": "shadcn-ui",
+					"name": "Input OTP",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "stepper",
+			"origin": "master-ui",
+			"title": "Stepper",
+			"category": "Forms",
+			"description": "A number between the two buttons that step it.",
+			"stylesheet": "components/stepper.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "InputNumber",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "wheel",
+			"origin": "master-ui",
+			"title": "Wheel",
+			"category": "Forms",
+			"description": "A value picked by turning a column until it rests under a mark.",
+			"stylesheet": "components/wheel.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "TimePicker",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "composer",
+			"origin": "master-ui",
+			"title": "Composer",
+			"category": "Forms",
+			"description": "Where a message or a prompt is written: a growing field over a row of tools.",
+			"stylesheet": "components/composer.css",
+			"equivalents": []
+		},
+		{
+			"name": "tabs",
+			"origin": "master-ui",
+			"title": "Tabs",
+			"category": "Navigation",
+			"description": "Words on one hairline, the current one underlined in ink.",
+			"stylesheet": "components/tabs.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Navs & tabs",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Tabs",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Tabs",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "tab",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Tabs",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Tabs",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "navbar",
+			"origin": "master-ui",
+			"title": "Navbar",
+			"category": "Navigation",
+			"description": "The bar at the top of a page, which takes its material once content scrolls under it.",
+			"stylesheet": "components/navbar.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Navbar",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "App Bar",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "navbar",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Navigation Menu",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Navbar",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "tabbar",
+			"origin": "master-ui",
+			"title": "Tab bar",
+			"category": "Navigation",
+			"description": "The main destinations of a small-screen app, along the bottom edge.",
+			"stylesheet": "components/tabbar.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Bottom Navigation",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "dock",
+			"origin": "master-ui",
+			"title": "Dock",
+			"category": "Navigation",
+			"description": "A row of launchers that swell toward the pointer.",
+			"stylesheet": "components/dock.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "dock",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "toc",
+			"origin": "master-ui",
+			"title": "Table of contents",
+			"category": "Navigation",
+			"description": "The headings of a page as links, with the section in view marked by CSS.",
+			"stylesheet": "components/toc.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Scrollspy",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Anchor",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "nav",
+			"origin": "master-ui",
+			"title": "Nav",
+			"category": "Navigation",
+			"description": "A vertical list of destinations for a sidebar.",
+			"stylesheet": "components/nav.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Menu",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "menu",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Menu",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "breadcrumb",
+			"origin": "master-ui",
+			"title": "Breadcrumb",
+			"category": "Navigation",
+			"description": "The path to the current page as a list of links.",
+			"stylesheet": "components/breadcrumb.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Breadcrumb",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Breadcrumbs",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Breadcrumb",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "breadcrumbs",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Breadcrumb",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Breadcrumb",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "pagination",
+			"origin": "master-ui",
+			"title": "Pagination",
+			"category": "Navigation",
+			"description": "The pages of a long list, as a row of links.",
+			"stylesheet": "components/pagination.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Pagination",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Pagination",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Pagination",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "pagination",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Pagination",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Pagination",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "pager",
+			"origin": "master-ui",
+			"title": "Pager",
+			"category": "Navigation",
+			"description": "The page before and the page after, at the foot of an article.",
+			"stylesheet": "components/pager.css",
+			"equivalents": []
+		},
+		{
+			"name": "steps",
+			"origin": "master-ui",
+			"title": "Steps",
+			"category": "Navigation",
+			"description": "Where a reader is in a short sequence.",
+			"stylesheet": "components/steps.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Stepper",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Steps",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "steps",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "dialog",
+			"origin": "master-ui",
+			"title": "Dialog",
+			"category": "Overlays",
+			"description": "A native modal on an overlay sheet, opened and closed without script.",
+			"stylesheet": "components/dialog.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Modal",
+					"match": "exact"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Offcanvas",
+					"match": "partial"
+				},
+				{
+					"library": "mui",
+					"name": "Backdrop",
+					"match": "partial"
+				},
+				{
+					"library": "mui",
+					"name": "Dialog",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Drawer",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Drawer",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Modal",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "drawer",
+					"match": "partial"
+				},
+				{
+					"library": "daisyui",
+					"name": "modal",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Alert Dialog",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Dialog",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Drawer",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Sheet",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Modal",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "lightbox",
+			"origin": "master-ui",
+			"title": "Lightbox",
+			"category": "Overlays",
+			"description": "A picture opened large over the page, in a native dialog.",
+			"stylesheet": "components/lightbox.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Image",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "popover",
+			"origin": "master-ui",
+			"title": "Popover",
+			"category": "Overlays",
+			"description": "A floating sheet anchored to the button that opens it.",
+			"stylesheet": "components/popover.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Popovers",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Popover",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Popper",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Popover",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Popconfirm",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Hover Card",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Popover",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "color-picker",
+			"origin": "master-ui",
+			"title": "Color picker",
+			"category": "Forms",
+			"description": "Any color, chosen on a field of lightness and chroma, a hue and an opacity, or typed.",
+			"stylesheet": "components/color-picker.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "ColorPicker",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "gradient",
+			"origin": "master-ui",
+			"title": "Gradient",
+			"category": "Forms",
+			"description": "A gradient being made: its stops on a bar, the stop in hand in a color picker, and its type, angle and centre.",
+			"stylesheet": "components/gradient.css",
+			"equivalents": []
+		},
+		{
+			"name": "panel",
+			"origin": "master-ui",
+			"title": "Panel",
+			"category": "Overlays",
+			"description": "A floating surface the reader moves, resizes, folds to its header and closes.",
+			"stylesheet": "components/panel.css",
+			"equivalents": []
+		},
+		{
+			"name": "menu",
+			"origin": "master-ui",
+			"title": "Menu",
+			"category": "Overlays",
+			"description": "A list of actions in a popover, placed against its button.",
+			"stylesheet": "components/menu.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Dropdowns",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Menu",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Dropdown",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "dropdown",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Context Menu",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Dropdown Menu",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Dropdown",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "listbox",
+			"origin": "master-ui",
+			"title": "Listbox",
+			"category": "Forms",
+			"description": "A list of options, the surface a combobox and a command palette open.",
+			"stylesheet": "components/listbox.css",
+			"equivalents": []
+		},
+		{
+			"name": "combobox",
+			"origin": "master-ui",
+			"title": "Combobox",
+			"category": "Forms",
+			"description": "A text field that opens a listbox of matches.",
+			"stylesheet": "components/combobox.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Autocomplete",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "AutoComplete",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Combobox",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "command",
+			"origin": "master-ui",
+			"title": "Command palette",
+			"category": "Overlays",
+			"description": "A dialog that is one search field over a list of commands.",
+			"stylesheet": "components/command.css",
+			"equivalents": [
+				{
+					"library": "shadcn-ui",
+					"name": "Command",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "tooltip",
+			"origin": "master-ui",
+			"title": "Tooltip",
+			"category": "Overlays",
+			"description": "A short label in ink, shown on hover, focus and long press.",
+			"stylesheet": "components/tooltip.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Tooltips",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Tooltip",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Tooltip",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "tooltip",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Tooltip",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "coachmark",
+			"origin": "master-ui",
+			"title": "Coachmark",
+			"category": "Overlays",
+			"description": "One step of a tour, pointing at the control it explains.",
+			"stylesheet": "components/coachmark.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Tour",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "toast",
+			"origin": "master-ui",
+			"title": "Toast",
+			"category": "Feedback",
+			"description": "A brief message over the page that can leave by itself.",
+			"stylesheet": "components/toast.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Toasts",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Snackbar",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Message",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Notification",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "toast",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Sonner",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "alert",
+			"origin": "master-ui",
+			"title": "Alert",
+			"category": "Feedback",
+			"description": "A message in the flow of the page, with an optional status.",
+			"stylesheet": "components/alert.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Alerts",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Alert",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Alert",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "alert",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Alert",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Message",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "banner",
+			"origin": "master-ui",
+			"title": "Banner",
+			"category": "Feedback",
+			"description": "One line across the top of a page for news everyone on it should have.",
+			"stylesheet": "components/banner.css",
+			"equivalents": [
+				{
+					"library": "bulma",
+					"name": "Notification",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "progress",
+			"origin": "master-ui",
+			"title": "Progress",
+			"category": "Feedback",
+			"description": "A thin well that fills with ink as work completes.",
+			"stylesheet": "components/progress.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Progress",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Progress",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Progress",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "progress",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Progress",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Progress bar",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "meter",
+			"origin": "master-ui",
+			"title": "Meter",
+			"category": "Data display",
+			"description": "A measurement within a known range.",
+			"stylesheet": "components/meter.css",
+			"equivalents": []
+		},
+		{
+			"name": "gauge",
+			"origin": "master-ui",
+			"title": "Gauge",
+			"category": "Data display",
+			"description": "A reading on a dial: an arc that fills as far as the value has come.",
+			"stylesheet": "components/gauge.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "radial-progress",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "uptime",
+			"origin": "master-ui",
+			"title": "Uptime",
+			"category": "Data display",
+			"description": "How a service has been, one tick to a day.",
+			"stylesheet": "components/uptime.css",
+			"equivalents": []
+		},
+		{
+			"name": "gantt",
+			"origin": "master-ui",
+			"title": "Gantt",
+			"category": "Data display",
+			"description": "Things that last, as bars on one scale of time.",
+			"stylesheet": "components/gantt.css",
+			"equivalents": []
+		},
+		{
+			"name": "schedule",
+			"origin": "master-ui",
+			"title": "Schedule",
+			"category": "Data display",
+			"description": "Events placed in time: a day or a week as hours down a rail, a month as weeks of lanes, or an agenda.",
+			"stylesheet": "components/schedule.css",
+			"equivalents": []
+		},
+		{
+			"name": "price",
+			"origin": "master-ui",
+			"title": "Price",
+			"category": "Data display",
+			"description": "What something costs, set the way a price is read.",
+			"stylesheet": "components/price.css",
+			"equivalents": []
+		},
+		{
+			"name": "skeleton",
+			"origin": "master-ui",
+			"title": "Skeleton",
+			"category": "Feedback",
+			"description": "The shape of content that is on its way.",
+			"stylesheet": "components/skeleton.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Placeholders",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Skeleton",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Skeleton",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "skeleton",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Skeleton",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "shimmer",
+			"origin": "master-ui",
+			"title": "Shimmer",
+			"category": "Feedback",
+			"description": "Words that say work is under way, with light passing over them.",
+			"stylesheet": "components/shimmer.css",
+			"equivalents": []
+		},
+		{
+			"name": "spinner",
+			"origin": "master-ui",
+			"title": "Spinner",
+			"category": "Feedback",
+			"description": "A fine ring for work of unknown duration.",
+			"stylesheet": "components/spinner.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Spinners",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Spin",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "loading",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "busy",
+			"origin": "master-ui",
+			"title": "Busy",
+			"category": "Feedback",
+			"description": "A region whose content is being fetched again, under a veil and a spinner.",
+			"stylesheet": "components/busy.css",
+			"equivalents": []
+		},
+		{
+			"name": "caret",
+			"origin": "master-ui",
+			"title": "Caret",
+			"category": "Feedback",
+			"description": "The mark at the end of text that is still being written.",
+			"stylesheet": "components/caret.css",
+			"equivalents": []
+		},
+		{
+			"name": "presence",
+			"origin": "master-ui",
+			"title": "Presence",
+			"category": "Content",
+			"description": "Another person's pointer, caret or selection, in the color that names them.",
+			"stylesheet": "components/presence.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "status",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "flash",
+			"origin": "master-ui",
+			"title": "Flash",
+			"category": "Feedback",
+			"description": "A ring that shows where a link has landed, then fades.",
+			"stylesheet": "components/flash.css",
+			"equivalents": []
+		},
+		{
+			"name": "empty",
+			"origin": "master-ui",
+			"title": "Empty",
+			"category": "Feedback",
+			"description": "What a view shows when it has nothing to show yet.",
+			"stylesheet": "components/empty.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Empty",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Result",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "accordion",
+			"origin": "master-ui",
+			"title": "Accordion",
+			"category": "Structure",
+			"description": "Native details rows that open to their own height.",
+			"stylesheet": "components/accordion.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Accordion",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Accordion",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Collapse",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "accordion",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Accordion",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "expand",
+			"origin": "master-ui",
+			"title": "Expand",
+			"category": "Structure",
+			"description": "A long text that shows its first lines and opens on request.",
+			"stylesheet": "components/expand.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Collapse",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "collapse",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Collapsible",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "table",
+			"origin": "master-ui",
+			"title": "Table",
+			"category": "Data display",
+			"description": "Rows of data on hairlines, with sortable headings and aligned figures.",
+			"stylesheet": "components/table.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Tables",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Table",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Table",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "table",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Data Table",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Table",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Table",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "list",
+			"origin": "master-ui",
+			"title": "List",
+			"category": "Content",
+			"description": "Rows of things with media, words and something at the end.",
+			"stylesheet": "components/list.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "List group",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "List",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "List",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "list",
+					"match": "exact"
+				},
+				{
+					"library": "bulma",
+					"name": "Panel",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "sortable",
+			"origin": "master-ui",
+			"title": "Sortable",
+			"category": "Structure",
+			"description": "A list whose items are put in order by dragging a handle or with the keys.",
+			"stylesheet": "components/sortable.css",
+			"equivalents": []
+		},
+		{
+			"name": "kanban",
+			"origin": "master-ui",
+			"title": "Kanban",
+			"category": "Structure",
+			"description": "A board of columns whose items are moved within a column or into another, by dragging, with the keys or by choosing a place.",
+			"stylesheet": "components/kanban.css",
+			"equivalents": []
+		},
+		{
+			"name": "swipe",
+			"origin": "master-ui",
+			"title": "Swipe",
+			"category": "Structure",
+			"description": "A row that slides aside to show what can be done to it.",
+			"stylesheet": "components/swipe.css",
+			"equivalents": []
+		},
+		{
+			"name": "data-list",
+			"origin": "master-ui",
+			"title": "Data list",
+			"category": "Data display",
+			"description": "The facts about one thing, as terms and values.",
+			"stylesheet": "components/data-list.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Descriptions",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "file",
+			"origin": "master-ui",
+			"title": "File",
+			"category": "Content",
+			"description": "One file as a thing with a name: an attachment, an upload or a download.",
+			"stylesheet": "components/file.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "file-input",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "stat",
+			"origin": "master-ui",
+			"title": "Stat",
+			"category": "Data display",
+			"description": "One figure, what it measures and how it moved.",
+			"stylesheet": "components/stat.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Statistic",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "stat",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "odometer",
+			"origin": "master-ui",
+			"title": "Odometer",
+			"category": "Data display",
+			"description": "A number whose digits roll to their new value.",
+			"stylesheet": "components/odometer.css",
+			"equivalents": []
+		},
+		{
+			"name": "countdown",
+			"origin": "master-ui",
+			"title": "Countdown",
+			"category": "Data display",
+			"description": "The time left until something, in days, hours, minutes and seconds.",
+			"stylesheet": "components/countdown.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "countdown",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "chart",
+			"origin": "master-ui",
+			"title": "Chart",
+			"category": "Data display",
+			"description": "Numbers drawn in one SVG that fits any width, in more than twenty forms from a line to a sunburst.",
+			"stylesheet": "components/chart.css",
+			"equivalents": [
+				{
+					"library": "shadcn-ui",
+					"name": "Chart",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "sparkline",
+			"origin": "master-ui",
+			"title": "Sparkline",
+			"category": "Data display",
+			"description": "A trend as one fine line, small enough for a sentence, a row or a stat.",
+			"stylesheet": "components/sparkline.css",
+			"equivalents": []
+		},
+		{
+			"name": "breakdown",
+			"origin": "master-ui",
+			"title": "Breakdown",
+			"category": "Data display",
+			"description": "A whole as its parts along one bar, each as wide as its share.",
+			"stylesheet": "components/breakdown.css",
+			"equivalents": []
+		},
+		{
+			"name": "heatmap",
+			"origin": "master-ui",
+			"title": "Heatmap",
+			"category": "Data display",
+			"description": "Many small numbers as a field of cells, each as dark as its value.",
+			"stylesheet": "components/heatmap.css",
+			"equivalents": []
+		},
+		{
+			"name": "timeline",
+			"origin": "master-ui",
+			"title": "Timeline",
+			"category": "Data display",
+			"description": "Events in the order they happened.",
+			"stylesheet": "components/timeline.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Timeline",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "timeline",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "trace",
+			"origin": "master-ui",
+			"title": "Trace",
+			"category": "Data display",
+			"description": "What an agent or a job did, step by step, each a quiet line that opens its detail.",
+			"stylesheet": "components/trace.css",
+			"equivalents": []
+		},
+		{
+			"name": "calendar",
+			"origin": "master-ui",
+			"title": "Calendar",
+			"category": "Forms",
+			"description": "A month of days to pick from: one day, a range or several days, a month or more at a time.",
+			"stylesheet": "components/calendar.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Date Picker（MUI X，Pro 以外）",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "DatePicker",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Calendar",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "calendar",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Calendar",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Date Picker",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "tree",
+			"origin": "master-ui",
+			"title": "Tree",
+			"category": "Navigation",
+			"description": "Nested rows for things that contain things.",
+			"stylesheet": "components/tree.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "TreeSelect",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Tree",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "carousel",
+			"origin": "master-ui",
+			"title": "Carousel",
+			"category": "Media",
+			"description": "A row or a column of slides that scrolls and snaps, built from CSS alone.",
+			"stylesheet": "components/carousel.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Carousel",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Carousel",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "carousel",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Carousel",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "marquee",
+			"origin": "master-ui",
+			"title": "Marquee",
+			"category": "Media",
+			"description": "A row that passes by without end, and stops when you look closely.",
+			"stylesheet": "components/marquee.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "text-rotate",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "waveform",
+			"origin": "master-ui",
+			"title": "Waveform",
+			"category": "Media",
+			"description": "A recording as a row of bars, in ink as far as it has played.",
+			"stylesheet": "components/waveform.css",
+			"equivalents": []
+		},
+		{
+			"name": "player",
+			"origin": "master-ui",
+			"title": "Player",
+			"category": "Media",
+			"description": "Controls of the page's own over a native audio or video element.",
+			"stylesheet": "components/player.css",
+			"equivalents": []
+		},
+		{
+			"name": "transcript",
+			"origin": "master-ui",
+			"title": "Transcript",
+			"category": "Media",
+			"description": "What a recording says, as cues that follow it as it plays.",
+			"stylesheet": "components/transcript.css",
+			"equivalents": []
+		},
+		{
+			"name": "splitter",
+			"origin": "master-ui",
+			"title": "Splitter",
+			"category": "Structure",
+			"description": "Two panes and the handle between them that sets how they share the space.",
+			"stylesheet": "components/splitter.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Splitter",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Resizable",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "figure",
+			"origin": "master-ui",
+			"title": "Figure",
+			"category": "Media",
+			"description": "An image or a video with its caption, finished at the edge.",
+			"stylesheet": "components/figure.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Figures",
+					"match": "exact"
+				},
+				{
+					"library": "bootstrap",
+					"name": "Images",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Aspect Ratio",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Image",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "compare",
+			"origin": "master-ui",
+			"title": "Compare",
+			"category": "Media",
+			"description": "Two pictures of the same thing, and a handle that draws the line between them.",
+			"stylesheet": "components/compare.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "diff",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "cropper",
+			"origin": "master-ui",
+			"title": "Cropper",
+			"category": "Media",
+			"description": "A picture with a box over it that says what to keep.",
+			"stylesheet": "components/cropper.css",
+			"equivalents": []
+		},
+		{
+			"name": "quote",
+			"origin": "master-ui",
+			"title": "Quote",
+			"category": "Typography",
+			"description": "Words that belong to someone else, set apart from yours.",
+			"stylesheet": "components/quote.css",
+			"equivalents": []
+		},
+		{
+			"name": "message",
+			"origin": "master-ui",
+			"title": "Message",
+			"category": "Content",
+			"description": "One turn of a conversation, as a bubble that points at its author.",
+			"stylesheet": "components/message.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "chat",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "thread",
+			"origin": "master-ui",
+			"title": "Thread",
+			"category": "Content",
+			"description": "Comments and their replies, each joined by a line to the comment it answers.",
+			"stylesheet": "components/thread.css",
+			"equivalents": []
+		},
+		{
+			"name": "reaction",
+			"origin": "master-ui",
+			"title": "Reaction",
+			"category": "Content",
+			"description": "Emoji answers to a message, each with its count, that a press adds to.",
+			"stylesheet": "components/reaction.css",
+			"equivalents": []
+		},
+		{
+			"name": "avatar",
+			"origin": "master-ui",
+			"title": "Avatar",
+			"category": "Content",
+			"description": "A person or a team as a photo or initials, alone or stacked.",
+			"stylesheet": "components/avatar.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Avatar",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "Avatar",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "avatar",
+					"match": "exact"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Avatar",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "badge",
+			"origin": "master-ui",
+			"title": "Badge",
+			"category": "Content",
+			"description": "A small chip for a status, a category or a count.",
+			"stylesheet": "components/badge.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Badge",
+					"match": "exact"
+				},
+				{
+					"library": "mui",
+					"name": "Badge",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Badge",
+					"match": "partial"
+				},
+				{
+					"library": "daisyui",
+					"name": "badge",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "indicator",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Badge",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "heading",
+			"origin": "master-ui",
+			"title": "Heading",
+			"category": "Typography",
+			"description": "A title in the ink of the page, with the line over it and the paragraph under it.",
+			"stylesheet": "components/heading.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Typography",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Typography",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Content",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Title",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "code",
+			"origin": "master-ui",
+			"title": "Code",
+			"category": "Typography",
+			"description": "Literal text in the mono face, inline or as a block.",
+			"stylesheet": "components/code.css",
+			"equivalents": []
+		},
+		{
+			"name": "snippet",
+			"origin": "master-ui",
+			"title": "Snippet",
+			"category": "Typography",
+			"description": "A command to copy: the line, its prompt and a button that copies it.",
+			"stylesheet": "components/snippet.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "mockup-code",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "copy",
+			"origin": "master-ui",
+			"title": "Copy",
+			"category": "Actions",
+			"description": "A button that hands a value to the clipboard, and says so.",
+			"stylesheet": "components/copy.css",
+			"equivalents": []
+		},
+		{
+			"name": "kbd",
+			"origin": "master-ui",
+			"title": "Kbd",
+			"category": "Typography",
+			"description": "A keycap for shortcuts in text and menus.",
+			"stylesheet": "components/kbd.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "kbd",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "mark",
+			"origin": "master-ui",
+			"title": "Mark",
+			"category": "Typography",
+			"description": "A stroke of highlighter over the words that matter.",
+			"stylesheet": "components/mark.css",
+			"equivalents": []
+		},
+		{
+			"name": "revision",
+			"origin": "master-ui",
+			"title": "Revision",
+			"category": "Typography",
+			"description": "Words added and words struck, inside the sentence they change.",
+			"stylesheet": "components/revision.css",
+			"equivalents": []
+		},
+		{
+			"name": "bullets",
+			"origin": "master-ui",
+			"title": "Bullets",
+			"category": "Typography",
+			"description": "A list in running text, with its markers hung in a column of their own.",
+			"stylesheet": "components/bullets.css",
+			"equivalents": []
+		},
+		{
+			"name": "mention",
+			"origin": "master-ui",
+			"title": "Mention",
+			"category": "Typography",
+			"description": "A person, a team or a thing named inside a sentence.",
+			"stylesheet": "components/mention.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Mentions",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "citation",
+			"origin": "master-ui",
+			"title": "Citation",
+			"category": "Typography",
+			"description": "A small numbered mark in a sentence that points at its source.",
+			"stylesheet": "components/citation.css",
+			"equivalents": []
+		},
+		{
+			"name": "page",
+			"origin": "master-ui",
+			"title": "Page",
+			"category": "Layouts",
+			"description": "A header, the main region and a footer in a frame as tall as the viewport.",
+			"stylesheet": "layouts/page.css",
+			"equivalents": [
+				{
+					"library": "bulma",
+					"name": "Section / Footer / Level / Media object",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "shell",
+			"origin": "master-ui",
+			"title": "Shell",
+			"category": "Layouts",
+			"description": "A sidebar that stays while the main region scrolls, and a drawer when it is narrow.",
+			"stylesheet": "layouts/shell.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Layout",
+					"match": "partial"
+				},
+				{
+					"library": "shadcn-ui",
+					"name": "Sidebar",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "auto-grid",
+			"origin": "master-ui",
+			"title": "Auto grid",
+			"category": "Layouts",
+			"description": "As many equal columns as fit, counted by the grid itself.",
+			"stylesheet": "layouts/auto-grid.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Grid / Containers",
+					"match": "partial"
+				},
+				{
+					"library": "mui",
+					"name": "Box / Container / Grid / Stack",
+					"match": "partial"
+				},
+				{
+					"library": "ant-design",
+					"name": "Flex / Grid / Space",
+					"match": "partial"
+				},
+				{
+					"library": "bulma",
+					"name": "Columns / Grid",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "bento",
+			"origin": "master-ui",
+			"title": "Bento",
+			"category": "Layouts",
+			"description": "Tiles of a few sizes fitted into one box, in columns that follow its room.",
+			"stylesheet": "layouts/bento.css",
+			"equivalents": []
+		},
+		{
+			"name": "masonry",
+			"origin": "master-ui",
+			"title": "Masonry",
+			"category": "Layouts",
+			"description": "Tiles of their own heights, packed into lanes with no gaps under them.",
+			"stylesheet": "layouts/masonry.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Image List",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "breakout",
+			"origin": "master-ui",
+			"title": "Breakout",
+			"category": "Layouts",
+			"description": "A reading column that a figure or a band can step out of, wider or to the edges.",
+			"stylesheet": "layouts/breakout.css",
+			"equivalents": []
+		},
+		{
+			"name": "sticky-stack",
+			"origin": "master-ui",
+			"title": "Sticky stack",
+			"category": "Layouts",
+			"description": "Panels that pile up under one another as the page scrolls.",
+			"stylesheet": "layouts/sticky-stack.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Affix",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "sticky-foot",
+			"origin": "master-ui",
+			"title": "Sticky foot",
+			"category": "Layouts",
+			"description": "What stays at the foot of the scroller while the rest moves, clear of a phone's home indicator.",
+			"stylesheet": "layouts/sticky-foot.css",
+			"equivalents": []
+		},
+		{
+			"name": "form",
+			"origin": "master-ui",
+			"title": "Form",
+			"category": "Layouts",
+			"description": "The rhythm of a form: rows, sections and actions that follow their column.",
+			"stylesheet": "layouts/form.css",
+			"equivalents": [
+				{
+					"library": "ant-design",
+					"name": "Form",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "fieldset",
+					"match": "partial"
+				}
+			]
+		},
+		{
+			"name": "fab",
+			"origin": "kallopis",
+			"title": "Floating action button",
+			"category": "Actions",
+			"description": "A round button that floats in a corner of the page for the one main action.",
+			"stylesheet": "kit/library/components/fab.css",
+			"equivalents": [
+				{
+					"library": "mui",
+					"name": "Floating Action Button",
+					"match": "exact"
+				},
+				{
+					"library": "ant-design",
+					"name": "FloatButton",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "fab",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "float-label",
+			"origin": "kallopis",
+			"title": "Floating label",
+			"category": "Forms",
+			"description": "A label that sits inside the field as a hint and moves to the top edge once the field has focus or a value.",
+			"stylesheet": "kit/library/components/float-label.css",
+			"equivalents": [
+				{
+					"library": "bootstrap",
+					"name": "Floating labels",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "hero",
+			"origin": "kallopis",
+			"title": "Hero",
+			"category": "Layout",
+			"description": "A wide block at the top of a page with a large title, a lead and the main actions.",
+			"stylesheet": "kit/library/components/hero.css",
+			"equivalents": [
+				{
+					"library": "bulma",
+					"name": "Hero",
+					"match": "exact"
+				},
+				{
+					"library": "daisyui",
+					"name": "hero",
+					"match": "exact"
+				}
+			]
+		},
+		{
+			"name": "swap",
+			"origin": "kallopis",
+			"title": "Swap",
+			"category": "Actions",
+			"description": "A control that flips between two icons or words when pressed, such as menu and close.",
+			"stylesheet": "kit/library/components/swap.css",
+			"equivalents": [
+				{
+					"library": "daisyui",
+					"name": "swap",
+					"match": "exact"
+				}
+			]
+		}
+	],
+	"queued": [
+		{
+			"library": "mui",
+			"name": "Transfer List"
+		},
+		{
+			"library": "mui",
+			"name": "Speed Dial"
+		},
+		{
+			"library": "ant-design",
+			"name": "Cascader"
+		},
+		{
+			"library": "ant-design",
+			"name": "Transfer"
+		},
+		{
+			"library": "ant-design",
+			"name": "QRCode"
+		},
+		{
+			"library": "ant-design",
+			"name": "Watermark"
+		},
+		{
+			"library": "daisyui",
+			"name": "footer"
+		},
+		{
+			"library": "daisyui",
+			"name": "hover-3d"
+		},
+		{
+			"library": "daisyui",
+			"name": "hover-gallery"
+		},
+		{
+			"library": "daisyui",
+			"name": "mask"
+		},
+		{
+			"library": "daisyui",
+			"name": "theme-controller"
+		}
+	]
+}

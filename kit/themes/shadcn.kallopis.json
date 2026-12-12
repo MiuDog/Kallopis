@@ -1,0 +1,31 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "shadcn",
+	"name": "shadcn/ui（shadcn/ui 中性）",
+	"description": "依 shadcn/ui 4.24.1 的預設值復刻：主色 oklch(0.205 0 0)、圓角 8px、內文 14px。",
+	"author": "Kallopis 復刻自 shadcn/ui（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 0,
+			"chroma": 0,
+			"lightness": 0.205
+		},
+		"status": {
+			"danger": 2
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

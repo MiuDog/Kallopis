@@ -1,0 +1,102 @@
+<!-- Kallopis 整頁畫面：workbench（工作台）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：checklist, kanban, nav, shell, tabs, thread -->
+<div class="shell">
+	<div class="shell-sidebar">
+		<nav class="nav" aria-label="Project">
+		  <a class="nav-item" href="/overview" aria-current="page">Overview</a>
+		  <a class="nav-item" href="/domains">Domains <span class="nav-end">3</span></a>
+		  <details class="nav-group" open>
+		    <summary class="nav-item nav-toggle">Deployments<svg class="icon nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5" transform="rotate(90 8 8)"/></svg></summary>
+		    <div class="nav-sub">
+		      <a class="nav-item" href="/production">Production</a>
+		      <a class="nav-item" href="/preview">Preview</a>
+		    </div>
+		  </details>
+		</nav>
+	</div>
+	<main class="shell-main">
+		<nav class="tabs" aria-label="Project">
+		  <a class="tabs-item" href="#overview" aria-current="page">Overview</a>
+		  <a class="tabs-item" href="#activity">Activity</a>
+		  <a class="tabs-item" href="#settings">Settings</a>
+		</nav>
+		<div class="kanban" role="group" aria-label="Launch">
+		  <section class="kanban-column" data-value="todo" aria-labelledby="launch-todo">
+		    <header class="kanban-header"><h3 class="kanban-title" id="launch-todo">To do</h3></header>
+		    <ol class="kanban-items">
+		      <li class="kanban-item" data-value="brief">
+		        <div class="card">
+		          <div class="card-header">
+		            <p class="card-title">Write the brief</p>
+		            <span class="card-action kanban-controls">
+		              <button type="button" class="kanban-move" popovertarget="launch-mover" aria-label="Move Write the brief"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2559 2.3817A0.4996 0.4996 0 0 0 4.1667 2.6667L4.1673 13.3578A0.5 0.5 0 0 0 5.1613 13.4067L5.1667 13.3333L5.1653 2.6288A0.5007 0.5007 0 0 0 5.0775 2.3817A0.7044 0.7044 0 0 0 4.2559 2.3817Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(90 8 8)"/><path d="M2.3333 5L4.5253 2.8081A0.2 0.2 0 0 1 4.8081 2.8081L7 5" transform="rotate(90 8 8)"/><path d="M11.8333 13.3333L11.8327 2.6422A0.5 0.5 0 0 0 10.8387 2.5933L10.8333 2.6667L10.8347 13.3712A0.5007 0.5007 0 0 0 10.9225 13.6183A0.7044 0.7044 0 0 0 11.7441 13.6183A0.4996 0.4996 0 0 0 11.8333 13.3333Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(90 8 8)"/><path d="M9 11L11.1919 13.1919A0.2 0.2 0 0 0 11.4747 13.1919L13.6667 11" transform="rotate(90 8 8)"/></svg></button>
+		              <button type="button" class="kanban-handle" aria-pressed="false" aria-label="Drag Write the brief"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="4" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="4" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="12" r="1" fill="currentColor" stroke="none"/></svg></button>
+		            </span>
+		          </div>
+		        </div>
+		      </li>
+		    </ol>
+		    <p class="kanban-empty">Nothing to do</p>
+		  </section>
+		  <section class="kanban-column" data-value="done" aria-labelledby="launch-done">
+		    <header class="kanban-header"><h3 class="kanban-title" id="launch-done">Done</h3></header>
+		    <ol class="kanban-items"></ol>
+		    <p class="kanban-empty">Nothing done yet</p>
+		  </section>
+		  <div class="popover popover-end" popover id="launch-mover">
+		    <form class="kanban-mover">
+		      <label class="field">Column<select class="select" name="column"></select></label>
+		      <label class="field">Position<select class="select" name="position"></select></label>
+		      <button type="submit" class="btn btn-primary">Move</button>
+		    </form>
+		  </div>
+		  <div class="kanban-preview" popover="manual" aria-hidden="true"></div>
+		  <p class="kanban-status" role="status"></p>
+		</div>
+		<div class="auto-grid">
+			<div>
+				<ol class="thread">
+				  <li class="thread-item">
+				    <span class="thread-avatar"><span class="avatar">AL</span></span>
+				    <div class="thread-body">
+				      <p class="thread-header"><span class="thread-author">Ada Lovelace</span> <time class="thread-meta" datetime="2026-11-12T09:12Z">2h</time></p>
+				      <p class="thread-text">Should the focus ring move to the group?</p>
+				    </div>
+				    <ol class="thread-replies">
+				      <li class="thread-item">
+				        <span class="thread-avatar"><span class="avatar avatar-sm">AT</span></span>
+				        <div class="thread-body">
+				          <p class="thread-header"><span class="thread-author">Alan Turing</span> <time class="thread-meta" datetime="2026-11-12T10:05Z">1h</time></p>
+				          <p class="thread-text">Yes. The group already has the corner.</p>
+				        </div>
+				      </li>
+				    </ol>
+				  </li>
+				</ol>
+			</div>
+			<div>
+				<ul class="checklist">
+				  <li class="checklist-item">
+				    <label class="checklist-label">
+				      <input type="checkbox" class="checkbox" checked>
+				      <span class="checklist-body">
+				        <span class="checklist-title">Create a project</span>
+				        <span class="checklist-description">Atlas was created on 3 November.</span>
+				      </span>
+				    </label>
+				  </li>
+				  <li class="checklist-item">
+				    <label class="checklist-label">
+				      <input type="checkbox" class="checkbox">
+				      <span class="checklist-body">
+				        <span class="checklist-title">Add a domain</span>
+				        <span class="checklist-description">Point a domain you own at the project.</span>
+				      </span>
+				    </label>
+				  </li>
+				  <li class="checklist-count">steps done</li>
+				</ul>
+			</div>
+		</div>
+	</main>
+</div>

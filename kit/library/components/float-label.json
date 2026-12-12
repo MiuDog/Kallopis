@@ -1,0 +1,54 @@
+{
+	"$schema": "../schemas/component.v1.json",
+	"format": "kallopis.library-component",
+	"version": 1,
+	"name": "float-label",
+	"title": "Floating label",
+	"category": "Forms",
+	"description": "A label that sits inside the field as a hint and moves to the top edge once the field has focus or a value.",
+	"use": "Compact forms where a label above every field would take too much room.",
+	"instead": [
+		{
+			"when": "The label should always be visible above the field",
+			"use": "field"
+		}
+	],
+	"classes": [
+		{
+			"name": "float-label",
+			"kind": "root",
+			"element": "label | div",
+			"description": "Positions the label over a master-ui input"
+		},
+		{
+			"name": "float-label-text",
+			"kind": "part",
+			"of": "float-label",
+			"element": "span | label",
+			"description": "The label, placed right after the input"
+		}
+	],
+	"states": [
+		{
+			"name": "raised",
+			"attribute": "input:focus, input:not(:placeholder-shown)",
+			"description": "The label shrinks to the top edge; the input needs placeholder=\" \""
+		}
+	],
+	"properties": [],
+	"keyboard": [],
+	"example": "<label class=\"float-label\">\n  <input class=\"input\" type=\"email\" placeholder=\" \">\n  <span class=\"float-label-text\">Email</span>\n</label>",
+	"script": "none",
+	"stylesheet": "kit/library/components/float-label.css",
+	"source": {
+		"method": "rewritten",
+		"license": "MIT",
+		"note": "依下列來源的結構與行為，以 master-ui token 重新撰寫；未複製來源程式碼。",
+		"basedOn": [
+			{
+				"library": "bootstrap",
+				"name": "Floating labels"
+			}
+		]
+	}
+}

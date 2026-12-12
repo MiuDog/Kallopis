@@ -1,0 +1,36 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "kendo",
+	"name": "Kendo Default（Kendo 預設）",
+	"description": "依 Kendo UI Default Theme 14.11.1 的預設值復刻：主色 #ff6358、圓角 4px、內文 14px。",
+	"author": "Kallopis 復刻自 Kendo UI Default Theme（Apache-2.0）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 27.2,
+			"chroma": 0.1923,
+			"lightness": 0.6985
+		},
+		"status": {
+			"info": -1,
+			"success": -7,
+			"warning": 32,
+			"danger": 38
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "#ffffff"
+	}
+}

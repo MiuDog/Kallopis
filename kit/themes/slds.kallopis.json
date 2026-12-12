@@ -1,0 +1,33 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "slds",
+	"name": "Lightning（Salesforce Lightning）",
+	"description": "依 Salesforce Lightning Design System 2.264.3 的預設值復刻：主色 #0176d3、圓角 4px、內文 13px。",
+	"author": "Kallopis 復刻自 Salesforce Lightning Design System（BSD-3-Clause）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 251.9,
+			"chroma": 0.1674,
+			"lightness": 0.5626
+		},
+		"status": {
+			"success": 1,
+			"warning": -3,
+			"danger": 1
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 0.93
+		}
+	},
+	"tokens": {}
+}

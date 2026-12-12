@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-nord",
+	"name": "daisyUI Nord（daisyUI 北歐）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(59.435% 0.077 254.027)、圓角 4px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 254,
+			"chroma": 0.077,
+			"lightness": 0.5944
+		},
+		"status": {
+			"info": 45,
+			"success": -16,
+			"warning": 22,
+			"danger": -10
+		},
+		"neutral": {
+			"chroma": 3.7,
+			"hue": -176,
+			"light": -0.033
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(11.887% 0.015 254.027)"
+	}
+}

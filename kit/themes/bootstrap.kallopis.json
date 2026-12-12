@@ -1,0 +1,35 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "bootstrap",
+	"name": "Bootstrap 5",
+	"description": "依 Bootstrap 5.3.9 的預設值復刻：主色 #0d6efd、圓角 6px、內文 16px。",
+	"author": "Kallopis 復刻自 Bootstrap（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 260,
+			"chroma": 0.2282,
+			"lightness": 0.5782
+		},
+		"status": {
+			"info": -44,
+			"success": 7,
+			"warning": 23,
+			"danger": -4
+		},
+		"neutral": {
+			"chroma": 1.6,
+			"hue": 168
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

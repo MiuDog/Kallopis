@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-coffee",
+	"name": "daisyUI Coffee（daisyUI 咖啡）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(71.996% 0.123 62.756)、圓角 8px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 62.8,
+			"chroma": 0.123,
+			"lightness": 0.72
+		},
+		"status": {
+			"info": -45,
+			"success": -7,
+			"warning": 32,
+			"danger": 7
+		},
+		"neutral": {
+			"chroma": 18.4,
+			"hue": -11,
+			"dark": 0.055
+		},
+		"radius": {
+			"scale": 1.6
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(14.399% 0.024 62.756)"
+	}
+}

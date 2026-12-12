@@ -1,0 +1,36 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "uswds",
+	"name": "USWDS（美國政府網頁設計系統）",
+	"description": "依 U.S. Web Design System 3.14.0 的預設值復刻：主色 #005ea2、圓角 4px、內文 16px。",
+	"author": "Kallopis 復刻自 U.S. Web Design System（CC0-1.0）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 249.5,
+			"chroma": 0.1322,
+			"lightness": 0.4735
+		},
+		"status": {
+			"info": -43,
+			"success": -6,
+			"warning": 20,
+			"danger": 12
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {
+		"--font-family-title": "\"Public Sans\", \"Source Sans Pro\", system-ui, sans-serif"
+	}
+}

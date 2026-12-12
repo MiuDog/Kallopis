@@ -1,0 +1,29 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "water",
+	"name": "Water.css",
+	"description": "依 Water.css 2.1.1 的預設值復刻：主色 #0076d1、圓角 6px、內文 16px。",
+	"author": "Kallopis 復刻自 Water.css（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 251.4,
+			"chroma": 0.165,
+			"lightness": 0.5612
+		},
+		"status": {},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

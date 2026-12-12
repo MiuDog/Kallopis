@@ -1,0 +1,30 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "milligram",
+	"name": "Milligram",
+	"description": "依 Milligram 1.4.1 的預設值復刻：主色 #9b4dca、圓角 4px、內文 16px。",
+	"author": "Kallopis 復刻自 Milligram（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 310.5,
+			"chroma": 0.1926,
+			"lightness": 0.572
+		},
+		"status": {},
+		"neutral": {
+			"chroma": 3.6,
+			"hue": 163
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

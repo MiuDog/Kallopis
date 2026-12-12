@@ -2,6 +2,9 @@
 // family 相同的風格在風格頁以「變體」切換（立體浮層：微立體／立體；Master UI：Moonstone／Paper）。
 // 預設風格是 Kallopis 原本的暖紙（parchment）。
 // tags 用於設計頁（所有風格的瀏覽頁）的搜尋與篩選，標籤定義在 TAG_GROUPS。
+import libraryRecipes from '../../kit/library/styles.json';
+import librarySources from '../../kit/library/sources.json';
+
 export const DEFAULT_STYLE = 'parchment';
 
 // 標籤依面向分組；篩選時各組標籤一起參與聯集或交集
@@ -61,6 +64,7 @@ export const TAG_GROUPS = [
 		name: { en: 'Source', 'zh-Hant': '來源' },
 		tags: {
 			'master-ui': { en: 'Master UI', 'zh-Hant': 'Master UI' },
+			'open-source': { en: 'Open-source library', 'zh-Hant': '開源庫' },
 		},
 	},
 ];
@@ -262,3 +266,57 @@ export const STYLES = [
 		}
 	}
 ];
+
+// 復刻自開源 UI 庫的風格：配方在 kit/library/styles.json，設計包由 kit/library/scripts/build-styles.mjs 產生。
+// 名稱與描述來自配方；色調與質感標籤由設計包的參數算出。
+const LIBRARY_PACKAGES = Object.fromEntries(
+	Object.values(import.meta.glob('../../kit/themes/*.kallopis.json', { eager: true, import: 'default' })).map((p) => [p.id, p]),
+);
+const LIBRARY_SOURCES = new Map(librarySources.libraries.map((l) => [l.id, l]));
+
+function toneOf(params) {
+	const { hue = 0, chroma = 0 } = params.brand ?? {};
+	if (chroma < 0.06) return 'neutral';
+	if (chroma >= 0.2) return 'vivid';
+	return hue < 90 || hue >= 300 ? 'warm' : hue >= 150 ? 'cool' : 'neutral';
+}
+function feelOf(params) {
+	const tags = [];
+	const radius = params.radius?.scale ?? 1;
+	const type = params.type?.scale ?? 1;
+	if (radius <= 0.5) tags.push('sharp');
+	else if (radius >= 1.4) tags.push('soft');
+	if (type <= 0.95) tags.push('dense');
+	else if (type >= 1.1) tags.push('airy');
+	return tags;
+}
+
+const libraryStyles = libraryRecipes.styles.filter((r) => LIBRARY_PACKAGES[r.id]).map((recipe) => {
+	const pkg = LIBRARY_PACKAGES[recipe.id];
+	const lib = LIBRARY_SOURCES.get(recipe.source.library);
+	const { primary, radiusPx, bodyPx } = recipe.from;
+	return {
+		id: recipe.id,
+		tags: [...new Set([...recipe.use, toneOf(pkg.params), ...feelOf(pkg.params), 'open-source'])],
+		family: recipe.family ?? recipe.id,
+		screen: recipe.screen,
+		source: { library: lib.name, version: recipe.source.version, license: lib.license, url: lib.repository ?? lib.homepage },
+		name: recipe.name,
+		desc: {
+			en: `Replicated from the ${lib.name} ${recipe.source.version} defaults: brand ${primary}, ${radiusPx}px corners, ${bodyPx}px body text. ${lib.license}.`,
+			'zh-Hant': `${pkg.description}${lib.license} 授權。`,
+		},
+	};
+});
+STYLES.push(...libraryStyles);
+
+// 每套風格的整頁畫面（kit/library/screens/<id>.html）：只由 master-ui 元件組成，套上風格後元件、字型與顏色都是那一套的。
+// 內建風格依第一個用途標籤選畫面；復刻風格用配方指定的畫面。
+export const SCREEN_HTML = Object.fromEntries(
+	Object.entries(import.meta.glob('../../kit/library/screens/*.html', { eager: true, query: '?raw', import: 'default' }))
+		.map(([file, html]) => [file.split('/').pop().replace(/\.html$/, ''), html]),
+);
+const SCREEN_FOR_USE = { data: 'analytics', finance: 'finance', admin: 'admin', 'dev-tools': 'dev-tools', editorial: 'editorial', media: 'media', creative: 'creative', workbench: 'workbench', health: 'health', general: 'general' };
+for (const style of STYLES) {
+	style.screen ??= SCREEN_FOR_USE[style.tags.find((tag) => SCREEN_FOR_USE[tag])] ?? 'general';
+}

@@ -1,0 +1,23 @@
+/* Swap：點一下在兩個圖示或文字之間切換（例如播放／暫停、選單／關閉）。依 daisyUI swap 的行為重新以 master-ui token 撰寫，只用原生 checkbox，不需要腳本。 */
+@layer components.library {
+	.swap {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		min-width: 2.375rem;
+		min-height: 2.375rem;
+		border-radius: calc(var(--radius-control) * var(--corner-scale, 1));
+		color: var(--color-text-strong);
+		cursor: pointer;
+		user-select: none;
+	}
+	.swap > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+	.swap-on, .swap-off { grid-area: 1 / 1; transition: opacity var(--duration-quick) var(--easing-glide), rotate var(--duration-base) var(--easing-glide); }
+	.swap-on { opacity: 0; }
+	.swap:has(> input:checked) .swap-on { opacity: 1; }
+	.swap:has(> input:checked) .swap-off { opacity: 0; }
+	.swap-rotate .swap-on { rotate: -45deg; }
+	.swap-rotate:has(> input:checked) .swap-on { rotate: 0deg; }
+	.swap-rotate:has(> input:checked) .swap-off { rotate: 45deg; }
+	.swap:has(> input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}

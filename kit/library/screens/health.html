@@ -1,0 +1,85 @@
+<!-- Kallopis 整頁畫面：health（醫療）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：banner, data-list, gauge, heading, nav, schedule, shell, stat -->
+<div class="shell">
+	<div class="shell-sidebar">
+		<nav class="nav" aria-label="Project">
+		  <a class="nav-item" href="/overview" aria-current="page">Overview</a>
+		  <a class="nav-item" href="/domains">Domains <span class="nav-end">3</span></a>
+		  <details class="nav-group" open>
+		    <summary class="nav-item nav-toggle">Deployments<svg class="icon nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5" transform="rotate(90 8 8)"/></svg></summary>
+		    <div class="nav-sub">
+		      <a class="nav-item" href="/production">Production</a>
+		      <a class="nav-item" href="/preview">Preview</a>
+		    </div>
+		  </details>
+		</nav>
+	</div>
+	<main class="shell-main">
+		<header>
+		  <p class="eyebrow">Changelog</p>
+		  <h1 class="heading heading-2xl">Faster cold builds, and comments on previews</h1>
+		  <p class="lead">Dependency caches are restored before the install step.</p>
+		</header>
+		<div class="auto-grid">
+			<div>
+				<div class="stat">
+				  <p class="stat-label">Requests</p>
+				  <div class="stat-row">
+				    <p class="stat-value">1.28M</p>
+				    <p class="stat-delta stat-delta-up"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6362 7.5189A0.4947 0.4947 0 0 0 13.5 7.5L2.4755 7.5006A0.5 0.5 0 0 0 2.4266 8.4946L2.5 8.5H13.5A0.4947 0.4947 0 0 0 13.6362 8.4811A0.7009 0.7009 0 0 0 13.6362 7.5189Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(-90 8 8)"/><path d="M8 4.5L13.2348 7.8313A0.2 0.2 0 0 1 13.2348 8.1687L8 11.5" transform="rotate(-90 8 8)"/></svg><span class="sr-only">Up </span>12.4%</p>
+				  </div>
+				</div>
+			</div>
+			<div>
+				<div class="stat">
+				  <p class="stat-label">Requests</p>
+				  <div class="stat-row">
+				    <p class="stat-value">1.28M</p>
+				    <p class="stat-delta stat-delta-up"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6362 7.5189A0.4947 0.4947 0 0 0 13.5 7.5L2.4755 7.5006A0.5 0.5 0 0 0 2.4266 8.4946L2.5 8.5H13.5A0.4947 0.4947 0 0 0 13.6362 8.4811A0.7009 0.7009 0 0 0 13.6362 7.5189Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(-90 8 8)"/><path d="M8 4.5L13.2348 7.8313A0.2 0.2 0 0 1 13.2348 8.1687L8 11.5" transform="rotate(-90 8 8)"/></svg><span class="sr-only">Up </span>12.4%</p>
+				  </div>
+				</div>
+			</div>
+			<div>
+				<div class="gauge" role="meter" aria-label="Memory" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--gauge-value: 72">
+				  <span class="gauge-value">72%</span>
+				  <span class="gauge-label">Memory</span>
+				</div>
+			</div>
+		</div>
+		<div class="schedule" style="--schedule-from: 9; --schedule-to: 12">
+		  <ol class="schedule-rail" aria-hidden="true"><li>9 AM</li><li>10 AM</li><li>11 AM</li><li>12 PM</li></ol>
+		  <ol class="schedule-events" aria-label="Thursday 13 November">
+		    <li class="schedule-event" style="--start: 9; --end: 9.5">
+		      <p class="schedule-title">Standup</p>
+		      <p class="schedule-time"><time datetime="09:00">9:00</time> – <time datetime="09:30">9:30</time></p>
+		    </li>
+		    <li class="schedule-event" style="--start: 10; --end: 11.5">
+		      <p class="schedule-title">Design review</p>
+		      <p class="schedule-time"><time datetime="10:00">10:00</time> – <time datetime="11:30">11:30</time></p>
+		    </li>
+		  </ol>
+		</div>
+		<dl class="data-list">
+		  <div class="data-list-item">
+		    <dt class="data-list-term">Region</dt>
+		    <dd class="data-list-value">Tokyo (hnd1)</dd>
+		  </div>
+		  <div class="data-list-item">
+		    <dt class="data-list-term">Framework preset</dt>
+		    <dd class="data-list-value">Astro</dd>
+		  </div>
+		  <div class="data-list-item">
+		    <dt class="data-list-term">Duration</dt>
+		    <dd class="data-list-value">48 seconds</dd>
+		  </div>
+		</dl>
+		<dialog open class="banner banner-dismissible" aria-label="Announcement">
+		  <p class="banner-content"><span class="banner-title">Atlas 4 is here.</span> Faster builds and a new dashboard. <a class="banner-action" href="/changelog">Read the notes</a></p>
+		  <form method="dialog" class="banner-close">
+		    <button class="btn btn-quiet btn-square btn-sm" aria-label="Dismiss">
+		      <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12"/><path d="M4 12L12 4"/></svg>
+		    </button>
+		  </form>
+		</dialog>
+	</main>
+</div>

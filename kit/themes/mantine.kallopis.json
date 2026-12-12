@@ -1,0 +1,35 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "mantine",
+	"name": "Mantine",
+	"description": "依 Mantine 9.9.1 的預設值復刻：主色 #228be6、圓角 4px、內文 16px。",
+	"author": "Kallopis 復刻自 Mantine（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 250.3,
+			"chroma": 0.1641,
+			"lightness": 0.6259
+		},
+		"status": {
+			"info": -12,
+			"success": -4,
+			"warning": -8,
+			"danger": -3
+		},
+		"neutral": {
+			"chroma": 1.6,
+			"hue": 168
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "orbit",
+	"name": "Orbit（Kiwi Orbit）",
+	"description": "依 Orbit 27.7.1-alpha.0 的預設值復刻：主色 #00a991、圓角 6px、內文 14px。",
+	"author": "Kallopis 復刻自 Orbit（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 177.8,
+			"chroma": 0.1212,
+			"lightness": 0.6573
+		},
+		"status": {
+			"danger": 3
+		},
+		"neutral": {
+			"chroma": 2.5,
+			"hue": 177
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "#ffffff"
+	}
+}

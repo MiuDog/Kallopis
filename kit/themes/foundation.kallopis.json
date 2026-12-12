@@ -1,0 +1,33 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "foundation",
+	"name": "Foundation",
+	"description": "依 Foundation for Sites 6.9.0 的預設值復刻：主色 #1779ba、圓角 0px、內文 16px。",
+	"author": "Kallopis 復刻自 Foundation for Sites（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 244.7,
+			"chroma": 0.131,
+			"lightness": 0.556
+		},
+		"status": {
+			"success": 1,
+			"warning": 13,
+			"danger": 6
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 1.14
+		}
+	},
+	"tokens": {}
+}

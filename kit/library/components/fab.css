@@ -1,0 +1,36 @@
+/* Floating action button：浮在頁面角落的主要動作。依 MUI Fab、Ant Design FloatButton、daisyUI fab 的結構重新以 master-ui token 撰寫。 */
+@layer components.library {
+	.fab {
+		--fab-size: 3.5rem;
+		--fab-offset: 1.5rem;
+		--icon-size: 1.25rem;
+		position: fixed;
+		inset-block-end: var(--fab-offset);
+		inset-inline-end: var(--fab-offset);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: .5rem;
+		min-width: var(--fab-size);
+		height: var(--fab-size);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: calc(var(--fab-size) / 2);
+		background: var(--color-brand);
+		color: var(--color-brand-ink);
+		box-shadow: var(--shadow-floating);
+		font: var(--font-weight-control) var(--font-size-control) / 1.2 var(--font-family-title, inherit);
+		text-decoration: none;
+		cursor: pointer;
+		transition: transform var(--duration-quick) var(--easing-glide), box-shadow var(--duration-quick) var(--easing-glide);
+	}
+	.fab:hover { transform: translateY(calc(-1 * var(--lift, 1px))); }
+	.fab:active { transform: none; box-shadow: var(--shadow-raised); }
+	.fab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+	.fab-extended { padding-inline: 1.25rem; }
+	.fab-sm { --fab-size: 2.5rem; --icon-size: 1rem; }
+	.fab-start { inset-inline: var(--fab-offset) auto; }
+	.fab-static { position: static; }
+	.fab:disabled { background: var(--color-surface-inset); color: var(--color-text-disabled); box-shadow: var(--shadow-flat); cursor: default; transform: none; }
+}

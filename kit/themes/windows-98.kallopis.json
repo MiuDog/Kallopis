@@ -1,0 +1,30 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "windows-98",
+	"name": "98.css（98 經典桌面）",
+	"description": "依 98.css 0.1.21 的預設值復刻：主色 #000080、圓角 0px、內文 11px。",
+	"author": "Kallopis 復刻自 98.css（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 264.1,
+			"chroma": 0.1879,
+			"lightness": 0.2711
+		},
+		"status": {},
+		"neutral": {
+			"chroma": 0,
+			"light": -0.15
+		},
+		"radius": {
+			"scale": 0
+		},
+		"type": {
+			"scale": 0.85
+		}
+	},
+	"tokens": {}
+}

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-valentine",
+	"name": "daisyUI Valentine（daisyUI 情人節）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(65% 0.241 354.308)、圓角 32px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "paper",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 354.3,
+			"chroma": 0.241,
+			"lightness": 0.65
+		},
+		"status": {
+			"info": -45,
+			"success": 15,
+			"warning": -3,
+			"danger": 3
+		},
+		"neutral": {
+			"chroma": 20,
+			"hue": -76,
+			"light": -0.014
+		},
+		"radius": {
+			"scale": 2.5
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(100% 0 0)"
+	}
+}

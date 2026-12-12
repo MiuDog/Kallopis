@@ -1,0 +1,58 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "kallopis.library-styles.v1",
+	"title": "Kallopis 風格配方",
+	"description": "每筆配方記錄來源庫的原始值（from），kit/library/scripts/build-styles.mjs 把它換成 kit/themes/<id>.kallopis.json 設計包。",
+	"type": "object",
+	"required": ["format", "version", "styles"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "const": "kallopis.library-styles" },
+		"version": { "const": 1 },
+		"note": { "type": "string" },
+		"styles": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["id", "source", "name", "base", "scheme", "from", "use", "screen"],
+				"additionalProperties": false,
+				"properties": {
+					"id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+					"family": { "type": "string" },
+					"source": {
+						"type": "object",
+						"required": ["library", "version", "method"],
+						"properties": {
+							"library": { "type": "string", "description": "sources.json 的 id" },
+							"version": { "type": "string" },
+							"method": { "enum": ["extracted", "documented"], "description": "extracted：從套件檔案讀出；documented：依官方文件的預設值" },
+							"files": { "type": "array", "items": { "type": "string" } }
+						}
+					},
+					"name": { "type": "object", "required": ["en", "zh-Hant"], "properties": { "en": { "type": "string" }, "zh-Hant": { "type": "string" } } },
+					"base": { "enum": ["moonstone", "paper"] },
+					"scheme": { "enum": ["auto", "light", "dark"] },
+					"from": {
+						"type": "object",
+						"required": ["primary", "text", "radiusPx", "bodyPx"],
+						"properties": {
+							"primary": { "type": "string" },
+							"text": { "type": "string" },
+							"surface": { "type": "string" },
+							"ink": { "type": "string" },
+							"info": { "type": "string" },
+							"success": { "type": "string" },
+							"warning": { "type": "string" },
+							"danger": { "type": "string" },
+							"radiusPx": { "type": "number", "minimum": 0 },
+							"bodyPx": { "type": "number", "minimum": 10 }
+						}
+					},
+					"tokens": { "type": "object", "additionalProperties": { "type": "string" } },
+					"use": { "type": "array", "items": { "type": "string" } },
+					"screen": { "type": "string", "description": "kit/library/screens/<screen>.html" }
+				}
+			}
+		}
+	}
+}

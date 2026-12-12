@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-fantasy",
+	"name": "daisyUI Fantasy（daisyUI 奇幻）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(37.45% 0.189 325.02)、圓角 8px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "light",
+	"params": {
+		"brand": {
+			"hue": 325,
+			"chroma": 0.189,
+			"lightness": 0.3745
+		},
+		"status": {
+			"info": -30,
+			"success": 10,
+			"warning": 22,
+			"danger": -3
+		},
+		"neutral": {
+			"chroma": 13.2,
+			"hue": -8,
+			"light": 0
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(87.49% 0.037 325.02)"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "kallopis.library-components.v1",
+	"title": "各庫元件對應表",
+	"type": "object",
+	"required": ["format", "version", "mappings"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "const": "kallopis.library-components" },
+		"version": { "const": 1 },
+		"note": { "type": "string" },
+		"mappings": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["library", "name", "masterUi", "match"],
+				"additionalProperties": false,
+				"properties": {
+					"library": { "type": "string" },
+					"name": { "type": "string" },
+					"masterUi": { "type": ["string", "null"] },
+					"match": { "enum": ["exact", "partial", "none"] },
+					"note": { "type": "string" }
+				}
+			}
+		}
+	}
+}

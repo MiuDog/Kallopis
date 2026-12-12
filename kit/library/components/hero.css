@@ -1,0 +1,22 @@
+/* Hero：頁面最上方的大區塊，放主標、引言與主要動作。依 Bulma hero、daisyUI hero 的結構重新以 master-ui token 撰寫。 */
+@layer components.library {
+	.hero {
+		--hero-padding-block: clamp(3rem, 8vw, 6rem);
+		--hero-max-width: 40rem;
+		display: grid;
+		place-items: center;
+		padding: var(--hero-padding-block) 1.5rem;
+		border-radius: calc(var(--radius-surface) * var(--corner-scale, 1));
+		background: var(--color-surface-tray);
+		color: var(--color-text-body);
+		text-align: center;
+	}
+	.hero-content { display: grid; gap: 1rem; justify-items: center; max-width: var(--hero-max-width); }
+	.hero-title { margin: 0; color: var(--color-text-strong); font: var(--font-weight-title, 600) calc(var(--font-size-title) * 2.4) / 1.1 var(--font-family-title, inherit); letter-spacing: -.02em; }
+	.hero-lead { margin: 0; font-size: calc(var(--font-size-body) * 1.15); line-height: 1.55; }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+	.hero-brand { background: var(--color-brand); color: var(--color-brand-ink); }
+	.hero-brand .hero-title { color: inherit; }
+	.hero-start { place-items: center start; text-align: start; }
+	.hero-start .hero-content, .hero-start .hero-actions { justify-items: start; justify-content: start; }
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-halloween",
+	"name": "daisyUI Halloween（daisyUI 萬聖節）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(77.48% 0.204 60.62)、圓角 8px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 60.6,
+			"chroma": 0.204,
+			"lightness": 0.7748
+		},
+		"status": {
+			"warning": 30
+		},
+		"neutral": {
+			"chroma": 0,
+			"dark": 0.016
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(19.693% 0.004 196.779)"
+	}
+}

@@ -1,0 +1,142 @@
+<!-- Kallopis 整頁畫面：analytics（數據分析）。由 kit/library/scripts/build-screens.mjs 產生，請勿手改。
+     只使用 master-ui 元件：breakdown, chart, heading, heatmap, meter, nav, shell, sparkline, stat, table -->
+<div class="shell">
+	<div class="shell-sidebar">
+		<nav class="nav" aria-label="Project">
+		  <a class="nav-item" href="/overview" aria-current="page">Overview</a>
+		  <a class="nav-item" href="/domains">Domains <span class="nav-end">3</span></a>
+		  <details class="nav-group" open>
+		    <summary class="nav-item nav-toggle">Deployments<svg class="icon nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.3586 7.8586A0.2 0.2 0 0 1 10.3586 8.1414L6 12.5" transform="rotate(90 8 8)"/></svg></summary>
+		    <div class="nav-sub">
+		      <a class="nav-item" href="/production">Production</a>
+		      <a class="nav-item" href="/preview">Preview</a>
+		    </div>
+		  </details>
+		</nav>
+	</div>
+	<main class="shell-main">
+		<header>
+		  <p class="eyebrow">Changelog</p>
+		  <h1 class="heading heading-2xl">Faster cold builds, and comments on previews</h1>
+		  <p class="lead">Dependency caches are restored before the install step.</p>
+		</header>
+		<div class="auto-grid">
+			<div>
+				<div class="stat">
+				  <p class="stat-label">Requests</p>
+				  <div class="stat-row">
+				    <p class="stat-value">1.28M</p>
+				    <p class="stat-delta stat-delta-up"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6362 7.5189A0.4947 0.4947 0 0 0 13.5 7.5L2.4755 7.5006A0.5 0.5 0 0 0 2.4266 8.4946L2.5 8.5H13.5A0.4947 0.4947 0 0 0 13.6362 8.4811A0.7009 0.7009 0 0 0 13.6362 7.5189Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(-90 8 8)"/><path d="M8 4.5L13.2348 7.8313A0.2 0.2 0 0 1 13.2348 8.1687L8 11.5" transform="rotate(-90 8 8)"/></svg><span class="sr-only">Up </span>12.4%</p>
+				  </div>
+				</div>
+			</div>
+			<div>
+				<div class="stat">
+				  <p class="stat-label">Requests</p>
+				  <div class="stat-row">
+				    <p class="stat-value">1.28M</p>
+				    <p class="stat-delta stat-delta-up"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6362 7.5189A0.4947 0.4947 0 0 0 13.5 7.5L2.4755 7.5006A0.5 0.5 0 0 0 2.4266 8.4946L2.5 8.5H13.5A0.4947 0.4947 0 0 0 13.6362 8.4811A0.7009 0.7009 0 0 0 13.6362 7.5189Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(-90 8 8)"/><path d="M8 4.5L13.2348 7.8313A0.2 0.2 0 0 1 13.2348 8.1687L8 11.5" transform="rotate(-90 8 8)"/></svg><span class="sr-only">Up </span>12.4%</p>
+				  </div>
+				</div>
+			</div>
+			<div>
+				<div class="stat">
+				  <p class="stat-label">Requests</p>
+				  <div class="stat-row">
+				    <p class="stat-value">1.28M</p>
+				    <p class="stat-delta stat-delta-up"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6362 7.5189A0.4947 0.4947 0 0 0 13.5 7.5L2.4755 7.5006A0.5 0.5 0 0 0 2.4266 8.4946L2.5 8.5H13.5A0.4947 0.4947 0 0 0 13.6362 8.4811A0.7009 0.7009 0 0 0 13.6362 7.5189Z" fill="currentColor" stroke="none" fill-rule="evenodd" transform="rotate(-90 8 8)"/><path d="M8 4.5L13.2348 7.8313A0.2 0.2 0 0 1 13.2348 8.1687L8 11.5" transform="rotate(-90 8 8)"/></svg><span class="sr-only">Up </span>12.4%</p>
+				  </div>
+				</div>
+			</div>
+			<div>
+				<label class="field">
+				  7.4 of 10 GB used, getting full
+				  <meter class="meter" min="0" max="10" low="6" high="9" optimum="0" value="7.4">7.4 of 10 GB</meter>
+				</label>
+			</div>
+		</div>
+		<div class="auto-grid">
+			<div>
+				<figure class="chart">
+				  <div class="chart-body" style="--chart-gutter: 2">
+				    <svg class="chart-plot" role="list" aria-label="Deployments per day">
+				      <g aria-hidden="true">
+				        <line class="chart-grid chart-grid-base" x1="0" y1="100%" x2="100%" y2="100%"/>
+				        <line class="chart-grid" x1="0" y1="50%" x2="100%" y2="50%"/>
+				        <line class="chart-grid" x1="0" y1="0%" x2="100%" y2="0%"/>
+				        <text class="chart-tick chart-tick-y" x="0" y="100%">0</text>
+				        <text class="chart-tick chart-tick-y" x="0" y="50%">40</text>
+				        <text class="chart-tick chart-tick-y" x="0" y="0%">80</text>
+				        <text class="chart-tick chart-tick-x" x="16.667%" y="100%">Mon</text>
+				        <text class="chart-tick chart-tick-x" x="50%" y="100%">Tue</text>
+				        <text class="chart-tick chart-tick-x" x="83.333%" y="100%">Wed</text>
+				      </g>
+				      <g class="chart-point" role="listitem" aria-label="Mon: 42" data-label="Mon" style="--chart-x: .1667; --chart-y: .475; --chart-reach: .08">
+				        <rect class="chart-hit" x="0%" y="0" width="33.333%" height="100%"/>
+				        <rect class="chart-bar" x="8.667%" y="47.5%" width="16%" height="52.5%" data-name="Deployments" data-value="42"/>
+				      </g>
+				      <g class="chart-point" role="listitem" aria-label="Tue: 58" data-label="Tue" style="--chart-x: .5; --chart-y: .275; --chart-reach: .08">
+				        <rect class="chart-hit" x="33.333%" y="0" width="33.333%" height="100%"/>
+				        <rect class="chart-bar" x="42%" y="27.5%" width="16%" height="72.5%" data-name="Deployments" data-value="58"/>
+				      </g>
+				      <g class="chart-point" role="listitem" aria-label="Wed: 36" data-label="Wed" style="--chart-x: .8333; --chart-y: .55; --chart-reach: .08">
+				        <rect class="chart-hit" x="66.667%" y="0" width="33.333%" height="100%"/>
+				        <rect class="chart-bar" x="75.333%" y="55%" width="16%" height="45%" data-name="Deployments" data-value="36"/>
+				      </g>
+				    </svg>
+				    <div class="chart-tip" aria-hidden="true" hidden></div>
+				  </div>
+				</figure>
+			</div>
+			<div>
+				<ul class="breakdown">
+				  <li class="breakdown-item" style="--value: 42"><span class="breakdown-label">Photos <span class="breakdown-value">42 GB</span></span></li>
+				  <li class="breakdown-item" style="--value: 28"><span class="breakdown-label">Apps <span class="breakdown-value">28 GB</span></span></li>
+				  <li class="breakdown-item breakdown-rest" style="--value: 58"><span class="breakdown-label">Free <span class="breakdown-value">58 GB</span></span></li>
+				</ul>
+			</div>
+		</div>
+		<table class="table">
+		  <thead>
+		    <tr class="table-row">
+		      <th class="table-heading" scope="col">Project</th>
+		      <th class="table-heading" scope="col">Region</th>
+		      <th class="table-heading table-numeric" scope="col">Requests</th>
+		    </tr>
+		  </thead>
+		  <tbody>
+		    <tr class="table-row">
+		      <th class="table-cell table-primary" scope="row">Atlas</th>
+		      <td class="table-cell">Tokyo</td>
+		      <td class="table-cell table-numeric">1,284,019</td>
+		    </tr>
+		    <tr class="table-row">
+		      <th class="table-cell table-primary" scope="row">Borealis</th>
+		      <td class="table-cell">Frankfurt</td>
+		      <td class="table-cell table-numeric">94,201</td>
+		    </tr>
+		  </tbody>
+		</table>
+		<div class="auto-grid">
+			<div>
+				<ol class="heatmap" style="--heatmap-max: 6" aria-label="Deployments per day, 24 to 30 August">
+				  <li class="heatmap-cell" style="--value: 5" title="Mon 24 Aug: 5 deployments">Mon 24 Aug: 5 deployments</li>
+				  <li class="heatmap-cell" style="--value: 6" title="Tue 25 Aug: 6 deployments">Tue 25 Aug: 6 deployments</li>
+				  <li class="heatmap-cell" style="--value: 6" title="Wed 26 Aug: 6 deployments">Wed 26 Aug: 6 deployments</li>
+				  <li class="heatmap-cell" style="--value: 3" title="Thu 27 Aug: 3 deployments">Thu 27 Aug: 3 deployments</li>
+				  <li class="heatmap-cell" style="--value: 2" title="Fri 28 Aug: 2 deployments">Fri 28 Aug: 2 deployments</li>
+				  <li class="heatmap-cell" style="--value: 1" title="Sat 29 Aug: 1 deployment">Sat 29 Aug: 1 deployment</li>
+				  <li class="heatmap-cell" style="--value: 0" title="Sun 30 Aug: 0 deployments">Sun 30 Aug: 0 deployments</li>
+				</ol>
+			</div>
+			<div>
+				<span class="sparkline" role="img" aria-label="Requests rose from 31,000 to 61,000 a day">
+				  <svg class="sparkline-plot" viewBox="0 0 100 100" preserveAspectRatio="none">
+				    <path class="sparkline-line" d="M0 100 L25 76 L50 60 L75 38 L100 0" />
+				  </svg>
+				  <span class="sparkline-dot" style="--x: 100; --y: 0"></span>
+				</span>
+			</div>
+		</div>
+	</main>
+</div>

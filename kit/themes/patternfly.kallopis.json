@@ -1,0 +1,36 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "patternfly",
+	"name": "PatternFly",
+	"description": "依 PatternFly 6.7.0 的預設值復刻：主色 #0066cc、圓角 16px、內文 14px。",
+	"author": "Kallopis 復刻自 PatternFly（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 255.8,
+			"chroma": 0.1771,
+			"lightness": 0.522
+		},
+		"status": {
+			"info": -14,
+			"success": -8,
+			"warning": 17,
+			"danger": 5
+		},
+		"neutral": {
+			"chroma": 0
+		},
+		"radius": {
+			"scale": 2.5
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--font-family-title": "\"Red Hat Text\", \"Red Hat Display\", Helvetica, Arial, sans-serif"
+	}
+}

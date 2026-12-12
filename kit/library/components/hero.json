@@ -1,0 +1,100 @@
+{
+	"$schema": "../schemas/component.v1.json",
+	"format": "kallopis.library-component",
+	"version": 1,
+	"name": "hero",
+	"title": "Hero",
+	"category": "Layout",
+	"description": "A wide block at the top of a page with a large title, a lead and the main actions.",
+	"use": "The opening of a landing, product or campaign page.",
+	"instead": [
+		{
+			"when": "The top of an app screen with a title and actions",
+			"use": "heading"
+		}
+	],
+	"classes": [
+		{
+			"name": "hero",
+			"kind": "root",
+			"element": "section",
+			"description": "A centred block on the tray surface with generous padding"
+		},
+		{
+			"name": "hero-content",
+			"kind": "part",
+			"of": "hero",
+			"element": "div",
+			"description": "Holds the title, lead and actions at a readable width"
+		},
+		{
+			"name": "hero-title",
+			"kind": "part",
+			"of": "hero",
+			"element": "h1 | h2",
+			"description": "The large title in the title font"
+		},
+		{
+			"name": "hero-lead",
+			"kind": "part",
+			"of": "hero",
+			"element": "p",
+			"description": "One or two sentences under the title"
+		},
+		{
+			"name": "hero-actions",
+			"kind": "part",
+			"of": "hero",
+			"element": "div",
+			"description": "A row of buttons"
+		},
+		{
+			"name": "hero-brand",
+			"kind": "modifier",
+			"of": "hero",
+			"exclusive": "tone",
+			"description": "Brand fill with brand ink text"
+		},
+		{
+			"name": "hero-start",
+			"kind": "modifier",
+			"of": "hero",
+			"exclusive": "align",
+			"description": "Aligned to the start instead of the centre"
+		}
+	],
+	"states": [],
+	"properties": [
+		{
+			"name": "--hero-padding-block",
+			"on": "hero",
+			"default": "clamp(3rem, 8vw, 6rem)",
+			"description": "Space above and below"
+		},
+		{
+			"name": "--hero-max-width",
+			"on": "hero",
+			"default": "40rem",
+			"description": "Width of the content"
+		}
+	],
+	"keyboard": [],
+	"example": "<section class=\"hero\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Ship faster</h1>\n    <p class=\"hero-lead\">Preview every change before it goes live.</p>\n    <div class=\"hero-actions\"><a class=\"button button-primary\" href=\"/start\">Start</a></div>\n  </div>\n</section>",
+	"script": "none",
+	"stylesheet": "kit/library/components/hero.css",
+	"source": {
+		"method": "rewritten",
+		"license": "MIT",
+		"note": "依下列來源的結構與行為，以 master-ui token 重新撰寫；未複製來源程式碼。",
+		"basedOn": [
+			{
+				"library": "bulma",
+				"name": "Hero"
+			},
+			{
+				"library": "daisyui",
+				"name": "hero"
+			}
+		]
+	}
+}

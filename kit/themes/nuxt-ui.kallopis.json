@@ -1,0 +1,32 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "nuxt-ui",
+	"name": "Nuxt UI",
+	"description": "依 Nuxt UI 4.13.2 的預設值復刻：主色 #00c16a、圓角 6px、內文 14px。",
+	"author": "Kallopis 復刻自 Nuxt UI（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 153.7,
+			"chroma": 0.1807,
+			"lightness": 0.7114
+		},
+		"status": {},
+		"neutral": {
+			"chroma": 6.6,
+			"hue": -174
+		},
+		"radius": {
+			"scale": 1.2
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(22% 0.05 160)"
+	}
+}

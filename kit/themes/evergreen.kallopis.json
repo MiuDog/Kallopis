@@ -1,0 +1,34 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "evergreen",
+	"name": "Evergreen",
+	"description": "依 Evergreen 7.1.9 的預設值復刻：主色 #3366ff、圓角 4px、內文 14px。",
+	"author": "Kallopis 復刻自 Evergreen（MIT）",
+	"base": "paper",
+	"scheme": "auto",
+	"params": {
+		"brand": {
+			"hue": 265.3,
+			"chroma": 0.2338,
+			"lightness": 0.5726
+		},
+		"status": {
+			"success": 15,
+			"warning": 13,
+			"danger": 0
+		},
+		"neutral": {
+			"chroma": 12.8,
+			"hue": -169
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {}
+}

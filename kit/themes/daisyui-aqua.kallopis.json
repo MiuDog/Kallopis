@@ -1,0 +1,38 @@
+{
+	"$schema": "https://miudog.github.io/Kallopis/schemas/design-package.v3.json",
+	"format": "kallopis.design-package",
+	"version": 3,
+	"id": "daisyui-aqua",
+	"name": "daisyUI Aqua（daisyUI 水色）",
+	"description": "依 daisyUI 5.8.3 的預設值復刻：主色 oklch(85.661% 0.144 198.645)、圓角 8px、內文 14px。",
+	"author": "Kallopis 復刻自 daisyUI（MIT）",
+	"base": "moonstone",
+	"scheme": "dark",
+	"params": {
+		"brand": {
+			"hue": 198.6,
+			"chroma": 0.144,
+			"lightness": 0.85
+		},
+		"status": {
+			"info": 5,
+			"success": -1,
+			"warning": -10,
+			"danger": -4
+		},
+		"neutral": {
+			"chroma": 20,
+			"hue": -34,
+			"dark": 0.096
+		},
+		"radius": {
+			"scale": 0.8
+		},
+		"type": {
+			"scale": 1
+		}
+	},
+	"tokens": {
+		"--color-brand-ink": "oklch(40.124% 0.068 197.603)"
+	}
+}
