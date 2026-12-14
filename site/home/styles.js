@@ -1,7 +1,7 @@
 // 公開站台列出的風格：名稱與描述沿用舊站，色彩與元件值來自 kit/themes/<id>.kallopis.json。
 // family 相同的風格在風格頁以「變體」切換（立體浮層：微立體／立體；Master UI：Moonstone／Paper）。
 // 預設風格是 Kallopis 原本的暖紙（parchment）。
-// tags 用於設計頁（所有風格的瀏覽頁）的搜尋與篩選，標籤定義在 TAG_GROUPS。
+// tags 顯示在設計頁範例卡的提示框，標籤定義在 TAG_GROUPS。
 import libraryRecipes from '../../kit/library/styles.json';
 import librarySources from '../../kit/library/sources.json';
 

@@ -539,32 +539,18 @@
 	</main>
 
 
-	<!-- ==================== 設計入口：先選一個風格作為範本，再進 Studio（#/design、#/design/theme、#/design/export） ==================== -->
+	<!-- ==================== 設計入口：先挑核心樣式，再從相符的風格範例進 Studio（#/design） ==================== -->
 	<main id="view-design" class="style-page-shell view-pane kp-browse" hidden>
 		<div class="ambient-lights kp-browse-lights" aria-hidden="true">
 			<span class="ambient-orb blue"></span>
 			<span class="ambient-orb pink"></span>
 			<span class="ambient-orb yellow"></span>
 		</div>
-		<h1 class="studio-visually-hidden kp-visually-hidden" data-i18n="browseTitle">All styles</h1>
-		<section class="kp-browse-filters" id="browse-filters" aria-label="Search styles">
-			<form class="kp-search" id="browse-form" role="search">
-				<div class="kp-search-box">
-					<svg class="kp-search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-					<span class="kp-search-chips" id="browse-chips"></span>
-					<input class="kp-search-input" id="browse-search" type="search" autocomplete="off" aria-expanded="false" aria-controls="browse-tags" data-i18n-placeholder="browseSearch" placeholder="Search styles">
-					<button type="button" class="kp-search-clear" id="browse-clear" data-i18n="browseClear" hidden>Clear</button>
-				</div>
-				<button type="submit" class="klp-btn primary pill kp-search-submit" data-i18n="browseSubmit">Search</button>
-			</form>
-			<div class="kp-browse-tags" id="browse-tags" hidden></div>
-		</section>
-		<p class="kp-visually-hidden" id="browse-count" role="status"></p>
-		<div class="kp-masonry" id="browse-grid"></div>
+		<h1 class="studio-visually-hidden kp-visually-hidden" data-i18n="browseTitle">Build your style pack</h1>
+		<section class="kp-browse-filters kp-trait-picker" id="trait-picker" aria-label="Core styles"></section>
+		<div class="kp-pick-grid" id="browse-grid"></div>
+		<button type="button" class="klp-btn pill kp-browse-more" id="browse-more" data-i18n="browseMore" hidden>Show more</button>
 		<div class="kp-browse-tip" id="browse-tip" role="tooltip" hidden></div>
-		<div class="kp-browse-empty" id="browse-empty" hidden>
-			<strong data-i18n="browseEmptyTitle">No style matches</strong>
-		</div>
 	</main>
 
 	<!-- 仿 Craft 深炭黑圓角內縮 Footer（完整雙語資訊目錄） -->

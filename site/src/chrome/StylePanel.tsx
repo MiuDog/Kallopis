@@ -25,6 +25,7 @@ const SECTIONS: { title: string; keys: ParamKey[] }[] = [
 	{ title: '輔色', keys: ['status.info', 'status.success', 'status.warning', 'status.danger'] },
 	{ title: '灰階', keys: ['neutral.hue', 'neutral.chroma', 'neutral.contrast', 'neutral.light', 'neutral.dark'] },
 	{ title: '圓角與字級', keys: ['radius.scale', 'type.scale'] },
+	{ title: '邊框與間距', keys: ['line.width', 'space.padding', 'space.gap'] },
 ];
 const SWATCH: Partial<Record<ParamKey, string>> = {
 	'brand.hue': '--color-brand',
@@ -39,6 +40,7 @@ const fmt = (key: ParamKey, v: number) => {
 	const spec = PARAM_SPECS[key]!;
 	if (spec.unit === '°') return `${v > 0 && spec.min < 0 ? '+' : ''}${Math.round(v)}°`;
 	if (spec.unit === '×') return `${v.toFixed(2)}×`;
+	if (spec.unit === 'px') return `${v}px`;
 	if (key === 'brand.lightness') return `${Math.round(v * 100)}%`;
 	if (key === 'brand.darkLightness') return `${v > 0 ? '+' : ''}${Math.round(v * 100)}%`;
 	if (key.startsWith('neutral.light') || key.startsWith('neutral.dark')) return `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;

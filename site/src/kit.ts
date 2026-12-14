@@ -38,6 +38,8 @@ export type Params = {
 	neutral?: { hue?: number; chroma?: number; contrast?: number; light?: number; dark?: number };
 	radius?: { scale?: number };
 	type?: { scale?: number };
+	line?: { width?: number };
+	space?: { padding?: number; gap?: number };
 };
 export type BaseValues = Record<Base, Record<string, { raw: string; ref: boolean; light: string | null; dark: string | null }>>;
 export const baseValues = baseValuesJson as unknown as BaseValues;

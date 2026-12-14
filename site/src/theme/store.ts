@@ -9,6 +9,7 @@ import { baseValues, context, fontCatalog, themes, DEFAULT_THEME_ID, type Design
 import { scopedThemeCss } from '../../shared/scoped-theme.js';
 import { ensureFonts } from '../../shared/fonts.js';
 import { FONT_ROLES } from '../../../kit/lib/fonts.mjs';
+import { applyTraits, decodeTraits } from '../../shared/traits.js';
 
 export const STORAGE_KEY = 'kallopis.studio.v3';
 export const STAGE_SELECTOR = '[data-kp-style="studio"]';
@@ -36,13 +37,19 @@ export function parse(input: unknown): Parsed {
 	return { ok: false, errors: errors.map((e) => formatError(e) as string), rules: errors.filter((e) => e.code === 'rule').map((e) => e.violation!) };
 }
 
-// 公開站台的設計頁會帶 ?style=<id>：載入該內建風格後移除參數，重新整理時不會再覆蓋編輯
+// 公開站台的設計頁會帶 ?style=<id>（以及設計頁挑好的核心樣式 &traits=corners.pill,border.none）：
+// 載入該內建風格、套上核心樣式後移除參數，重新整理時不會再覆蓋編輯。套上後不合法（理論上不會）就只載入風格本身
 function requestedStyle(): DesignPackage | null {
 	if (typeof location === 'undefined') return null;
-	const id = new URLSearchParams(location.search).get('style');
+	const query = new URLSearchParams(location.search);
+	const id = query.get('style');
 	if (!id) return null;
 	history.replaceState(null, '', location.pathname + location.hash);
-	return themes.some((t) => t.id === id) ? builtin(id) : null;
+	if (!themes.some((t) => t.id === id)) return null;
+	const picks = decodeTraits(query.get('traits'));
+	if (!Object.keys(picks).length) return builtin(id);
+	const styled = applyTraits(builtin(id), picks) as DesignPackage;
+	return parse(styled).ok ? styled : builtin(id);
 }
 
 function save(target: DesignPackage = pkg) {

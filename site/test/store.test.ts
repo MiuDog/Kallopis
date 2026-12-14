@@ -57,6 +57,20 @@ describe('預設與範本', () => {
 		expect(getPackage().id).toBe('swiss-brutal');
 	});
 
+	test('設計頁帶 ?traits= 進來時先套上挑好的核心樣式', () => {
+		history.replaceState(null, '', '/studio/?style=swiss-brutal&traits=spacing.none%2Cborder.thick#/');
+		reloadForTest();
+		expect(getPackage().id).toBe('swiss-brutal');
+		expect(getPackage().params.line?.width).toBe(1.5);
+		expect(getPackage().params.space).toMatchObject({ gap: 0, padding: 0.75 });
+		expect(location.search).toBe('');
+		expect(themeCss()).toContain('--contour-width: 1.5px');
+		// 不認得的樣式略過，只開範本
+		history.replaceState(null, '', '/studio/?style=swiss-brutal&traits=bogus.x#/');
+		reloadForTest();
+		expect(getPackage().params.line?.width).toBeUndefined();
+	});
+
 	test('master-ui 原生的 Moonstone 不輸出色彩覆寫，只帶自己的字型', () => {
 		expect(selectTheme('moonstone').ok).toBe(true);
 		expect(modifiedCount()).toBe(0);

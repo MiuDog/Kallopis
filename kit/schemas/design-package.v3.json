@@ -173,6 +173,35 @@
 							"maximum": 1.3
 						}
 					}
+				},
+				"line": {
+					"description": "邊框：所有邊框與輪廓線共用的粗細（px，基準 .5；0 為無邊框）",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"width": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 2
+						}
+					}
+				},
+				"space": {
+					"description": "間距：元件內距與項目間隔的比例（基準 1；間隔 0 為無間距）",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"padding": {
+							"type": "number",
+							"minimum": 0.5,
+							"maximum": 1.75
+						},
+						"gap": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 2
+						}
+					}
 				}
 			}
 		},

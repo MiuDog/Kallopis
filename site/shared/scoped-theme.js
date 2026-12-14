@@ -6,7 +6,7 @@ import contractsJson from '../../kit/vendor/master-ui/dist/contracts.json';
 import themeJson from '../../kit/vendor/master-ui/dist/theme.json';
 import tokenList from '../../kit/dist/tokens.json';
 import baseValues from '../../kit/dist/base-values.json';
-import { derive } from '../../kit/lib/derive.mjs';
+import { derive, deriveComponents, normalizeParams } from '../../kit/lib/derive.mjs';
 import { fontTokens } from '../../kit/lib/fonts.mjs';
 import fontCatalog from '../../kit/fonts/catalog.json';
 
@@ -29,7 +29,10 @@ export function scopedThemeCss(pkg, selector) {
 	const fonts = Object.entries(fontTokens(pkg.fonts, fontCatalog.fonts, { scoped: true })).map(([k, v]) => `${k}:${v}`);
 	if (fonts.length) fonts.push('font-family:var(--font-family-sans)');
 	let css = `@layer theme{${selector}{${[...tokens, ...fonts].join(';')}}}\n`;
-	const rules = Object.entries(pkg.components ?? {}).map(
+	// 元件變數：間距參數推導的值，再疊上進階手改
+	const components = deriveComponents(normalizeParams(pkg.params ?? {}, baseValues, pkg.base));
+	for (const [name, props] of Object.entries(pkg.components ?? {})) components[name] = { ...components[name], ...props };
+	const rules = Object.entries(components).map(
 		([name, props]) => `${selector} .${rootClass.get(name) ?? name}{${Object.entries(props).map(([k, v]) => `${k}:${v}`).join(';')}}`,
 	);
 	if (rules.length) css += `@layer components{${rules.join('\n')}}\n`;

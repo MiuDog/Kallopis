@@ -7,7 +7,7 @@
 // 驗證順序固定：JSON → format／version → JSON Schema → 未知 token、元件或變數 → 值的語法 → 變數參照。
 // 任一階段失敗即回傳錯誤清單，不丟例外、不回傳部分結果。
 
-import { derive, normalizeParams, paramErrors } from './derive.mjs';
+import { derive, deriveComponents, normalizeParams, paramErrors } from './derive.mjs';
 import { checkRules } from './rules.mjs';
 import { fontTokens, fontViolations, fontCredits } from './fonts.mjs';
 
@@ -204,7 +204,11 @@ export function parsePackage(input, context) {
 	// 7. 字型（R8）：只能用字型目錄裡開放授權、符合用途的字型；context 沒有字型目錄時略過
 	if (context.fonts) violations.push(...fontViolations(data.fonts, context.fonts));
 	if (violations.length) return fail(violations.map((v) => ({ path: v.rule, code: 'rule', message: v.message, violation: v })));
-	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', params, manual: tokens, tokens: new Map(Object.entries(effective)), components, fonts: data.fonts ?? null };
+	// 元件變數：間距參數推導的值在前，進階手改的同名變數蓋過它
+	const effectiveComponents = new Map();
+	for (const [component, props] of Object.entries(deriveComponents(params))) if (context.components.has(component)) effectiveComponents.set(component, new Map(Object.entries(props)));
+	for (const [component, values] of components) effectiveComponents.set(component, new Map([...(effectiveComponents.get(component) ?? []), ...values]));
+	return { ok: true, package: data, base: data.base, scheme: data.scheme ?? 'auto', params, manual: tokens, tokens: new Map(Object.entries(effective)), components: effectiveComponents, manualComponents: components, fonts: data.fonts ?? null };
 }
 
 // 值的語法檢查：不執行瀏覽器，只擋明顯錯誤與會跳出宣告的字元

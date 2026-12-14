@@ -24,7 +24,62 @@ export const PARAMS = {
 	'neutral.dark': { min: -0.08, max: 0.15, step: 0.005, label: '深色明度位移', unitValue: 0 },
 	'radius.scale': { min: 0, max: 2.5, step: 0.05, label: '圓角比例', unit: '×', unitValue: 1 },
 	'type.scale': { min: 0.85, max: 1.3, step: 0.01, label: '字級比例', unit: '×', unitValue: 1 },
+	// 邊框：master-ui 所有邊框與輪廓線都用 --contour-width（基準 .5px）；0 是無邊框
+	'line.width': { min: 0, max: 2, step: 0.25, label: '邊框粗細', unit: 'px', unitValue: 0.5 },
+	// 間距：縮放元件的內距（padding、inset）與元件內項目之間的間隔（gap）；間隔可以到 0（無間距），內距保留最低一半以免文字貼邊
+	'space.padding': { min: 0.5, max: 1.75, step: 0.05, label: '內距比例', unit: '×', unitValue: 1 },
+	'space.gap': { min: 0, max: 2, step: 0.05, label: '間隔比例', unit: '×', unitValue: 1 },
 };
+
+// 間距參數作用的元件變數：[元件, 變數, 基準值, 種類]。取自 master-ui 規格的公開變數中預設值是固定長度的內距與間隔；
+// 圖表類的細縫（chart、heatmap、meter 等）與 em 單位的變數不跟著縮放，以免資料圖形變形
+export const SPACE_PROPS = [
+	['card', '--card-padding', '1.25rem', 'padding'],
+	['card', '--card-media-inset', '4px', 'padding'],
+	['ticket', '--ticket-padding', '1.25rem', 'padding'],
+	['pile', '--pile-inset', '.5rem', 'padding'],
+	['button', '--btn-padding-x', '1rem', 'padding'],
+	['button', '--btn-gap', '.5rem', 'gap'],
+	['toolbar', '--toolbar-inset', '4px', 'padding'],
+	['input', '--input-padding-x', '.75rem', 'padding'],
+	['select', '--select-padding-x', '.75rem', 'padding'],
+	['segmented', '--segmented-inset', '4px', 'padding'],
+	['chip', '--chip-inset', '.25rem', 'padding'],
+	['choice', '--choice-padding', '.875rem', 'padding'],
+	['keypad', '--keypad-gap', '.5rem', 'gap'],
+	['checklist', '--checklist-gap', '.75rem', 'gap'],
+	['composer', '--composer-inset', '.5rem', 'padding'],
+	['tabs', '--tabs-gap', '1.5rem', 'gap'],
+	['navbar', '--navbar-padding-x', '1rem', 'padding'],
+	['dock', '--dock-inset', '8px', 'padding'],
+	['dock', '--dock-gap', '6px', 'gap'],
+	['steps', '--steps-gap', '.75rem', 'gap'],
+	['dialog', '--dialog-padding', '1.5rem', 'padding'],
+	['popover', '--popover-padding', '1rem', 'padding'],
+	['panel', '--panel-padding', '1rem', 'padding'],
+	['menu', '--menu-inset', '4px', 'padding'],
+	['listbox', '--listbox-inset', '4px', 'padding'],
+	['toast', '--toast-inset', '1rem', 'padding'],
+	['toast', '--toast-gap', '.5rem', 'gap'],
+	['table', '--table-padding-x', '1rem', 'padding'],
+	['table', '--table-padding-y', '.75rem', 'padding'],
+	['list', '--list-padding-y', '.75rem', 'padding'],
+	['list', '--list-gap', '.75rem', 'gap'],
+	['sortable', '--sortable-inset', '.5rem', 'padding'],
+	['kanban', '--kanban-gap', '.75rem', 'gap'],
+	['kanban', '--kanban-inset', '.375rem', 'padding'],
+	['kanban', '--kanban-item-gap', '.375rem', 'gap'],
+	['kanban', '--kanban-padding', '.75rem', 'padding'],
+	['file', '--file-padding', '.625rem', 'padding'],
+	['carousel', '--carousel-gap', '1rem', 'gap'],
+	['thread', '--thread-gap', '.75rem', 'gap'],
+	['thread', '--thread-space', '1.25rem', 'gap'],
+	['badge', '--badge-padding-x', '.4375rem', 'padding'],
+	['bullets', '--bullets-gap', '.5rem', 'gap'],
+	['bento', '--bento-gap', '1rem', 'gap'],
+	['masonry', '--masonry-gap', '1rem', 'gap'],
+	['form', '--form-gap', '1.25rem', 'gap'],
+];
 
 const NEUTRAL = /^--color-(surface-(base|tray|raised|raised-low|inset|inset-hover|floating|chip|inverse|inverse-high|inverse-low)|line-(hair|contour|divider|strong|mark)|text-(strong|body|muted|disabled|inverse)|focus|focus-halo|ink-(high|low|high-hover|low-hover|pressed|edge)|thumb-(low|on-high|on-low)|mark|mark-underline)$/;
 export const isNeutral = (name) => NEUTRAL.test(name);
@@ -69,7 +124,7 @@ export function paramErrors(input) {
 	const errors = [];
 	if (input == null || typeof input !== 'object' || Array.isArray(input)) return [{ path: 'params', code: 'schema', message: 'params 必須是物件' }];
 	for (const [group, value] of Object.entries(input)) {
-		if (!['brand', 'status', 'neutral', 'radius', 'type'].includes(group)) errors.push({ path: `params.${group}`, code: 'schema', message: '沒有這組參數' });
+		if (!['brand', 'status', 'neutral', 'radius', 'type', 'line', 'space'].includes(group)) errors.push({ path: `params.${group}`, code: 'schema', message: '沒有這組參數' });
 		else if (value == null || typeof value !== 'object') errors.push({ path: `params.${group}`, code: 'schema', message: '必須是物件' });
 		else
 			for (const [k, v] of Object.entries(value)) {
@@ -164,6 +219,28 @@ export function derive(params, base, baseValues) {
 	};
 	scale(RADIUS, p.radius.scale, 4);
 	scale(FONT_SIZE, p.type.scale, 5);
+
+	// 邊框粗細：所有邊框共用一個變數
+	if (p.line.width !== PARAMS['line.width'].unitValue) out['--contour-width'] = p.line.width === 0 ? '0px' : `${round(p.line.width, 2)}px`.replace(/^0\./, '.');
+	return out;
+}
+
+/**
+ * 間距參數推導出的元件變數（與基準不同的才輸出）
+ * @returns {Record<string, Record<string, string>>} 元件名稱 → { 變數: 值 }
+ */
+export function deriveComponents(params) {
+	const out = {};
+	const padding = params?.space?.padding ?? 1;
+	const gap = params?.space?.gap ?? 1;
+	if (padding === 1 && gap === 1) return out;
+	for (const [component, name, value, kind] of SPACE_PROPS) {
+		const k = kind === 'gap' ? gap : padding;
+		if (k === 1) continue;
+		const m = /^(-?[\d.]+)(rem|px)$/.exec(value);
+		const n = round(Number(m[1]) * k, m[2] === 'px' ? 2 : 4);
+		(out[component] ??= {})[name] = n === 0 ? '0px' : `${n}${m[2]}`.replace(/^0\./, '.');
+	}
 	return out;
 }
 
