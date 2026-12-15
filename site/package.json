@@ -9,8 +9,7 @@
 		"dev": "npm run kit && vite",
 		"build": "npm run kit && tsc --noEmit && vite build",
 		"preview": "vite preview",
-		"test": "npm run kit && vitest run",
-		"prepare": "node ../check.mjs install-hook"
+		"test": "npm run kit && vitest run"
 	},
 	"dependencies": {
 		"fflate": "^0.8.2",

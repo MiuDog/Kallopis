@@ -26,5 +26,5 @@
 ## 驗證你的成果
 
 - 把你的元件與 `dist/catalog.html` 的同一個範例並排比對（`node scripts/build.mjs` 產生）。
-- 修改設計包或 kit 本身後執行 `npm test` 與 `node scripts/check.mjs`。推送前在 repo 根目錄執行 `node check.mjs full`（推送前 hook 也會要求它通過）。
+- 修改設計包或 kit 本身後執行 `npm test` 與 `node scripts/check.mjs`。
 - master-ui 自帶標記檢查器 `vendor/master-ui/check/`（CLI：`vendor/master-ui/bin/master-ui.js check`），可檢查你的標記是否符合規格。
