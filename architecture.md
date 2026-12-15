@@ -20,9 +20,18 @@ flowchart LR
 
 ## 閘門
 
-CI（`.github/workflows/ci.yml`）在每次 push 與 pull request 執行：
+所有檢查收斂到單一入口 `check.mjs`（零相依），本機、推送前 hook 與 CI 都只呼叫它：
 
-- `kit`：`npm test`（設計包、vendor 鎖定、檢查器測試）與 `node scripts/build.mjs`（內含檢查器，失敗即中止）。
-- `site`：`npm test`（store、匯入、匯出測試）與 `npm run build`（先建置 kit，再型別檢查與打包）。
+| 指令 | 跑什麼 |
+| --- | --- |
+| `node check.mjs fast` | kit `npm test`、site `npm test`（先建置 kit，再跑 vitest） |
+| `node check.mjs full` | 再加 kit `node scripts/build.mjs`（內含檢查器，失敗即中止）與 site `npm run build`（型別檢查＋打包） |
+| `node check.mjs report` | 彙整檢查紀錄：次數、首次通過率、失敗步驟、時間、推送、被擋下次數、main 上無紀錄的 commit |
+
+- **推送前檢查**：`.githooks/pre-push`。要推送的 commit 必須有工作區乾淨時的 `check full` 通過紀錄；沒有紀錄而它正是 HEAD 時，hook 會自動代跑一次。緊急略過用 `git push --no-verify`，這次推送不會有紀錄，`report` 會列成 main 上無紀錄的 commit。
+- **啟用**：`npm ci --prefix site`（或 `npm install`）會自動設定 `core.hooksPath = .githooks`；已有別的 `core.hooksPath` 時不覆蓋，只提示。也可手動執行 `node check.mjs install-hook`。
+- **紀錄**：每次執行寫進 `.git/kallopis-check/`（不進版控）；推送時附到被推送的 commit 上，存成 git notes `refs/notes/kallopis-check` 並推到 GitHub，不同電腦與雲端 session 的紀錄都留得下來。同步失敗不擋推送。
+- **CI**（`.github/workflows/ci.yml`）：每次 push 與 pull request 在雲端執行 `node check.mjs full --ci`，只當事後警報。
+- 這是 AI 穩定開發流程的階段 1（2026-12-15 起試行一週，量基線後再定門檻）。依任務類型分流（資料遷移與 AI 功能走暫存分支）、凍結驗收條件與 agent hook 屬於後續階段。
 
 Pages 部署仍以 `vars.KALLOPIS_PAGES_DEPLOY == 'true'` 為開關。

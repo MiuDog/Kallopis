@@ -28,6 +28,8 @@ node kit/scripts/build.mjs
 npm --prefix site run dev
 ```
 
+推送前要通過檢查入口（`node check.mjs full`）；安裝 site 套件後推送前檢查會自動啟用，說明見[架構](architecture.md)的「閘門」。
+
 給 AI 的入口是 [`kit/AGENTS.md`](kit/AGENTS.md) 與 [`kit/llms.txt`](kit/llms.txt)。
 
 ## 文件

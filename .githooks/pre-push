@@ -1,0 +1,4 @@
+#!/bin/sh
+# Kallopis 推送前檢查：要推送的 commit 沒有 check full 通過紀錄就不推（是目前的 HEAD 時會自動代跑一次）。
+# 緊急略過：git push --no-verify（這次推送不會有紀錄）。說明見 architecture.md「閘門」。
+exec node "$(git rev-parse --show-toplevel)/check.mjs" pre-push "$@"
